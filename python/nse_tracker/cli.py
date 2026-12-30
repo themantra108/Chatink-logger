@@ -20,9 +20,11 @@ from .calendar import is_trading_day, now_ist
 from .config import load_config, output_enabled, tracker_sheet_id
 from .csv_export import csv_outputs_ready, write_evening_csvs, write_job_status_csv, write_live_csvs
 from .evening import run_evening
+from .layout import MORNING_QUEUE, WEEKLY_CHECKLIST, WEEKLY_READS
 from .live import build_live_payload
 from .mailer import gmail_configured, send_gmail
 from .schedule import wait_until_ist
+from .sheet_params import overlay_sheet_params, read_journal
 from .sheets import (
     open_sheet,
     read_holidays,
@@ -65,10 +67,24 @@ def run_live(cfg, force: bool, wait: bool, until: str | None = None) -> int:
     holidays = _holidays(cfg, spreadsheet)
     symbols, cats = (cfg["scanner_symbols"], {})
     if spreadsheet is not None:
+        try:
+            cfg = overlay_sheet_params(cfg, spreadsheet)
+        except Exception as exc:
+            print(f"Sheet parameters unavailable; using config/tracker.json ({exc}).")
         live_symbols, cats = read_scanner(spreadsheet)
         if live_symbols:
             symbols = live_symbols
+        journal = read_journal(spreadsheet)
+        for row in journal:
+            sym = str(row[2]).strip().upper() if len(row) > 2 else ""
+            status = str(row[13]).strip().upper() if len(row) > 13 else ""
+            if sym and status == "OPEN" and sym not in symbols:
+                symbols.append(sym)
     payload = build_live_payload(cfg, symbols, categories=cats, holidays=holidays, force=force)
+    payload["holidays"] = holidays
+    payload["today"] = now_ist().date()
+    if payload.get("status") in {"OK", "PARTIAL"}:
+        _attach_dashboard_quotes(payload)
     if not _dry():
         write_live_csvs(cfg, payload)
     if spreadsheet is None:
@@ -144,7 +160,7 @@ def run_morning_alert(cfg, force: bool) -> int:
         return 0
     # Refresh delayed quotes before the brief so a late live cron does not leave the alert empty.
     run_live(cfg, force=True, wait=False)
-    exec_rows = read_range(spreadsheet, "'9:45 AM Execution'!A4:P18")
+    exec_rows = read_range(spreadsheet, MORNING_QUEUE)
     live_rows = read_range(spreadsheet, "Live_Feed!A1:S40")
     cfg_rows = read_range(spreadsheet, "Config_Export!A3:B25")
     cfg_map = {str(r[0]).strip(): r[1] for r in cfg_rows if r}
@@ -192,7 +208,7 @@ def run_close_alert(cfg, force: bool) -> int:
     if spreadsheet is None:
         print(json.dumps({"dry_run": True, "job": "alert-close"}))
         return 0
-    journal = read_range(spreadsheet, "'Trade Journal'!A3:Z32")
+    journal = read_range(spreadsheet, "'Trade Journal'!A3:AA32")
     built = build_close_email(journal)
     if not built:
         print("No open positions; close check silent.")
@@ -227,18 +243,9 @@ def run_weekly(cfg, force: bool, wait: bool) -> int:
     if spreadsheet is None:
         print(json.dumps({"dry_run": True, "job": "weekly"}))
         return 0
-    journal = read_range(spreadsheet, "'Trade Journal'!A3:Z32")
-    checklist = read_range(spreadsheet, "'Trade Journal'!A68:D73")
-    dash = {
-        "regime": _cell(spreadsheet, "'Dashboard & Sizing'!B11"),
-        "nifty_ext": _cell(spreadsheet, "'Dashboard & Sizing'!B22"),
-        "nifty_ext_status": _cell(spreadsheet, "'Dashboard & Sizing'!D22"),
-        "breadth": _cell(spreadsheet, "'Dashboard & Sizing'!B49"),
-        "death_cross": _cell(spreadsheet, "'Dashboard & Sizing'!B32"),
-        "up_streak": _cell(spreadsheet, "'TODAY'!B15"),
-        "stcg": _cell(spreadsheet, "'Dashboard & Sizing'!A54"),
-        "win_audit": _cell(spreadsheet, "'Dashboard & Sizing'!B59"),
-    }
+    journal = read_range(spreadsheet, "'Trade Journal'!A3:AA32")
+    checklist = read_range(spreadsheet, WEEKLY_CHECKLIST)
+    dash = {key: _cell(spreadsheet, a1) for key, a1 in WEEKLY_READS.items()}
     subject, body = build_weekly_email(dash, journal, checklist, today, f"https://docs.google.com/spreadsheets/d/{tracker_sheet_id(cfg)}/edit")
     if not send_gmail(subject, body):
         return 0
@@ -270,6 +277,50 @@ def _recent_ok(spreadsheet, job: str, minutes: int) -> bool:
             return False
         return (now - parsed).total_seconds() <= minutes * 60
     return False
+
+
+def _attach_dashboard_quotes(payload: dict) -> None:
+    """Fetch the dashboard proxies the live scanner list does not already cover."""
+    from .indicators import compute_metrics
+    from .yahoo import fetch_daily
+
+    by_sym = {str(row.get("symbol") or "").upper(): row for row in payload.get("scanner") or []}
+
+    def quote_row(symbol: str) -> dict:
+        if symbol in by_sym:
+            return by_sym[symbol]
+        daily = fetch_daily(symbol, "15mo")
+        metrics = compute_metrics(symbol, "", daily)
+        return {
+            "symbol": symbol,
+            "ltp": metrics.get("Close"),
+            "ret_1m_pct": metrics.get("Ret_1M_pct"),
+            "close_1m_ago": float(daily["Close"].iloc[-22]) if len(daily) >= 22 else None,
+        }
+
+    sectors = {}
+    for symbol in ("BANKBEES", "ITBEES", "PHARMABEES", "AUTOBEES", "PSUBNKBEES", "INFRABEES"):
+        try:
+            sectors[symbol] = quote_row(symbol)
+        except Exception:
+            continue
+    payload["sector_quotes"] = sectors
+    try:
+        mid = quote_row("MID150BEES")
+        nifty = quote_row("NIFTYBEES")
+        if isinstance(mid.get("ret_1m_pct"), (int, float)) and isinstance(nifty.get("ret_1m_pct"), (int, float)):
+            payload["breadth_proxy"] = (mid["ret_1m_pct"] - nifty["ret_1m_pct"]) / 100.0
+    except Exception:
+        pass
+    try:
+        equal = quote_row("EQUAL50ADD")
+        payload["equal_weight"] = {"ltp": equal.get("ltp"), "close_1m_ago": equal.get("close_1m_ago")}
+    except Exception:
+        pass
+    journal_quotes = {}
+    for row in payload.get("scanner") or []:
+        journal_quotes[str(row.get("symbol") or "").upper()] = row
+    payload["journal_quotes"] = journal_quotes
 
 
 def _cell(spreadsheet, a1: str) -> str:

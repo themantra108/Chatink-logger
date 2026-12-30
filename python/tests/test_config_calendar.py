@@ -18,7 +18,7 @@ def test_config_keeps_live_thresholds():
     assert rules["stall_max_r"] == 0.5
     assert rules["risk_pct"]["Selective"] == 0.0035
     assert len(cfg["holidays"]) == 10
-    assert cfg["version"] == "v3.9.0"
+    assert cfg["version"] == "v4.0.0"
     assert cfg["sheets"]["tracker_id"] == "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0"
     assert "chartink_dashboard_id" not in cfg["sheets"]
     assert "chartink" not in cfg

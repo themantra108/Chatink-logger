@@ -1,3 +1,3 @@
-"""NSE Jeff Sun tracker compute package (v3.9.0)."""
+"""NSE Jeff Sun tracker compute package (v4.0.0)."""
 
-VERSION = "v3.9.0"
+VERSION = "v4.0.0"
