@@ -25,7 +25,10 @@ def tracker_sheet_id(cfg: dict[str, Any] | None = None) -> str:
     if env:
         return env
     sheets = (cfg or {}).get("sheets") or {}
-    return str(sheets.get("tracker_id") or "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0")
+    sheet_id = str(sheets.get("tracker_id") or "").strip()
+    if not sheet_id:
+        raise RuntimeError("Tracker sheet id is missing. Set GOOGLE_SHEET_ID or config sheets.tracker_id.")
+    return sheet_id
 
 
 def rule(cfg: dict[str, Any], key: str) -> Any:
