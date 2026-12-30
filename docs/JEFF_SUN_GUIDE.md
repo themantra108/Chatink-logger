@@ -1,0 +1,80 @@
+# Jeff Sun Trading Guide — Canonical NSE Edition (`JeffSunNSE.jl`)
+
+> Public distillation of [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine) (Jeff Sun, CFTe — Chapters 1–16 public, `article:modified_time`: `2026-09-24T14:45:30.328Z`) adapted for **Indian equity markets**: `09:15–15:30 IST`, Nifty 500, **cash CNC long-only**, manual execution on **Zerodha Kite**.
+>
+> *Paywalled Chapter 17 is intentionally excluded. All live parameter changes require explicit owner approval via GitHub PR/Issue.*
+
+---
+
+## 1. Core Beliefs & Philosophy
+
+1. **Control and restraint win long-term.** *"Execution is about Control, Execution is about Restraint."* Seek reasons to **avoid** weak or extended trades.
+2. **Expectancy comes from asymmetric R, not high win rate.** A `30–40%` win rate with `-0.67R` average loss (3-stop ladder) and `+4R` average winner compounds strongly while capping drawdowns (`0.30–0.35%` fixed risk per trade).
+3. **Never chase a missed pivot** — even one day late. Optimal LoD-relative entries protect your R-multiple.
+4. **Sell into strength — without cutting winners too early.** Scale out mechanically (`4× / 6× / 8× / 10× ATR` from 50-DMA) and let leaders trail the `10-DMA`.
+5. **Protect mental capital.** *"Never lose two weeks' gains in a single day."* Daily consistency beats heroic bets.
+6. **Price linearity & contraction first.** A stock that rises in choppy wide swings erodes equity through repeated stops; demand VCP / tight MA contraction (`10/20/50/100/150/200 DMA`).
+7. **Always simplify the stack.** Heavy compute belongs in **version-controlled code & CI** (Julia + GitHub Actions); the viewing sheet stays thin and fast; orders stay deliberate and manual on Kite.
+
+---
+
+## 2. Hard Rules (1–17) — NSE Mapping
+
+| # | Jeff Sun Rule | NSE Implementation (`JeffSunNSE.jl`) |
+|---|---|---|
+| 1 | Do not enter if LoD > **60% ATR** | `lod_cap_atr = 0.60` (`strict = 0.50`) in [queue.jl](../julia/src/queue.jl) & `lod_calculator` |
+| 2 | Do not enter if **> 4× ATR** from 50-MA | `max_ext_50ma_atr = 4.0` in [jeff_original_guide.json](../config/jeff_original_guide.json) |
+| 3 | Exclude biotechs from post-market scan | `exclude_industries: ["Healthcare", "Pharma", "Biotech"]` (no NSE `LABU`/`LABD` equiv.) |
+| 4 | Require substantial RVOL (ETFs & MegaCaps exempt) | **50D** lookback, `1.5×` min, **50%** PVol haircut; ETFs & `>= ₹500 Cr` MegaCaps exempt |
+| 5 | Delay entry 30 min post-open (M30 Re-ORH) | Wait until **09:45 IST** (`09:15–09:45` opening bar; 10y study: `0.69R` expectancy) |
+| 6 | No entry before major macro data or earnings | IN/US macro block + `None in 10d` check expiring after **5 trading days** |
+| 7 | Never enter against a declining 200-MA | Stage 2 filter: `Close > SMA50 > SMA200` and `SMA200 > SMA200[20d ago]` |
+| 8 | Never enter into immediate gap resistance | Focus `gap_resistance = Y` → `NO GO` |
+| 9 | Max **3** new positions per session | `max_new_entries_per_session = 3` (`3/3 — NO NEW ENTRIES`) |
+| 10 | Never chase a missed pivot | Manual discipline (rule-change / review checklist) |
+| 11 | More cautious as consecutive index up days grow | Nifty up-day streak counter (`4+` caution, non-blocking) |
+| 12 | Beyond T+3, prioritize adds to proven winners | Day 4+ `<4× ATR` consolidation → `+50%` remaining size cue |
+| 13 | Caution when index gaps up | Nifty gap `> 1.5%` caution flag (non-blocking) |
+| 14 | Always long ideas (inverse ETFs N/A in NSE CNC) | Long-only cash CNC (`JS-LONG-01`); F&O shorts marked N/A |
+| 15 | Subscriber-only (withheld by author) | Not public — tracked as `proposed` in [jeff_guide_rules.yaml](jeff_guide_rules.yaml) |
+| 16 | Recent price linearity / VCP mandatory | Focus `chart_gate == "A-Rated (VCP+Linear)"` |
+| 17 | Execution is Control & Restraint | Manual review & drawdown guard discipline |
+
+---
+
+## 3. Sizing, 3-Stop Ladder & Exit Timeline
+
+- **Sizing:** `qty = min(floor(1R / (entry − LoD)), floor(0.25 × capital / entry))`
+- **3-Stop Ladder (Day 0):** `S1 = entry − risk/3` (1/3), `S2 = entry − 2×risk/3` (1/3), `S3 = LoD` (1/3). Caps average losing trade near **−0.67R**.
+- **Day 0–2:** Hold stop ladder unless **`>= +4R`** (trim + move stop to BE immediately) or **`>= +2R`** (trim `1/3`).
+- **Day 3 (`T+3`):** If flat (`< +0.5R`), cut `1/3`; consolidate remaining stop to **breakeven**.
+- **Day 4+:** Hold while closing `>= 10-DMA`. **2-step breach exit:**
+  1. Close `< 10-DMA` on Day `X` → move stop to BE pre-market on `X+1`.
+  2. Trail `M30 ORL` on `X+n` until filled.
+- **ATR% Scale-Out Ladder (from 50-DMA):**
+  - `4× ATR` → trim `20–30%`
+  - `6× ATR` → trim `20–30%`
+  - `8× ATR` → trim `20%`
+  - `10×+ ATR` → trail core winner on `10-DMA`
+
+---
+
+## 4. Simplified Modern Workflow (Julia + GitHub + Thin Sheet)
+
+| Layer | Responsibility | Tooling |
+|---|---|---|
+| **Compute & Research** | 11-screener suite, evening breadth, live M30 ORH math, multi-threaded backtests, risk-math/Monte Carlo, rule coverage (`43/43`) | **Julia 1.13** (`julia/`) |
+| **Automation & Governance** | Nightly CI, automated hygiene check, scheduled evening/live/backtest runs, **weekly Sunday 19:00 IST guide & X-post watcher** (opens a GitHub Issue on changes), SHA-pinned Actions, Dependabot, PR ruleset | **GitHub Actions + Issues + PRs** |
+| **Private Cockpit (Thin View)** | Manual `Focus & Watchlist` (VCP chart gate, earnings date, gap flag) and private `Trade Journal` — **zero external fetch formulas, zero heavy calculations** | **Private Google Sheet** (never committed to git) |
+| **Execution** | Live price confirmation & manual CNC orders (delay caveat on Yahoo Finance) | **Zerodha Kite** |
+
+### Weekly Sunday Routine (19:00 IST)
+1. GitHub Actions runs `guide-watch.yml` (`watch-guide`) to check Jeff's public Substack RSS & guide HTML for new `modified_time`, new posts, or new `x.com/jfsrev/status/<id>` links.
+2. If anything new appears, an Issue labeled **`guide-watch`** is opened for your review — nothing mutates live rules automatically.
+3. Run `julia --project=julia julia/bin/nse_tracker.jl movers --limit 500`, `screens --limit 500`, and `routine` to build the week's `Focus & Watchlist` and `Stalk` sets.
+4. Review your private `Trade Journal` against `risk-math` and `sizing-table`.
+
+### Daily Routine (IST)
+- **08:45–09:15** — Pre-market check: macro events, earnings, Kite alerts, index gap caution.
+- **09:45** — M30 ORH ready; run `lod <SYM> <ENTRY> <LOD> <ATR>` or `live`, confirm live price on Kite before placing CNC order (max 3/day).
+- **16:45** — Evening scan (`evening` / `screens`), breadth & `EQUAL50ADD/NIFTYBEES` ratio, update `10-DMA` stops and `T+3` cues.

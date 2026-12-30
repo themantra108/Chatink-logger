@@ -17,14 +17,14 @@ By default, **JeffSunNSE.jl** loads [`config/jeff_original_guide.json`](../confi
 
 ```text
 julia/
-├── Project.toml           # Minimal deps: HTTP, JSON3, YAML + stdlibs
+├── Project.toml           # Minimal deps: HTTP, JSON, YAML + stdlibs (Dates, Printf, Random, SHA, Statistics)
 ├── Manifest.toml          # Locked dependency graph
 ├── src/
 │   ├── JeffSunNSE.jl      # Module entry point & exports
 │   ├── config.jl          # Typed tracker.json & nifty500.csv loaders
 │   ├── calendar.jl        # IST (UTC+05:30) session & holiday calendar
 │   ├── charges.jl         # Zerodha CNC charges & net P&L
-│   ├── indicators.jl      # OHLCVSeries, SMA/EMA/ATR14/ADR20, Stage 2, RS, PVol
+│   ├── indicators.jl      # OHLCVSeries, SMA/EMA/ATR14/ADR20, Stage 2, RS, PVol, VARS, ROC, Pocket Pivot, 6-MA coil
 │   ├── screens.jl         # R84, R90, R95, R85 reversal & tightness flags
 │   ├── queue.jl           # 9:45 M30 ORH queue & all entry/risk gates
 │   ├── journal.jl         # Exit cues, closed-trade stats, industry guard
@@ -35,8 +35,9 @@ julia/
 │   ├── yahoo.jl           # Yahoo Finance v8 HTTP/JSON.jl chart client
 │   ├── exports.jl         # Privacy-guarded public CSV exporters
 │   ├── screeners.jl       # 11-screener suite (Stage2, 6-MA coil, VCP, PP, HighADR, IPO, ETF, MegaCap, GapUp, Reversal, VARS)
-│   └── tools.jl           # LoD calculator, 4x/6x/8x/10x scale-out, >4R/ORL exit cues, streak/expectancy/Monte Carlo
-├── bin/nse_tracker.jl     # CLI runner (info, demo, check-rules, screens, lod, scale-out, risk-math, sizing-table, movers, routine, evening, live, backtest)
+│   ├── tools.jl           # LoD calculator, 4x/6x/8x/10x scale-out, >4R/ORL exit cues, streak/expectancy/Monte Carlo
+│   └── guide_watch.jl     # Weekly public Substack guide, RSS & referenced X-post watcher
+├── bin/nse_tracker.jl     # CLI runner (info, demo, check-rules, watch-guide, screens, lod, scale-out, risk-math, sizing-table, movers, routine, evening, live, backtest)
 ├── test/runtests.jl       # Full unit + 43/43 guide rule test suite
 └── tools/guide_coverage.jl
 ```

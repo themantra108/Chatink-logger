@@ -2,5 +2,5 @@
 
 ## Test plan
 
-- [ ] `python` and `archive-reference` are green
-- [ ] No trading rule or parameter change, unless the rule-change issue is linked
+- [ ] `julia`, `hygiene`, and `archive-reference` are green
+- [ ] No live trading rule or parameter change unless explicitly approved (use the rule-change issue template)
