@@ -334,6 +334,11 @@ def write_evening_csvs(cfg: dict[str, Any], payload: dict[str, Any], data_dir: P
             path = root / "eod_cache.csv"
             write_csv(path, EOD_CACHE_HEADERS, eod_cache_rows(payload))
             written.append(path)
+            histories = payload.get("histories") or {}
+            if histories:
+                from .fetch_cache import write_eod_bars
+
+                written.append(write_eod_bars(histories, root))
         analysis = payload.get("analysis") or {}
         message = (
             f"Coverage {analysis.get('valid_n')}/{analysis.get('uniN')} | "

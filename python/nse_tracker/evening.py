@@ -10,6 +10,7 @@ from typing import Any
 import pandas as pd
 
 from .calendar import now_ist
+from .fetch_cache import map_symbols, polite_call
 from .indicators import compute_metrics, nifty_up_streak, rs_rankings
 from .screens import compute_screens
 from .universe import load_universe
@@ -227,7 +228,8 @@ def run_evening(
     prefer_nse: bool = True,
     drop_session: str | None = None,
 ) -> dict[str, Any]:
-    raw_fetch = fetcher or (lambda sym: fetch_daily(sym, cfg["evening"]["yahoo_range"]))
+    raw_fetch = fetcher or (lambda sym: polite_call(fetch_daily, sym, cfg["evening"]["yahoo_range"]))
+    parallel = fetcher is None
 
     def fetch(sym: str) -> pd.DataFrame:
         df = raw_fetch(sym)
@@ -253,10 +255,22 @@ def run_evening(
     rows = []
     failed = []
     scanner_rows = []
+    histories: dict[str, pd.DataFrame] = {}
     uni_set = {sym for sym, _ in universe}
+    fetched: dict[str, pd.DataFrame | Exception] = {}
+    if parallel:
+        def _one(sym: str):
+            try:
+                return fetch(sym)
+            except Exception as exc:
+                return exc
+        fetched = map_symbols([sym for sym, _ in universe], _one)
     for sym, industry in universe:
         try:
-            df = fetch(sym)
+            df = fetched[sym] if parallel else fetch(sym)
+            if isinstance(df, Exception):
+                raise df
+            histories[sym] = df
             met = compute_metrics(sym, industry, df)
             met["Screens"] = compute_screens(df)
             rows.append(met)
@@ -271,6 +285,7 @@ def run_evening(
             continue
         try:
             df = fetch(sym)
+            histories[sym] = df
             scanner_rows.append(compute_metrics(sym, "", df))
         except Exception as exc:
             scanner_rows.append({"Symbol": sym, "Industry": "", "missing": True, "err": str(exc)[:80]})
@@ -324,4 +339,5 @@ def run_evening(
         "scanner_rows": [
             {k: v for k, v in r.items() if k != "history"} for r in scanner_rows if not r.get("missing")
         ],
+        "histories": histories,
     }

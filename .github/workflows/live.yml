@@ -4,8 +4,10 @@ on:
   schedule:
     # Public-repo minutes are unlimited. Poll every 5 minutes from 09:15 to 15:30 IST
     # on weekdays. The job itself skips weekends, NSE holidays, and times outside the session.
-    # 03:45 UTC = 09:15 IST, 10:00 UTC = 15:30 IST. Hours 3-10 cover the session plus a short tail that exits SKIPPED.
-    - cron: "*/5 3-10 * * 1-5"
+    # 03:45 UTC = 09:15 IST, 10:00 UTC = 15:30 IST. The job still skips weekends, holidays, and times outside the session.
+    - cron: "45,50,55 3 * * 1-5"
+    - cron: "*/5 4-9 * * 1-5"
+    - cron: "0 10 * * 1-5"
   workflow_dispatch:
     inputs:
       force:
@@ -28,12 +30,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: python/requirements.txt
       - name: Install
         run: pip install -r python/requirements.txt
+      - name: Back up sheet formulas
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PYTHONPATH: python
+        run: python -m nse_tracker sheet-migrate
+      - name: Publish formula backup
+        run: bash scripts/commit_csv.sh "Formula backup before performance migration"
+      - name: Apply sheet formula migration
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PYTHONPATH: python
+          NSE_BACKUP_PUBLISHED: "1"
+        run: python -m nse_tracker sheet-migrate
       - name: Compute live window
         id: live
         continue-on-error: true

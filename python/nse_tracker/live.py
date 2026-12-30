@@ -9,8 +9,9 @@ from typing import Any
 import pandas as pd
 
 from .calendar import IST, in_trading_hours, minutes_since_open, now_ist
+from .fetch_cache import cached_daily_fetcher, load_eod_bars, load_eod_cache, map_symbols, polite_call
 from .indicators import atr14, compute_metrics, projected_volume, sma_last
-from .yahoo import fetch_daily, fetch_intraday, fetch_m30, quote_from_meta
+from .yahoo import fetch_intraday, fetch_m30, quote_from_meta
 
 
 def _m30_orh(bars: pd.DataFrame, day: str) -> dict[str, Any]:
@@ -86,9 +87,19 @@ def build_live_payload(
             "delay_label": cfg["live"]["delay_label"],
         }
 
-    daily_fetcher = daily_fetcher or (lambda s: fetch_daily(s, "15mo"))
-    quote_fetcher = quote_fetcher or (lambda s: fetch_intraday(s, "5m", "1d"))
-    m30_fetcher = m30_fetcher or fetch_m30
+    if daily_fetcher is None:
+        cached = cached_daily_fetcher(load_eod_bars(), load_eod_cache())
+
+        def daily_fetcher(symbol: str, _fetch=cached):
+            return polite_call(_fetch, symbol)
+
+    if quote_fetcher is None:
+        def quote_fetcher(symbol: str):
+            return polite_call(fetch_intraday, symbol, "5m", "1d")
+
+    if m30_fetcher is None:
+        def m30_fetcher(symbol: str):
+            return polite_call(fetch_m30, symbol)
     categories = categories or {}
     elapsed = minutes_since_open(cfg, current)
     day = current.strftime("%Y-%m-%d")
@@ -96,16 +107,31 @@ def build_live_payload(
     scanner = []
     quotes = []
     failed = []
+    prefetched: dict[str, pd.DataFrame | Exception] = {}
+    if quote_fetcher is not None and m30_fetcher is not None:
+        def _daily_one(sym: str):
+            try:
+                return daily_fetcher(sym)
+            except Exception as exc:
+                return exc
+        prefetched = map_symbols(["^NSEI", *symbols], _daily_one)
+
     nifty_daily = None
     try:
-        nifty_daily = daily_fetcher("^NSEI")
+        cached_nifty = prefetched.get("^NSEI")
+        if isinstance(cached_nifty, Exception):
+            raise cached_nifty
+        nifty_daily = cached_nifty if cached_nifty is not None else daily_fetcher("^NSEI")
     except Exception as exc:
         failed.append(["^NSEI", str(exc)[:80]])
 
     niftybees_ret = None
     for sym in symbols:
         try:
-            daily = daily_fetcher(sym)
+            cached_daily = prefetched.get(sym)
+            if isinstance(cached_daily, Exception):
+                raise cached_daily
+            daily = cached_daily if cached_daily is not None else daily_fetcher(sym)
             metrics = compute_metrics(sym, "", daily)
             bars, meta = quote_fetcher(sym)
             quote = quote_from_meta(meta)
