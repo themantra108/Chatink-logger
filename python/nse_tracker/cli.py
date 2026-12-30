@@ -17,10 +17,11 @@ from .alerts import (
 )
 from .backtest import run_backtest
 from .calendar import is_trading_day, now_ist
-from .config import load_config, tracker_sheet_id
+from .config import load_config, output_enabled, tracker_sheet_id
+from .csv_export import csv_outputs_ready, write_evening_csvs, write_job_status_csv, write_live_csvs
 from .evening import run_evening
 from .live import build_live_payload
-from .mailer import send_gmail
+from .mailer import gmail_configured, send_gmail
 from .schedule import wait_until_ist
 from .sheets import (
     open_sheet,
@@ -68,13 +69,24 @@ def run_live(cfg, force: bool, wait: bool, until: str | None = None) -> int:
         if live_symbols:
             symbols = live_symbols
     payload = build_live_payload(cfg, symbols, categories=cats, holidays=holidays, force=force)
+    if not _dry():
+        write_live_csvs(cfg, payload)
     if spreadsheet is None:
         print(json.dumps({"dry_run": True, "status": payload.get("status"), "job": "live"}))
         return 0 if payload.get("status") in {"OK", "PARTIAL", "SKIPPED"} else 1
     if payload.get("status") == "SKIPPED":
-        write_status(spreadsheet, "live", "SKIPPED", payload.get("reason") or "", payload.get("run_ist") or "", payload.get("delay_label") or "", cfg["version"])
+        write_status(
+            spreadsheet,
+            "live",
+            "SKIPPED",
+            payload.get("reason") or "",
+            payload.get("run_ist") or "",
+            payload.get("delay_label") or "",
+            cfg["version"],
+            cfg=cfg,
+        )
         return 0
-    write_live(spreadsheet, payload)
+    write_live(spreadsheet, payload, cfg=cfg)
     return 0 if payload.get("status") in {"OK", "PARTIAL"} else 1
 
 
@@ -82,21 +94,27 @@ def run_evening_job(cfg, force: bool, wait: bool, until: str | None = None) -> i
     if wait:
         wait_until_ist(until or "16:45:00", max_wait_seconds=420)
     spreadsheet = _sheet(cfg)
-    if spreadsheet is not None and not force and _recent_ok(spreadsheet, "evening", minutes=40):
+    csv_ready = csv_outputs_ready(cfg)
+    if spreadsheet is not None and not force and _recent_ok(spreadsheet, "evening", minutes=40) and csv_ready:
         print("Evening scan already updated; backup skipped.")
         return 0
     holidays = _holidays(cfg, spreadsheet)
     today = now_ist().date()
+    run_ist = now_ist().strftime("%Y-%m-%d %H:%M") + " IST"
     if not force and not is_trading_day(today, holidays):
+        if not _dry():
+            write_job_status_csv(cfg, "evening", run_ist, "SKIPPED", "Weekend or NSE holiday")
         if spreadsheet is not None:
-            write_status(spreadsheet, "evening", "SKIPPED", "Weekend or NSE holiday", now_ist().strftime("%Y-%m-%d %H:%M") + " IST", "", cfg["version"])
+            write_status(spreadsheet, "evening", "SKIPPED", "Weekend or NSE holiday", run_ist, "", cfg["version"], cfg=cfg)
         print(json.dumps({"status": "SKIPPED", "job": "evening"}))
         return 0
     payload = run_evening(cfg, prefer_nse=True)
+    if not _dry():
+        write_evening_csvs(cfg, payload)
     if spreadsheet is None:
-        print(json.dumps({"dry_run": True, "status": payload.get("status"), "job": "evening"}))
+        print(json.dumps({"csv": True, "status": payload.get("status"), "job": "evening"}))
         return 0 if payload.get("status") == "OK" else 1
-    write_evening(spreadsheet, payload)
+    write_evening(spreadsheet, payload, cfg=cfg)
     return 0 if payload.get("status") == "OK" else 1
 
 
@@ -115,7 +133,7 @@ def run_morning_alert(cfg, force: bool) -> int:
         if reason.startswith("HOLIDAYS"):
             if not _dry():
                 send_gmail("NSE Alert Aborted (Fail-Closed)", reason)
-            return 1
+            return 1 if gmail_configured() else 0
         return 0
     today = now_ist().strftime("%Y-%m-%d")
     if spreadsheet is not None and not force and state_get(spreadsheet, "morning_alert_date") == today:
@@ -135,9 +153,19 @@ def run_morning_alert(cfg, force: bool) -> int:
         return 0
     if morning_gate() == "skip" and not force:
         return 0
-    send_gmail(*built)
+    if not send_gmail(*built):
+        return 0
     state_set(spreadsheet, "morning_alert_date", today)
-    write_status(spreadsheet, "alert-morning", "OK", built[0], now_ist().strftime("%Y-%m-%d %H:%M") + " IST", "Yahoo delayed", cfg["version"])
+    write_status(
+        spreadsheet,
+        "alert-morning",
+        "OK",
+        built[0],
+        now_ist().strftime("%Y-%m-%d %H:%M") + " IST",
+        "Yahoo delayed",
+        cfg["version"],
+        cfg=cfg,
+    )
     return 0
 
 
@@ -155,7 +183,7 @@ def run_close_alert(cfg, force: bool) -> int:
     if not ok:
         if reason.startswith("HOLIDAYS") and not _dry():
             send_gmail("NSE 15:10 Close-Check Aborted (Fail-Closed)", reason)
-            return 1
+            return 1 if gmail_configured() else 0
         return 0
     today = now_ist().strftime("%Y-%m-%d")
     if spreadsheet is not None and not force and state_get(spreadsheet, "close_alert_date") == today:
@@ -172,9 +200,19 @@ def run_close_alert(cfg, force: bool) -> int:
         return 0
     if close_gate() == "skip" and not force:
         return 0
-    send_gmail(*built)
+    if not send_gmail(*built):
+        return 0
     state_set(spreadsheet, "close_alert_date", today)
-    write_status(spreadsheet, "alert-close", "OK", built[0], now_ist().strftime("%Y-%m-%d %H:%M") + " IST", "", cfg["version"])
+    write_status(
+        spreadsheet,
+        "alert-close",
+        "OK",
+        built[0],
+        now_ist().strftime("%Y-%m-%d %H:%M") + " IST",
+        "",
+        cfg["version"],
+        cfg=cfg,
+    )
     return 0
 
 
@@ -202,9 +240,19 @@ def run_weekly(cfg, force: bool, wait: bool) -> int:
         "win_audit": _cell(spreadsheet, "'Dashboard & Sizing'!B59"),
     }
     subject, body = build_weekly_email(dash, journal, checklist, today, f"https://docs.google.com/spreadsheets/d/{tracker_sheet_id(cfg)}/edit")
-    send_gmail(subject, body)
+    if not send_gmail(subject, body):
+        return 0
     state_set(spreadsheet, "weekly_date", today)
-    write_status(spreadsheet, "weekly", "OK", subject, now_ist().strftime("%Y-%m-%d %H:%M") + " IST", "", cfg["version"])
+    write_status(
+        spreadsheet,
+        "weekly",
+        "OK",
+        subject,
+        now_ist().strftime("%Y-%m-%d %H:%M") + " IST",
+        "",
+        cfg["version"],
+        cfg=cfg,
+    )
     return 0
 
 
@@ -244,7 +292,11 @@ def run_watchdog(cfg) -> int:
         job, stamp, status = str(row[0]), str(row[1]), str(row[2])
         if status != "DISPATCHED" and status != "RUNNING":
             continue
-        write_status(spreadsheet, job, "MISSED", f"No successful write after {stamp}", now.strftime("%Y-%m-%d %H:%M") + " IST", "", cfg["version"])
+        run_ist = now.strftime("%Y-%m-%d %H:%M") + " IST"
+        detail = f"No successful write after {stamp}"
+        write_status(spreadsheet, job, "MISSED", detail, run_ist, "", cfg["version"], cfg=cfg)
+        if not _dry():
+            write_job_status_csv(cfg, job, run_ist, "MISSED", detail)
     # Also mark live/evening missed if today's trading day has no OK stamp after the window.
     return 0
 
@@ -276,7 +328,7 @@ def main(argv: list[str] | None = None) -> int:
         return run_weekly(cfg, args.force, args.wait)
     if args.job == "watchdog":
         return run_watchdog(cfg)
-    result = run_backtest(cfg, max_symbols=args.max_symbols)
+    result = run_backtest(cfg, max_symbols=args.max_symbols, write_csv=output_enabled(cfg, "backtests", "csv"))
     print(json.dumps({"symbols": result["symbols"], "reports": result["reports"], "failed": len(result["failed"])}))
     return 0
 

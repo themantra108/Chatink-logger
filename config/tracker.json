@@ -99,6 +99,14 @@
   "sheets": {
     "tracker_id": "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0"
   },
+  "outputs": {
+    "scan_candidates": {"csv": true, "sheet_api": true},
+    "market_diary": {"csv": true, "sheet_api": true},
+    "compute_status": {"csv": true, "sheet_api": true},
+    "live_quotes": {"csv": true, "sheet_api": true},
+    "eod_cache": {"csv": true, "sheet_api": true},
+    "backtests": {"csv": true, "sheet_api": false}
+  },
   "actions_budget": {
     "public_repo_unlimited_minutes": true,
     "trading_days_per_month": 22,

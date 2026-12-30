@@ -219,6 +219,7 @@ def run_backtest(
     universe: list[tuple[str, str]] | None = None,
     start: str = "2021-01-01",
     max_symbols: int | None = None,
+    write_csv: bool = True,
 ) -> dict[str, Any]:
     fetch = fetcher or (lambda s: fetch_daily(s, "10y"))
     if universe is None:
@@ -236,13 +237,15 @@ def run_backtest(
         except Exception as exc:
             failed.append([sym, str(exc)[:80]])
     rows = sweep(histories, nifty, cfg)
-    paths = write_reports(
-        rows,
-        {
-            "universe": source,
-            "start": start,
-            "end": str(nifty.index[-1].date()) if len(nifty) else "",
-            "symbols": len(histories),
-        },
-    )
+    paths = {}
+    if write_csv:
+        paths = write_reports(
+            rows,
+            {
+                "universe": source,
+                "start": start,
+                "end": str(nifty.index[-1].date()) if len(nifty) else "",
+                "symbols": len(histories),
+            },
+        )
     return {"rows": rows, "failed": failed, "reports": paths, "symbols": len(histories)}

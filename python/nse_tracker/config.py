@@ -30,3 +30,12 @@ def tracker_sheet_id(cfg: dict[str, Any] | None = None) -> str:
 
 def rule(cfg: dict[str, Any], key: str) -> Any:
     return cfg["rules"][key]
+
+
+def output_enabled(cfg: dict[str, Any] | None, name: str, channel: str) -> bool:
+    """Each published output can turn CSV and Sheets API writes on or off independently."""
+    outputs = (cfg or {}).get("outputs") or {}
+    item = outputs.get(name) or {}
+    if channel not in item:
+        return True
+    return bool(item[channel])
