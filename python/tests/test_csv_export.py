@@ -134,7 +134,7 @@ def test_docs_point_importdata_at_the_data_branch():
 
     root = Path(__file__).resolve().parents[2]
     readme = (root / "README.md").read_text(encoding="utf-8")
-    setup = (root / "SETUP.md").read_text(encoding="utf-8")
+    setup = (root / "docs" / "SETUP.md").read_text(encoding="utf-8")
     pointer = (root / "data" / "README.md").read_text(encoding="utf-8")
     url = "https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv"
     assert url in readme and url in setup and url in pointer

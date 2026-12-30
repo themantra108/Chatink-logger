@@ -35,11 +35,10 @@ Julia would help a large in-memory parameter sweep. This backtest is not that jo
 ## Layout
 
 ```
-python/nse_tracker/     live, evening, alerts, weekly review, backtest
-config/tracker.json     thresholds and tracker sheet id
-docs/                   changelog, audit, architecture, guide, backtest reports
-docs/ARCHIVE.md         Apps Script backup note; the files live in Drive 99_Archive
-SETUP.md                service account, tracker sheet share, Gmail, secrets
+python/                 legacy engine and tests
+config/                 thresholds and sheet layout
+docs/                   SETUP, ARCHITECTURE, CHANGELOG, RULES, calendar
+.github/                workflows, templates, CODEOWNERS
 ```
 
 GitHub Pages is no longer used. The old Pages site only served the retired scraper dashboard.
@@ -48,7 +47,7 @@ GitHub Pages is no longer used. The old Pages site only served the retired scrap
 
 Tracker dashboard: the sheet id comes from the `SHEET_ID` environment variable or Actions secret. `GOOGLE_SHEET_ID` is still accepted. Until that secret exists, the engine uses a built-in fallback so the jobs keep running. The id is not stored in `config/tracker.json`.
 
-Share that sheet with the service-account email as Editor. See [SETUP.md](SETUP.md).
+Share that sheet with the service-account email as Editor. See [docs/SETUP.md](docs/SETUP.md).
 
 Candidates come only from the Yahoo / yfinance Nifty 500 scan, as in v3.8.0.
 
@@ -84,7 +83,7 @@ Live Yahoo quotes remain delayed. Confirm on Kite before any order.
 
 ## Install
 
-Follow [SETUP.md](SETUP.md). Audit: [docs/AUDIT_jeff_sun_post.md](docs/AUDIT_jeff_sun_post.md). Proposed rule changes that were **not** applied: [docs/PROPOSED_RULE_CHANGES.md](docs/PROPOSED_RULE_CHANGES.md).
+Follow [docs/SETUP.md](docs/SETUP.md). Audit: [docs/AUDIT_jeff_sun_post.md](docs/AUDIT_jeff_sun_post.md). Proposed rule changes that were **not** applied: [docs/PROPOSED_RULE_CHANGES.md](docs/PROPOSED_RULE_CHANGES.md).
 
 ## Tests
 
