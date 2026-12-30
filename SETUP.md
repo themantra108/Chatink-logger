@@ -52,9 +52,11 @@ https://github.com/themantra108/jeff-sun-nse-system → **Settings → Secrets a
 
 Do not commit the JSON key or the app password.
 
-## 5. Manual buttons
+## 5. Automatic starts
 
-https://github.com/themantra108/jeff-sun-nse-system → **Actions**. Each workflow has **Run workflow**:
+The owner does not need to press **Run workflow**. A push to `main` that changes `python/`, `config/`, or `evening.yml` starts the Evening scan and the sheet-health watchdog. The scheduled 16:45 IST evening scan stays in place. A push before 15:45 IST on a trading day uses the previous session's EOD bars. Missing Gmail secrets are noted and do not fail the evening job.
+
+Manual buttons remain available: https://github.com/themantra108/jeff-sun-nse-system → **Actions**.
 
 | Workflow | Use |
 |---|---|

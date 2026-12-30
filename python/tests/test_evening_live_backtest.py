@@ -47,6 +47,19 @@ def test_evening_pipeline_on_sample_universe():
     assert len(payload["analysis"]["candMat"]) == 60
     assert payload["cache"]
 
+    last_day = histories["AAA"].index[-1].strftime("%Y-%m-%d")
+    previous = run_evening(
+        cfg,
+        fetcher=fetch,
+        universe=universe,
+        scanner_symbols=["AAA", "NIFTYBEES"],
+        prefer_nse=False,
+        drop_session=last_day,
+    )
+    assert previous["status"] == "OK"
+    assert previous["analysis"]["asOf"] < last_day
+    assert "previous-session" in previous["source"]
+
 
 def test_analyse_evening_candidate_filter():
     cfg = load_config()

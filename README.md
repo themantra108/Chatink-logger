@@ -70,8 +70,8 @@ On a trading day, expect about 1 evening CSV commit, 0–2 watchdog commits, and
 | Live quotes | every 5 minutes, 09:15–15:30, Mon–Fri | skips weekends, NSE holidays, and times outside the session; overlapping polls skip if a write landed in the last 4 minutes |
 | Morning alert | 09:50, cutoff 10:15 | Gmail brief of 9:45 verdicts |
 | Close check | 15:10, cutoff 15:25 | silent when the journal is flat |
-| Watchdog | 10:20 and 15:30 | marks missed writes |
-| Evening scan | 16:45 | Nifty 500 scan, Market Diary, Scan Candidates |
+| Watchdog | 10:20 and 15:30, and after a deploy or evening scan | sheet health on `Compute_Status`, and marks missed writes |
+| Evening scan | 16:45, and on a push to `main` that changes `python/`, `config/`, or `evening.yml` | Nifty 500 scan, Market Diary, Scan Candidates. Before 15:45 IST on a trading day it uses the previous session's EOD bars |
 | Sunday review | 19:00 | Gmail weekend review |
 | Backtest | on demand | Nifty 500 sweep; reports land in `docs/backtests/` |
 
