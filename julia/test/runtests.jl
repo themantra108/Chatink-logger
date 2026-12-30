@@ -1,0 +1,373 @@
+using Dates
+using JeffSunNSE
+using Test
+
+const CFG = load_config()
+const BASE_DAY = Date(2026, 12, 30) # Wednesday
+
+function make_series(
+    closes::Vector{Float64};
+    spread_pct::Float64 = 0.02,
+    vol::Float64 = 500_000.0,
+    start_date::Date = Date(2025, 1, 1),
+)::OHLCVSeries
+    dates = Date[]
+    d = start_date
+    while length(dates) < length(closes)
+        dayofweek(d) < 6 && push!(dates, d)
+        d += Day(1)
+    end
+    opn = [c * 0.998 for c in closes]
+    hi = [c * (1.0 + spread_pct / 2) for c in closes]
+    lo = [c * (1.0 - spread_pct / 2) for c in closes]
+    vols = fill(vol, length(closes))
+    return OHLCVSeries(dates, opn, hi, lo, closes, vols)
+end
+
+function make_stage2_series(n::Int = 280; start_px::Float64 = 100.0, step_pct::Float64 = 0.0025, spread_pct::Float64 = 0.04, vol::Float64 = 1_500_000.0)::OHLCVSeries
+    closes = Float64[]
+    px = start_px
+    for i in 1:n
+        px *= (1.0 + step_pct + 0.001 * sin(i * 0.4))
+        push!(closes, px)
+    end
+    return make_series(closes; spread_pct = spread_pct, vol = vol)
+end
+
+function base_quote(;
+    symbol::String = "TESTCO",
+    category::String = "Equity",
+    tier::String = "FOCUS READY",
+    ltp::Float64 = 101.0,
+    atr14::Float64 = 5.0,
+    day_high::Float64 = 101.5,
+    day_low::Float64 = 99.0,
+    pvol::Float64 = 2.0,
+    m30_ok::Bool = true,
+    m30_orh::Float64 = 101.0,
+    sma10::Float64 = 98.0,
+    sma50::Float64 = 95.0,
+    prev_close::Float64 = 99.5,
+    ext_50::Float64 = 1.2,
+)::LiveQuote
+    m30 = m30_ok ? M30Result(ok = true, orh = m30_orh, orl = day_low, close = ltp, volume = 200_000.0) : M30Result(error = "missing")
+    return LiveQuote(
+        symbol, category, tier, true, ext_50, 4.0, 7.0, -2.0,
+        ltp, 35.0, sma10, sma50, 80.0, prev_close,
+        true, true, true, atr14, 1.75,
+        day_high, day_low, 800_000.0, 400_000.0, pvol, m30,
+    )
+end
+
+function base_context(;
+    now_ist::DateTime = DateTime(BASE_DAY, Time(9, 55)),
+    entries_today::Int = 0,
+    death_cross::String = "CLEAR",
+    nifty_ext::Union{Float64, Nothing} = 1.5,
+    macro_block::Bool = false,
+    one_r::Float64 = 192.5,
+    max_pos_inr::Float64 = 13_750.0,
+)::QueueContext
+    return QueueContext(
+        today = Date(now_ist),
+        now_ist = now_ist,
+        holidays = CFG.holidays,
+        one_r = one_r,
+        max_pos_inr = max_pos_inr,
+        death_cross = death_cross,
+        nifty_ext = nifty_ext,
+        entries_today = entries_today,
+        macro_block = macro_block,
+    )
+end
+
+@testset "JeffSunNSE.jl — 38 Jeff Sun Guide Rules + Engine Tests" begin
+    @testset "Config & Universe" begin
+        @test CFG.rules.lod_cap_atr == 0.60
+        @test CFG.rules.max_new_entries_per_session == 3
+        @test CFG.rules.max_single_pos_pct == 0.25
+        @test CFG.rules.nifty_extension_pause_atr == 4.0
+        uni = load_universe()
+        @test length(uni) >= 450
+        @test dispatch_rule(CFG, "ETF").require_rvol == false
+        @test dispatch_rule(CFG, "Equity").require_rvol == true
+    end
+
+    @testset "Calendar & Session (JS-SESSION-01, JS-HOLIDAY-01)" begin
+        # JS-SESSION-01
+        s_open, s_close = session_bounds(CFG, BASE_DAY)
+        @test Time(s_open) == Time(9, 15)
+        @test Time(s_close) == Time(15, 30)
+        @test in_trading_hours(CFG, CFG.holidays, DateTime(BASE_DAY, Time(9, 15)))
+        @test in_trading_hours(CFG, CFG.holidays, DateTime(BASE_DAY, Time(15, 30)))
+        @test !in_trading_hours(CFG, CFG.holidays, DateTime(BASE_DAY, Time(9, 14)))
+        @test !in_trading_hours(CFG, CFG.holidays, DateTime(BASE_DAY, Time(15, 31)))
+        @test minutes_since_open(CFG, DateTime(BASE_DAY, Time(9, 45))) ≈ 30.0
+
+        # JS-HOLIDAY-01
+        @test is_weekend(Date(2026, 12, 26))
+        @test !is_trading_day(Date(2026, 12, 26), CFG.holidays)
+        @test is_holiday(Date(2027, 1, 26), CFG.holidays)
+        @test !is_trading_day(Date(2027, 1, 26), CFG.holidays)
+        @test is_trading_day(BASE_DAY, CFG.holidays)
+        skipped = build_live_payload(
+            CFG,
+            ["ENGINERSIN"];
+            daily_fetcher = _ -> error("should not fetch"),
+            intraday_fetcher = _ -> error("should not fetch"),
+            m30_fetcher = _ -> error("should not fetch"),
+            current_ist = DateTime(Date(2027, 1, 26), Time(10, 0)),
+        )
+        @test skipped.status == "SKIPPED"
+    end
+
+    @testset "Charges (Zerodha CNC)" begin
+        ch = cnc_charges(10_000.0, 12_000.0, CFG)
+        @test ch > 30.0
+        @test net_pnl(10_000.0, 12_000.0, CFG) ≈ 2_000.0 - ch
+    end
+
+    @testset "Indicators & Screens (JS-RVOL-02, JS-STAGE-01, JS-RS-01, JS-STREAK-01, JS-SCREENFLAG-01)" begin
+        # JS-RVOL-02
+        pvol = projected_volume(100_000.0, 200_000.0, 30.0, CFG)
+        @test pvol ≈ 0.5 * (375.0 / 30.0) * 0.5
+        pvol_floor = projected_volume(100_000.0, 200_000.0, 5.0, CFG)
+        @test pvol_floor ≈ 0.5 * (375.0 / 15.0) * 0.5
+        @test projected_volume(100_000.0, 200_000.0, 400.0, CFG) ≈ 0.5
+
+        # JS-STAGE-01
+        rising = make_stage2_series(260; step_pct = 0.002)
+        m_rise = compute_metrics("RISE", "Capital Goods", rising)
+        @test m_rise.stage2 == true
+        @test m_rise.sma50 > m_rise.sma200
+        @test m_rise.sma200 > m_rise.sma200_20
+
+        falling = make_stage2_series(260; start_px = 500.0, step_pct = -0.002)
+        m_fall = compute_metrics("FALL", "Capital Goods", falling)
+        @test m_fall.stage2 == false
+
+        # JS-RS-01
+        nifty = make_stage2_series(120; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        leader = make_stage2_series(120; start_px = 100.0, step_pct = 0.004, spread_pct = 0.03, vol = 1_000_000.0)
+        sts, thrust = rs_rankings(leader, nifty)
+        @test sts !== nothing && 0.0 <= sts <= 1.0
+        @test sts > 0.8
+        @test thrust !== nothing
+
+        # JS-STREAK-01
+        @test nifty_up_streak([100.0, 99.0, 100.0, 101.0, 102.0, 103.0]) == 4
+        @test nifty_up_streak([100.0, 102.0, 101.0]) == 0
+
+        # JS-SCREENFLAG-01
+        dates = [Date(2026, 1, 1) + Day(i) for i in 0:139]
+        opn = fill(100.0, 140)
+        hi = fill(104.0, 140)
+        lo = fill(99.5, 140)
+        cl = fill(100.0, 140)
+        vol = fill(600_000.0, 140)
+        # Create steady uptrend to pass 52W low + 50% and 6M + 60% checks
+        for i in 1:140
+            base = 60.0 + i * 0.6
+            opn[i] = base
+            cl[i] = base + 0.1
+            hi[i] = base * 1.038
+            lo[i] = base
+        end
+        # Last two candles: red mother candle followed by green harami inside candle
+        opn[139] = 152.0; hi[139] = 153.0; lo[139] = 140.0; cl[139] = 141.0
+        opn[140] = 143.0; hi[140] = 148.0; lo[140] = 142.0; cl[140] = 146.0
+        sc = compute_screens(OHLCVSeries(dates, opn, hi, lo, cl, vol))
+        @test occursin("Bullish Harami", sc.r85)
+        @test sc.r95 == "YES"
+    end
+
+    @testset "Execution Queue Gates (JS-LOD-01/02, JS-ENTRY-01/02/03, JS-STOP-01, JS-SIZE-01, JS-RVOL-01/03, JS-GAP-01, JS-MACRO-01, JS-EARN-01, JS-CHART-01, JS-EXIT-01, JS-REGIME-01, JS-DEATH-01)" begin
+        focus = FocusItem("TESTCO"; industry = "Capital Goods", earnings_checked = BASE_DAY)
+
+        # JS-LOD-01 & JS-ENTRY-01
+        bars_ok = IntradaySeries(
+            [DateTime(BASE_DAY, Time(9, 15)), DateTime(BASE_DAY, Time(9, 45))],
+            [100.0, 101.2],
+            [101.5, 102.0],
+            [99.0, 100.5],
+            [101.0, 101.8],
+            [200_000.0, 150_000.0],
+        )
+        m30 = m30_orh(bars_ok, BASE_DAY)
+        @test m30.ok == true
+        @test m30.orh == 101.5
+        @test m30.orl == 99.0
+        bars_unconfirmed = IntradaySeries([DateTime(BASE_DAY, Time(9, 15))], [100.0], [101.5], [99.0], [101.0], [200_000.0])
+        @test m30_orh(bars_unconfirmed, BASE_DAY).ok == false
+
+        q = base_quote(m30_orh = 101.0, day_low = 99.0, atr14 = 5.0)
+        row_go = build_queue_row("TESTCO", q, focus, CFG, base_context())
+        @test row_go.verdict == "GO — KITE CNC"
+        @test row_go.lod == 99.0 # JS-LOD-01
+
+        # JS-STOP-01: 3-stop ladder S1/S2/S3(LoD)
+        @test row_go.s1 ≈ 101.0 - 2.0 / 3.0
+        @test row_go.s2 ≈ 101.0 - 4.0 / 3.0
+        @test row_go.lod == 99.0
+
+        # JS-EXIT-01: T1 = entry + 2R
+        @test row_go.t1 ≈ 101.0 + 4.0
+
+        # JS-SIZE-01: min(floor(1R / risk), floor(25% cap / trigger))
+        @test row_go.qty == min(floor(Int, 192.5 / 2.0), floor(Int, 13_750.0 / 101.0))
+        row_cap = build_queue_row("TESTCO", q, focus, CFG, base_context(one_r = 50_000.0, max_pos_inr = 1_000.0))
+        @test row_cap.qty == floor(Int, 1_000.0 / 101.0)
+
+        # JS-ENTRY-02: wait before 09:45 IST
+        row_early = build_queue_row("TESTCO", q, focus, CFG, base_context(now_ist = DateTime(BASE_DAY, Time(9, 30))))
+        @test row_early.verdict == "WAIT — BEFORE 09:45"
+
+        # JS-LOD-02: abort above 60% ATR
+        q_wide = base_quote(m30_orh = 103.5, day_low = 99.0, atr14 = 5.0) # 90% ATR
+        @test startswith(build_queue_row("TESTCO", q_wide, focus, CFG, base_context()).verdict, "ABORT (>60%)")
+
+        # JS-ENTRY-03: max 3 entries per session
+        row_4th = build_queue_row("TESTCO", q, focus, CFG, base_context(entries_today = 3))
+        @test row_4th.verdict == "3/3 — NO NEW ENTRIES"
+
+        # JS-RVOL-01 & JS-RVOL-03
+        q_low_rvol = base_quote(category = "Equity", pvol = 1.1)
+        @test build_queue_row("TESTCO", q_low_rvol, focus, CFG, base_context()).verdict == "WAIT RVOL"
+        q_etf = base_quote(symbol = "NIFTYBEES", category = "ETF", pvol = 0.4)
+        @test build_queue_row("NIFTYBEES", q_etf, nothing, CFG, base_context()).verdict == "GO — KITE CNC"
+
+        # JS-GAP-01
+        focus_gap = FocusItem("TESTCO"; earnings_checked = BASE_DAY, gap_resistance = "Y")
+        @test build_queue_row("TESTCO", q, focus_gap, CFG, base_context()).verdict == "NO GO — GAP RESISTANCE"
+
+        # JS-MACRO-01
+        @test macro_blocks([MacroEvent(BASE_DAY, "RBI Policy", "IN")], BASE_DAY, CFG.holidays) == true
+        @test macro_blocks([MacroEvent(BASE_DAY + Day(1), "CPI", "IN")], BASE_DAY, CFG.holidays) == true
+        @test macro_blocks([MacroEvent(BASE_DAY + Day(10), "CPI", "IN")], BASE_DAY, CFG.holidays) == false
+        @test build_queue_row("TESTCO", q, focus, CFG, base_context(macro_block = true)).verdict == "NO NEW — MACRO EVENT"
+
+        # JS-EARN-01
+        focus_stale = FocusItem("TESTCO"; earnings = "None in 10d", earnings_checked = BASE_DAY - Day(14))
+        ok_s, reason_s = earnings_ok(focus_stale, BASE_DAY, CFG.holidays)
+        @test ok_s == false && reason_s == "BLOCK — EARNINGS DATE"
+        ok_f, _ = earnings_ok(focus, BASE_DAY, CFG.holidays)
+        @test ok_f == true
+
+        # JS-CHART-01
+        focus_b = FocusItem("TESTCO"; earnings_checked = BASE_DAY, chart_gate = "B-Rated")
+        @test build_queue_row("TESTCO", q, focus_b, CFG, base_context()).verdict == "SKIP — CHART GATE"
+
+        # JS-REGIME-01
+        @test build_queue_row("TESTCO", q, focus, CFG, base_context(nifty_ext = 4.5)).verdict == "PAUSE NEW RISK (NIFTY >4x ATR)"
+
+        # JS-DEATH-01
+        @test death_cross_status(21_000.0, 21_500.0, "YES") == "STAND ASIDE — DEATH CROSS"
+        @test death_cross_status(21_000.0, 21_500.0, "NO") == "CLEAR"
+        @test build_queue_row("TESTCO", q, focus, CFG, base_context(death_cross = "STAND ASIDE — DEATH CROSS")).verdict == "HOLD — DEATH CROSS"
+    end
+
+    @testset "Live Tiers & Gap Caution (JS-AUTO-01, JS-GAP-02)" begin
+        # JS-AUTO-01
+        s_auto = make_stage2_series(260; step_pct = 0.002)
+        m0 = compute_metrics("HOT", "IT", s_auto)
+        m_ext = StockMetrics(
+            m0.symbol, m0.industry, m0.date, m0.close, 4.0, 5.0, 6.0, 50.0,
+            m0.rvol20, m0.ret_1m_pct, m0.ret_3m_pct, m0.off_52w_high_pct,
+            m0.above_20dma, m0.above_50dma, m0.above_200dma, m0.is_52w_nh, m0.is_52w_nl,
+            true, m0.sma10, m0.sma20, m0.sma50, m0.sma200, m0.sma200_20,
+            m0.avg_vol20, m0.avg_rupee_vol20, m0.high_52w, m0.low_52w, m0.history,
+        )
+        @test scanner_tier(m_ext, "Equity", CFG) == "AUTO-PASS"
+
+        # JS-GAP-02
+        gc = nifty_gap_caution(22_000.0, 22_400.0, CFG)
+        @test gc.caution == true
+        @test gc.blocks_go == false
+    end
+
+    @testset "Journal Exit Cues & Industry Guard (JS-EXIT-02/03/04/05, JS-STALL-01, JS-INDUSTRY-01)" begin
+        q_ok = base_quote(ltp = 104.0, sma10 = 98.0, prev_close = 100.0, sma50 = 90.0, atr14 = 5.0)
+
+        # JS-EXIT-05: T+1/T+2 trim 1/3 at +2R
+        e1 = JournalEntry(entry_date = BASE_DAY - Day(1), symbol = "TESTCO", entry_price = 100.0, stop_price = 96.0, qty = 30)
+        c1 = cue_for_entry(e1, q_ok, BASE_DAY, CFG.holidays, CFG)
+        @test c1.cue == "T+1/T+2: trim 1/3 at +2R"
+
+        # JS-EXIT-04: T3 = 50-DMA + 8 ATR
+        @test c1.t3_target ≈ 90.0 + 8.0 * 5.0
+
+        # JS-EXIT-02: T+3 cue
+        e3 = JournalEntry(entry_date = Date(2026, 12, 25), symbol = "TESTCO", entry_price = 100.0, stop_price = 96.0, qty = 30)
+        c3 = cue_for_entry(e3, base_quote(ltp = 101.0, sma10 = 98.0, prev_close = 100.0), BASE_DAY, CFG.holidays, CFG)
+        @test c3.days_held == 3
+        @test c3.cue == "T+3: cut 1/3 if flat; move stop to BE"
+
+        # JS-STALL-01: held >= 3 days and gain < +0.5R
+        @test c3.stall_cue == "Consider early trim — stalled"
+
+        # JS-EXIT-03: 10-DMA breach
+        q_breach = base_quote(ltp = 96.0, sma10 = 99.0, prev_close = 97.5)
+        c_breach = cue_for_entry(e3, q_breach, BASE_DAY, CFG.holidays, CFG)
+        @test c_breach.cue == "EXIT — <10-DMA BREACH!"
+
+        # JS-INDUSTRY-01: warning at 2+ same-industry names
+        f_list = [FocusItem("AAA"; industry = "Capital Goods"), FocusItem("BBB"; industry = "IT")]
+        o_list = [JournalEntry(entry_date = BASE_DAY, symbol = "CCC", entry_price = 100.0, stop_price = 95.0, qty = 10, industry = "Capital Goods")]
+        warns = industry_guard_warnings(f_list, o_list)
+        @test haskey(warns, "Capital Goods")
+        @test sort(warns["Capital Goods"]) == ["AAA", "CCC"]
+        @test !haskey(warns, "IT")
+    end
+
+    @testset "Evening Scan (JS-SCREEN-01/02/03/04, JS-BREADTH-01, JS-EQ-01)" begin
+        nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        ew = make_stage2_series(260; start_px = 110.0, step_pct = 0.0006, spread_pct = 0.01, vol = 50_000.0)
+        nb = make_stage2_series(260; start_px = 220.0, step_pct = 0.0005, spread_pct = 0.01, vol = 200_000.0)
+
+        m_fast = compute_metrics("FAST", "Capital Goods", make_stage2_series(260; start_px = 100.0, step_pct = 0.0026, spread_pct = 0.04, vol = 2_000_000.0))
+        m_slow = compute_metrics("SLOW", "Capital Goods", make_stage2_series(260; start_px = 100.0, step_pct = 0.0018, spread_pct = 0.04, vol = 2_000_000.0))
+        m_low_adr = compute_metrics("CALM", "IT", make_stage2_series(260; start_px = 100.0, step_pct = 0.0018, spread_pct = 0.01, vol = 2_000_000.0))
+        m_low_liq = compute_metrics("THIN", "IT", make_stage2_series(260; start_px = 100.0, step_pct = 0.0018, spread_pct = 0.04, vol = 5_000.0))
+        m_ext = StockMetrics(
+            "OVER", "IT", m_slow.date, m_slow.close, 4.0, 5.0, 4.8, 40.0,
+            m_slow.rvol20, 15.0, 20.0, -1.0, true, true, true, true, false, true,
+            m_slow.sma10, m_slow.sma20, m_slow.sma50, m_slow.sma200, m_slow.sma200_20,
+            m_slow.avg_vol20, m_slow.avg_rupee_vol20, m_slow.high_52w, m_slow.low_52w, m_slow.history,
+        )
+
+        benches = Dict(CFG.benchmarks.nifty => nifty, CFG.benchmarks.equal_weight => ew, CFG.benchmarks.niftybees => nb)
+        ev = analyse_evening([m_fast, m_slow, m_low_adr, m_low_liq, m_ext], benches, CFG)
+        syms = [c.symbol for c in ev.candidates]
+        @test "FAST" in syms
+        @test "SLOW" in syms
+        @test !("CALM" in syms) # JS-SCREEN-01
+        @test !("THIN" in syms) # JS-SCREEN-02
+        @test !("OVER" in syms) # JS-SCREEN-03
+        @test syms[1] == "FAST" # JS-SCREEN-04
+        @test ev.pct20 >= 0.0 && ev.nh_52w >= 0 && ev.nl_52w >= 0 # JS-BREADTH-01
+        @test ev.ew_ratio !== nothing && ev.ew_ratio > 0.0 # JS-EQ-01
+    end
+
+    @testset "Backtest Long-Only & CSV Privacy (JS-LONG-01)" begin
+        nifty = make_stage2_series(280; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        stock = make_stage2_series(280; start_px = 100.0, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0)
+        trades = simulate_symbol("LONGCO", stock, nifty, CFG; start_date = Date(2025, 1, 1))
+        @test all(t -> t.side == "LONG" && t.qty >= 1, trades) # JS-LONG-01
+
+        sw = sweep(Dict("LONGCO" => stock), nifty, CFG; start_date = Date(2025, 1, 1))
+        @test any(r -> r.live_default, sw)
+
+        mktempdir() do dir
+            @test_throws ArgumentError write_safe_csv(joinpath(dir, "bad.csv"), ["Symbol", "Net PnL"], Any[])
+            @test_throws ArgumentError write_safe_csv(joinpath(dir, "bad2.csv"), ["Symbol", "Capital"], Any[])
+            good = write_compute_status_csv(joinpath(dir, "status.csv"), "evening", "OK", "clean")
+            @test isfile(good)
+        end
+    end
+
+    @testset "Yahoo Normalization" begin
+        @test normalize_yahoo_symbol("tcs") == "TCS.NS"
+        @test normalize_yahoo_symbol("^NSEI") == "^NSEI"
+        @test normalize_yahoo_symbol("INFY.NS") == "INFY.NS"
+    end
+end

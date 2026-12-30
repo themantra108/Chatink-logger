@@ -1,0 +1,340 @@
+"""
+Columnar OHLCV time series and daily technical indicators for the Jeff Sun NSE system.
+ATR is a 14-bar SMA of true range to match the v4.0.0 engine.
+"""
+
+struct OHLCVSeries
+    dates::Vector{Date}
+    open::Vector{Float64}
+    high::Vector{Float64}
+    low::Vector{Float64}
+    close::Vector{Float64}
+    volume::Vector{Float64}
+end
+
+struct IntradaySeries
+    timestamps_ist::Vector{DateTime}
+    open::Vector{Float64}
+    high::Vector{Float64}
+    low::Vector{Float64}
+    close::Vector{Float64}
+    volume::Vector{Float64}
+end
+
+struct StockMetrics
+    symbol::String
+    industry::String
+    date::Date
+    close::Float64
+    adr20_pct::Union{Float64, Nothing}
+    atr14::Union{Float64, Nothing}
+    ext_50ma_atr::Union{Float64, Nothing}
+    avg_to_cr::Union{Float64, Nothing}
+    rvol20::Union{Float64, Nothing}
+    ret_1m_pct::Union{Float64, Nothing}
+    ret_3m_pct::Union{Float64, Nothing}
+    off_52w_high_pct::Union{Float64, Nothing}
+    above_20dma::Bool
+    above_50dma::Bool
+    above_200dma::Bool
+    is_52w_nh::Bool
+    is_52w_nl::Bool
+    stage2::Bool
+    sma10::Union{Float64, Nothing}
+    sma20::Union{Float64, Nothing}
+    sma50::Union{Float64, Nothing}
+    sma200::Union{Float64, Nothing}
+    sma200_20::Union{Float64, Nothing}
+    avg_vol20::Union{Float64, Nothing}
+    avg_rupee_vol20::Union{Float64, Nothing}
+    high_52w::Float64
+    low_52w::Float64
+    history::OHLCVSeries
+end
+
+Base.length(s::OHLCVSeries)::Int = length(s.dates)
+Base.isempty(s::OHLCVSeries)::Bool = isempty(s.dates)
+Base.length(s::IntradaySeries)::Int = length(s.timestamps_ist)
+Base.isempty(s::IntradaySeries)::Bool = isempty(s.timestamps_ist)
+
+function slice_series(s::OHLCVSeries, start_idx::Int, end_idx::Int)::OHLCVSeries
+    return OHLCVSeries(
+        s.dates[start_idx:end_idx],
+        s.open[start_idx:end_idx],
+        s.high[start_idx:end_idx],
+        s.low[start_idx:end_idx],
+        s.close[start_idx:end_idx],
+        s.volume[start_idx:end_idx],
+    )
+end
+
+function filter_valid(s::OHLCVSeries)::OHLCVSeries
+    keep = Int[]
+    sizehint!(keep, length(s))
+    for i in eachindex(s.dates)
+        if isfinite(s.close[i]) && isfinite(s.high[i]) && isfinite(s.low[i])
+            push!(keep, i)
+        end
+    end
+    vol = [isfinite(s.volume[i]) ? s.volume[i] : 0.0 for i in keep]
+    opn = [isfinite(s.open[i]) ? s.open[i] : s.close[i] for i in keep]
+    return OHLCVSeries(s.dates[keep], opn, s.high[keep], s.low[keep], s.close[keep], vol)
+end
+
+function sma_last(values::AbstractVector{<:Real}, window::Int; offset_from_end::Int = 0)::Union{Float64, Nothing}
+    last_idx = length(values) - offset_from_end
+    first_idx = last_idx - window + 1
+    (first_idx < 1 || window <= 0 || last_idx > length(values)) && return nothing
+    acc = 0.0
+    @inbounds for i in first_idx:last_idx
+        v = Float64(values[i])
+        isfinite(v) || return nothing
+        acc += v
+    end
+    return acc / window
+end
+
+function ema_last(values::AbstractVector{<:Real}, period::Int)::Union{Float64, Nothing}
+    (length(values) < period || period <= 0) && return nothing
+    acc = 0.0
+    @inbounds for i in 1:period
+        v = Float64(values[i])
+        isfinite(v) || return nothing
+        acc += v
+    end
+    ema = acc / period
+    k = 2.0 / (period + 1.0)
+    @inbounds for i in (period + 1):length(values)
+        v = Float64(values[i])
+        isfinite(v) || return nothing
+        ema = v * k + ema * (1.0 - k)
+    end
+    return ema
+end
+
+function true_range(s::OHLCVSeries)::Vector{Float64}
+    n = length(s)
+    tr = Vector{Float64}(undef, n)
+    n == 0 && return tr
+    tr[1] = s.high[1] - s.low[1]
+    @inbounds for i in 2:n
+        hl = s.high[i] - s.low[i]
+        hpc = abs(s.high[i] - s.close[i - 1])
+        lpc = abs(s.low[i] - s.close[i - 1])
+        tr[i] = max(hl, hpc, lpc)
+    end
+    return tr
+end
+
+function atr14(s::OHLCVSeries)::Union{Float64, Nothing}
+    length(s) < 15 && return nothing
+    return sma_last(true_range(s), 14)
+end
+
+function adr20_pct(s::OHLCVSeries)::Union{Float64, Nothing}
+    n = length(s)
+    n < 20 && return nothing
+    acc = 0.0
+    @inbounds for i in (n - 19):n
+        lo = s.low[i]
+        (isfinite(lo) && lo > 0 && isfinite(s.high[i])) || return nothing
+        acc += s.high[i] / lo - 1.0
+    end
+    return (acc / 20.0) * 100.0
+end
+
+"""
+    compute_metrics(symbol, industry, series) -> StockMetrics
+
+Compute Stage 2, ATR14, ADR20%, liquidity, RVOL20, extension, and 52-week stats.
+Implements JS-STAGE-01: price > 50-DMA, 50-DMA > 200-DMA, and rising 200-DMA.
+"""
+function compute_metrics(symbol::AbstractString, industry::AbstractString, raw_series::OHLCVSeries)::StockMetrics
+    s = filter_valid(raw_series)
+    isempty(s) && throw(ArgumentError("$(symbol): empty history"))
+    n = length(s)
+    last_c = s.close[n]
+    last_h = s.high[n]
+    last_l = s.low[n]
+    last_v = s.volume[n]
+
+    atr = atr14(s)
+    adr = adr20_pct(s)
+    sma10 = sma_last(s.close, 10)
+    sma20 = sma_last(s.close, 20)
+    sma50 = sma_last(s.close, 50)
+    sma200 = sma_last(s.close, 200)
+    sma200_20 = sma_last(s.close, 200; offset_from_end = 20)
+    avg_vol20 = sma_last(s.volume, 20)
+
+    avg_to_cr = nothing
+    if n >= 20
+        acc = 0.0
+        @inbounds for i in (n - 19):n
+            acc += s.close[i] * s.volume[i]
+        end
+        avg_to_cr = (acc / 20.0) / 1.0e7
+    end
+
+    rvol20 = (avg_vol20 !== nothing && avg_vol20 > 0) ? (last_v / avg_vol20) : nothing
+    ext_50 = (sma50 !== nothing && atr !== nothing && atr > 0) ? ((last_c - sma50) / atr) : nothing
+    ret_1m = n >= 22 ? (last_c / s.close[n - 21] - 1.0) * 100.0 : nothing
+    ret_3m = n >= 64 ? (last_c / s.close[n - 63] - 1.0) * 100.0 : nothing
+
+    w_start = max(1, n - 251)
+    high_52w = maximum(@view s.high[w_start:n])
+    low_52w = minimum(@view s.low[w_start:n])
+    off_52w = high_52w > 0 ? (last_c / high_52w - 1.0) * 100.0 : nothing
+
+    above_20 = sma20 !== nothing && last_c > sma20
+    above_50 = sma50 !== nothing && last_c > sma50
+    above_200 = sma200 !== nothing && last_c > sma200
+    is_nh = n >= 200 && last_h >= high_52w * 0.9999
+    is_nl = n >= 200 && last_l <= low_52w * 1.0001
+    stage2 = sma50 !== nothing &&
+             sma200 !== nothing &&
+             sma200_20 !== nothing &&
+             last_c > sma50 &&
+             sma50 > sma200 &&
+             sma200 > sma200_20
+
+    return StockMetrics(
+        String(symbol),
+        String(industry),
+        s.dates[n],
+        last_c,
+        adr,
+        atr,
+        ext_50,
+        avg_to_cr,
+        rvol20,
+        ret_1m,
+        ret_3m,
+        off_52w,
+        above_20,
+        above_50,
+        above_200,
+        is_nh,
+        is_nl,
+        stage2,
+        sma10,
+        sma20,
+        sma50,
+        sma200,
+        sma200_20,
+        avg_vol20,
+        avg_to_cr === nothing ? nothing : avg_to_cr * 1.0e7,
+        high_52w,
+        low_52w,
+        s,
+    )
+end
+
+function pct_rank_last(values::AbstractVector{<:Union{Real, Nothing}}, window::Int)::Union{Float64, Nothing}
+    clean = Float64[]
+    for v in values
+        if v !== nothing && isfinite(Float64(v))
+            push!(clean, Float64(v))
+        end
+    end
+    length(clean) < window && return nothing
+    w_start = length(clean) - window + 1
+    last_val = clean[end]
+    cnt = 0
+    @inbounds for i in w_start:length(clean)
+        clean[i] <= last_val && (cnt += 1)
+    end
+    return cnt / window
+end
+
+"""
+    rs_rankings(stock, nifty) -> (rs_sts, rs_thrust)
+
+Compute JS-RS-01:
+- `rs_sts`: 25-reading percentile rank of the stock/Nifty relative strength line
+- `rs_thrust`: `0.6 * p1w + 0.4 * p1m + 0.1 * (p1w - p1w_3d_ago)`
+"""
+function rs_rankings(stock::OHLCVSeries, nifty::OHLCVSeries)::Tuple{Union{Float64, Nothing}, Union{Float64, Nothing}}
+    nifty_map = Dict{Date, Float64}()
+    for i in eachindex(nifty.dates)
+        isfinite(nifty.close[i]) && nifty.close[i] > 0 && (nifty_map[nifty.dates[i]] = nifty.close[i])
+    end
+    s_vals = Float64[]
+    n_vals = Float64[]
+    for i in eachindex(stock.dates)
+        sc = stock.close[i]
+        isfinite(sc) || continue
+        nc = get(nifty_map, stock.dates[i], NaN)
+        isfinite(nc) || continue
+        push!(s_vals, sc)
+        push!(n_vals, nc)
+    end
+    len = length(s_vals)
+    len < 50 && return (nothing, nothing)
+
+    rs_line = [s_vals[i] / n_vals[i] for i in 1:len]
+    sts = pct_rank_last(rs_line, 25)
+
+    function rs_window(k::Int)::Vector{Union{Float64, Nothing}}
+        out = Vector{Union{Float64, Nothing}}(undef, len)
+        @inbounds for i in 1:len
+            if i <= k
+                out[i] = nothing
+            else
+                out[i] = (s_vals[i] / s_vals[i - k] - 1.0) - (n_vals[i] / n_vals[i - k] - 1.0)
+            end
+        end
+        return out
+    end
+
+    rs1w = rs_window(5)
+    rs1m = rs_window(21)
+    p1w = pct_rank_last(rs1w, 25)
+    p1m = pct_rank_last(rs1m, 25)
+    p1w3 = len >= 4 ? pct_rank_last(@view(rs1w[1:(len - 3)]), 25) : nothing
+    (p1w === nothing || p1m === nothing || p1w3 === nothing) && return (sts, nothing)
+    return (sts, 0.6 * p1w + 0.4 * p1m + 0.1 * (p1w - p1w3))
+end
+
+"""
+    nifty_up_streak(closes) -> Union{Int, Nothing}
+
+Count consecutive up closes ending at the latest bar (JS-STREAK-01).
+"""
+function nifty_up_streak(closes::AbstractVector{<:Real})::Union{Int, Nothing}
+    length(closes) < 2 && return nothing
+    streak = 0
+    @inbounds for i in length(closes):-1:2
+        curr = Float64(closes[i])
+        prev = Float64(closes[i - 1])
+        if isfinite(curr) && isfinite(prev) && curr > prev
+            streak += 1
+        else
+            break
+        end
+    end
+    return streak
+end
+
+"""
+    projected_volume(volume, avg_volume, minutes_elapsed, cfg) -> Union{Float64, Nothing}
+
+Projected relative volume with the Jeff Sun 50% haircut during the NSE cash session (JS-RVOL-02).
+"""
+function projected_volume(
+    volume::Real,
+    avg_volume::Real,
+    minutes_elapsed::Real,
+    cfg::TrackerConfig,
+)::Union{Float64, Nothing}
+    v = Float64(volume)
+    av = Float64(avg_volume)
+    (isfinite(v) && isfinite(av) && av > 0) || return nothing
+    raw = v / av
+    r = cfg.rules
+    elapsed = Float64(minutes_elapsed)
+    if 1.0 <= elapsed <= r.session_minutes
+        return raw * (r.session_minutes / max(r.pvol_min_elapsed_minutes, elapsed)) * r.pvol_haircut
+    end
+    return raw
+end
