@@ -286,7 +286,9 @@ function _queue_verdict(
     if verdict in ("GO — KITE CNC", "FULL-DAY PROXY — NO ORDER") &&
        ctx.nifty_ext !== nothing &&
        ctx.nifty_ext > cfg.rules.nifty_extension_pause_atr
-        verdict = "PAUSE NEW RISK (NIFTY >4x ATR)"
+        cap_val = cfg.rules.nifty_extension_pause_atr
+        cap_str = isinteger(cap_val) ? string(Int(cap_val)) : string(cap_val)
+        verdict = "PAUSE NEW RISK (NIFTY >$(cap_str)x ATR)"
     end
 
     is_go = verdict in ("GO — KITE CNC", "FULL-DAY PROXY — NO ORDER")

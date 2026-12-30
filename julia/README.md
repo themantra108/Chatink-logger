@@ -1,15 +1,17 @@
 # JeffSunNSE.jl — Jeff Sun NSE Swing System (Julia 1.13+)
 
-Modern, strongly typed, multi-threaded **Julia** implementation of the long-only NSE cash (CNC) swing trading system based on [Jeff Sun's guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine) and this repository's canonical rule catalogue ([`docs/jeff_guide_rules.yaml`](../docs/jeff_guide_rules.yaml)).
+Modern, strongly typed, multi-threaded **Julia** implementation of the long-only NSE cash (CNC) swing trading system following [Jeff Sun's original guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine) adapted to Indian markets (`09:15–15:30 IST`, Nifty 500, Zerodha Kite CNC).
 
-All trading thresholds are loaded directly from [`config/tracker.json`](../config/tracker.json) without modification:
-- Regime risk (`Aggressive`: 0.50%, `Selective`: 0.35%, `Defensive`: 0.25%)
-- LoD cap: 60% ATR, 3-stop ladder (`S1`, `S2`, `S3 = LoD`), 25% single-position cap
-- Max 3 new entries per session, wait until `09:45 IST` (M30 ORH), RVOL >= 1.5x with 50% PVol haircut (ETFs exempt)
-- Stage 2 filter (`Close > SMA50 > SMA200`, rising `SMA200`), ADR/liquidity/extension gates, 1M RS ranking, `RS_STS%` & thrust, `R84/R90/R95/R85` screen flags
-- Exit cues (`T+1/T+2` trim 1/3 at `+2R`, `T+3` cut 1/3 if flat / stop to BE, `T+4+` trail `10-DMA`, `T3 = 50-DMA + 8 ATR`, stall cue >= 3d & `< +0.5R`)
-- Zerodha CNC delivery charges (₹0 brokerage, STT, exchange/SEBI/stamp/GST, DP ₹15.34/sell day)
-- Public-repo CSV export guard refusing forbidden private headers (`journal`, `pnl`, `capital`, `risk`, `position`, secrets)
+By default, **JeffSunNSE.jl** loads [`config/jeff_original_guide.json`](../config/jeff_original_guide.json) (pass `--legacy` or `LEGACY_CONFIG_PATH` for the older `v4.0.0` [`config/tracker.json`](../config/tracker.json) baseline without breaking Python CI):
+- **Stock 50-DMA extension cap**: `4.0x ATR` hard rule (`Equity|Selective`, `ETF|Selective`, `MegaCap|Selective`)
+- **Index (Nifty) extension pause**: `>6.0x ATR` (original guide `6–7x` caution zone)
+- **RVOL lookback**: `50` sessions (`min_rvol = 1.5x`, `50%` PVol haircut during session, ETFs & MegaCaps exempt)
+- **Evening scan exclusion**: `Healthcare`, `Pharma`, `Biotech` (all 44 Healthcare names in Nifty 500)
+- **Risk, stops, and sizing**: `Selective` `0.35%` / `Aggressive` `0.50%` / `Defensive` `0.25%` risk, LoD hard cap `60% ATR` (strict target `50% ATR`), 3-stop ladder (`S1`, `S2`, `S3 = LoD`), `25%` single-position cap, max 3 new entries/session
+- **Stage 2 & screens**: `Close > SMA50 > SMA200` with rising `SMA200`, 1M RS vs Nifty, `RS_STS%` & thrust, `R84/R90/R95/R85`, Strongest Movers (`1W>20%`, `1M>30%`, `3M>50%`, `6M>100%`)
+- **Exits & journal cues**: `T+1/T+2` trim 1/3 at `+2R`, `T+3` cut 1/3 if flat / stop to BE, `T+4+` trail `10-DMA`, `T3 = 50-DMA + 8 ATR`, stall cue `>=3d` & `<+0.5R`, 2-week gain drawdown guard
+- **Zerodha CNC delivery charges**: ₹0 brokerage, STT, exchange/SEBI/stamp/GST, DP ₹15.34/sell day
+- **Public-repo privacy guard**: CSV exporters refuse forbidden private headers (`journal`, `pnl`, `capital`, `risk`, `position`, secrets)
 
 ## Layout
 

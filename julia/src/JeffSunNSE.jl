@@ -29,7 +29,7 @@ include("exports.jl")
 
 export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        LiveConfig, BenchmarksConfig, TrackerConfig, UniverseEntry,
-       REPO_ROOT, DEFAULT_CONFIG_PATH, DEFAULT_UNIVERSE_PATH,
+       REPO_ROOT, DEFAULT_CONFIG_PATH, LEGACY_CONFIG_PATH, DEFAULT_UNIVERSE_PATH,
        load_config, load_universe, dispatch_rule,
        IST_OFFSET, now_ist, utc_to_ist, unix_to_ist, parse_hhmm,
        is_weekend, is_holiday, is_trading_day, session_bounds,

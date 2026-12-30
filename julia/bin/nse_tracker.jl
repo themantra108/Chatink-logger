@@ -50,13 +50,16 @@ end
 
 function _cmd_info(cfg::TrackerConfig)
     uni = load_universe()
+    eq = dispatch_rule(cfg, "Equity")
+    excl = isempty(cfg.evening.exclude_industries) ? "none" : join(cfg.evening.exclude_industries, ", ")
     println("Jeff Sun NSE Trading System — Julia $(VERSION)")
     println("  Version:        $(cfg.version)")
     println("  Active regime:  $(cfg.rules.active_regime)")
     println("  Session (IST):  $(cfg.session.open)–$(cfg.session.close) (ORH ready $(cfg.session.orh_ready))")
-    println("  Risk / trade:   $(round(cfg.rules.risk_pct[cfg.rules.active_regime] * 100; digits = 2))% | LoD cap: $(round(cfg.rules.lod_cap_atr * 100; digits = 0))% ATR | Max pos: $(round(cfg.rules.max_single_pos_pct * 100; digits = 0))%")
-    println("  Max entries/d:  $(cfg.rules.max_new_entries_per_session) | RVOL gate: $(cfg.rules.min_rvol)x (50% PVol haircut)")
-    println("  Nifty pause:    >$(cfg.rules.nifty_extension_pause_atr)x ATR | Gap caution: >$(round(cfg.rules.nifty_gap_caution * 100; digits = 1))%")
+    println("  Risk / trade:   $(round(cfg.rules.risk_pct[cfg.rules.active_regime] * 100; digits = 2))% | LoD cap: $(round(cfg.rules.lod_cap_atr * 100; digits = 0))% ATR (strict $(round(cfg.rules.lod_cap_atr_strict * 100; digits = 0))%) | Max pos: $(round(cfg.rules.max_single_pos_pct * 100; digits = 0))%")
+    println("  Max entries/d:  $(cfg.rules.max_new_entries_per_session) | RVOL gate: $(cfg.rules.min_rvol)x ($(cfg.rules.rvol_lookback)D lookback, 50% PVol haircut)")
+    println("  Stock ext cap:  $(eq.max_ext_50ma_atr)x ATR | Nifty pause: >$(cfg.rules.nifty_extension_pause_atr)x ATR | Gap caution: >$(round(cfg.rules.nifty_gap_caution * 100; digits = 1))%")
+    println("  Excl. sectors:  $(excl)")
     println("  Universe:       $(length(uni)) symbols loaded from config/nifty500.csv")
     println("  Threads:        $(Threads.nthreads())")
     println("  Holidays (2027): $(length(cfg.holidays)) listed")
@@ -298,9 +301,19 @@ function _cmd_backtest(cfg::TrackerConfig, args::Vector{String})
 end
 
 function main(args::Vector{String})
-    cfg = load_config()
-    cmd = isempty(args) ? "info" : args[1]
-    rest = length(args) > 1 ? args[2:end] : String[]
+    clean = copy(args)
+    cfg_path = DEFAULT_CONFIG_PATH
+    if (lidx = findfirst(==("--legacy"), clean)) !== nothing
+        cfg_path = LEGACY_CONFIG_PATH
+        deleteat!(clean, lidx)
+    end
+    if (cidx = findfirst(==("--config"), clean)) !== nothing && cidx < length(clean)
+        cfg_path = clean[cidx + 1]
+        deleteat!(clean, cidx:(cidx + 1))
+    end
+    cfg = load_config(cfg_path)
+    cmd = isempty(clean) ? "info" : clean[1]
+    rest = length(clean) > 1 ? clean[2:end] : String[]
     if cmd == "info"
         _cmd_info(cfg)
     elseif cmd == "demo"
@@ -322,6 +335,7 @@ function main(args::Vector{String})
     else
         println(stderr, "Unknown command: $(cmd)")
         println(stderr, "Commands: info | demo | check-rules | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end
 end

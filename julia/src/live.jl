@@ -148,7 +148,9 @@ function build_live_payload(
             day_high = (!isempty(intra)) ? maximum(intra.high) : nothing
             day_low = (!isempty(intra)) ? minimum(intra.low) : nothing
             vol = (!isempty(intra)) ? sum(intra.volume) : nothing
-            pvol = (vol !== nothing && m.avg_vol20 !== nothing) ? projected_volume(vol, m.avg_vol20, elapsed, cfg) : nothing
+            avg_vol_rvol = sma_last(m.history.volume, cfg.rules.rvol_lookback)
+            avg_vol = avg_vol_rvol !== nothing ? avg_vol_rvol : m.avg_vol20
+            pvol = (vol !== nothing && avg_vol !== nothing) ? projected_volume(vol, avg_vol, elapsed, cfg) : nothing
             m30_res = try
                 m30_orh(m30_fetcher(sym), day)
             catch err

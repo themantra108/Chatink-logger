@@ -240,7 +240,7 @@ function sweep(
         rows[idx] = SweepRow(
             sd, sr, g, cap, n, wins, n > 0 ? wins / n : 0.0,
             round(net; digits = 2), round(avg_r; digits = 3),
-            sd == sd0 && sr == sr0 && abs(g - g0) < 1e-12 && cap == 4.0,
+            sd == sd0 && sr == sr0 && abs(g - g0) < 1e-12 && cap == cfg.rules.nifty_extension_pause_atr,
         )
     end
     return rows
@@ -323,12 +323,12 @@ function compare_proposed_rules(
     base_ext = dispatch_rule(cfg, "Equity"; regime = "Selective").max_ext_50ma_atr
     base_nifty = cfg.rules.nifty_extension_pause_atr
     scenarios = [
-        ("Live v4.0.0 default", base_ext, base_nifty, String[]),
-        ("Proposal: 4.0x stock ext", 4.0, base_nifty, String[]),
-        ("Proposal: 6.0x Nifty pause", base_ext, 6.0, String[]),
-        ("Proposal: 7.0x Nifty pause", base_ext, 7.0, String[]),
-        ("Proposal: excl Healthcare/Pharma", base_ext, base_nifty, ["Healthcare", "Pharma", "Biotech"]),
-        ("Proposal: combined (4x/6x/excl)", 4.0, 6.0, ["Healthcare", "Pharma", "Biotech"]),
+        ("Jeff original (active default)", base_ext, base_nifty, cfg.evening.exclude_industries),
+        ("Legacy v4.0.0 (3.5x/4x/incl)", 3.5, 4.0, String[]),
+        ("3.5x stock ext only", 3.5, base_nifty, cfg.evening.exclude_industries),
+        ("4.0x Nifty pause only", base_ext, 4.0, cfg.evening.exclude_industries),
+        ("7.0x Nifty pause", base_ext, 7.0, cfg.evening.exclude_industries),
+        ("Include Healthcare/Pharma", base_ext, base_nifty, String[]),
     ]
     items = collect(histories)
     results = Vector{ProposalComparisonRow}(undef, length(scenarios))

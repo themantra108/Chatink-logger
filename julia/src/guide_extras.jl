@@ -49,7 +49,7 @@ function screen_strongest_movers(
     stock_rows::AbstractVector{StockMetrics},
     cfg::TrackerConfig;
     min_liq_cr::Float64 = dispatch_rule(cfg, "Equity").min_liq_cr,
-    exclude_industries::AbstractVector{<:AbstractString} = String[],
+    exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
 )::StrongestMoversReport
     m1w = StrongestMoverRow[]
     m1m = StrongestMoverRow[]
@@ -222,10 +222,10 @@ function classify_index_extension(
     nifty_ext_atr === nothing && return IndexExtensionRead(nothing, "DATA_MISSING", "Check Nifty 50 feed.", true)
     x = Float64(nifty_ext_atr)
     pause = cfg.rules.nifty_extension_pause_atr
-    if x > upside_extreme_atr
+    if x > upside_extreme_atr || (pause >= upside_extreme_atr && x > pause)
         return IndexExtensionRead(x, "EXTREME_UPSIDE_CAUTION", "Nifty >$(upside_extreme_atr)x ATR above 50-DMA (Jeff Sun 6-7x caution zone) — protect gains.", true)
     elseif x > pause
-        return IndexExtensionRead(x, "PAUSE_NEW_RISK", "Nifty >$(pause)x ATR above 50-DMA — v4.0.0 live new-risk pause.", true)
+        return IndexExtensionRead(x, "PAUSE_NEW_RISK", "Nifty >$(pause)x ATR above 50-DMA — new-risk pause.", true)
     elseif x <= downside_extreme_atr
         return IndexExtensionRead(x, "EXTREME_DOWNSIDE", "Nifty <=$(downside_extreme_atr)x ATR below 50-DMA — capitulation watch; wait for reclaim + LoD stop.", false)
     elseif x <= -pause

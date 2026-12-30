@@ -14,6 +14,7 @@ struct RulesConfig
     risk_pct::Dict{String, Float64}
     lod_cap_atr::Float64
     lod_cap_atr_strict::Float64
+    rvol_lookback::Int
     min_rvol::Float64
     pvol_haircut::Float64
     session_minutes::Int
@@ -56,6 +57,7 @@ struct EveningConfig
     chunk::Int
     max_candidates::Int
     yahoo_range::String
+    exclude_industries::Vector{String}
 end
 
 struct LiveConfig
@@ -91,7 +93,8 @@ struct UniverseEntry
 end
 
 const REPO_ROOT = normpath(joinpath(@__DIR__, "..", ".."))
-const DEFAULT_CONFIG_PATH = joinpath(REPO_ROOT, "config", "tracker.json")
+const DEFAULT_CONFIG_PATH = joinpath(REPO_ROOT, "config", "jeff_original_guide.json")
+const LEGACY_CONFIG_PATH = joinpath(REPO_ROOT, "config", "tracker.json")
 const DEFAULT_UNIVERSE_PATH = joinpath(REPO_ROOT, "config", "nifty500.csv")
 
 function _parse_iso_date(value)::Union{Date, Nothing}
@@ -112,7 +115,9 @@ end
 """
     load_config(path = DEFAULT_CONFIG_PATH) -> TrackerConfig
 
-Load `config/tracker.json` into strongly typed immutable structs.
+Load a tracker JSON config into strongly typed immutable structs.
+Defaults to `config/jeff_original_guide.json` (Jeff Sun's original guide adapted to NSE);
+pass `LEGACY_CONFIG_PATH` to load the v4.0.0 baseline `config/tracker.json`.
 """
 function load_config(path::AbstractString = DEFAULT_CONFIG_PATH)::TrackerConfig
     raw = JSON3.read(read(path, String))
@@ -138,6 +143,8 @@ function load_config(path::AbstractString = DEFAULT_CONFIG_PATH)::TrackerConfig
         d = _parse_iso_date(h)
         d !== nothing && push!(holidays, d)
     end
+    rvol_lb = haskey(r, :rvol_lookback) ? Int(r.rvol_lookback) : 20
+    excl_ind = haskey(ev, :exclude_industries) ? [String(x) for x in ev.exclude_industries] : String[]
 
     return TrackerConfig(
         String(raw.version),
@@ -147,6 +154,7 @@ function load_config(path::AbstractString = DEFAULT_CONFIG_PATH)::TrackerConfig
             risk_pct,
             Float64(r.lod_cap_atr),
             Float64(r.lod_cap_atr_strict),
+            rvol_lb,
             Float64(r.min_rvol),
             Float64(r.pvol_haircut),
             Int(r.session_minutes),
@@ -176,7 +184,7 @@ function load_config(path::AbstractString = DEFAULT_CONFIG_PATH)::TrackerConfig
             Float64(ch.dp_charge_per_sell_day_inr),
             Float64(ch.round_trip_stat_pct),
         ),
-        EveningConfig(Int(ev.min_coverage), Int(ev.chunk), Int(ev.max_candidates), String(ev.yahoo_range)),
+        EveningConfig(Int(ev.min_coverage), Int(ev.chunk), Int(ev.max_candidates), String(ev.yahoo_range), excl_ind),
         LiveConfig(String(lv.delay_label), Int(lv.stale_after_minutes), Int(lv.skip_if_updated_within_minutes)),
         holidays,
         [String(s) for s in raw.scanner_symbols],

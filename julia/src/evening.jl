@@ -80,7 +80,7 @@ function analyse_evening(
     cfg::TrackerConfig;
     failed::Vector{Tuple{String, String}} = Tuple{String, String}[],
     universe_n::Int = length(stock_rows),
-    exclude_industries::AbstractVector{<:AbstractString} = String[],
+    exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
     max_ext_override::Union{Real, Nothing} = nothing,
 )::EveningResult
     isempty(stock_rows) && error("No stocks fetched; aborting evening analysis.")
