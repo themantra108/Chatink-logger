@@ -1,0 +1,54 @@
+name: Gmail alerts
+
+on:
+  schedule:
+    - cron: "12 4 * * 1-5"    # 09:42 IST; job waits until 09:48 if it starts before 09:47, cutoff 10:15
+    - cron: "35 4 * * 1-5"    # 10:05 IST backup, idempotent
+    - cron: "32 9 * * 1-5"    # 15:02 IST, job waits toward 15:10
+    - cron: "48 9 * * 1-5"    # 15:18 IST backup
+    - cron: "22 13 * * 0"     # Sunday 18:52 IST, wait until 19:00
+    - cron: "40 13 * * 0"     # Sunday 19:10 IST backup
+  workflow_dispatch:
+    inputs:
+      alert:
+        description: "Which email to send"
+        type: choice
+        options: [morning, close, weekly]
+        default: morning
+      force:
+        description: "Send even if already sent today or outside the normal cutoff"
+        type: boolean
+        default: false
+
+jobs:
+  alert:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r python/requirements.txt
+      - name: Send alert
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
+          PYTHONPATH: python
+          SCHEDULE: ${{ github.event.schedule }}
+          CHOICE: ${{ github.event.inputs.alert }}
+        run: |
+          FORCE=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then FORCE="--force"; fi
+          JOB="alert-morning"
+          EXTRA=""
+          if [ "$CHOICE" = "close" ] || [ "$SCHEDULE" = "32 9 * * 1-5" ] || [ "$SCHEDULE" = "48 9 * * 1-5" ]; then
+            JOB="alert-close"
+          elif [ "$CHOICE" = "weekly" ] || [ "$SCHEDULE" = "22 13 * * 0" ] || [ "$SCHEDULE" = "40 13 * * 0" ]; then
+            JOB="weekly"
+            if [ "$SCHEDULE" = "22 13 * * 0" ]; then EXTRA="--wait --until 19:00:00"; fi
+          fi
+          python -m nse_tracker $JOB $FORCE $EXTRA

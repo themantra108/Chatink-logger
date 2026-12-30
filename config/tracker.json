@@ -1,0 +1,139 @@
+{
+  "version": "v3.9.0",
+  "timezone": "Asia/Kolkata",
+  "session": {
+    "open": "09:15",
+    "close": "15:30",
+    "orh_ready": "09:45"
+  },
+  "rules": {
+    "risk_pct": {
+      "Aggressive": 0.005,
+      "Selective": 0.0035,
+      "Defensive": 0.0025
+    },
+    "lod_cap_atr": 0.60,
+    "lod_cap_atr_strict": 0.40,
+    "min_rvol": 1.5,
+    "pvol_haircut": 0.5,
+    "session_minutes": 375,
+    "pvol_min_elapsed_minutes": 15,
+    "nifty_extension_pause_atr": 4.0,
+    "max_new_entries_per_session": 3,
+    "max_single_pos_pct": 0.25,
+    "nifty_gap_caution": 0.015,
+    "stall_min_days": 3,
+    "stall_max_r": 0.5,
+    "win_rate_audit_min_trades": 10,
+    "win_rate_audit_threshold": 0.40,
+    "earnings_check_valid_trading_days": 5,
+    "ticket_size_soft_cap_inr": 1500,
+    "capital_inr": 55000,
+    "active_regime": "Selective"
+  },
+  "dispatch": {
+    "Equity|Aggressive": {"max_ext_50ma_atr": 4.0, "min_adr20_pct": 3.0, "min_liq_cr": 10.0, "require_rvol": true},
+    "Equity|Selective": {"max_ext_50ma_atr": 3.5, "min_adr20_pct": 3.0, "min_liq_cr": 15.0, "require_rvol": true},
+    "Equity|Defensive": {"max_ext_50ma_atr": 3.0, "min_adr20_pct": 3.0, "min_liq_cr": 20.0, "require_rvol": true},
+    "ETF|Aggressive": {"max_ext_50ma_atr": 4.0, "min_adr20_pct": 1.5, "min_liq_cr": 5.0, "require_rvol": false},
+    "ETF|Selective": {"max_ext_50ma_atr": 3.5, "min_adr20_pct": 1.5, "min_liq_cr": 5.0, "require_rvol": false},
+    "ETF|Defensive": {"max_ext_50ma_atr": 3.0, "min_adr20_pct": 1.5, "min_liq_cr": 10.0, "require_rvol": false},
+    "MegaCap|Aggressive": {"max_ext_50ma_atr": 4.0, "min_adr20_pct": 2.0, "min_liq_cr": 500.0, "require_rvol": false},
+    "MegaCap|Selective": {"max_ext_50ma_atr": 3.5, "min_adr20_pct": 2.0, "min_liq_cr": 500.0, "require_rvol": false},
+    "MegaCap|Defensive": {"max_ext_50ma_atr": 3.0, "min_adr20_pct": 2.0, "min_liq_cr": 500.0, "require_rvol": false}
+  },
+  "charges": {
+    "brokerage_cnc_inr": 0.0,
+    "stt_buy_pct": 0.001,
+    "stt_sell_pct": 0.001,
+    "exchange_txn_pct": 0.0000297,
+    "sebi_pct": 0.000001,
+    "stamp_buy_pct": 0.00015,
+    "gst_pct": 0.18,
+    "dp_charge_per_sell_day_inr": 15.34,
+    "round_trip_stat_pct": 0.0022
+  },
+  "evening": {
+    "min_coverage": 450,
+    "chunk": 50,
+    "max_candidates": 60,
+    "yahoo_range": "15mo"
+  },
+  "live": {
+    "delay_label": "DELAYED Yahoo Finance (measured 1-13s on liquid NSE names; worse on illiquid names). Confirm on Zerodha Kite before any order.",
+    "stale_after_minutes": 20,
+    "skip_if_updated_within_minutes": 4
+  },
+  "holidays": [
+    "2027-01-26",
+    "2027-03-10",
+    "2027-03-22",
+    "2027-03-26",
+    "2027-04-14",
+    "2027-04-15",
+    "2027-04-19",
+    "2027-05-17",
+    "2027-06-16",
+    "2027-10-29"
+  ],
+  "scanner_symbols": [
+    "WELSPUNLIV", "TCPLPACK", "STYLEBAAZA", "CHEMPLASTS", "ENGINERSIN", "ICIL",
+    "DATAPATTNS", "AEGISLOG", "INOXINDIA", "HARSHA", "PGIL", "LUMAXTECH",
+    "BELRISE", "DRREDDY", "PSUBNKBEES", "NIFTYBEES", "MTARTECH", "FORCEMOT",
+    "NAVINFLUOR", "FINEORG", "SILVERBEES", "GOLDBEES", "MON100", "ADANIPORTS",
+    "MID150BEES", "MAXHEALTH"
+  ],
+  "sector_etfs": [
+    "BANKBEES", "ITBEES", "PHARMABEES", "AUTOBEES", "PSUBNKBEES", "INFRABEES"
+  ],
+  "benchmarks": {
+    "nifty": "^NSEI",
+    "equal_weight": "EQUAL50ADD.NS",
+    "niftybees": "NIFTYBEES.NS"
+  },
+  "schedule_ist": {
+    "live_poll": "every 5 minutes during 09:15-15:30 on NSE trading days",
+    "evening": "16:45",
+    "watchdog": ["10:20", "15:30"]
+  },
+  "sheets": {
+    "tracker_id": "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0",
+    "chartink_dashboard_id": "193191w6sO-7cSzaU6VYGMIcqJDSZirGdmkAA1I7fZj4",
+    "write_chartink_dashboard": true
+  },
+  "chartink": {
+    "data_root": "chartink_data",
+    "breadth_dirs": ["Atlas_Breadth", "Atlas_324"],
+    "screen_dir": "Atlas_324",
+    "named_screens": [
+      "RS.csv",
+      "RS_Rating_Score.csv",
+      "Episodic_Pivot.csv",
+      "Bk.csv",
+      "About_to.csv",
+      "MMT__Main_Scanner__Daily.csv",
+      "MOVING_AVERAGE_ALIGNMENT.csv",
+      "First_timer.csv",
+      "Mod_signal_RS.csv",
+      "1_day_Check.csv",
+      "3_day_Check.csv",
+      "4_day_Check.csv",
+      "5_day_Check.csv",
+      "7_day_Check.csv",
+      "7day_signal.csv",
+      "Bk_5_day_Check.csv",
+      "Bk_7_day_Check.csv",
+      "Mod_5_day_Check.csv",
+      "Mod_7_day_Check.csv"
+    ],
+    "max_screen_names": 80
+  },
+  "actions_budget": {
+    "public_repo_unlimited_minutes": true,
+    "trading_days_per_month": 22,
+    "live_poll_minutes": 5,
+    "evening_job_billed_minutes": 10,
+    "ci_minutes_allowance": 80,
+    "backtest_minutes_allowance": 40
+  }
+}

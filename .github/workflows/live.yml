@@ -1,0 +1,38 @@
+name: Live window
+
+on:
+  schedule:
+    # Public-repo minutes are unlimited. Poll every 5 minutes from 09:15 to 15:30 IST
+    # on weekdays. The job itself skips weekends, NSE holidays, and times outside the session.
+    # 03:45 UTC = 09:15 IST, 10:00 UTC = 15:30 IST. Hours 3-10 cover the session plus a short tail that exits SKIPPED.
+    - cron: "*/5 3-10 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Run even outside trading hours"
+        type: boolean
+        default: false
+
+concurrency:
+  group: nse-live-window
+  cancel-in-progress: false
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r python/requirements.txt
+      - name: Compute live window
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PYTHONPATH: python
+        run: |
+          FORCE=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then FORCE="--force"; fi
+          python -m nse_tracker live $FORCE

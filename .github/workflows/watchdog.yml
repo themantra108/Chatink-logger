@@ -1,0 +1,24 @@
+name: Missed-run watchdog
+
+on:
+  schedule:
+    - cron: "50 4 * * 1-5"    # 10:20 IST
+    - cron: "0 10 * * 1-5"    # 15:30 IST
+  workflow_dispatch:
+
+jobs:
+  watchdog:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r python/requirements.txt
+      - name: Mark missed runs
+        env:
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PYTHONPATH: python
+        run: python -m nse_tracker watchdog

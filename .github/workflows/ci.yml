@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  python:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r python/requirements.txt
+      - name: Lint
+        working-directory: python
+        run: ruff check nse_tracker tests
+      - name: Test
+        run: pytest -q
+        working-directory: python
+
+  scraper-still-wired:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Confirm Chartink scraper paths
+        run: |
+          test -f scraper.jl
+          test -f Project.toml
+          test -f Manifest.toml
+          test -d chartink_data/Atlas_324
+          test -d chartink_data/Atlas_Breadth
+          grep -q 'julia --project=. scraper.jl' .github/workflows/scraper.yml
+          grep -q 'chartink_data' .github/workflows/scraper.yml
+          grep -q 'cron: .\*/5 \* \* \* \*.' .github/workflows/scraper.yml
+          python3 - <<'PY'
+          from pathlib import Path
+          text = Path(".github/workflows/scraper.yml").read_text()
+          assert "*/5 * * * *" in text
+          live = Path(".github/workflows/live.yml").read_text()
+          assert "*/5 3-10 * * 1-5" in live
+          print("scraper and live workflows look intact")
+          PY
+
+  archive-reference:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "20"
+      - name: Syntax-check archived Apps Script reference
+        run: node scripts/check_gs_syntax.js
