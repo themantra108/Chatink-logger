@@ -17,8 +17,7 @@ from .alerts import (
 )
 from .backtest import run_backtest
 from .calendar import is_trading_day, now_ist
-from .chartink import crosscheck_candidates, load_chartink
-from .config import chartink_dashboard_id, load_config, tracker_sheet_id
+from .config import load_config, tracker_sheet_id
 from .evening import run_evening
 from .live import build_live_payload
 from .mailer import send_gmail
@@ -30,8 +29,6 @@ from .sheets import (
     read_scanner,
     state_get,
     state_set,
-    write_chartink,
-    write_chartink_dashboard,
     write_evening,
     write_live,
     write_status,
@@ -46,23 +43,6 @@ def _sheet(cfg=None):
     if _dry() or not os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON"):
         return None
     return open_sheet(cfg=cfg)
-
-
-def _publish_chartink(cfg, spreadsheet, yahoo_symbols: list[str] | None = None) -> dict:
-    chartink = load_chartink(cfg)
-    yahoo_symbols = yahoo_symbols or []
-    chartink["crosscheck"] = crosscheck_candidates(yahoo_symbols, chartink.get("screens") or {})
-    run_ist = now_ist().strftime("%Y-%m-%d %H:%M") + " IST"
-    if spreadsheet is not None:
-        write_chartink(spreadsheet, chartink, run_ist, cfg["version"])
-        sheets_cfg = cfg.get("sheets") or {}
-        dash_id = chartink_dashboard_id(cfg)
-        if sheets_cfg.get("write_chartink_dashboard") and dash_id:
-            try:
-                write_chartink_dashboard(open_sheet(dash_id, cfg=cfg), chartink, run_ist)
-            except Exception as exc:
-                print(f"Chartink Dashboard write skipped: {exc}")
-    return chartink
 
 
 def _holidays(cfg, spreadsheet) -> list[str]:
@@ -94,7 +74,6 @@ def run_live(cfg, force: bool, wait: bool, until: str | None = None) -> int:
         write_status(spreadsheet, "live", "SKIPPED", payload.get("reason") or "", payload.get("run_ist") or "", payload.get("delay_label") or "", cfg["version"])
         return 0
     write_live(spreadsheet, payload)
-    _publish_chartink(cfg, spreadsheet, [row.get("symbol") for row in payload.get("scanner") or []])
     return 0 if payload.get("status") in {"OK", "PARTIAL"} else 1
 
 
@@ -113,13 +92,10 @@ def run_evening_job(cfg, force: bool, wait: bool, until: str | None = None) -> i
         print(json.dumps({"status": "SKIPPED", "job": "evening"}))
         return 0
     payload = run_evening(cfg, prefer_nse=True)
-    yahoo_symbols = [row.get("Symbol") for row in (payload.get("analysis") or {}).get("candidates") or []]
-    payload["chartink"] = _publish_chartink(cfg, None, yahoo_symbols)
     if spreadsheet is None:
         print(json.dumps({"dry_run": True, "status": payload.get("status"), "job": "evening"}))
         return 0 if payload.get("status") == "OK" else 1
     write_evening(spreadsheet, payload)
-    _publish_chartink(cfg, spreadsheet, yahoo_symbols)
     return 0 if payload.get("status") == "OK" else 1
 
 
@@ -274,7 +250,7 @@ def run_watchdog(cfg) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="NSE Jeff Sun tracker jobs")
-    parser.add_argument("job", choices=["live", "evening", "backtest", "alert-morning", "alert-close", "weekly", "watchdog", "chartink"])
+    parser.add_argument("job", choices=["live", "evening", "backtest", "alert-morning", "alert-close", "weekly", "watchdog"])
     parser.add_argument("--config", default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
@@ -299,16 +275,6 @@ def main(argv: list[str] | None = None) -> int:
         return run_weekly(cfg, args.force, args.wait)
     if args.job == "watchdog":
         return run_watchdog(cfg)
-    if args.job == "chartink":
-        spreadsheet = _sheet(cfg)
-        chartink = _publish_chartink(cfg, spreadsheet)
-        print(json.dumps({
-            "job": "chartink",
-            "breadth_ok": (chartink.get("breadth") or {}).get("ok"),
-            "source": (chartink.get("breadth") or {}).get("source_file"),
-            "screens": len((chartink.get("screens") or {}).get("screens") or []),
-        }))
-        return 0 if (chartink.get("breadth") or {}).get("ok") else 1
     result = run_backtest(cfg, max_symbols=args.max_symbols)
     print(json.dumps({"symbols": result["symbols"], "reports": result["reports"], "failed": len(result["failed"])}))
     return 0

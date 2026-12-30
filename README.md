@@ -1,11 +1,8 @@
-# NSE swing tracker + Chartink logger
+# NSE Jeff Sun swing tracker
 
-Public home for two jobs that now share this repository:
+Public home of the v3.9.0 long-only NSE cash (CNC) swing tracker based on [Jeff Sun's trading process](https://jfsrev.substack.com/p/my-trading-tools-process-routine). The viewing dashboard stays the Google Sheet. Python on GitHub Actions runs the evening Nifty 500 scan, the live window, Gmail alerts, the Sunday review, and on-demand backtests.
 
-1. **Chartink scraper (Julia)** — unchanged 5-minute scrape of the Atlas dashboards into `chartink_data/`, with GitHub Pages at https://themantra108.github.io/Chatink-logger/
-2. **NSE Jeff Sun tracker (Python, v3.9.0)** — evening Nifty 500 scan, live delayed quotes, Sheets writes, Gmail alerts, Sunday review, and backtests, brought over from the private `nse-jeff-sun-tracker` v3.8.0 engine.
-
-The repo will be renamed later. Trading thresholds are unchanged from v3.8.0.
+The repository will be renamed later. Trading thresholds are unchanged from v3.8.0.
 
 ## Public-repo note
 
@@ -16,60 +13,47 @@ This repository is **public**. Do not commit:
 - Trade Journal rows, open positions, or P&L
 - private AI-assistant conversation dumps
 
-Those stay in GitHub Actions secrets or on the private Google Sheet. The v3.8.0 `sheet-snapshot/` folder, including Trade Journal and AI Messages files, was **not** copied here.
+Those stay in GitHub Actions secrets or on the private Google Sheet. Sheet snapshots were not copied here.
 
-Chartink CSVs in `chartink_data/` are market-screen output already published by the scraper. They are not a trade journal.
+## Language
 
-## Language choice
+The stack is **Python-only** for now.
 
-| Part | Language | Why |
-|---|---|---|
-| Chartink scraper | Julia | Already working with ChromeDevToolsLite, DataFrames, and CSV. Rewriting it would risk the 5-minute data path and GitHub Pages. |
-| Tracker engine, Sheets, Gmail, tests, backtest | Python | v3.8.0 is already Python (`yfinance`, `pandas`, `gspread`, `pytest`). Chartink CSVs are read in Python as an extra input. |
+Julia would help a large in-memory parameter sweep. This backtest is not that job: the on-demand Nifty 500 run spends its time fetching Yahoo daily bars, then walks a small grid of already-tested Python rules. Porting that loop to Julia would duplicate the trading logic without beating the fetch cost, so the existing Python engine stays.
 
 ## Layout
 
 ```
-scraper.jl, Project.toml, Manifest.toml   Julia Chartink scraper (paths unchanged)
-chartink_data/Atlas_324, Atlas_Breadth    scraped Chartink CSVs (paths unchanged)
-.github/workflows/scraper.yml, setup.yml  existing scraper workflows
-python/nse_tracker/                       tracker jobs, including chartink.py
-config/tracker.json                       thresholds, sheet ids, Chartink paths
-docs/                                     changelog, audit, architecture, guide
-archive/apps-script-v3.7.5/               archived Apps Script, reference only
-colab/                                    earlier notebooks, reference only
-SETUP.md                                  service account, both sheets, Gmail, secrets
+python/nse_tracker/     live, evening, alerts, weekly review, backtest
+config/tracker.json     thresholds and tracker sheet id
+docs/                   changelog, audit, architecture, guide, backtest reports
+archive/apps-script-v3.7.5/   archived Apps Script, reference only
+SETUP.md                service account, tracker sheet share, Gmail, secrets
 ```
 
-## Sheets
+GitHub Pages is no longer used. The old Pages site only served the retired scraper dashboard.
 
-- Tracker dashboard (viewing sheet): `config/tracker.json` → `sheets.tracker_id` = `1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0`
-- Optional Chartink Dashboard: `sheets.chartink_dashboard_id` = `193191w6sO-7cSzaU6VYGMIcqJDSZirGdmkAA1I7fZj4`
+## Sheet
 
-Share **both** sheets with the service-account email as Editor. See [SETUP.md](SETUP.md).
+Tracker dashboard: `config/tracker.json` → `sheets.tracker_id` = `1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0`
 
-## How Chartink data is used
+Share that sheet with the service-account email as Editor. See [SETUP.md](SETUP.md).
 
-The Julia scraper still writes `chartink_data/` every 5 minutes. Python jobs then read those CSVs:
+Candidates come only from the Yahoo / yfinance Nifty 500 scan, as in v3.8.0.
 
-- **Breadth / market conditions.** Atlas_Breadth and Atlas_324 market-condition tables (`% > 20/50/200-SMA`, 52-week NH/NL). Widget filenames drift, so the reader picks the freshest breadth-shaped table, not a hard-coded filename. Values go to tracker tab `Chartink_Breadth` and, if shared, the Chartink Dashboard sheet. This is Jeff’s situational-awareness read (`% of stocks above 20-MA`, NH/NL). It does **not** replace Yahoo Nifty 500 Market Diary numbers or any entry gate.
-- **Candidate cross-check.** Latest Atlas_324 screen hits (named screens plus recent numbered widgets with at most 80 equity symbols) are compared with the Yahoo Stage 2 evening candidates. Result labels: `BOTH`, `YAHOO_ONLY`, `CHARTINK_ONLY`. Chartink-only names are listed and **not** promoted. Stage 2, ADR, liquidity, and extension filters stay as they were.
-
-## Tracker schedule (IST)
-
-Public GitHub Actions minutes are unlimited, so the live window polls more often than the private-repo v3.8.0 budget allowed.
+## Schedule (IST)
 
 | Job | When | Notes |
 |---|---|---|
-| Chartink scraper | every 5 minutes, 24/7 | existing workflow, unchanged |
-| Live quotes | every 5 minutes, 09:15–15:30 IST, Mon–Fri | job skips weekends, NSE holidays, and times outside the session; overlapping polls skip if a write landed in the last 4 minutes |
+| Live quotes | every 5 minutes, 09:15–15:30, Mon–Fri | skips weekends, NSE holidays, and times outside the session; overlapping polls skip if a write landed in the last 4 minutes |
 | Morning alert | 09:50, cutoff 10:15 | Gmail brief of 9:45 verdicts |
 | Close check | 15:10, cutoff 15:25 | silent when the journal is flat |
-| Watchdog | 10:20 and 15:30 | marks missed writes; 17:15 run removed so tracker jobs stay inside the session except evening/Sunday |
-| Evening scan | 16:45 | Nifty 500 scan + Chartink cross-check |
+| Watchdog | 10:20 and 15:30 | marks missed writes |
+| Evening scan | 16:45 | Nifty 500 scan, Market Diary, Scan Candidates |
 | Sunday review | 19:00 | Gmail weekend review |
+| Backtest | on demand | Nifty 500 sweep; reports land in `docs/backtests/` |
 
-No tracker live poll runs overnight. Evening scan and Sunday review are the only tracker jobs outside 09:15–15:30.
+Evening scan and Sunday review are the only tracker jobs outside 09:15–15:30.
 
 Live Yahoo quotes remain delayed. Confirm on Kite before any order.
 

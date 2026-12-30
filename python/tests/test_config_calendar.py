@@ -20,7 +20,8 @@ def test_config_keeps_live_thresholds():
     assert len(cfg["holidays"]) == 10
     assert cfg["version"] == "v3.9.0"
     assert cfg["sheets"]["tracker_id"] == "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0"
-    assert cfg["sheets"]["chartink_dashboard_id"] == "193191w6sO-7cSzaU6VYGMIcqJDSZirGdmkAA1I7fZj4"
+    assert "chartink_dashboard_id" not in cfg["sheets"]
+    assert "chartink" not in cfg
     assert cfg["rules"]["lod_cap_atr"] == 0.60
     assert cfg["dispatch"]["Equity|Selective"]["max_ext_50ma_atr"] == 3.5
 

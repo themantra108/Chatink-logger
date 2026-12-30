@@ -97,36 +97,7 @@
     "watchdog": ["10:20", "15:30"]
   },
   "sheets": {
-    "tracker_id": "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0",
-    "chartink_dashboard_id": "193191w6sO-7cSzaU6VYGMIcqJDSZirGdmkAA1I7fZj4",
-    "write_chartink_dashboard": true
-  },
-  "chartink": {
-    "data_root": "chartink_data",
-    "breadth_dirs": ["Atlas_Breadth", "Atlas_324"],
-    "screen_dir": "Atlas_324",
-    "named_screens": [
-      "RS.csv",
-      "RS_Rating_Score.csv",
-      "Episodic_Pivot.csv",
-      "Bk.csv",
-      "About_to.csv",
-      "MMT__Main_Scanner__Daily.csv",
-      "MOVING_AVERAGE_ALIGNMENT.csv",
-      "First_timer.csv",
-      "Mod_signal_RS.csv",
-      "1_day_Check.csv",
-      "3_day_Check.csv",
-      "4_day_Check.csv",
-      "5_day_Check.csv",
-      "7_day_Check.csv",
-      "7day_signal.csv",
-      "Bk_5_day_Check.csv",
-      "Bk_7_day_Check.csv",
-      "Mod_5_day_Check.csv",
-      "Mod_7_day_Check.csv"
-    ],
-    "max_screen_names": 80
+    "tracker_id": "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0"
   },
   "actions_budget": {
     "public_repo_unlimited_minutes": true,

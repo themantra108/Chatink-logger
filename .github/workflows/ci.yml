@@ -22,30 +22,6 @@ jobs:
         run: pytest -q
         working-directory: python
 
-  scraper-still-wired:
-    runs-on: ubuntu-latest
-    timeout-minutes: 5
-    steps:
-      - uses: actions/checkout@v4
-      - name: Confirm Chartink scraper paths
-        run: |
-          test -f scraper.jl
-          test -f Project.toml
-          test -f Manifest.toml
-          test -d chartink_data/Atlas_324
-          test -d chartink_data/Atlas_Breadth
-          grep -q 'julia --project=. scraper.jl' .github/workflows/scraper.yml
-          grep -q 'chartink_data' .github/workflows/scraper.yml
-          grep -q 'cron: .\*/5 \* \* \* \*.' .github/workflows/scraper.yml
-          python3 - <<'PY'
-          from pathlib import Path
-          text = Path(".github/workflows/scraper.yml").read_text()
-          assert "*/5 * * * *" in text
-          live = Path(".github/workflows/live.yml").read_text()
-          assert "*/5 3-10 * * 1-5" in live
-          print("scraper and live workflows look intact")
-          PY
-
   archive-reference:
     runs-on: ubuntu-latest
     timeout-minutes: 5

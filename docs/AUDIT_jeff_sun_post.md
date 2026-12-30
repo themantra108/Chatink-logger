@@ -4,7 +4,7 @@ Source post: [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trad
 Local copy used for this audit: the owner’s attached export of that post.  
 Existing distillation: `docs/jeff_sun_guide.csv`. Linked X posts are guide rows R384–R465.
 
-Scope: screens, entry, stop, sizing, selling, routine timing, and market-condition logic in this repo, including the v3.9.0 Python jobs, Chartink CSV inputs, workflows, and archived Apps Script. Re-checked against the attached Jeff Sun post after Chartink data was added.
+Scope: screens, entry, stop, sizing, selling, routine timing, and market-condition logic in this repo, including the v3.9.0 Python jobs, workflows, and archived Apps Script. Re-checked against the attached Jeff Sun post after the repo was cleaned to the Yahoo scan only.
 
 Rule: trading parameters were not changed. Items that would change a rule or threshold are proposals only.
 
@@ -51,11 +51,11 @@ Status key: **matches**, **differs**, **missing**.
 | 23 | 10-DMA trail | Guide distillation of the post’s later sell rule: trail on the 10-DMA | Journal 10-DMA trail column R and `EXIT — <10-DMA BREACH!` using prior close during the session | matches the tracker’s stated exit; still uses GOOGLEFINANCE on the journal tab |
 | 24 | 8–10x ATR scale-out | Guide R of the post’s profit-taking note: start taking profits beyond 8–10x ATR from the 50-SMA | Journal T3 column uses 8x ATR | matches the 8x end of that range |
 | 25 | Win rate below 40% | “If your win rate is below 40%, your main focus should be on controlling losses.” | Dashboard win-rate audit at 40% after 10 closed trades | matches the 40% figure; the 10-trade minimum is a tracker default |
-| 26 | Screens: strongest movers, CANSLIM, cup & handle, PEG, high ADR, IPO, liquid ETF, mega-cap, live RVOL, pre-market gapper | Chapter 3 lists these screens | Rules & Screens Table 4 records Chartink/Screener/TradingView queries. Evening job still implements a Stage 2 + ADR + liquidity + extension scan. v3.9.0 also reads Atlas_324 Chartink screens already scraped in this repo and cross-checks them with the Yahoo list | differs — Chartink hits are a second candidate source for review only; they do not replace the Stage 2 scan or Jeff’s 14-screen workflow |
+| 26 | Screens: strongest movers, CANSLIM, cup & handle, PEG, high ADR, IPO, liquid ETF, mega-cap, live RVOL, pre-market gapper | Chapter 3 lists these screens | Rules & Screens Table 4 records the screen queries. Evening job implements a Stage 2 + ADR + liquidity + extension scan from Yahoo daily bars, not all 14 screens | differs — Table 4 is a reference list; the automated evening scan is the Stage 2 candidate scan only |
 | 27 | Screen flags R84/R90/R95/R85 | Watchlist tightness, daily tightness, high ADR + inside day, reversal candles (from linked posts distilled in the guide) | `python/nse_tracker/screens.py` and evening Scan Candidates Z:AC | matches the guide’s port; R90/R95 still omit float and market cap because Yahoo chart data does not include them |
 | 28 | Parabolic short screen | Chapter 3 includes a parabolic short screener | Rules & Screens marks F&O parabolic shorts retired; tracker is long-only | differs — intentional NSE CNC adaptation, not changed |
 | 29 | Pre-market routine | Price alerts; four tools 30 minutes before the open; situational awareness | README daily workflow 08:45–09:15 IST; Rules Table 8 | matches the NSE clock mapping |
-| 30 | Breadth | % of stocks above 20-MA; 52-week NH/NL | Evening Market Diary columns D/E/F from the Yahoo Nifty 500 scan. v3.9.0 also writes Chartink `% > 20-SMA` and 52-week NH/NL to `Chartink_Breadth` and the optional Chartink Dashboard | matches as a second breadth read. Chartink uses a wider cash universe (~3,100 names) than Nifty 500, so the two percentages can disagree. Diary values and gates stay on the Yahoo series |
+| 30 | Breadth | % of stocks above 20-MA; 52-week NH/NL | Evening Market Diary columns D/E/F | matches |
 | 31 | Equal weight vs cap weight | RSP vs SPY top-down | Market Diary equal-weight / Nifty ratio; Dashboard equal-weight proxy | matches as an NSE proxy (EQUAL50ADD / NIFTYBEES) |
 | 32 | Sector and industry RS | Top-down sector and industry groups; RS_STS% | Evening industry table and RS_STS% / thrust on Scan Candidates | matches the evening implementation |
 | 33 | Index extension read | Historical ATR% multiple from 50-MA on the index; 6–7x caution | Dashboard extension and D22 6x caution label; separate 4x new-risk pause | differs — see proposal. Also see cell-reference note below |
@@ -65,28 +65,18 @@ Status key: **matches**, **differs**, **missing**.
 | 37 | Journal GOOGLEFINANCE | Not a Jeff rule; architecture goal is to stop heavy sheet quotes | Trade Journal exit cue still calls `GOOGLEFINANCE` for prior close / price | differs — remaining sheet quote calls after v3.8.0 |
 | 38 | Nifty extension cell | Tracker note says the 4x pause reads Dashboard B23 | Snapshot formulas compute extension in **B22**; **B23** formula is the midcap breadth proxy; D22’s 6x caution reads **B23**. TODAY E4 formula also reads B23, while the displayed snapshot shows 1.2x on the extension row | differs — cell references in the snapshot disagree. Not changed, because rewriting B23 could overwrite breadth |
 
-## Chartink inputs vs the post (v3.9.0 re-check)
+## v3.9.0 cleanup re-check
 
-Jeff’s Chapter 5 situational-awareness list includes `% of stocks above 20-MA`, 52-week NH/NL, and a top-down screen workflow. The Chartink Atlas_Breadth tables already scraped here carry `% > 10/20/50/200-SMA` and 52-week high/low percentages, which is the same family of breadth read. Atlas_324 named screens (RS, breakout, episodic pivot, MA alignment, MMT daily) are closer to Chapter 3 watchlist building than to an entry rule.
-
-What changed in the audit after adding those CSVs:
-
-- Breadth now has two published readings. Neither one is wired into LoD, PVol, 4x ATR, 3-entry, 25% cap, 1.5% gap, or stall thresholds.
-- Chartink-only names are visible for the evening review. Promoting them automatically would change the candidate rule, so that is listed only in `docs/PROPOSED_RULE_CHANGES.md`.
-- Widget filenames in `chartink_data/` are not stable (`Mkt_condition.csv` can be stale while `No_matching_stock.csv` holds the latest breadth table). The reader keys off columns, not a single filename.
-
-No trading rule or threshold was changed because of Chartink.
+The owner asked to drop extra screen CSVs and keep candidates on the Yahoo / yfinance Nifty 500 scan, as in v3.8.0. Breadth stays the evening Market Diary Yahoo reading. No trading rule or threshold changed.
 
 ## Code fixes made in this pass
 
 - Live gap write-back still targets Dashboard **B58**.
-- Chartink breadth and screen cross-check writes go to new tabs / the optional Chartink Dashboard, not into Trade Journal or formula cells.
 - No threshold changed.
 
 ## Not verified
 
 - The live Google Sheet was not opened in this public-repo move. Cell addresses above still come from the private v3.8.0 snapshot notes.
 - Yahoo live delay was not remeasured in this run.
-- The service-account share for both sheets, Gmail app password, and first GitHub Actions run still have to be done by the owner.
-- Chartink Dashboard writes were not exercised against the live empty sheet.
-- GitHub Pages HTML was not regenerated; the scraper and `chartink_data/` paths it already used are unchanged.
+- The service-account share for the tracker sheet, Gmail app password, and first GitHub Actions run still have to be done by the owner.
+- GitHub Pages is unused after this change; turning it off is an owner settings step.
