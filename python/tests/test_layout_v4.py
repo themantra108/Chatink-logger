@@ -51,6 +51,22 @@ def test_layout_map_matches_engine_ranges_and_headers():
     assert scanner["columns"]["L"] == "ATR(14)"
 
 
+def test_missing_compute_status_does_not_stop_the_evening_guard():
+    from nse_tracker.cli import _recent_ok
+
+    class MissingTab:
+        def values_get(self, _a1):
+            raise RuntimeError("Unable to parse range: Compute_Status!A2:C20")
+
+        def worksheet(self, _title):
+            raise RuntimeError("missing")
+
+        def add_worksheet(self, title, rows, cols):
+            raise RuntimeError("Unable to parse range: Compute_Status!A2:C20")
+
+    assert _recent_ok(MissingTab(), "evening", 40) is False
+
+
 def test_engine_sources_do_not_use_stale_v39_ranges():
     blob = "\n".join(path.read_text(encoding="utf-8") for path in ENGINE_FILES)
     # layout.py lists the stale ranges on purpose so this test can name them.

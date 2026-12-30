@@ -26,6 +26,7 @@ from .mailer import gmail_configured, send_gmail
 from .schedule import wait_until_ist
 from .sheet_params import overlay_sheet_params, read_journal
 from .sheets import (
+    ensure_tab,
     open_sheet,
     read_holidays,
     read_range,
@@ -280,8 +281,18 @@ def run_weekly(cfg, force: bool, wait: bool) -> int:
     return 0
 
 
+def _status_rows(spreadsheet) -> list:
+    """The v4 sheet may not have Compute_Status yet. Create it before reading."""
+    try:
+        ensure_tab(spreadsheet, "Compute_Status", hidden=False)
+        return read_range(spreadsheet, "Compute_Status!A2:C20")
+    except Exception as exc:
+        print(f"Compute_Status read failed: {exc}")
+        return []
+
+
 def _recent_ok(spreadsheet, job: str, minutes: int) -> bool:
-    rows = read_range(spreadsheet, "Compute_Status!A2:C20")
+    rows = _status_rows(spreadsheet)
     now = now_ist()
     for row in rows:
         if len(row) < 3 or str(row[0]) != job or str(row[2]) not in {"OK", "PARTIAL"}:
@@ -357,7 +368,7 @@ def run_watchdog(cfg) -> int:
         write_job_status_csv(cfg, "sheet-health", run_ist, "FAILED", "Sheet credentials missing or sheet could not be opened")
         return 1
     try:
-        read_range(spreadsheet, "Compute_Status!A1:A1")
+        ensure_tab(spreadsheet, "Compute_Status", hidden=False)
         write_status(spreadsheet, "sheet-health", "OK", "Sheet opened", run_ist, "", cfg["version"], cfg=cfg)
         if not _dry():
             write_job_status_csv(cfg, "sheet-health", run_ist, "OK", "Sheet opened")
@@ -366,7 +377,7 @@ def run_watchdog(cfg) -> int:
         if not _dry():
             write_job_status_csv(cfg, "sheet-health", run_ist, "FAILED", str(exc)[:300])
         return 1
-    rows = read_range(spreadsheet, "Compute_Status!A2:C20")
+    rows = _status_rows(spreadsheet)
     now = now_ist()
     for row in rows:
         if len(row) < 3:
