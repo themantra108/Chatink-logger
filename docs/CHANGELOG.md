@@ -4,6 +4,7 @@ Current release: **v4.0.0**. Entries through v3.7.5 were exported from the live 
 
 | Version | Release date | Type | Branch / commit | Changes | Status |
 |---|---|---|---|---|---|
+| v4.0.0 | 30 Dec 2026 | PATCH | cursor/csv-data-branch-abb7 | CSV outputs publish to the unprotected `data` branch. `main` keeps a README that points at the raw URLs. A CSV publish failure is recorded on Compute_Status and still fails the run. | Pending install |
 | v4.0.0 | 30 Dec 2026 | PATCH | cursor/self-start-evening-abb7 | Evening scan and sheet-health watchdog start on a qualifying push to main. A push before 15:45 IST uses the previous session EOD. Missing Gmail secrets do not fail the evening job. Watchdog also runs after the evening scan. | Pending install |
 | v4.0.0 | 30 Dec 2026 | MINOR | cursor/v4-sheet-layout-abb7 | Engine reads and writes the v4.0.0 sheet layout. 9:45 queue moves to TODAY A32:O46. Dashboard Nifty cells are B19:B21, B23 and B66. Weekly reads use B23, B51, B67, A62 and TODAY B24. Journal P, Q, R and AA are computed by GitHub. Live Auto-Scanner D and F:L stay the hidden store. Focus list and P_* parameters are read from the sheet. Trading thresholds unchanged. Public data/*.csv outputs stay market-data only. | Pending install |
 | v3.9.0 | 30 Dec 2026 | PATCH | cursor/csv-importdata-abb7 | Jobs also commit public market-data CSVs under `data/` for Google Sheets `IMPORTDATA`. Sheets API writes stay. Each output is switchable in `config/tracker.json`. Live CSV commits happen only when quote values change. | Pending install |

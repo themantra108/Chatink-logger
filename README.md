@@ -49,19 +49,19 @@ Share that sheet with the service-account email as Editor. See [SETUP.md](SETUP.
 
 Candidates come only from the Yahoo / yfinance Nifty 500 scan, as in v3.8.0.
 
-GitHub Actions also commit UTF-8 CSV files on `main`. The Google Sheet can read them with `IMPORTDATA`. Direct Sheets API writes stay in place. Each output is switched in `config/tracker.json` under `outputs` with `csv` and `sheet_api`.
+GitHub Actions publish UTF-8 CSV files on the unprotected `data` branch. The files sit at the branch root. The Google Sheet can read them with `IMPORTDATA`. Direct Sheets API writes stay in place. Each output is switched in `config/tracker.json` under `outputs` with `csv` and `sheet_api`. `main` keeps only `data/README.md`, which points at the branch.
 
 | File | Raw URL | Sheet formula |
 |---|---|---|
-| Scan candidates | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/scan_candidates.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/scan_candidates.csv")` |
-| Market diary | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/market_diary.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/market_diary.csv")` |
-| Compute status | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/compute_status.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/compute_status.csv")` |
-| Live quotes | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/live_quotes.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/live_quotes.csv")` |
-| EOD cache | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/eod_cache.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/eod_cache.csv")` |
+| Scan candidates | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv")` |
+| Market diary | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/market_diary.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/market_diary.csv")` |
+| Compute status | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/compute_status.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/compute_status.csv")` |
+| Live quotes | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/live_quotes.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/live_quotes.csv")` |
+| EOD cache | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/eod_cache.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/eod_cache.csv")` |
 
 Google caches `IMPORTDATA` for roughly an hour, so these CSVs suit the evening scan and diary history. They are not a 5-minute live feed. Live quotes still go to the sheet through the Sheets API.
 
-On a trading day, expect about 1 evening CSV commit, 0–2 watchdog commits, and up to about 76 live commits if quotes change on every 5-minute poll from 09:15 through 15:30 IST. A live poll whose quote values are unchanged does not commit. Backtest CSVs stay in `docs/backtests/` and are committed only when a sweep is run.
+On a trading day, expect about 1 evening CSV commit, 0–2 watchdog commits, and up to about 76 live commits if quotes change on every 5-minute poll from 09:15 through 15:30 IST. A live poll whose quote values are unchanged does not commit. Those commits land on the `data` branch. Backtest CSVs are published to the same branch when a sweep is run.
 
 ## Schedule (IST)
 
