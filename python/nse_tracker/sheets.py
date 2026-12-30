@@ -9,15 +9,25 @@ from typing import Any
 from .config import tracker_sheet_id
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
+CREDENTIAL_ENV_NAMES = ("GCP_SERVICE_ACCOUNT", "GOOGLE_SERVICE_ACCOUNT_JSON")
+
+
+def service_account_json() -> str:
+    """Prefer the existing repository secret, then the documented fallback name."""
+    for name in CREDENTIAL_ENV_NAMES:
+        raw = os.environ.get(name, "")
+        if raw.strip():
+            return raw
+    return ""
 
 
 def _client():
     import gspread
     from google.oauth2.service_account import Credentials
 
-    raw = os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON", "")
+    raw = service_account_json()
     if not raw:
-        raise RuntimeError("GOOGLE_SERVICE_ACCOUNT_JSON is not set.")
+        raise RuntimeError("GCP_SERVICE_ACCOUNT or GOOGLE_SERVICE_ACCOUNT_JSON is not set.")
     info = json.loads(raw)
     creds = Credentials.from_service_account_info(info, scopes=SCOPES)
     return gspread.authorize(creds)

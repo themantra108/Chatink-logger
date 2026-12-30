@@ -24,6 +24,7 @@ jobs:
         run: pip install -r python/requirements.txt
       - name: Run evening Nifty 500 scan
         env:
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
           PYTHONPATH: python
           SCHEDULE: ${{ github.event.schedule }}

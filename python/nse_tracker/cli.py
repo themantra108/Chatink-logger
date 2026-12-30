@@ -27,6 +27,7 @@ from .sheets import (
     read_holidays,
     read_range,
     read_scanner,
+    service_account_json,
     state_get,
     state_set,
     write_evening,
@@ -40,7 +41,7 @@ def _dry() -> bool:
 
 
 def _sheet(cfg=None):
-    if _dry() or not os.environ.get("GOOGLE_SERVICE_ACCOUNT_JSON"):
+    if _dry() or not service_account_json():
         return None
     return open_sheet(cfg=cfg)
 
