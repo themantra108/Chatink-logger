@@ -127,8 +127,12 @@ def test_live_cron_and_backtest_concurrency():
     for name in ("live.yml", "evening.yml", "watchdog.yml", "backtest.yml", "alerts.yml", "ci.yml"):
         text = (root / ".github/workflows" / name).read_text(encoding="utf-8")
         assert "fetch-depth: 1" in text
-        if name != "ci.yml" or "setup-python" in text:
+        if name == "alerts.yml":
             assert "cache: pip" in text
+        else:
+            assert "./.github/actions/python-setup" in text
+    setup = (root / ".github/actions/python-setup/action.yml").read_text(encoding="utf-8")
+    assert "cache: pip" in setup
     for name in ("live.yml", "evening.yml"):
         text = (root / ".github/workflows" / name).read_text(encoding="utf-8")
         assert "require_published_backup.sh" in text

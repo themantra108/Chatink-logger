@@ -6,21 +6,24 @@ on:
   schedule:
     - cron: "30 18 * * *"
 
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   python:
     runs-on: ubuntu-latest
     timeout-minutes: 15
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: python/requirements.txt
-      - name: Install
-        run: pip install -r python/requirements.txt
+      - uses: ./.github/actions/python-setup
       - name: Lint
         working-directory: python
         run: ruff check nse_tracker tests ../tools
@@ -31,7 +34,7 @@ jobs:
         run: python tools/guide_coverage.py --skip-sheet
       - name: Upload coverage XML
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: coverage-xml
           path: python/coverage.xml
@@ -40,17 +43,13 @@ jobs:
     if: github.event_name == 'pull_request' || github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: python/requirements.txt
-      - name: Install
-        run: pip install -r python/requirements.txt
+      - uses: ./.github/actions/python-setup
       - name: Performance budgets
         working-directory: python
         run: pytest -q tests/test_performance.py --benchmark-disable-gc
@@ -59,17 +58,13 @@ jobs:
     if: github.event_name == 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    permissions:
+      contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - uses: actions/setup-python@v5
-        with:
-          python-version: "3.12"
-          cache: pip
-          cache-dependency-path: python/requirements.txt
-      - name: Install
-        run: pip install -r python/requirements.txt
+      - uses: ./.github/actions/python-setup
       - name: Nightly fixture smoke
         working-directory: python
         run: pytest -q tests/test_integration_pipelines.py tests/test_evening_live_backtest.py
@@ -80,7 +75,7 @@ jobs:
     permissions:
       contents: read
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
       - name: Confirm the Apps Script archive note

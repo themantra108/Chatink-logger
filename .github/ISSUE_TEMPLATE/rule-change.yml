@@ -1,0 +1,27 @@
+name: Rule change (needs Hemant)
+description: A trading rule or parameter change. Do not implement until Hemant confirms.
+title: "Rule change: "
+labels: [rule-change]
+body:
+  - type: markdown
+    attributes:
+      value: This needs Hemant's confirmation before any code or sheet rule changes.
+  - type: textarea
+    id: rule
+    attributes:
+      label: Current rule and the proposed change
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why the change is needed
+    validations:
+      required: true
+  - type: checkboxes
+    id: confirm
+    attributes:
+      label: Confirmation
+      options:
+        - label: I will wait for Hemant before changing a trading rule or parameter
+          required: true

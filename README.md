@@ -2,6 +2,8 @@
 
 ![CI](https://github.com/themantra108/jeff-sun-nse-system/actions/workflows/ci.yml/badge.svg)
 ![Coverage](https://img.shields.io/badge/coverage-68%25-yellow)
+![Guide coverage](https://img.shields.io/badge/guide%20coverage-38%2F38-brightgreen)
+![Evening scan](https://github.com/themantra108/jeff-sun-nse-system/actions/workflows/evening.yml/badge.svg)
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
 
