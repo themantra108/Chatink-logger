@@ -1,0 +1,45 @@
+name: Julia
+
+on:
+  push:
+    paths:
+      - "julia/**"
+      - ".github/workflows/julia.yml"
+      - ".github/workflows/julia-*.yml"
+      - "config/**"
+  pull_request:
+    paths:
+      - "julia/**"
+      - ".github/workflows/julia.yml"
+      - ".github/workflows/julia-*.yml"
+      - "config/**"
+  schedule:
+    - cron: "30 18 * * *"
+
+jobs:
+  julia:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 1
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1"
+      - uses: julia-actions/cache@v2
+      - name: Instantiate
+        run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+      - name: Format
+        run: |
+          julia -e 'using Pkg; Pkg.activate(; temp=true); Pkg.add("JuliaFormatter"); using JuliaFormatter; exit(format("julia"; verbose=true) ? 0 : 1)'
+      - name: Test, Aqua, JET
+        run: julia --project=julia -e 'using Pkg; Pkg.test()'
+      - name: Docs
+        run: |
+          julia --project=julia/docs -e 'using Pkg; Pkg.develop(PackageSpec(path="julia")); Pkg.instantiate()'
+          julia --project=julia/docs julia/docs/make.jl
+      - name: Benchmarks
+        run: |
+          julia --project=julia/benchmark -e 'using Pkg; Pkg.develop(PackageSpec(path="julia")); Pkg.instantiate()'
+          julia --project=julia/benchmark -e 'include("julia/benchmark/benchmarks.jl"); run(SUITE; verbose=true)'

@@ -1,0 +1,9 @@
+[deps]
+Documenter = "e30172f5-a6a5-5a46-863b-614d45cd2de4"
+NseTracker = "993acc66-9ca4-4cd9-bda4-b0cfd7ca22c5"
+
+[sources]
+NseTracker = {path = ".."}
+
+[compat]
+Documenter = "1"

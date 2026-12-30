@@ -1,0 +1,9 @@
+[deps]
+BenchmarkTools = "6e4b80f9-dd63-53aa-95a3-0cdb28fa8baf"
+NseTracker = "993acc66-9ca4-4cd9-bda4-b0cfd7ca22c5"
+
+[sources]
+NseTracker = {path = ".."}
+
+[compat]
+BenchmarkTools = "1"
