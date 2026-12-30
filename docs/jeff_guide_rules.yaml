@@ -160,8 +160,8 @@ rules:
     code: julia/src/journal.jl
     tests: [test_stall_cue]
   - id: JS-REGIME-01
-    rule: Pause new risk when Nifty extension is above 4 ATR.
-    source: config rules.nifty_extension_pause_atr; docs/AUDIT_jeff_sun_post.md
+    rule: Pause new risk when Nifty extension exceeds the configured threshold (6 ATR in Jeff original guide default; 4 ATR in legacy tracker.json).
+    source: config/jeff_original_guide.json rules.nifty_extension_pause_atr; docs/AUDIT_jeff_sun_post.md
     status: implemented
     code: julia/src/queue.jl
     tests: [test_nifty_extension_pause]
@@ -229,32 +229,32 @@ rules:
     rule: Warn when two or more names share an industry across the Focus list and open positions. Warning only.
     source: Rules & Screens; Dashboard industry guardrail
     status: implemented
-    code: sheet formula on Focus and Watchlist
+    code: julia/src/journal.jl
     tests: [test_industry_guard_warns_at_two]
   - id: JS-EXT-PROP
-    rule: Post hard rule is 4x ATR from the 50-DMA. Selective dispatch currently uses 3.5x.
+    rule: Post hard rule is 4x ATR from the 50-DMA. Active in config/jeff_original_guide.json (legacy tracker.json keeps 3.5x).
     source: docs/PROPOSED_RULE_CHANGES.md; jfsrev.substack.com guide
-    status: proposed
-    code: config/tracker.json
-    tests: []
+    status: implemented
+    code: config/jeff_original_guide.json
+    tests: [JS-EXT-PROP]
   - id: JS-INDEX-PROP
-    rule: Post index caution is 6-7x ATR. The live pause stays 4x.
+    rule: Post index caution is 6-7x ATR. Active in config/jeff_original_guide.json at 6.0x (legacy tracker.json keeps 4.0x).
     source: docs/PROPOSED_RULE_CHANGES.md
-    status: proposed
-    code: config/tracker.json
-    tests: []
+    status: implemented
+    code: config/jeff_original_guide.json
+    tests: [JS-INDEX-PROP]
   - id: JS-RVOL-PROP
-    rule: Post RVOL lookback is typically 50 sessions. The tracker uses 20.
+    rule: Post RVOL lookback is typically 50 sessions. Active in config/jeff_original_guide.json at 50 (legacy tracker.json keeps 20).
     source: docs/PROPOSED_RULE_CHANGES.md
-    status: proposed
+    status: implemented
     code: julia/src/indicators.jl
-    tests: []
+    tests: [JS-RVOL-PROP]
   - id: JS-BIO-PROP
-    rule: Post excludes biotechs from the post-market scan. The evening scan does not.
+    rule: Post excludes biotechs from the post-market scan. Active in config/jeff_original_guide.json (Healthcare, Pharma, Biotech).
     source: docs/PROPOSED_RULE_CHANGES.md
-    status: proposed
+    status: implemented
     code: julia/src/evening.jl
-    tests: []
+    tests: [JS-BIO-PROP]
   - id: JS-SHORT-01
     rule: Parabolic short screen.
     source: Jeff Sun Guide Chapter 3; Rules & Screens retired F&O note
@@ -280,11 +280,11 @@ rules:
     code: none
     tests: []
   - id: JS-BINARY-01
-    rule: Exclude binary-event biotech and pharma gap risk from scans.
+    rule: Exclude binary-event biotech and pharma gap risk from scans. Active in config/jeff_original_guide.json.
     source: Rules & Screens Table 3 rule 3; docs/PROPOSED_RULE_CHANGES.md
-    status: proposed
+    status: implemented
     code: julia/src/evening.jl
-    tests: []
+    tests: [JS-BINARY-01]
   - id: JS-LEV-01
     rule: US leveraged and inverse ETF trading.
     source: Jeff Sun Guide Chapter 2

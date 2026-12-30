@@ -33,9 +33,11 @@ julia/
 │   ├── live.jl            # M30 ORH extraction, scanner tiers, gap caution
 │   ├── backtest.jl        # Multi-threaded sweep + proposal comparison helper
 │   ├── yahoo.jl           # Yahoo Finance v8 HTTP/JSON.jl chart client
-│   └── exports.jl         # Privacy-guarded public CSV exporters
-├── bin/nse_tracker.jl     # CLI runner (info, demo, check-rules, sizing-table, movers, routine, evening, live, backtest)
-├── test/runtests.jl       # Full unit + 38/38 guide rule test suite
+│   ├── exports.jl         # Privacy-guarded public CSV exporters
+│   ├── screeners.jl       # 11-screener suite (Stage2, 6-MA coil, VCP, PP, HighADR, IPO, ETF, MegaCap, GapUp, Reversal, VARS)
+│   └── tools.jl           # LoD calculator, 4x/6x/8x/10x scale-out, >4R/ORL exit cues, streak/expectancy/Monte Carlo
+├── bin/nse_tracker.jl     # CLI runner (info, demo, check-rules, screens, lod, scale-out, risk-math, sizing-table, movers, routine, evening, live, backtest)
+├── test/runtests.jl       # Full unit + 43/43 guide rule test suite
 └── tools/guide_coverage.jl
 ```
 
@@ -48,8 +50,17 @@ julia --project=julia -e 'using Pkg; Pkg.instantiate()'
 # Run all tests (multi-threaded)
 julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
 
-# Verify 38/38 Jeff Sun guide rule coverage
+# Verify Jeff Sun guide rule coverage
 julia --project=julia julia/tools/guide_coverage.jl
+
+# Run 11-screener suite (offline demo or live Nifty 500)
+julia --project=julia julia/bin/nse_tracker.jl screens --demo
+julia --project=julia julia/bin/nse_tracker.jl screens --limit 500 --out-dir julia/out
+
+# Interactive trading tools
+julia --project=julia julia/bin/nse_tracker.jl lod ENGINERSIN 201.0 198.5 7.5
+julia --project=julia julia/bin/nse_tracker.jl scale-out 192.0 7.5
+julia --project=julia julia/bin/nse_tracker.jl risk-math --wr 0.35 --win-r 4.0 --loss-r 0.67
 
 # Run offline end-to-end demo (Evening scan + 9:45 Queue + Journal cue + Threaded backtest + proposals)
 julia --project=julia -t auto julia/bin/nse_tracker.jl demo

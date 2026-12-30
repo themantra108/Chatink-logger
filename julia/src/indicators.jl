@@ -429,3 +429,40 @@ function is_pocket_pivot(raw_series::OHLCVSeries; lookback::Int = 10)::Bool
     end
     return max_down_vol > 0.0 && s.volume[n] > max_down_vol
 end
+
+"""
+    ma_bundle(series) -> NamedTuple
+
+Compute Jeff Sun's full 6-moving-average stack from Chapter 2 charts:
+`10, 20, 50, 100, 150, 200 DMA`.
+"""
+function ma_bundle(raw_series::OHLCVSeries)
+    s = filter_valid(raw_series)
+    return (
+        sma10 = sma_last(s.close, 10),
+        sma20 = sma_last(s.close, 20),
+        sma50 = sma_last(s.close, 50),
+        sma100 = sma_last(s.close, 100),
+        sma150 = sma_last(s.close, 150),
+        sma200 = sma_last(s.close, 200),
+    )
+end
+
+"""
+    ma_contraction_spread(series; windows = (10, 20, 50, 100, 150, 200)) -> Union{Float64, Nothing}
+
+Return the percentage spread `(max(MA) - min(MA)) / min(MA) * 100` across the available
+moving averages (tight contraction = low % spread). Returns `nothing` if fewer than 200 bars
+are available.
+"""
+function ma_contraction_spread(raw_series::OHLCVSeries)::Union{Float64, Nothing}
+    mb = ma_bundle(raw_series)
+    vals = Float64[]
+    for v in (mb.sma10, mb.sma20, mb.sma50, mb.sma100, mb.sma150, mb.sma200)
+        v === nothing && return nothing
+        push!(vals, v)
+    end
+    lo = minimum(vals)
+    lo <= 0.0 && return nothing
+    return (maximum(vals) - lo) / lo * 100.0
+end

@@ -300,6 +300,124 @@ function _cmd_backtest(cfg::TrackerConfig, args::Vector{String})
     println("Saved report: $(paths.md)")
 end
 
+function _print_hits(title::AbstractString, hits::Vector{ScreenerHit}; max_show::Int = 10)
+    isempty(hits) && return
+    println("\n[$(title) — $(length(hits)) hit(s)]")
+    for h in hits[1:min(max_show, end)]
+        @printf("  %-12s %-20s Close=₹%-8.2f ADR=%-6s Ext=%-6s %s\n",
+            h.symbol, first(h.industry, 20), h.close,
+            h.adr20_pct === nothing ? "—" : @sprintf("%.1f%%", h.adr20_pct),
+            h.ext_50ma_atr === nothing ? "—" : @sprintf("%.2fx", h.ext_50ma_atr),
+            h.detail)
+    end
+end
+
+function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
+    offline = "--demo" in args
+    out_dir = _parse_flag(args, "--out-dir", joinpath(REPO_ROOT, "julia", "out"))
+    excl = _parse_csv_list(_parse_flag(args, "--exclude", ""))
+    excl_final = isempty(excl) ? cfg.evening.exclude_industries : excl
+    if offline
+        nifty = _synthetic_series("^NSEI", 280; start_px = 22_000.0, drift = 0.0005, vol_base = 0.0, seed = 9)
+        metrics = [
+            compute_metrics("ENGINERSIN", "Capital Goods", _synthetic_series("ENGINERSIN", 280; start_px = 180.0, drift = 0.0020, vol_base = 1_500_000.0, seed = 1)),
+            compute_metrics("DATAPATTNS", "Capital Goods", _synthetic_series("DATAPATTNS", 280; start_px = 2_100.0, drift = 0.0018, vol_base = 220_000.0, seed = 2)),
+            compute_metrics("NIFTYBEES", "ETF", _synthetic_series("NIFTYBEES", 280; start_px = 250.0, drift = 0.0006, vol_base = 500_000.0, seed = 5)),
+            compute_metrics("IPOFRESH", "Consumer Services", _synthetic_series("IPOFRESH", 120; start_px = 300.0, drift = 0.0022, vol_base = 1_000_000.0, seed = 7)),
+            compute_metrics("HDFCBANK", "Financial Services", _synthetic_series("HDFCBANK", 280; start_px = 1_650.0, drift = 0.0012, vol_base = 6_000_000.0, seed = 3)),
+        ]
+    else
+        limit = parse(Int, _parse_flag(args, "--limit", "100"))
+        uni = load_universe()
+        subset = uni[1:min(limit, length(uni))]
+        println("Scanning $(length(subset)) NSE stocks + benchmarks across 11 Jeff Sun screeners...")
+        nifty = try
+            fetch_daily(cfg.benchmarks.nifty, cfg.evening.yahoo_range)
+        catch
+            nothing
+        end
+        metrics = StockMetrics[]
+        for entry in subset
+            try
+                push!(metrics, compute_metrics(entry.symbol, entry.industry, fetch_daily(entry.symbol, cfg.evening.yahoo_range)))
+            catch
+            end
+        end
+    end
+
+    rep = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
+    println("=== Jeff Sun 11-Screener Suite ($(rep.scanned_n) symbols | excl: $(isempty(rep.excluded_industries) ? "none" : join(rep.excluded_industries, ", "))) ===")
+    _print_hits("1. Stage 2 Trend", rep.stage2_trend)
+    _print_hits("2. MA Contraction (6-MA)", rep.ma_contraction)
+    _print_hits("3. VCP / Daily Tightness", rep.vcp_tightness)
+    _print_hits("4. Pocket Pivots", rep.pocket_pivots)
+    _print_hits("5. High-ADR Momentum (5%+)", rep.high_adr_momentum)
+    _print_hits("6. IPO Base (<252d)", rep.ipo_base)
+    _print_hits("7. Liquid ETFs (RVOL-exempt)", rep.liquid_etfs)
+    _print_hits("8. Mega-Cap Liquid (RVOL-exempt)", rep.megacap_liquid)
+    _print_hits("9. Gap-Up Continuation (5%+)", rep.gap_up_continuation)
+    _print_hits("10. Reversal / Shakeout", rep.reversal_setups)
+    _print_hits("11. Resilience & VARS", rep.resilience_rs)
+
+    if !offline
+        csv_p = write_screener_suite_csv(joinpath(out_dir, "screener_suite.csv"), rep)
+        println("\nSaved CSV: $(csv_p)")
+    end
+end
+
+function _cmd_lod(cfg::TrackerConfig, args::Vector{String})
+    if length(args) < 4
+        println(stderr, "Usage: julia --project=julia julia/bin/nse_tracker.jl lod <SYMBOL> <ENTRY> <LOD> <ATR14>")
+        exit(2)
+    end
+    sym = args[1]
+    entry = parse(Float64, args[2])
+    lod = parse(Float64, args[3])
+    atr = parse(Float64, args[4])
+    p = lod_calculator(sym, entry, lod, atr, cfg)
+    println("=== LoD & 3-Stop Ladder Calculator: $(p.symbol) ===")
+    @printf("  Status:        %s (LoD dist = %.1f%% of ATR)\n", p.status, p.lod_pct_atr * 100.0)
+    @printf("  Max entry:     ₹%.2f (strict 50%%) | ₹%.2f (hard 60%%)\n", p.max_entry_50, p.max_entry_60)
+    @printf("  Size (CNC):    %d sh (₹%.2f notional | risk/sh ₹%.2f)\n", p.qty, p.notional_inr, p.risk_per_share)
+    @printf("  3-Stop Ladder: S1=₹%.2f | S2=₹%.2f | S3(LoD)=₹%.2f\n", p.s1, p.s2, p.s3_lod)
+    @printf("  Targets:       T1(+2R)=₹%.2f | EarlyBE(+4R)=₹%.2f | GTT Cap=₹%.2f\n", p.t1_2r, p.t_4r, p.gtt_cap)
+    println("  Kite Order:    $(p.kite_order)")
+end
+
+function _cmd_scale_out(args::Vector{String})
+    if length(args) < 2
+        println(stderr, "Usage: julia --project=julia julia/bin/nse_tracker.jl scale-out <SMA50> <ATR14>")
+        exit(2)
+    end
+    sma50 = parse(Float64, args[1])
+    atr = parse(Float64, args[2])
+    println("=== Jeff Sun Multi-Tier ATR% Profit Scaling Ladder (50-DMA=₹$(sma50), ATR14=₹$(atr)) ===")
+    for t in atr_scale_out_ladder(sma50, atr)
+        @printf("  %4.0fx ATR -> ₹%-9.2f | Sell %-7s | %s\n", t.multiple_atr, t.price, t.sell_pct_label, t.action)
+    end
+end
+
+function _cmd_risk_math(cfg::TrackerConfig, args::Vector{String})
+    wr = parse(Float64, _parse_flag(args, "--wr", "0.35"))
+    win_r = parse(Float64, _parse_flag(args, "--win-r", "4.0"))
+    loss_r = parse(Float64, _parse_flag(args, "--loss-r", "0.67"))
+    rp = parse(Float64, _parse_flag(args, "--risk-pct", string(cfg.rules.risk_pct[cfg.rules.active_regime])))
+    ex = expectancy_summary(; win_rate = wr, avg_win_r = win_r, avg_loss_r = loss_r, risk_pct = rp, trades = 100)
+    println("=== R-Multiple Expectancy (WR=$(round(wr * 100; digits=1))%, +$(win_r)R / -$(loss_r)R, risk=$(round(rp * 100; digits=2))%) ===")
+    @printf("  Expectancy: %.3fR/trade | Breakeven WR: %.1f%% | 1 win covers %.1f losses | PF: %.2f | 100-trade return: %.1f%%\n",
+        ex.expectancy_r, ex.breakeven_win_rate * 100.0, ex.losses_covered_per_win, ex.profit_factor, ex.compounded_return_pct)
+
+    println("\n=== Losing Streak Calculator (500-trade sample) ===")
+    for r in losing_streak_table(; trades = 500)
+        @printf("  WR=%4.0f%% -> expected max losing streak: %d\n", r.win_rate * 100.0, r.expected_max_streak)
+    end
+
+    mc = equity_curve_mc(; sims = 1000, trades = 500, win_rate = wr, avg_win_r = win_r, avg_loss_r = loss_r, risk_pct = rp, seed = 42)
+    println("\n=== Monte Carlo Equity Curve (1,000 sims x 500 trades) ===")
+    @printf("  Return:  median=+%.1f%% | p5=%.1f%% | p95=+%.1f%%\n", mc.median_return_pct, mc.p5_return_pct, mc.p95_return_pct)
+    @printf("  Max DD:  median=-%.1f%% | worst=-%.1f%% | median max losing streak: %.0f\n", mc.median_max_dd_pct, mc.worst_max_dd_pct, mc.median_max_losing_streak)
+end
+
 function main(args::Vector{String})
     clean = copy(args)
     cfg_path = DEFAULT_CONFIG_PATH
@@ -320,6 +438,14 @@ function main(args::Vector{String})
         _cmd_demo(cfg)
     elseif cmd == "check-rules"
         include(joinpath(REPO_ROOT, "julia", "tools", "guide_coverage.jl"))
+    elseif cmd == "screens"
+        _cmd_screens(cfg, rest)
+    elseif cmd == "lod"
+        _cmd_lod(cfg, rest)
+    elseif cmd == "scale-out"
+        _cmd_scale_out(rest)
+    elseif cmd == "risk-math"
+        _cmd_risk_math(cfg, rest)
     elseif cmd == "sizing-table"
         _cmd_sizing_table(cfg)
     elseif cmd == "movers"
@@ -334,7 +460,7 @@ function main(args::Vector{String})
         _cmd_backtest(cfg, rest)
     else
         println(stderr, "Unknown command: $(cmd)")
-        println(stderr, "Commands: info | demo | check-rules | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Commands: info | demo | check-rules | screens | lod | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
         println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end

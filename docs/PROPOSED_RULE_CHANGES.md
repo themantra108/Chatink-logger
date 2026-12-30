@@ -1,14 +1,20 @@
-# Proposed rule changes (not applied)
+# Rule changes applied in JeffSunNSE.jl (`v4.1.0-jeff-original`)
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
 
-These items came from the Jeff Sun post audit. **None of them are implemented.** Live thresholds stay at the v3.8.0 values: risk % by regime, LoD 60% ATR, PVol 1.5x, Nifty 4x ATR pause, 3 entries per session, 25% single-position cap, 1.5% gap caution, stall cue at 3 days and +0.5R.
+Following the owner's direction to align with [Jeff Sun's original guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine) (Chapters 1–16, updated 2026-09-24), all four audit items below are **active by default** in [`config/jeff_original_guide.json`](../config/jeff_original_guide.json).
 
-| Proposal | Why it came up | Why it was not applied |
+The legacy `v4.0.0` baseline remains preserved in [`config/tracker.json`](../config/tracker.json) (selectable with `--legacy` / `LEGACY_CONFIG_PATH`).
+
+| Proposal | Jeff Original Default (`jeff_original_guide.json`) | Legacy Baseline (`tracker.json`) |
 |---|---|---|
-| Align Selective stock extension cap from 3.5x to the post’s 4x hard rule | Audit proposal already listed in v3.8.0 | Owner has not approved a threshold change |
-| Align index pause from 4x to the post’s 6–7x caution | Audit proposal already listed in v3.8.0 | Same |
-| Use 50-day RVOL lookback instead of 20-day | Post says RVOL is typically 50 sessions | Same |
-| Drop healthcare/biotech names from the evening scan | Post excludes biotechs from the post-market scan | Same |
+| Stock 50-DMA extension cap (`Selective`) | **4.0× ATR** | 3.5× ATR |
+| Index (Nifty) extension pause | **>6.0× ATR** | >4.0× ATR |
+| RVOL lookback | **50 sessions** | 20 sessions |
+| Biotech / healthcare scan exclusion | **Excluded (`Healthcare`, `Pharma`, `Biotech`)** | Not excluded |
 
-If a proposal is approved later, change `config/tracker.json` and the audit in the same release.
+Additional live-guide gaps closed in `julia/src/tools.jl` and `julia/src/screeners.jl`:
+- Multi-tier ATR% profit scaling (`4× / 6× / 8× / 10×`)
+- `>4R` early breakeven trigger, 2-step `10-DMA → ORL` exit cue, and Day 4+ `<4× ATR` add cue
+- Full 6-MA stack (`10 / 20 / 50 / 100 / 150 / 200 DMA`) and contraction screener
+- 11-screener suite, LoD calculator, losing-streak calculator, R-expectancy summary, and Monte Carlo equity curve estimator

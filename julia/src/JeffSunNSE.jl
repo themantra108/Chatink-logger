@@ -11,6 +11,7 @@ using Dates
 using HTTP
 using JSON
 using Printf
+using Random
 using Statistics
 
 include("config.jl")
@@ -26,6 +27,8 @@ include("live.jl")
 include("backtest.jl")
 include("yahoo.jl")
 include("exports.jl")
+include("screeners.jl")
+include("tools.jl")
 
 export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        LiveConfig, BenchmarksConfig, TrackerConfig, UniverseEntry,
@@ -40,6 +43,7 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        sma_last, ema_last, true_range, atr14, adr20_pct, compute_metrics,
        pct_rank_last, rs_rankings, nifty_up_streak, projected_volume,
        rvol_ratio, rvol50, return_pct_over, roc_pct, vars_score, is_pocket_pivot,
+       ma_bundle, ma_contraction_spread,
        ScreenFlags, compute_screens,
        M30Result, FocusItem, MacroEvent, LiveQuote, QueueContext, QueueRow,
        earnings_ok, macro_blocks, death_cross_status, queue_symbols,
@@ -59,6 +63,18 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        fetch_daily, fetch_intraday, fetch_m30,
        FORBIDDEN_HEADER_TOKENS, SCAN_CANDIDATE_HEADERS, MARKET_DIARY_HEADERS,
        COMPUTE_STATUS_HEADERS, write_safe_csv, write_scan_candidates_csv,
-       write_market_diary_csv, write_compute_status_csv
+       write_market_diary_csv, write_compute_status_csv,
+       ScreenerHit, ScreenerSuiteReport,
+       screen_stage2_trend, screen_ma_contraction, screen_vcp_tightness,
+       screen_pocket_pivots, screen_high_adr_momentum, screen_ipo_base,
+       screen_liquid_etfs, screen_megacap_liquid, screen_gap_up_continuation,
+       screen_reversal_setups, screen_resilience_rs, screen_all,
+       write_screener_suite_csv,
+       LoDPlan, lod_calculator,
+       ScaleOutTier, atr_scale_out_ladder,
+       EnhancedPositionCue, position_management_cue,
+       LosingStreakRow, losing_streak_table,
+       ExpectancySummary, expectancy_summary,
+       MonteCarloResult, equity_curve_mc
 
 end # module JeffSunNSE
