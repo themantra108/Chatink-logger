@@ -129,3 +129,8 @@ def test_live_cron_and_backtest_concurrency():
         assert "fetch-depth: 1" in text
         if name != "ci.yml" or "setup-python" in text:
             assert "cache: pip" in text
+    for name in ("live.yml", "evening.yml"):
+        text = (root / ".github/workflows" / name).read_text(encoding="utf-8")
+        assert "require_published_backup.sh" in text
+        assert "steps.backup_publish.outcome == 'success'" in text
+        assert 'NSE_BACKUP_PUBLISHED: "1"' in text

@@ -98,7 +98,10 @@ def test_queue_symbols_include_ready_etf_inside_cap():
 def test_config_helpers(monkeypatch):
     cfg = load_config()
     assert tracker_sheet_id(cfg)
+    monkeypatch.delenv("SHEET_ID", raising=False)
     monkeypatch.setenv("GOOGLE_SHEET_ID", "sheet-from-env")
     assert tracker_sheet_id(cfg) == "sheet-from-env"
+    monkeypatch.setenv("SHEET_ID", "sheet-from-sheet-id")
+    assert tracker_sheet_id(cfg) == "sheet-from-sheet-id"
     assert output_enabled(cfg, "scan_candidates", "csv") is True
     assert output_enabled({"outputs": {"scan_candidates": {"csv": False}}}, "scan_candidates", "csv") is False

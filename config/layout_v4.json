@@ -1,6 +1,5 @@
 {
   "version": "v4.0.0",
-  "spreadsheet_id": "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0",
   "generated_ist": "2026-12-30",
   "architecture": "Python on GitHub Actions computes; sheet is view-only. EOD outputs as CSVs in repo data/ (IMPORTDATA later, not added yet). Live data by direct Sheets API writes.",
   "visible_tabs_in_order": [

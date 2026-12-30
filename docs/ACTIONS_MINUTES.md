@@ -1,4 +1,4 @@
-# GitHub Actions schedule (v3.9.0)
+# GitHub Actions schedule (v4.0.0)
 
 This repository is **public**, so GitHub Actions minutes are unlimited.
 

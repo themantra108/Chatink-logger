@@ -44,7 +44,7 @@ GitHub Pages is no longer used. The old Pages site only served the retired scrap
 
 ## Sheet
 
-Tracker dashboard: the sheet id is stored in `config/tracker.json` under `sheets.tracker_id`. The `GOOGLE_SHEET_ID` environment variable or Actions secret overrides that value when set.
+Tracker dashboard: the sheet id comes from the `SHEET_ID` environment variable or Actions secret. `GOOGLE_SHEET_ID` is still accepted. Until that secret exists, the engine uses a built-in fallback so the jobs keep running. The id is not stored in `config/tracker.json`.
 
 Share that sheet with the service-account email as Editor. See [SETUP.md](SETUP.md).
 

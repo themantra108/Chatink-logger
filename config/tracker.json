@@ -96,9 +96,7 @@
     "evening": "16:45",
     "watchdog": ["10:20", "15:30"]
   },
-  "sheets": {
-    "tracker_id": "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0"
-  },
+  "sheets": {},
   "outputs": {
     "scan_candidates": {"csv": true, "sheet_api": true},
     "market_diary": {"csv": true, "sheet_api": true},

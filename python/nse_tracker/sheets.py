@@ -745,7 +745,7 @@ def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | No
             ]},
         ])
     cache_rows = [[
-        "EOD CACHE — written by GitHub Actions v3.9.0. Do not edit.",
+        "EOD CACHE — written by GitHub Actions v4.0.0. Do not edit.",
     ], [
         "Updated (IST)", run_ist, "Data As-Of", analysis.get("asOf"), "Coverage", f"{analysis.get('valid_n')}/{analysis.get('uniN')}",
     ], [

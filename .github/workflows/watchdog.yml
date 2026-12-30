@@ -43,6 +43,7 @@ jobs:
         id: watchdog
         continue-on-error: true
         env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -56,6 +57,7 @@ jobs:
       - name: Record CSV publish failure
         if: steps.csv.outcome != 'success'
         env:
+          SHEET_ID: ${{ secrets.SHEET_ID }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
