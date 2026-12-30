@@ -2,7 +2,7 @@
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
 
-Apps Script is not used. The old project is archived at `archive/apps-script-v3.7.5/` for reference. If old Apps Script triggers are still installed on the tracker sheet, remove them: Extensions → Apps Script → Triggers → delete every trigger.
+Apps Script is not used. The old project is backed up in Drive `99_Archive`. If old Apps Script triggers are still installed on the tracker sheet, remove them: Extensions → Apps Script → Triggers → delete every trigger.
 
 The tracker sheet stays the viewing dashboard. **Sheet = fast view. GitHub = slow or heavy compute, and GitHub writes the results into the sheet.** The sheet does not fetch external data. Python jobs read and write it with a Google service account and send Gmail through SMTP. The same jobs also publish public CSV files to the unprotected `data` branch as an archive. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, positions, P&L, capital, or risk values into git, issues, Actions logs, or the CSV archive.
 

@@ -36,7 +36,7 @@ Julia would help a large in-memory parameter sweep. This backtest is not that jo
 python/nse_tracker/     live, evening, alerts, weekly review, backtest
 config/tracker.json     thresholds and tracker sheet id
 docs/                   changelog, audit, architecture, guide, backtest reports
-archive/apps-script-v3.7.5/   archived Apps Script, reference only
+docs/ARCHIVE.md         Apps Script backup note; the files live in Drive 99_Archive
 SETUP.md                service account, tracker sheet share, Gmail, secrets
 ```
 
