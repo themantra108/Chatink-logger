@@ -201,6 +201,8 @@ def _verdict(symbol, quote, focus_item, cfg, context, *, is_etf, tier, trigger, 
         return "NOT IN SCANNER"
     if not is_etf and tier != "FOCUS READY":
         verdict = f"SCANNER: {tier or 'UNSCANNED'}"
+    elif not is_etf and focus_item is None:
+        verdict = "NOT IN FOCUS LIST"
     elif not is_etf:
         ok, reason = earnings_ok(focus_item or {}, today, holidays)
         if not ok:
@@ -229,8 +231,6 @@ def _verdict(symbol, quote, focus_item, cfg, context, *, is_etf, tier, trigger, 
                 verdict = "WAIT RVOL"
             elif qty in ("", None) or (isinstance(qty, (int, float)) and qty < 1):
                 verdict = "SKIP (TICKET)"
-            elif not is_etf and focus_item is None:
-                verdict = "NOT IN FOCUS LIST"
             elif not is_etf and str((focus_item or {}).get("chart_gate") or "") != "A-Rated (VCP+Linear)":
                 verdict = "SKIP — CHART GATE"
             else:

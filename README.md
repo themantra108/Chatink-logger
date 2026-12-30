@@ -1,6 +1,7 @@
 # Jeff Sun NSE System
 
 ![CI](https://github.com/themantra108/jeff-sun-nse-system/actions/workflows/ci.yml/badge.svg)
+![Coverage](https://img.shields.io/badge/coverage-68%25-yellow)
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
 
@@ -82,3 +83,7 @@ Live Yahoo quotes remain delayed. Confirm on Kite before any order.
 ## Install
 
 Follow [SETUP.md](SETUP.md). Audit: [docs/AUDIT_jeff_sun_post.md](docs/AUDIT_jeff_sun_post.md). Proposed rule changes that were **not** applied: [docs/PROPOSED_RULE_CHANGES.md](docs/PROPOSED_RULE_CHANGES.md).
+
+## Tests
+
+Guide rules are catalogued in [docs/jeff_guide_rules.yaml](docs/jeff_guide_rules.yaml). `python tools/guide_coverage.py` fails CI when an implemented rule has no passing test. CI also runs ruff, pytest with coverage, and fixture integration tests. Performance budgets run on pull requests and on the nightly schedule.
