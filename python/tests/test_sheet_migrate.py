@@ -38,6 +38,8 @@ class FormulaSheet:
 
     def values_clear(self, a1):
         self.cleared.append(a1)
+        self.formulas[a1] = []
+        self.values[a1] = []
 
     def fetch_sheet_metadata(self):
         return {"sheets": [
@@ -64,6 +66,29 @@ def test_backup_happens_before_formula_replacement(tmp_path, monkeypatch):
     assert "'9:45 AM Execution'!A1:P36" in sheet.cleared
     assert result["trimmed"]["Market Diary"] == 400
     assert result["trimmed"]["Scan Candidates"] == 200
+
+
+def test_cleared_formulas_are_a_noop(tmp_path, monkeypatch):
+    monkeypatch.setattr("nse_tracker.sheet_migrate.BACKUP_DIR", tmp_path)
+    sheet = FormulaSheet()
+    path = backup_formulas(sheet, date(2026, 12, 30))
+    apply_migration(sheet, path)
+    sheet.updated.clear()
+    sheet.cleared.clear()
+    again = apply_migration(sheet, path)
+    assert again["noop"] is True
+    assert sheet.cleared == []
+
+
+def test_backup_keeps_the_fuller_file(tmp_path, monkeypatch):
+    monkeypatch.setattr("nse_tracker.sheet_migrate.BACKUP_DIR", tmp_path)
+    sheet = FormulaSheet()
+    path = backup_formulas(sheet, date(2026, 12, 30))
+    first = json.loads(path.read_text(encoding="utf-8"))
+    sheet.formulas["'Live Auto-Scanner'!C3:C38"] = [[""], [""]]
+    backup_formulas(sheet, date(2026, 12, 30))
+    second = json.loads(path.read_text(encoding="utf-8"))
+    assert len(second["formulas"]) == len(first["formulas"])
 
 
 def test_eod_bars_round_trip(tmp_path: Path):

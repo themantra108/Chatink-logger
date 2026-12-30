@@ -41,6 +41,7 @@ jobs:
       - name: Install
         run: pip install -r python/requirements.txt
       - name: Back up sheet formulas
+        continue-on-error: true
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
@@ -48,8 +49,10 @@ jobs:
           PYTHONPATH: python
         run: python -m nse_tracker sheet-migrate
       - name: Publish formula backup
+        continue-on-error: true
         run: bash scripts/commit_csv.sh "Formula backup before performance migration"
       - name: Apply sheet formula migration
+        continue-on-error: true
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
@@ -59,6 +62,7 @@ jobs:
         run: python -m nse_tracker sheet-migrate
       - name: Run evening Nifty 500 scan
         id: scan
+        if: always()
         continue-on-error: true
         env:
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
