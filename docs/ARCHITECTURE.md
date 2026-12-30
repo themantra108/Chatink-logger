@@ -12,6 +12,7 @@ GitHub Actions cron
 Yahoo / NSE public data
         │
         ├─ Tracker sheet (config sheets.tracker_id)
+        ├─ Public CSV files in data/ for IMPORTDATA
         └─ Gmail SMTP alerts
 ```
 

@@ -6,7 +6,7 @@ import json
 import os
 from typing import Any
 
-from .config import tracker_sheet_id
+from .config import output_enabled, tracker_sheet_id
 
 SCOPES = ["https://www.googleapis.com/auth/spreadsheets"]
 CREDENTIAL_ENV_NAMES = ("GCP_SERVICE_ACCOUNT", "GOOGLE_SERVICE_ACCOUNT_JSON")
@@ -127,7 +127,18 @@ def state_set(spreadsheet, key: str, value: str) -> None:
     batch_write(spreadsheet, [{"range": "Automation_State!A1:B50", "values": _pad(rows, 2)}])
 
 
-def write_status(spreadsheet, job: str, status: str, detail: str, run_ist: str, delay_label: str, version: str) -> None:
+def write_status(
+    spreadsheet,
+    job: str,
+    status: str,
+    detail: str,
+    run_ist: str,
+    delay_label: str,
+    version: str,
+    cfg: dict[str, Any] | None = None,
+) -> None:
+    if not output_enabled(cfg, "compute_status", "sheet_api"):
+        return
     ensure_tab(spreadsheet, "Compute_Status", hidden=False)
     rows = read_range(spreadsheet, "Compute_Status!A1:F30")
     if not rows:
@@ -155,7 +166,19 @@ def _num(value):
     return value if isinstance(value, (int, float)) else ""
 
 
-def write_live(spreadsheet, payload: dict[str, Any]) -> None:
+def write_live(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None = None) -> None:
+    if not output_enabled(cfg, "live_quotes", "sheet_api"):
+        write_status(
+            spreadsheet,
+            "live",
+            payload.get("status") or "OK",
+            f"{len(payload.get('scanner') or [])} symbols | failed {len(payload.get('failed') or [])}",
+            payload.get("run_ist") or "",
+            payload.get("delay_label") or "",
+            payload.get("version") or "",
+            cfg=cfg,
+        )
+        return
     ensure_tab(spreadsheet, "Live_Feed", hidden=True)
     header = [
         "Symbol", "LTP", "Day High", "Day Low", "Volume", "PVol", "ATR14", "SMA50", "ADR20%",
@@ -268,17 +291,27 @@ def write_live(spreadsheet, payload: dict[str, Any]) -> None:
         payload.get("run_ist") or "",
         payload.get("delay_label") or "",
         payload.get("version") or "",
+        cfg=cfg,
     )
 
 
-def write_evening(spreadsheet, payload: dict[str, Any]) -> None:
+def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None = None) -> None:
     analysis = payload.get("analysis") or {}
     run_ist = payload.get("run_ist") or ""
     if payload.get("status") != "OK":
-        write_status(spreadsheet, "evening", payload.get("status") or "FAILED", payload.get("reason") or "", run_ist, payload.get("delay_label") or "", payload.get("version") or "")
+        write_status(
+            spreadsheet,
+            "evening",
+            payload.get("status") or "FAILED",
+            payload.get("reason") or "",
+            run_ist,
+            payload.get("delay_label") or "",
+            payload.get("version") or "",
+            cfg=cfg,
+        )
         return
 
-    diary = read_range(spreadsheet, "'Market Diary'!A3:J32")
+    diary = read_range(spreadsheet, "'Market Diary'!A3:J32") if output_enabled(cfg, "market_diary", "sheet_api") else []
     target = None
     first_blank = None
     for i, row in enumerate(diary):
@@ -292,7 +325,7 @@ def write_evening(spreadsheet, payload: dict[str, Any]) -> None:
     if target is None:
         target = first_blank
     updates = []
-    if target is not None:
+    if target is not None and output_enabled(cfg, "market_diary", "sheet_api"):
         rownum = target + 3
         existing = diary[target] if target < len(diary) else []
         def blank(idx):
@@ -315,26 +348,27 @@ def write_evening(spreadsheet, payload: dict[str, Any]) -> None:
         if analysis.get("niftyStreak") is not None:
             updates.append({"range": f"'Market Diary'!K{rownum}", "values": [[analysis.get("niftyStreak")]]})
 
-    updates.extend([
-        {"range": "'Scan Candidates'!A2:J2", "values": [[
-            "Data As-Of", analysis.get("asOf"), "Run Time (IST)", run_ist, "Universe Coverage",
-            f"{analysis.get('valid_n')}/{analysis.get('uniN')} ({analysis.get('failNote') or ''})",
-            "Active Regime", analysis.get("regime"), "Source", payload.get("source") or "GitHub Actions + Yahoo EOD",
-        ]]},
-        {"range": "'Scan Candidates'!A6:N65", "values": analysis.get("candMat") or []},
-        {"range": "'Scan Candidates'!P6:V30", "values": analysis.get("indMat") or []},
-        {"range": "'Scan Candidates'!W5:X65", "values": analysis.get("rsMat") or []},
-        {"range": "'Scan Candidates'!Z4", "values": [["Jeff Sun Screen Flags (v3.9.0 — *R90/R95 exclude float & mcap; unavailable in Yahoo chart API)"]]},
-        {"range": "'Scan Candidates'!Z5:AC65", "values": analysis.get("screenMat") or []},
-        {"range": "'Config_Export'!A30:F31", "values": [
-            ["Evening Breadth & Market Diary (GitHub Actions)", run_ist, analysis.get("asOf"), "OK",
-             f"{analysis.get('valid_n')}/{analysis.get('uniN')} fetched | >20D {analysis.get('pct20')}% | >50D {analysis.get('pct50')}% | Net NH/NL {(analysis.get('nh') or 0) - (analysis.get('nl') or 0)}",
-             payload.get("source") or ""],
-            ["Nifty 500 Industry & Candidate Scan (GitHub Actions)", run_ist, analysis.get("asOf"), "OK",
-             f"{len(analysis.get('candidates') or [])} Stage-2 candidates | {len(analysis.get('industries') or [])} industries ranked ({analysis.get('failNote') or ''})",
-             payload.get("source") or ""],
-        ]},
-    ])
+    if output_enabled(cfg, "scan_candidates", "sheet_api"):
+        updates.extend([
+            {"range": "'Scan Candidates'!A2:J2", "values": [[
+                "Data As-Of", analysis.get("asOf"), "Run Time (IST)", run_ist, "Universe Coverage",
+                f"{analysis.get('valid_n')}/{analysis.get('uniN')} ({analysis.get('failNote') or ''})",
+                "Active Regime", analysis.get("regime"), "Source", payload.get("source") or "GitHub Actions + Yahoo EOD",
+            ]]},
+            {"range": "'Scan Candidates'!A6:N65", "values": analysis.get("candMat") or []},
+            {"range": "'Scan Candidates'!P6:V30", "values": analysis.get("indMat") or []},
+            {"range": "'Scan Candidates'!W5:X65", "values": analysis.get("rsMat") or []},
+            {"range": "'Scan Candidates'!Z4", "values": [["Jeff Sun Screen Flags (v3.9.0 — *R90/R95 exclude float & mcap; unavailable in Yahoo chart API)"]]},
+            {"range": "'Scan Candidates'!Z5:AC65", "values": analysis.get("screenMat") or []},
+            {"range": "'Config_Export'!A30:F31", "values": [
+                ["Evening Breadth & Market Diary (GitHub Actions)", run_ist, analysis.get("asOf"), "OK",
+                 f"{analysis.get('valid_n')}/{analysis.get('uniN')} fetched | >20D {analysis.get('pct20')}% | >50D {analysis.get('pct50')}% | Net NH/NL {(analysis.get('nh') or 0) - (analysis.get('nl') or 0)}",
+                 payload.get("source") or ""],
+                ["Nifty 500 Industry & Candidate Scan (GitHub Actions)", run_ist, analysis.get("asOf"), "OK",
+                 f"{len(analysis.get('candidates') or [])} Stage-2 candidates | {len(analysis.get('industries') or [])} industries ranked ({analysis.get('failNote') or ''})",
+                 payload.get("source") or ""],
+            ]},
+        ])
     cache_rows = [[
         "EOD CACHE — written by GitHub Actions v3.9.0. Do not edit.",
     ], [
@@ -349,11 +383,13 @@ def write_evening(spreadsheet, payload: dict[str, Any]) -> None:
             (item["ADR20_pct"] / 100.0) if isinstance(item.get("ADR20_pct"), (int, float)) else "",
             _num(item.get("AvgVol20")), _num(item.get("AvgRupeeVol20")), item.get("Status") or "",
         ])
-    ensure_tab(spreadsheet, "EOD_Cache", hidden=True)
-    updates.append({"range": "EOD_Cache!A1:K600", "values": _pad(cache_rows, 11)})
+    if output_enabled(cfg, "eod_cache", "sheet_api"):
+        ensure_tab(spreadsheet, "EOD_Cache", hidden=True)
+        updates.append({"range": "EOD_Cache!A1:K600", "values": _pad(cache_rows, 11)})
     batch_write(spreadsheet, updates)
     write_status(
         spreadsheet, "evening", "OK",
         f"Coverage {analysis.get('valid_n')}/{analysis.get('uniN')} | candidates {len(analysis.get('candidates') or [])}",
         run_ist, payload.get("delay_label") or "", payload.get("version") or "",
+        cfg=cfg,
     )

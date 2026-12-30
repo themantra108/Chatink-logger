@@ -13,8 +13,11 @@ on:
         type: boolean
         default: false
 
+permissions:
+  contents: write
+
 concurrency:
-  group: nse-live-window
+  group: nse-csv-main
   cancel-in-progress: false
 
 jobs:
@@ -23,12 +26,17 @@ jobs:
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
       - name: Install
         run: pip install -r python/requirements.txt
       - name: Compute live window
+        id: live
+        continue-on-error: true
         env:
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
@@ -37,3 +45,9 @@ jobs:
           FORCE=""
           if [ "${{ github.event.inputs.force }}" = "true" ]; then FORCE="--force"; fi
           python -m nse_tracker live $FORCE
+      - name: Commit CSV outputs
+        if: always()
+        run: bash scripts/commit_csv.sh "Live quotes CSV"
+      - name: Fail if the live window failed
+        if: steps.live.outcome != 'success'
+        run: exit 1

@@ -8,14 +8,22 @@ on:
         required: false
         default: ""
 
+permissions:
+  contents: write
+
+concurrency:
+  group: nse-csv-main
+  cancel-in-progress: false
+
 jobs:
   backtest:
     runs-on: ubuntu-latest
     timeout-minutes: 90
-    permissions:
-      contents: write
     steps:
       - uses: actions/checkout@v4
+        with:
+          ref: main
+          fetch-depth: 0
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
@@ -31,13 +39,4 @@ jobs:
           fi
           python -m nse_tracker backtest $EXTRA
       - name: Commit reports
-        run: |
-          git config user.name "github-actions"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add docs/backtests
-          if git diff --cached --quiet; then
-            echo "No report changes"
-          else
-            git commit -m "Backtest sweep report"
-            git push
-          fi
+        run: bash scripts/commit_csv.sh "Backtest sweep report"
