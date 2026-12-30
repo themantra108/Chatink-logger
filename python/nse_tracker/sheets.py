@@ -452,6 +452,118 @@ def _section_c_values(spreadsheet, by_sym) -> list[list[Any]]:
     return out[:26]
 
 
+def _history_metrics(histories: dict, symbol: str) -> dict[str, Any]:
+    from .indicators import compute_metrics
+
+    frame = histories.get(symbol)
+    if frame is None and not symbol.endswith(".NS"):
+        frame = histories.get(f"{symbol}.NS")
+    if frame is None:
+        return {}
+    try:
+        return compute_metrics(symbol, "", frame)
+    except Exception:
+        return {}
+
+
+def _evening_dashboard_updates(spreadsheet, payload, cfg) -> list[dict[str, Any]]:
+    """Fill the overnight dashboard and TODAY inputs from the evening EOD bars."""
+    from .indicators import atr14, sma_last
+    from .layout import (
+        DASH_BREADTH_PROXY,
+        DASH_DEATH_CROSS,
+        DASH_EXT,
+        DASH_NIFTY,
+        DASH_SECTORS,
+        DASH_UNIVERSE_BREADTH,
+        SECTOR_ROWS,
+    )
+    from .queue import death_cross_text
+
+    histories = payload.get("histories") or {}
+    nifty = histories.get("^NSEI")
+    updates: list[dict[str, Any]] = []
+    if nifty is not None and len(nifty):
+        close = nifty["Close"]
+        ltp = float(close.iloc[-1])
+        sma20 = sma_last(close, 20)
+        sma50 = sma_last(close, 50)
+        sma10 = sma_last(close, 10)
+        atr = atr14(nifty)
+        updates.append({"range": DASH_NIFTY, "values": [[_num(ltp)], [_num(sma20)], [_num(sma50)]]})
+        if isinstance(sma50, (int, float)) and isinstance(atr, (int, float)) and atr:
+            updates.append({"range": DASH_EXT, "values": [[(ltp - sma50) / atr]]})
+        channel = "NO"
+        try:
+            channel_rows = read_range(spreadsheet, "'Dashboard & Sizing'!B15")
+            if channel_rows and channel_rows[0]:
+                channel = str(channel_rows[0][0] or "NO")
+        except Exception:
+            channel = "NO"
+        updates.append({"range": DASH_DEATH_CROSS, "values": [[death_cross_text(sma10, sma20, channel)]]})
+
+    mid = _history_metrics(histories, "MID150BEES")
+    bees = _history_metrics(histories, "NIFTYBEES")
+    if isinstance(mid.get("Ret_1M_pct"), (int, float)) and isinstance(bees.get("Ret_1M_pct"), (int, float)):
+        updates.append({"range": DASH_BREADTH_PROXY, "values": [[(mid["Ret_1M_pct"] - bees["Ret_1M_pct"]) / 100.0]]})
+
+    scanner = payload.get("scanner_rows") or []
+    scanned = [row for row in scanner if isinstance(row.get("Close"), (int, float))]
+    if scanned:
+        above_50 = sum(1 for row in scanned if row.get("Above_50DMA")) / len(scanned)
+        near_high = sum(
+            1 for row in scanned if isinstance(row.get("Off_52W_High_pct"), (int, float)) and row["Off_52W_High_pct"] >= -5
+        ) / len(scanned)
+        rising = 0
+        plus_1m = sum(1 for row in scanned if isinstance(row.get("Ret_1M_pct"), (int, float)) and row["Ret_1M_pct"] > 0) / len(scanned)
+        for row in scanned:
+            frame = histories.get(row.get("Symbol"))
+            if frame is None or len(frame) < 220:
+                continue
+            now_sma = sma_last(frame["Close"], 200)
+            prev_sma = sma_last(frame["Close"], 200, 20)
+            if now_sma is not None and prev_sma is not None and now_sma > prev_sma:
+                rising += 1
+        rising_pct = rising / len(scanned)
+        updates.append({
+            "range": DASH_UNIVERSE_BREADTH,
+            "values": [
+                [f"{above_50:.0%} >50D | {near_high:.0%} near 52W high"],
+                [f"{rising_pct:.0%} rising 200D | {plus_1m:.0%} +1M"],
+            ],
+        })
+
+    sector_values = []
+    for _row, symbol in SECTOR_ROWS:
+        item = _history_metrics(histories, symbol)
+        ret = item.get("Ret_1M_pct")
+        sector_values.append([
+            _num(item.get("Close")),
+            (ret / 100.0) if isinstance(ret, (int, float)) else "",
+        ])
+    if any(row[0] != "" for row in sector_values):
+        updates.append({"range": DASH_SECTORS, "values": sector_values})
+
+    by_sym = {str(row.get("Symbol") or "").upper(): row for row in scanner}
+    preview = []
+    try:
+        focus_rows = read_range(spreadsheet, "'Focus & Watchlist'!A3:A5")
+    except Exception:
+        focus_rows = []
+    for row in focus_rows:
+        sym = str(row[0]).strip().upper() if row else ""
+        item = by_sym.get(sym) or {}
+        preview.append([_num(item.get("Close")), _num(item.get("Ext_50MA_ATR"))])
+    if preview and any(cell != "" for row in preview for cell in row):
+        updates.append({"range": f"'Focus & Watchlist'!C3:D{2 + len(preview)}", "values": preview})
+
+    status = f"Evening EOD written {payload.get('run_ist') or ''}".strip()
+    updates.append({"range": "'Scan Candidates'!B69", "values": [[status]]})
+    updates.append({"range": "TODAY!B30", "values": [[status]]})
+    updates.append({"range": "TODAY!D30", "values": [[payload.get("run_ist") or ""]]})
+    return updates
+
+
 def _journal_value_updates(spreadsheet, journal, by_sym, today, holidays) -> list[dict[str, Any]]:
     from .journal_stats import grade_stats, journal_computed_row, month_stats
 
@@ -766,6 +878,7 @@ def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | No
         updates.extend(_journal_value_updates(spreadsheet, journal, {}, now_ist_date(), list(cfg.get("holidays") or []) if cfg else []))
     except Exception:
         pass
+    updates.extend(_evening_dashboard_updates(spreadsheet, payload, cfg))
     batch_write(spreadsheet, updates)
     write_status(
         spreadsheet, "evening", "OK",

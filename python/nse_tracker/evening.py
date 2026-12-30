@@ -277,6 +277,14 @@ def run_evening(
         except Exception as exc:
             failed.append([sym, str(exc)[:80]])
 
+    for sym in list(cfg.get("sector_etfs") or []):
+        if sym in histories or sym in uni_set:
+            continue
+        try:
+            histories[sym] = fetch(sym)
+        except Exception:
+            continue
+
     for sym in scanner_symbols:
         if sym in uni_set:
             match = next((r for r in rows if r["Symbol"] == sym), None)
@@ -339,5 +347,5 @@ def run_evening(
         "scanner_rows": [
             {k: v for k, v in r.items() if k != "history"} for r in scanner_rows if not r.get("missing")
         ],
-        "histories": histories,
+        "histories": {**bench, **histories},
     }
