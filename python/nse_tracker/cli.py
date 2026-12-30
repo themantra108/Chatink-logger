@@ -358,6 +358,21 @@ def _cell(spreadsheet, a1: str) -> str:
     return str(rows[0][0])
 
 
+def run_csv_publish_failed(cfg) -> int:
+    """Record a CSV publish failure. The workflow still fails the run after this."""
+    run_ist = now_ist().strftime("%Y-%m-%d %H:%M") + " IST"
+    detail = "CSV publish to the data branch failed"
+    if not _dry():
+        write_job_status_csv(cfg, "csv-publish", run_ist, "FAILED", detail)
+    spreadsheet = _sheet(cfg)
+    if spreadsheet is None:
+        print(detail)
+        return 0
+    write_status(spreadsheet, "csv-publish", "FAILED", detail, run_ist, "", cfg["version"], cfg=cfg)
+    print(detail)
+    return 0
+
+
 def run_watchdog(cfg) -> int:
     spreadsheet = _sheet(cfg)
     run_ist = now_ist().strftime("%Y-%m-%d %H:%M") + " IST"
@@ -396,7 +411,7 @@ def run_watchdog(cfg) -> int:
 
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="NSE Jeff Sun tracker jobs")
-    parser.add_argument("job", choices=["live", "evening", "backtest", "alert-morning", "alert-close", "weekly", "watchdog"])
+    parser.add_argument("job", choices=["live", "evening", "backtest", "alert-morning", "alert-close", "weekly", "watchdog", "csv-publish-failed"])
     parser.add_argument("--config", default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
@@ -421,6 +436,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_weekly(cfg, args.force, args.wait)
     if args.job == "watchdog":
         return run_watchdog(cfg)
+    if args.job == "csv-publish-failed":
+        return run_csv_publish_failed(cfg)
     result = run_backtest(cfg, max_symbols=args.max_symbols, write_csv=output_enabled(cfg, "backtests", "csv"))
     print(json.dumps({"symbols": result["symbols"], "reports": result["reports"], "failed": len(result["failed"])}))
     return 0

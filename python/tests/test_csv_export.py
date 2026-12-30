@@ -129,6 +129,19 @@ def test_live_csv_skips_rewrite_when_quotes_are_unchanged(tmp_path):
     assert live_quote_rows(payload)[0][0] == "AAA"
 
 
+def test_docs_point_importdata_at_the_data_branch():
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[2]
+    readme = (root / "README.md").read_text(encoding="utf-8")
+    setup = (root / "SETUP.md").read_text(encoding="utf-8")
+    pointer = (root / "data" / "README.md").read_text(encoding="utf-8")
+    url = "https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv"
+    assert url in readme and url in setup and url in pointer
+    assert "main/data/scan_candidates.csv" not in readme
+    assert "main/data/scan_candidates.csv" not in setup
+
+
 def test_missing_gmail_secrets_skip_send(monkeypatch):
     monkeypatch.delenv("GMAIL_ADDRESS", raising=False)
     monkeypatch.delenv("GMAIL_APP_PASSWORD", raising=False)

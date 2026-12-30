@@ -21,7 +21,7 @@ permissions:
   contents: write
 
 concurrency:
-  group: nse-evening-scan
+  group: nse-data-branch
   cancel-in-progress: false
 
 jobs:
@@ -55,9 +55,18 @@ jobs:
           if [ "${{ github.event.inputs.force }}" = "true" ]; then FORCE="--force"; fi
           if [ "$SCHEDULE" = "7 11 * * 1-5" ]; then WAIT="--wait --until 16:45:00"; fi
           python -m nse_tracker evening $FORCE $WAIT
-      - name: Commit CSV outputs
+      - name: Publish CSV outputs
+        id: csv
         if: always()
+        continue-on-error: true
         run: bash scripts/commit_csv.sh "Evening scan CSV outputs"
-      - name: Fail if the scan failed
-        if: steps.scan.outcome != 'success'
+      - name: Record CSV publish failure
+        if: steps.csv.outcome != 'success'
+        env:
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PYTHONPATH: python
+        run: python -m nse_tracker csv-publish-failed
+      - name: Fail if the scan or CSV publish failed
+        if: steps.scan.outcome != 'success' || steps.csv.outcome != 'success'
         run: exit 1

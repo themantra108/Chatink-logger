@@ -4,7 +4,7 @@ Repository: https://github.com/themantra108/jeff-sun-nse-system
 
 Apps Script is not used. The old project is archived at `archive/apps-script-v3.7.5/` for reference. If old Apps Script triggers are still installed on the tracker sheet, remove them: Extensions → Apps Script → Triggers → delete every trigger.
 
-The tracker sheet stays the viewing dashboard. Python jobs read and write it with a Google service account and send Gmail through SMTP. The same jobs also commit public CSV files under `data/` for `IMPORTDATA`. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, positions, P&L, capital, or risk values into git, issues, Actions logs, or `data/`.
+The tracker sheet stays the viewing dashboard. Python jobs read and write it with a Google service account and send Gmail through SMTP. The same jobs also publish public CSV files to the unprotected `data` branch for `IMPORTDATA`. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, positions, P&L, capital, or risk values into git, issues, Actions logs, or `data/`.
 
 ## Sheet id (config, not a secret)
 
@@ -68,18 +68,18 @@ Manual buttons remain available: https://github.com/themantra108/jeff-sun-nse-sy
 
 ## CSV files for IMPORTDATA
 
-After the evening scan has run on `main`, these raw URLs are stable:
+After the evening scan has published the `data` branch, these raw URLs are stable:
 
-- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/scan_candidates.csv
-- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/market_diary.csv
-- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/compute_status.csv
-- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/live_quotes.csv
-- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/eod_cache.csv
+- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv
+- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/market_diary.csv
+- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/compute_status.csv
+- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/live_quotes.csv
+- https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/eod_cache.csv
 
 In the tracker sheet, read one with:
 
 ```
-=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/main/data/scan_candidates.csv")
+=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv")
 ```
 
 Google caches `IMPORTDATA` for roughly an hour. Use the CSVs for the evening scan and history. Keep the 5-minute live window on the Sheets API writes.
