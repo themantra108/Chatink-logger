@@ -1,6 +1,6 @@
 pandas>=2.0
 numpy>=1.26
-requests>=2.31
+requests>=2.34.2
 yfinance>=0.2.40
 gspread>=6.0
 google-auth>=2.29
