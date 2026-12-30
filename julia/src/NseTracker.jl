@@ -4,12 +4,23 @@ using Dates
 using JSON3
 using Logging
 using PrecompileTools
+using Printf
 using TimeZones
+using Tables
+using Arrow
+using HTTP
 
 include("errors.jl")
 include("types.jl")
 include("config.jl")
 include("calendar.jl")
+include("screens.jl")
+include("indicators.jl")
+include("series.jl")
+include("yahoo.jl")
+include("universe.jl")
+include("evening.jl")
+include("csv_export.jl")
 
 log_info(msg::AbstractString) = @info msg
 log_warn(msg::AbstractString) = @warn msg
@@ -26,6 +37,9 @@ export Aggressive,
     TrackerConfig,
     DailySeries,
     Bar,
+    Metrics,
+    ScreenFlags,
+    EveningPayload,
     ConfigError,
     CalendarError,
     DataError,
@@ -51,6 +65,17 @@ export Aggressive,
     log_info,
     log_warn,
     log_error,
+    compute_metrics,
+    compute_screens,
+    rs_rankings,
+    nifty_up_streak,
+    projected_volume,
+    analyse_evening,
+    run_evening,
+    fixture_fetcher,
+    load_universe_csv,
+    load_series_csv,
+    write_evening_csvs,
     REPO_ROOT
 
 @setup_workload begin

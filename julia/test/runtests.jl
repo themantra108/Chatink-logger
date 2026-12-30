@@ -50,6 +50,8 @@ using JET
     end
 end
 
+include("test_evening.jl")
+
 @testset "Aqua" begin
     Aqua.test_all(NseTracker; ambiguities=false, stale_deps=true)
 end

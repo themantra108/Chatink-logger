@@ -35,6 +35,12 @@ jobs:
           julia -e 'using Pkg; Pkg.activate(; temp=true); Pkg.add("JuliaFormatter"); using JuliaFormatter; exit(format("julia"; verbose=true) ? 0 : 1)'
       - name: Test, Aqua, JET
         run: julia --project=julia -e 'using Pkg; Pkg.test()'
+      - name: Evening parity vs Python
+        run: |
+          python3 -m pip install -r python/requirements.txt
+          python3 julia/parity/make_evening_fixtures.py
+          julia --project=julia julia/parity/evening_julia.jl
+          python3 julia/parity/compare_evening.py
       - name: Docs
         run: |
           julia --project=julia/docs -e 'using Pkg; Pkg.develop(PackageSpec(path="julia")); Pkg.instantiate()'

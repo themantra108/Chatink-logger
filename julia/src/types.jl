@@ -125,6 +125,8 @@ struct TrackerConfig
     outputs::Outputs
 end
 
+const MaybeF64 = Union{Float64,Nothing}
+
 """One daily OHLCV bar. Missing Yahoo prints are dropped before a series is built."""
 struct Bar
     date::Date
