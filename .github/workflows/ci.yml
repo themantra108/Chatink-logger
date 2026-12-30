@@ -14,73 +14,39 @@ concurrency:
   cancel-in-progress: true
 
 jobs:
-  python:
+  julia:
     runs-on: ubuntu-latest
     timeout-minutes: 15
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - uses: ./.github/actions/python-setup
-      - name: Lint
-        working-directory: python
-        run: ruff check nse_tracker tests ../tools
-      - name: Unit, integration, and code coverage
-        working-directory: python
-        run: pytest -q -m "not benchmark" --cov=nse_tracker --cov-report=term-missing --cov-report=xml --cov-fail-under=68
-      - name: Jeff guide rule coverage
-        run: python tools/guide_coverage.py --skip-sheet
-      - name: Upload coverage XML
-        if: always()
-        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+      - uses: julia-actions/setup-julia@v2
         with:
-          name: coverage-xml
-          path: python/coverage.xml
-
-  performance:
-    if: github.event_name == 'pull_request' || github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 1
-      - uses: ./.github/actions/python-setup
-      - name: Performance budgets
-        working-directory: python
-        run: pytest -q tests/test_performance.py --benchmark-disable-gc
-
-  smoke:
-    if: github.event_name == 'schedule'
-    runs-on: ubuntu-latest
-    timeout-minutes: 10
-    permissions:
-      contents: read
-    steps:
-      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
-        with:
-          fetch-depth: 1
-      - uses: ./.github/actions/python-setup
-      - name: Nightly fixture smoke
-        working-directory: python
-        run: pytest -q tests/test_integration_pipelines.py tests/test_evening_live_backtest.py
+          version: "1.13"
+      - uses: julia-actions/cache@v2
+      - name: Instantiate dependencies
+        run: julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
+      - name: Unit and rule tests
+        run: julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
+      - name: Jeff guide rule coverage (38/38)
+        run: julia --project=julia julia/tools/guide_coverage.jl
+      - name: Offline demo & sizing-table smoke checks
+        run: |
+          julia --project=julia -t auto julia/bin/nse_tracker.jl demo
+          julia --project=julia julia/bin/nse_tracker.jl sizing-table
 
   archive-reference:
     runs-on: ubuntu-latest
     timeout-minutes: 5
-    permissions:
-      contents: read
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 1
-      - name: Confirm the Apps Script archive note
+      - name: Confirm Apps Script archive note and Julia-only layout
         run: |
           test -f docs/ARCHIVE.md
           grep -q "99_Archive" docs/ARCHIVE.md
+          test ! -e python
+          test ! -e tools/guide_coverage.py
           test ! -e archive/apps-script-v3.7.5
-          test ! -e scripts/check_gs_syntax.js

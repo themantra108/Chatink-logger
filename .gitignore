@@ -29,6 +29,7 @@ htmlcov/
 # CSV outputs are published on the data branch, not committed to main
 data/*.csv
 data/backups/
+julia/out/
 
 # Snapshots that must not be mirrored in this public repo
 sheet-snapshot/

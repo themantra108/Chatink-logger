@@ -1,103 +1,42 @@
-name: Evening scan
+name: Evening Scan (Julia)
 
 on:
   schedule:
-    - cron: "7 11 * * 1-5"    # 16:37 IST, wait until 16:45
-    - cron: "25 11 * * 1-5"   # 16:55 IST backup
+    - cron: "15 11 * * 1-5" # 16:45 IST
   workflow_dispatch:
     inputs:
-      force:
-        description: "Run even on a weekend or NSE holiday"
-        type: boolean
-        default: false
-  push:
-    branches: [main]
-    paths:
-      - "python/**"
-      - "config/**"
-      - ".github/workflows/evening.yml"
+      limit:
+        description: "Number of Nifty 500 symbols to scan"
+        required: false
+        default: "500"
 
 permissions:
-  contents: read
-
-
+  contents: write
 
 concurrency:
-  group: nse-data-branch
+  group: evening-julia
   cancel-in-progress: false
 
 jobs:
   evening:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
-    permissions:
-      contents: write
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: main
           fetch-depth: 1
-      - uses: ./.github/actions/python-setup
-      - name: Back up sheet formulas
-        continue-on-error: true
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          PYTHONPATH: python
-        run: python -m nse_tracker sheet-migrate
-      - name: Publish formula backup
-        id: backup_publish
-        continue-on-error: true
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13"
+      - uses: julia-actions/cache@v2
+      - name: Instantiate dependencies
+        run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+      - name: Run Julia evening scan
         run: |
-          bash scripts/commit_csv.sh "Formula backup before performance migration"
-          bash scripts/require_published_backup.sh
-      - name: Apply sheet formula migration
-        if: steps.backup_publish.outcome == 'success'
-        continue-on-error: true
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          PYTHONPATH: python
-          NSE_BACKUP_PUBLISHED: "1"
-        run: python -m nse_tracker sheet-migrate
-      - name: Run evening Nifty 500 scan
-        id: scan
-        if: always()
-        continue-on-error: true
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
-          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
-          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
-          PYTHONPATH: python
-          SCHEDULE: ${{ github.event.schedule }}
-        run: |
-          FORCE=""
-          WAIT=""
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then FORCE="--force"; fi
-          if [ "$SCHEDULE" = "7 11 * * 1-5" ]; then WAIT="--wait --until 16:45:00"; fi
-          python -m nse_tracker evening $FORCE $WAIT
-      - name: Publish CSV outputs
-        id: csv
-        if: always()
-        continue-on-error: true
-        run: bash scripts/commit_csv.sh "Evening scan CSV outputs"
-      - name: Record CSV publish failure
-        if: steps.csv.outcome != 'success'
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          PYTHONPATH: python
-        run: python -m nse_tracker csv-publish-failed
-      - name: Fail if the scan or CSV publish failed
-        if: steps.scan.outcome != 'success' || steps.csv.outcome != 'success'
-        run: exit 1
+          LIMIT="${{ github.event.inputs.limit || '500' }}"
+          julia --project=julia -t auto julia/bin/nse_tracker.jl evening --limit "$LIMIT" --out-dir julia/out
+      - name: Upload CSV scan outputs
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: evening-csv-julia
+          path: julia/out/*.csv

@@ -1,93 +1,41 @@
-name: Live window
+name: Live Window (Julia)
 
 on:
   schedule:
-    # Public-repo minutes are unlimited. Poll every 5 minutes from 09:15 to 15:30 IST
-    # on weekdays. The job itself skips weekends, NSE holidays, and times outside the session.
-    # 03:45 UTC = 09:15 IST, 10:00 UTC = 15:30 IST. The job still skips weekends, holidays, and times outside the session.
-    - cron: "45,50,55 3 * * 1-5"
-    - cron: "*/5 4-9 * * 1-5"
-    - cron: "0 10 * * 1-5"
+    - cron: "*/5 3-10 * * 1-5" # 09:15-15:30 IST window
   workflow_dispatch:
     inputs:
       force:
-        description: "Run even outside trading hours"
+        description: "Run outside NSE trading hours"
         type: boolean
+        required: false
         default: false
 
 permissions:
   contents: read
 
 concurrency:
-  group: nse-data-branch
-  cancel-in-progress: false
+  group: live-julia
+  cancel-in-progress: true
 
 jobs:
   live:
     runs-on: ubuntu-latest
-    timeout-minutes: 12
-    permissions:
-      contents: write
+    timeout-minutes: 10
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: main
           fetch-depth: 1
-      - uses: ./.github/actions/python-setup
-      - name: Back up sheet formulas
-        continue-on-error: true
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          PYTHONPATH: python
-        run: python -m nse_tracker sheet-migrate
-      - name: Publish formula backup
-        id: backup_publish
-        continue-on-error: true
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13"
+      - uses: julia-actions/cache@v2
+      - name: Instantiate dependencies
+        run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+      - name: Run Julia live scanner
         run: |
-          bash scripts/commit_csv.sh "Formula backup before performance migration"
-          bash scripts/require_published_backup.sh
-      - name: Apply sheet formula migration
-        if: steps.backup_publish.outcome == 'success'
-        continue-on-error: true
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          PYTHONPATH: python
-          NSE_BACKUP_PUBLISHED: "1"
-        run: python -m nse_tracker sheet-migrate
-      - name: Compute live window
-        id: live
-        if: always()
-        continue-on-error: true
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          PYTHONPATH: python
-        run: |
-          FORCE=""
-          if [ "${{ github.event.inputs.force }}" = "true" ]; then FORCE="--force"; fi
-          python -m nse_tracker live $FORCE
-      - name: Publish CSV outputs
-        id: csv
-        if: always()
-        continue-on-error: true
-        run: bash scripts/commit_csv.sh "Live quotes CSV"
-      - name: Record CSV publish failure
-        if: steps.csv.outcome != 'success'
-        env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
-          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
-          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
-          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
-          PYTHONPATH: python
-        run: python -m nse_tracker csv-publish-failed
-      - name: Fail if the live window or CSV publish failed
-        if: steps.live.outcome != 'success' || steps.csv.outcome != 'success'
-        run: exit 1
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            julia --project=julia -t auto julia/bin/nse_tracker.jl live --force
+          else
+            julia --project=julia -t auto julia/bin/nse_tracker.jl live
+          fi
