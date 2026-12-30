@@ -6,17 +6,11 @@ Apps Script is not used. The old project is archived at `archive/apps-script-v3.
 
 The tracker sheet stays the viewing dashboard. **Sheet = fast view. GitHub = slow or heavy compute, and GitHub writes the results into the sheet.** The sheet does not fetch external data. Python jobs read and write it with a Google service account and send Gmail through SMTP. The same jobs also publish public CSV files to the unprotected `data` branch as an archive. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, positions, P&L, capital, or risk values into git, issues, Actions logs, or the CSV archive.
 
-## Sheet id (config, not a secret)
+## Sheet id
 
-Edit `config/tracker.json` if the sheet is replaced:
+Set the Actions secret `SHEET_ID` to the tracker spreadsheet id. The jobs also accept `GOOGLE_SHEET_ID`. Until `SHEET_ID` exists, the engine falls back to the current tracker id so a missing secret does not stop a run. The id is not stored in `config/tracker.json` or `config/layout_v4.json`.
 
-| Key | Default id | Role |
-|---|---|---|
-| `sheets.tracker_id` | Stored in `config/tracker.json`. Not repeated in this public doc. | NSE Swing Trading Tracker dashboard |
-
-`GOOGLE_SHEET_ID` overrides that value when set. Workflows read the config file, so a fork can change the id without editing YAML. The id can also be supplied as the `GOOGLE_SHEET_ID` Actions secret.
-
-Open the tracker sheet from the Google Sheets home. The id is the value in `config/tracker.json`.
+Open the tracker sheet from the Google Sheets home. The id is the long value in the sheet URL.
 
 ## 1. Reuse the existing Google credential secret
 

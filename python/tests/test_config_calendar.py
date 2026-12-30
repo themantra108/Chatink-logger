@@ -19,7 +19,7 @@ def test_config_keeps_live_thresholds():
     assert rules["risk_pct"]["Selective"] == 0.0035
     assert len(cfg["holidays"]) == 10
     assert cfg["version"] == "v4.0.0"
-    assert cfg["sheets"]["tracker_id"]
+    assert "tracker_id" not in (cfg.get("sheets") or {})
     assert "chartink_dashboard_id" not in cfg["sheets"]
     assert "chartink" not in cfg
     assert cfg["rules"]["lod_cap_atr"] == 0.60

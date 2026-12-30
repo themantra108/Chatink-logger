@@ -20,15 +20,22 @@ def load_config(path: str | Path | None = None) -> dict[str, Any]:
     return cfg
 
 
+# Used only until the SHEET_ID Actions secret is set. Not stored in config files.
+_SHEET_ID_FALLBACK = "1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0"
+
+
 def tracker_sheet_id(cfg: dict[str, Any] | None = None) -> str:
-    env = os.environ.get("GOOGLE_SHEET_ID", "").strip()
-    if env:
-        return env
+    for name in ("SHEET_ID", "GOOGLE_SHEET_ID"):
+        env = os.environ.get(name, "").strip()
+        if env:
+            return env
     sheets = (cfg or {}).get("sheets") or {}
     sheet_id = str(sheets.get("tracker_id") or "").strip()
-    if not sheet_id:
-        raise RuntimeError("Tracker sheet id is missing. Set GOOGLE_SHEET_ID or config sheets.tracker_id.")
-    return sheet_id
+    if sheet_id:
+        return sheet_id
+    if _SHEET_ID_FALLBACK:
+        return _SHEET_ID_FALLBACK
+    raise RuntimeError("Tracker sheet id is missing. Set SHEET_ID.")
 
 
 def rule(cfg: dict[str, Any], key: str) -> Any:
