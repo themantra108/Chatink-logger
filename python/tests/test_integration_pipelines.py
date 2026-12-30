@@ -54,10 +54,19 @@ def test_evening_pipeline_writes_scan_csv_data_and_status(tmp_path: Path):
     assert status_headers == COMPUTE_STATUS_HEADERS
     assert any(row[0] == "evening" and row[2] == "OK" for row in status_rows)
 
-    sheet = FakeSpreadsheet({"'Market Diary'!A3:J32": []})
+    sheet = FakeSpreadsheet({
+        "'Market Diary'!A3:J32": [],
+        "'Focus & Watchlist'!A3:A5": [["AAA"], ["BBB"]],
+        "'Dashboard & Sizing'!B15": [["NO"]],
+    })
     write_evening(sheet, payload, cfg=cfg)
     assert "'Scan Candidates'!A6:N65" in sheet.updated
     assert "Compute_Status!A1:F30" in sheet.updated
+    assert "'Dashboard & Sizing'!B19:B21" in sheet.updated
+    assert "'Dashboard & Sizing'!B23" in sheet.updated
+    assert "'Dashboard & Sizing'!B32" in sheet.updated
+    assert "'Dashboard & Sizing'!B33:B34" in sheet.updated
+    assert "TODAY!B30" in sheet.updated
     written = write_csv_data_tab(sheet, data_dir=tmp_path)
     assert set(written) >= {"compute_status.csv", "scan_candidates.csv", "market_diary.csv"}
     assert any(item.startswith("'CSV Data'!A2") for item in sheet.updated)

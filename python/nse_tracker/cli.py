@@ -132,7 +132,17 @@ def run_evening_job(cfg, force: bool, wait: bool, until: str | None = None) -> i
     if not force and is_trading_day(today, holidays) and (now.hour, now.minute) < (15, 45):
         drop_session = today.isoformat()
         print(f"Before 15:45 IST; using the previous session EOD and dropping {drop_session} bars.")
-    payload = run_evening(cfg, prefer_nse=True, drop_session=drop_session)
+    scanner_symbols = None
+    if spreadsheet is not None:
+        try:
+            from .sheet_params import read_watchlist_symbols
+
+            watch_symbols, _cats = read_watchlist_symbols(spreadsheet)
+            if watch_symbols:
+                scanner_symbols = watch_symbols
+        except Exception as exc:
+            print(f"Focus & Watchlist unavailable; using config scanner_symbols ({exc}).")
+    payload = run_evening(cfg, prefer_nse=True, drop_session=drop_session, scanner_symbols=scanner_symbols)
     gmail_note = ""
     if not gmail_configured():
         gmail_note = "Gmail secrets missing; email skipped."

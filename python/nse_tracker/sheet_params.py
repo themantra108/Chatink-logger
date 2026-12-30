@@ -57,6 +57,37 @@ def read_focus_list(spreadsheet) -> list[dict[str, Any]]:
     return out
 
 
+def _ticker(value: Any) -> str:
+    text = str(value or "").strip().upper()
+    if not text or " " in text or text.startswith("TOTAL") or text in {"TICKER", "SYMBOL"}:
+        return ""
+    if not all(ch.isalnum() or ch in {"&", "-"} for ch in text):
+        return ""
+    return text
+
+
+def read_watchlist_symbols(spreadsheet) -> tuple[list[str], dict[str, str]]:
+    """Scanner universe from Focus & Watchlist. IPO names and headers are skipped."""
+    symbols: list[str] = []
+    cats: dict[str, str] = {}
+    focus = read_range(spreadsheet, "'Focus & Watchlist'!A3:B7")
+    for row in focus:
+        sym = _ticker(row[0] if row else "")
+        if not sym or sym in cats:
+            continue
+        symbols.append(sym)
+        cats[sym] = "Focus"
+    watch = read_range(spreadsheet, "'Focus & Watchlist'!A10:B40")
+    for row in watch:
+        sym = _ticker(row[0] if row else "")
+        if not sym or sym in cats:
+            continue
+        tier = str(row[1]).strip() if len(row) > 1 else ""
+        symbols.append(sym)
+        cats[sym] = tier or "Stalk"
+    return symbols, cats
+
+
 def read_scanner_symbols(spreadsheet) -> tuple[list[str], dict[str, str]]:
     rows = read_range(spreadsheet, SECTION_C_SYMBOLS) or read_range(spreadsheet, SCANNER_SYMBOLS)
     symbols, cats = [], {}

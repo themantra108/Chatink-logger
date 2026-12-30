@@ -95,6 +95,30 @@ def test_queue_symbols_include_ready_etf_inside_cap():
     assert names == ["AAA", "NIFTYBEES"]
 
 
+def test_watchlist_symbols_skip_ipo_names_and_keep_focus_order():
+    from nse_tracker.sheet_params import read_watchlist_symbols
+    from tests.fakes import FakeSpreadsheet
+
+    sheet = FakeSpreadsheet({
+        "'Focus & Watchlist'!A3:B7": [
+            ["ENGINERSIN", "Strongest Movers"],
+            ["WELSPUNLIV", "Pullback"],
+            ["CYIENT", "IT"],
+            ["Total Focus List", "3"],
+        ],
+        "'Focus & Watchlist'!A10:B40": [
+            ["STYLEBAAZA", "Stalk"],
+            ["Lalbaba Engineering", "IPO Stalk"],
+            ["PRIVISCL", "Auto-Pass"],
+            ["CYIENT", "Auto-Pass"],
+        ],
+    })
+    symbols, cats = read_watchlist_symbols(sheet)
+    assert symbols == ["ENGINERSIN", "WELSPUNLIV", "CYIENT", "STYLEBAAZA", "PRIVISCL"]
+    assert cats["CYIENT"] == "Focus"
+    assert "TCPLPACK" not in symbols
+
+
 def test_config_helpers(monkeypatch):
     cfg = load_config()
     assert tracker_sheet_id(cfg)
