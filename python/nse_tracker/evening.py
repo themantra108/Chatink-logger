@@ -225,8 +225,18 @@ def run_evening(
     universe: list[tuple[str, str]] | None = None,
     scanner_symbols: list[str] | None = None,
     prefer_nse: bool = True,
+    drop_session: str | None = None,
 ) -> dict[str, Any]:
-    fetch = fetcher or (lambda sym: fetch_daily(sym, cfg["evening"]["yahoo_range"]))
+    raw_fetch = fetcher or (lambda sym: fetch_daily(sym, cfg["evening"]["yahoo_range"]))
+
+    def fetch(sym: str) -> pd.DataFrame:
+        df = raw_fetch(sym)
+        if not drop_session or df is None or df.empty:
+            return df
+        trimmed = df[df.index < pd.Timestamp(drop_session)]
+        if trimmed.empty:
+            raise RuntimeError(f"{sym}: no bar before {drop_session}")
+        return trimmed
     if universe is None:
         universe, source = load_universe(prefer_nse=prefer_nse)
     else:
@@ -307,7 +317,7 @@ def run_evening(
         "version": cfg["version"],
         "status": "OK",
         "run_ist": run_ist,
-        "source": source + " + Yahoo EOD",
+        "source": source + (" + Yahoo previous-session EOD" if drop_session else " + Yahoo EOD"),
         "delay_label": "EOD Yahoo Finance daily bars (not a live quote).",
         "analysis": analysis,
         "cache": cache,

@@ -5,6 +5,16 @@ on:
     - cron: "50 4 * * 1-5"    # 10:20 IST
     - cron: "0 10 * * 1-5"    # 15:30 IST
   workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - "python/**"
+      - "config/**"
+      - ".github/workflows/evening.yml"
+      - ".github/workflows/watchdog.yml"
+  workflow_run:
+    workflows: ["Evening scan"]
+    types: [completed]
 
 permissions:
   contents: write
@@ -27,7 +37,7 @@ jobs:
           python-version: "3.12"
       - name: Install
         run: pip install -r python/requirements.txt
-      - name: Mark missed runs
+      - name: Sheet health and missed runs
         id: watchdog
         continue-on-error: true
         env:

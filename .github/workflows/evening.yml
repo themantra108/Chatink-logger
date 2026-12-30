@@ -10,12 +10,18 @@ on:
         description: "Run even on a weekend or NSE holiday"
         type: boolean
         default: false
+  push:
+    branches: [main]
+    paths:
+      - "python/**"
+      - "config/**"
+      - ".github/workflows/evening.yml"
 
 permissions:
   contents: write
 
 concurrency:
-  group: nse-csv-main
+  group: nse-evening-scan
   cancel-in-progress: false
 
 jobs:
@@ -38,6 +44,9 @@ jobs:
         env:
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          ALERT_EMAIL: ${{ secrets.ALERT_EMAIL }}
           PYTHONPATH: python
           SCHEDULE: ${{ github.event.schedule }}
         run: |

@@ -124,13 +124,30 @@ def run_evening_job(cfg, force: bool, wait: bool, until: str | None = None) -> i
             write_status(spreadsheet, "evening", "SKIPPED", "Weekend or NSE holiday", run_ist, "", cfg["version"], cfg=cfg)
         print(json.dumps({"status": "SKIPPED", "job": "evening"}))
         return 0
-    payload = run_evening(cfg, prefer_nse=True)
+    drop_session = None
+    now = now_ist()
+    if not force and is_trading_day(today, holidays) and (now.hour, now.minute) < (15, 45):
+        drop_session = today.isoformat()
+        print(f"Before 15:45 IST; using the previous session EOD and dropping {drop_session} bars.")
+    payload = run_evening(cfg, prefer_nse=True, drop_session=drop_session)
+    gmail_note = ""
+    if not gmail_configured():
+        gmail_note = "Gmail secrets missing; email skipped."
+        print(gmail_note)
+    if gmail_note and payload.get("status") == "OK":
+        payload["delay_label"] = ((payload.get("delay_label") or "") + " " + gmail_note).strip()
     if not _dry():
         write_evening_csvs(cfg, payload)
     if spreadsheet is None:
-        print(json.dumps({"csv": True, "status": payload.get("status"), "job": "evening"}))
+        print(json.dumps({"csv": True, "status": payload.get("status"), "job": "evening", "gmail": gmail_note or "configured"}))
         return 0 if payload.get("status") == "OK" else 1
-    write_evening(spreadsheet, payload, cfg=cfg)
+    try:
+        write_evening(spreadsheet, payload, cfg=cfg)
+    except Exception as exc:
+        print(f"Sheets write failed: {exc}")
+        if not _dry():
+            write_job_status_csv(cfg, "evening", payload.get("run_ist") or run_ist, "FAILED", f"Sheets write failed: {exc}")
+        return 1
     return 0 if payload.get("status") == "OK" else 1
 
 
@@ -332,9 +349,23 @@ def _cell(spreadsheet, a1: str) -> str:
 
 def run_watchdog(cfg) -> int:
     spreadsheet = _sheet(cfg)
+    run_ist = now_ist().strftime("%Y-%m-%d %H:%M") + " IST"
     if spreadsheet is None:
         print(json.dumps({"dry_run": True, "job": "watchdog"}))
-        return 0
+        if _dry():
+            return 0
+        write_job_status_csv(cfg, "sheet-health", run_ist, "FAILED", "Sheet credentials missing or sheet could not be opened")
+        return 1
+    try:
+        read_range(spreadsheet, "Compute_Status!A1:A1")
+        write_status(spreadsheet, "sheet-health", "OK", "Sheet opened", run_ist, "", cfg["version"], cfg=cfg)
+        if not _dry():
+            write_job_status_csv(cfg, "sheet-health", run_ist, "OK", "Sheet opened")
+    except Exception as exc:
+        print(f"Sheet health failed: {exc}")
+        if not _dry():
+            write_job_status_csv(cfg, "sheet-health", run_ist, "FAILED", str(exc)[:300])
+        return 1
     rows = read_range(spreadsheet, "Compute_Status!A2:C20")
     now = now_ist()
     for row in rows:
