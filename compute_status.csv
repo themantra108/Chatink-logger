@@ -1,2 +1,2 @@
 job,last run IST,status,message
-sheet-health,2026-12-30 21:49 IST,OK,Sheet opened
+evening,2026-12-30 21:51 IST,FAILED,Sheets write failed: APIError: [429]: Quota exceeded for quota metric 'Read requests' and limit 'Read requests per minute per user' of service 'sheets.googleapis.com' for consumer 'project_number:316653557181'.
