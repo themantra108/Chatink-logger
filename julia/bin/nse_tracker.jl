@@ -418,6 +418,28 @@ function _cmd_risk_math(cfg::TrackerConfig, args::Vector{String})
     @printf("  Max DD:  median=-%.1f%% | worst=-%.1f%% | median max losing streak: %.0f\n", mc.median_max_dd_pct, mc.worst_max_dd_pct, mc.median_max_losing_streak)
 end
 
+function _cmd_watch_guide(args::Vector{String})
+    state_path = _parse_flag(args, "--state", joinpath(REPO_ROOT, "docs", "guide_watch_state.json"))
+    report_path = _parse_flag(args, "--report", joinpath(REPO_ROOT, "julia", "out", "guide_watch_report.md"))
+    update_state = "--update-state" in args
+    res = check_guide_updates(; state_path = state_path, report_path = report_path, update_state = update_state)
+    d = res.diff
+    s = res.snapshot
+    println("=== Weekly Jeff Sun Guide & X-Post Watch ===")
+    println("  Modified:    $(s.modified_time)")
+    println("  X links:     $(length(s.x_status_ids)) | RSS posts: $(length(s.rss_links))")
+    println("  Has changes: $(d.has_changes) ($(d.note))")
+    println("  Report:      $(report_path)")
+    gh_out = get(ENV, "GITHUB_OUTPUT", "")
+    if !isempty(gh_out)
+        open(gh_out, "a") do io
+            println(io, "has_changes=$(d.has_changes ? "true" : "false")")
+            println(io, "new_x_count=$(length(d.new_x_ids))")
+            println(io, "new_rss_count=$(length(d.new_rss_links))")
+        end
+    end
+end
+
 function main(args::Vector{String})
     clean = copy(args)
     cfg_path = DEFAULT_CONFIG_PATH
@@ -438,6 +460,8 @@ function main(args::Vector{String})
         _cmd_demo(cfg)
     elseif cmd == "check-rules"
         include(joinpath(REPO_ROOT, "julia", "tools", "guide_coverage.jl"))
+    elseif cmd == "watch-guide"
+        _cmd_watch_guide(rest)
     elseif cmd == "screens"
         _cmd_screens(cfg, rest)
     elseif cmd == "lod"
@@ -460,7 +484,7 @@ function main(args::Vector{String})
         _cmd_backtest(cfg, rest)
     else
         println(stderr, "Unknown command: $(cmd)")
-        println(stderr, "Commands: info | demo | check-rules | screens | lod | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | lod | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
         println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end

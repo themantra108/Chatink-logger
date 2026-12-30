@@ -12,6 +12,7 @@ using HTTP
 using JSON
 using Printf
 using Random
+using SHA
 using Statistics
 
 include("config.jl")
@@ -29,6 +30,7 @@ include("yahoo.jl")
 include("exports.jl")
 include("screeners.jl")
 include("tools.jl")
+include("guide_watch.jl")
 
 export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        LiveConfig, BenchmarksConfig, TrackerConfig, UniverseEntry,
@@ -75,6 +77,10 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        EnhancedPositionCue, position_management_cue,
        LosingStreakRow, losing_streak_table,
        ExpectancySummary, expectancy_summary,
-       MonteCarloResult, equity_curve_mc
+       MonteCarloResult, equity_curve_mc,
+       GUIDE_URL, FEED_URL, GuideSnapshot, GuideDiff,
+       parse_guide_html, parse_rss_feed, diff_guide_snapshots,
+       load_watch_state, save_watch_state, write_watch_report_md,
+       fetch_public_text, check_guide_updates
 
 end # module JeffSunNSE

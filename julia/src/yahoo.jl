@@ -19,7 +19,7 @@ function fetch_yahoo_chart(symbol::AbstractString, interval::AbstractString, ran
     for host in YAHOO_HOSTS
         url = "https://$(host)/v8/finance/chart/$(HTTP.escapeuri(ysym))?interval=$(interval)&range=$(range_str)"
         try
-            resp = HTTP.get(url, YAHOO_HEADERS; readtimeout = timeout, connect_timeout = timeout, status_exception = true)
+            resp = HTTP.get(url, YAHOO_HEADERS; request_timeout = timeout, connect_timeout = timeout, status_exception = true)
             payload = JSON.parse(String(resp.body))
             chart = get(payload, "chart", nothing)
             chart === nothing && error("empty chart payload")

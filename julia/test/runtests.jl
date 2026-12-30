@@ -561,4 +561,40 @@ end
         @test mc.p5_return_pct <= mc.median_return_pct <= mc.p95_return_pct
         @test mc.worst_max_dd_pct >= mc.median_max_dd_pct >= 0.0
     end
+
+    @testset "Weekly Guide & X-Post Watcher" begin
+        html_v1 = """
+        <meta property="article:modified_time" content="2026-09-24T14:45:30.328Z" />
+        <a href="https://x.com/jfsrev/status/100001">post1</a>
+        <a href="https://twitter.com/jfsrev/status/100002">post2</a>
+        """
+        html_v2 = """
+        <meta property="article:modified_time" content="2027-01-05T10:00:00.000Z" />
+        <a href="https://x.com/jfsrev/status/100001">post1</a>
+        <a href="https://x.com/jfsrev/status/100002">post2</a>
+        <a href="https://x.com/jfsrev/status/200003">post3</a>
+        """
+        rss_v1 = "<rss><channel><item><link>https://jfsrev.substack.com/p/a</link></item></channel></rss>"
+        rss_v2 = "<rss><channel><item><link>https://jfsrev.substack.com/p/a</link></item><item><link><![CDATA[https://jfsrev.substack.com/p/b]]></link></item></channel></rss>"
+
+        p1 = parse_guide_html(html_v1)
+        @test p1.modified_time == "2026-09-24T14:45:30.328Z"
+        @test p1.x_status_ids == ["100001", "100002"]
+        @test parse_rss_feed(rss_v2) == ["https://jfsrev.substack.com/p/a", "https://jfsrev.substack.com/p/b"]
+
+        mktempdir() do dir
+            st = joinpath(dir, "state.json")
+            rp = joinpath(dir, "report.md")
+            r1 = check_guide_updates(; state_path = st, report_path = rp, html_fetcher = () -> html_v1, rss_fetcher = () -> rss_v1)
+            @test r1.diff.has_changes == false
+            @test isfile(st) && isfile(rp)
+
+            r2 = check_guide_updates(; state_path = st, report_path = rp, html_fetcher = () -> html_v2, rss_fetcher = () -> rss_v2)
+            @test r2.diff.has_changes == true
+            @test r2.diff.modified_changed == true
+            @test r2.diff.new_x_ids == ["200003"]
+            @test r2.diff.new_rss_links == ["https://jfsrev.substack.com/p/b"]
+            @test occursin("CHANGES DETECTED", read(rp, String))
+        end
+    end
 end
