@@ -1,5 +1,7 @@
 # v3.9.0 setup — Python on GitHub Actions
 
+Repository: https://github.com/themantra108/jeff-sun-nse-system
+
 Apps Script is not used. The old project is archived at `archive/apps-script-v3.7.5/` for reference. If old Apps Script triggers are still installed on the tracker sheet, remove them: Extensions → Apps Script → Triggers → delete every trigger.
 
 The tracker sheet stays the viewing dashboard. Python jobs read and write it with a Google service account and send Gmail through SMTP. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, or P&L into git, issues, or Actions logs.
@@ -42,7 +44,7 @@ Only this tracker sheet needs to be shared.
 
 ## 4. Add GitHub Actions secrets
 
-Repo → **Settings → Secrets and variables → Actions → New repository secret**:
+https://github.com/themantra108/jeff-sun-nse-system → **Settings → Secrets and variables → Actions → New repository secret**:
 
 | Secret | Value |
 |---|---|
@@ -55,7 +57,7 @@ Do not commit the JSON key or the app password.
 
 ## 5. Manual buttons
 
-GitHub → **Actions**. Each workflow has **Run workflow**:
+https://github.com/themantra108/jeff-sun-nse-system → **Actions**. Each workflow has **Run workflow**:
 
 | Workflow | Use |
 |---|---|

@@ -4,7 +4,7 @@ Source post: [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trad
 Local copy used for this audit: the owner’s attached export of that post.  
 Existing distillation: `docs/jeff_sun_guide.csv`. Linked X posts are guide rows R384–R465.
 
-Scope: screens, entry, stop, sizing, selling, routine timing, and market-condition logic in this repo, including the v3.9.0 Python jobs, workflows, and archived Apps Script. Re-checked against the attached Jeff Sun post after the repo was cleaned to the Yahoo scan only.
+Scope: screens, entry, stop, sizing, selling, routine timing, and market-condition logic in this repo ([https://github.com/themantra108/jeff-sun-nse-system](https://github.com/themantra108/jeff-sun-nse-system)), including the v3.9.0 Python jobs, workflows, and archived Apps Script. Re-checked against the attached Jeff Sun post after the repo was cleaned to the Yahoo scan only.
 
 Rule: trading parameters were not changed. Items that would change a rule or threshold are proposals only.
 

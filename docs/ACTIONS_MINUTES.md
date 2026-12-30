@@ -2,6 +2,8 @@
 
 This repository is **public**, so GitHub Actions minutes are unlimited.
 
+Repository: https://github.com/themantra108/jeff-sun-nse-system
+
 ## What was chosen
 
 Live quotes poll **every 5 minutes** from 09:15 to 15:30 IST, Monday–Friday. The job skips NSE holidays and any start that lands outside the session. A poll that finds a successful live write in the last 4 minutes exits without fetching Yahoo again, so a delayed cron does not stack duplicate work.

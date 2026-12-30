@@ -2,6 +2,8 @@
 
 This public repository holds the Python NSE Jeff Sun tracker. Heavy analytics and backtests run on GitHub Actions.
 
+Repository: https://github.com/themantra108/jeff-sun-nse-system
+
 ```
 GitHub Actions cron
         │  live poll 09:15–15:30 IST on trading days

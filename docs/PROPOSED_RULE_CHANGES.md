@@ -1,5 +1,7 @@
 # Proposed rule changes (not applied)
 
+Repository: https://github.com/themantra108/jeff-sun-nse-system
+
 These items came from the Jeff Sun post audit. **None of them are implemented.** Live thresholds stay at the v3.8.0 values: risk % by regime, LoD 60% ATR, PVol 1.5x, Nifty 4x ATR pause, 3 entries per session, 25% single-position cap, 1.5% gap caution, stall cue at 3 days and +0.5R.
 
 | Proposal | Why it came up | Why it was not applied |

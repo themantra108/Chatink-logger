@@ -1,8 +1,12 @@
-# NSE Jeff Sun swing tracker
+# Jeff Sun NSE System
+
+![CI](https://github.com/themantra108/jeff-sun-nse-system/actions/workflows/ci.yml/badge.svg)
+
+Repository: https://github.com/themantra108/jeff-sun-nse-system
 
 Public home of the v3.9.0 long-only NSE cash (CNC) swing tracker based on [Jeff Sun's trading process](https://jfsrev.substack.com/p/my-trading-tools-process-routine). The viewing dashboard stays the Google Sheet. Python on GitHub Actions runs the evening Nifty 500 scan, the live window, Gmail alerts, the Sunday review, and on-demand backtests.
 
-The repository will be renamed later. Trading thresholds are unchanged from v3.8.0.
+Trading thresholds are unchanged from v3.8.0.
 
 ## Public-repo note
 
