@@ -1,2 +1,2 @@
 Date,Nifty Close,Regime,Pct Above 20DMA,New Highs,New Lows,EW Ratio,Source,Notes,Nifty Up-Day Streak,Run IST
-2026-12-30,25078.65,Selective,24.8,21,60,1.2151,Bundled config/nifty500.csv fallback + Yahoo EOD,">50D: 37.5% | >200D: 39.7% | Stage2 Cand: 53 | Top Ind: Healthcare (80% >50D), Consumer Services (61% >50D) [auto, as-of 2026-12-30]",0,2026-12-30 22:01 IST
+2026-12-30,25078.65,Selective,24.8,21,60,1.2151,NSE public CSV (https://nsearchives.nseindia.com/content/indices/ind_nifty500list.csv) + Yahoo EOD,">50D: 37.5% | >200D: 39.7% | Stage2 Cand: 53 | Top Ind: Healthcare (80% >50D), Consumer Services (61% >50D) [auto, as-of 2026-12-30]",0,2026-12-30 22:04 IST
