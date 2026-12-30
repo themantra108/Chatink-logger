@@ -71,9 +71,9 @@ def chart_to_daily(result: dict[str, Any]) -> pd.DataFrame:
     return df
 
 
-def fetch_daily(symbol: str, range_: str = "15mo") -> pd.DataFrame:
+def fetch_daily(symbol: str, range_: str = "15mo", min_bars: int = 25) -> pd.DataFrame:
     df = chart_to_daily(_chart(symbol, "1d", range_))
-    if len(df) < 25:
+    if len(df) < min_bars:
         raise RuntimeError(f"{symbol}: short_history({len(df)})")
     return df
 

@@ -34,6 +34,13 @@ for src in "$ROOT"/data/*.csv "$ROOT"/docs/backtests/*.csv; do
   cp "$src" "$WORKDIR/$(basename "$src")"
   copied=1
 done
+if [ -d "$ROOT/data/backups" ]; then
+  mkdir -p "$WORKDIR/backups"
+  for src in "$ROOT"/data/backups/*.json; do
+    cp "$src" "$WORKDIR/backups/$(basename "$src")"
+    copied=1
+  done
+fi
 if [ "$copied" -eq 0 ]; then
   echo "No CSV files to publish"
   exit 0

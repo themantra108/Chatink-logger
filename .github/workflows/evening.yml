@@ -32,12 +32,31 @@ jobs:
       - uses: actions/checkout@v4
         with:
           ref: main
-          fetch-depth: 0
+          fetch-depth: 1
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
+          cache: pip
+          cache-dependency-path: python/requirements.txt
       - name: Install
         run: pip install -r python/requirements.txt
+      - name: Back up sheet formulas
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PYTHONPATH: python
+        run: python -m nse_tracker sheet-migrate
+      - name: Publish formula backup
+        run: bash scripts/commit_csv.sh "Formula backup before performance migration"
+      - name: Apply sheet formula migration
+        env:
+          GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
+          PYTHONPATH: python
+          NSE_BACKUP_PUBLISHED: "1"
+        run: python -m nse_tracker sheet-migrate
       - name: Run evening Nifty 500 scan
         id: scan
         continue-on-error: true

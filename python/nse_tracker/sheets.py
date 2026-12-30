@@ -238,11 +238,40 @@ def write_live(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None 
         atr.append([_num(item.get("atr14"))])
     if scanner_rows:
         n = len(scanner_rows)
+        tier, ext, vars_, vars_n = [], [], [], []
+        section = []
+        for row in scanner_rows:
+            sym = str(row[0]).strip().upper() if row else ""
+            item = by_sym.get(sym) or {}
+            tier.append([item.get("tier") or ""])
+            ext.append([_num(item.get("ext_50"))])
+            vars_.append([_num(item.get("vars"))])
+            vars_n.append([_num(item.get("vars_vs_nifty"))])
+            section.append([
+                item.get("tier") or "",
+                item.get("stage2") or "",
+                _num(item.get("ext_50")),
+                item["adr20_pct"] / 100.0 if isinstance(item.get("adr20_pct"), (int, float)) else "",
+                item["ret_1m_pct"] / 100.0 if isinstance(item.get("ret_1m_pct"), (int, float)) else "",
+                item["off_52w_pct"] / 100.0 if isinstance(item.get("off_52w_pct"), (int, float)) else "",
+                _num(item.get("ltp")),
+                _num(item.get("avg_rupee_cr")),
+                _num(item.get("sma50")),
+                _num(item.get("atr14")),
+                _num(item.get("vars")),
+                _num(item.get("vars_vs_nifty")),
+            ])
         updates.extend([
+            {"range": f"'Live Auto-Scanner'!C3:C{2+n}", "values": tier},
             {"range": f"'Live Auto-Scanner'!D3:D{2+n}", "values": stage},
+            {"range": f"'Live Auto-Scanner'!E3:E{2+n}", "values": ext},
             {"range": f"'Live Auto-Scanner'!F3:L{2+n}", "values": [
                 [adr[i][0], ret[i][0], off[i][0], ltp[i][0], avg[i][0], sma[i][0], atr[i][0]] for i in range(n)
             ]},
+            {"range": f"'Live Auto-Scanner'!M3:N{2+n}", "values": [
+                [vars_[i][0], vars_n[i][0]] for i in range(n)
+            ]},
+            {"range": "'Scan Candidates'!C71:N96", "values": _section_c_values(spreadsheet, by_sym)},
         ])
 
     updates.extend(_v4_live_updates(spreadsheet, payload, cfg, by_sym))
@@ -394,7 +423,156 @@ def _v4_live_updates(spreadsheet, payload, cfg, by_sym) -> list[dict[str, Any]]:
         {"range": JOURNAL_TRAIL, "values": cols["trail"]},
         {"range": JOURNAL_STALL, "values": cols["stall"]},
     ])
+    updates.extend(_journal_value_updates(spreadsheet, journal, by_sym, today, holidays))
     return updates
+
+
+def _section_c_values(spreadsheet, by_sym) -> list[list[Any]]:
+    rows = read_range(spreadsheet, "'Scan Candidates'!A71:A96")
+    out = []
+    for row in rows:
+        sym = str(row[0]).strip().upper() if row else ""
+        item = by_sym.get(sym) or {}
+        out.append([
+            item.get("tier") or "",
+            item.get("stage2") or "",
+            _num(item.get("ext_50")),
+            item["adr20_pct"] / 100.0 if isinstance(item.get("adr20_pct"), (int, float)) else "",
+            item["ret_1m_pct"] / 100.0 if isinstance(item.get("ret_1m_pct"), (int, float)) else "",
+            item["off_52w_pct"] / 100.0 if isinstance(item.get("off_52w_pct"), (int, float)) else "",
+            _num(item.get("ltp")),
+            _num(item.get("avg_rupee_cr")),
+            _num(item.get("sma50")),
+            _num(item.get("atr14")),
+            _num(item.get("vars")),
+            _num(item.get("vars_vs_nifty")),
+        ])
+    while len(out) < 26:
+        out.append([""] * 12)
+    return out[:26]
+
+
+def _journal_value_updates(spreadsheet, journal, by_sym, today, holidays) -> list[dict[str, Any]]:
+    from .journal_stats import grade_stats, journal_computed_row, month_stats
+
+    focus_rows = read_range(spreadsheet, "'Focus & Watchlist'!A3:M5")
+    focus_industry = {}
+    focus_screens = {}
+    for row in focus_rows:
+        sym = str(row[0]).strip().upper() if row else ""
+        if not sym:
+            continue
+        focus_screens[sym] = str(row[1]).strip() if len(row) > 1 else ""
+        focus_industry[sym] = str(row[12]).strip() if len(row) > 12 else ""
+    scan_rows = read_range(spreadsheet, "'Scan Candidates'!B6:C65")
+    scan_industry = {}
+    for row in scan_rows:
+        sym = str(row[0]).strip().upper() if row else ""
+        if sym:
+            scan_industry[sym] = str(row[1]).strip() if len(row) > 1 else ""
+    computed_rows = []
+    one_r, days, pnl, realized, asset, industry = [], [], [], [], [], []
+    for i in range(30):
+        row = list(journal[i]) if i < len(journal) else []
+        built = journal_computed_row(row, today, holidays, by_sym, scan_industry, focus_industry, focus_screens)
+        one_r.append([built["one_r"]])
+        days.append([built["days"]])
+        pnl.append([built["pnl"]])
+        realized.append([built["realized"]])
+        asset.append([built["asset"]])
+        industry.append([built["industry"]])
+        while len(row) < 23:
+            row.append("")
+        row[6] = built["one_r"]
+        row[10] = built["days"]
+        row[11] = built["pnl"]
+        row[12] = built["realized"]
+        row[19] = built["asset"]
+        row[22] = built["industry"]
+        computed_rows.append(row)
+    updates = [
+        {"range": "'Trade Journal'!G3:G32", "values": one_r},
+        {"range": "'Trade Journal'!K3:K32", "values": days},
+        {"range": "'Trade Journal'!L3:L32", "values": pnl},
+        {"range": "'Trade Journal'!M3:M32", "values": realized},
+        {"range": "'Trade Journal'!T3:T32", "values": asset},
+        {"range": "'Trade Journal'!W3:W32", "values": industry},
+    ]
+    tickers = [str(_safe(row, 2)) for row in computed_rows if str(_safe(row, 2)).strip()]
+    day_vals = [built for built in (_num_or_none(_safe(row, 10)) for row in computed_rows) if built is not None]
+    pnl_vals = [built for built in (_num_or_none(_safe(row, 11)) for row in computed_rows) if built is not None]
+    r_vals = [built for built in (_num_or_none(_safe(row, 12)) for row in computed_rows) if built is not None]
+    updates.append({"range": "'Trade Journal'!C33", "values": [[len(tickers)]]})
+    updates.append({"range": "'Trade Journal'!K33:M33", "values": [[
+        (sum(day_vals) / len(day_vals)) if day_vals else 0,
+        sum(pnl_vals) if pnl_vals else 0,
+        (sum(r_vals) / len(r_vals)) if r_vals else 0,
+    ]]})
+    grade_rows = []
+    for grade in ("A", "B", "C", "A+B", None):
+        grade_rows.append(grade_stats(computed_rows, grade))
+    updates.append({"range": "'Trade Journal'!B37:F41", "values": grade_rows})
+    month_labels = read_range(spreadsheet, "'Trade Journal'!A45:A58")
+    month_values = []
+    for row in month_labels:
+        label = str(row[0]).strip() if row else ""
+        month_values.append(month_stats(computed_rows, label or "ALL"))
+    if month_values:
+        updates.append({"range": f"'Trade Journal'!B45:O{44 + len(month_values)}", "values": month_values})
+    split_rows = []
+    for label in ("Stock", "ETF", "All"):
+        picked = [
+            row for row in computed_rows
+            if str(_safe(row, 13)).strip() == "Closed" and (label == "All" or str(_safe(row, 19)) == label)
+        ]
+        stats = month_stats(picked, "ALL")
+        split_rows.append([stats[0], stats[3], stats[4], stats[5], stats[6], stats[7], stats[8], stats[9], stats[10], stats[11], stats[12]])
+    updates.append({"range": "'Trade Journal'!B62:L64", "values": split_rows})
+    updates.append({"range": "'Trade Journal'!M62:M64", "values": [[month_stats(
+        [row for row in computed_rows if str(_safe(row, 13)).strip() == "Closed" and (label == "All" or str(_safe(row, 19)) == label)],
+        "ALL",
+    )[13]] for label in ("Stock", "ETF", "All")]})
+    buckets = [
+        ("<=-1", lambda r: r is not None and r <= -1),
+        (">-1", lambda r: r is not None and -1 < r <= 0),
+        (">0", lambda r: r is not None and 0 < r <= 1),
+        (">1", lambda r: r is not None and 1 < r <= 2),
+        (">2", lambda r: r is not None and 2 < r <= 3),
+        (">3", lambda r: r is not None and r > 3),
+    ]
+    closed = [row for row in computed_rows if str(_safe(row, 13)).strip() == "Closed"]
+    bucket_counts = []
+    for _label, pred in buckets:
+        bucket_counts.append(sum(1 for row in closed if pred(_num_or_none(_safe(row, 12)))))
+    total = sum(bucket_counts)
+    bucket_rows = []
+    for count in bucket_counts:
+        bucket_rows.append(["—" if total == 0 else count / total, 0])
+    bucket_rows.append(["—" if total == 0 else 1, total])
+    updates.append({"range": "'Trade Journal'!I77:I82", "values": [[count] for count in bucket_counts]})
+    updates.append({"range": "'Trade Journal'!J77:K83", "values": bucket_rows})
+    return updates
+
+
+def _safe(row: list[Any], idx: int) -> Any:
+    return row[idx] if len(row) > idx else ""
+
+
+def _num_or_none(value: Any) -> float | None:
+    return float(value) if isinstance(value, (int, float)) else None
+
+
+def _rs_rank_column(rs_mat: list[list[Any]], cand_mat: list[list[Any]]) -> list[list[Any]]:
+    from .journal_stats import rs_ranks
+
+    symbols = []
+    scores = []
+    for i in range(60):
+        cand = cand_mat[i] if i < len(cand_mat) else []
+        rs = rs_mat[i + 1] if i + 1 < len(rs_mat) else []
+        symbols.append(cand[1] if len(cand) > 1 else "")
+        scores.append(rs[0] if rs else "")
+    return [[rank] for rank in rs_ranks(symbols, scores)]
 
 
 def _scanner_stage_column(spreadsheet, by_sym) -> list[list[Any]]:
@@ -485,6 +663,12 @@ def _ensure_rows(spreadsheet, title: str, rows: int) -> None:
     )
 
 
+def now_ist_date():
+    from .calendar import now_ist
+
+    return now_ist().date()
+
+
 def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None = None) -> None:
     analysis = payload.get("analysis") or {}
     run_ist = payload.get("run_ist") or ""
@@ -548,6 +732,7 @@ def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | No
             {"range": "'Scan Candidates'!A6:N65", "values": analysis.get("candMat") or []},
             {"range": "'Scan Candidates'!P6:V30", "values": analysis.get("indMat") or []},
             {"range": "'Scan Candidates'!W5:X65", "values": analysis.get("rsMat") or []},
+            {"range": "'Scan Candidates'!Y6:Y65", "values": _rs_rank_column(analysis.get("rsMat") or [], analysis.get("candMat") or [])},
             {"range": "'Scan Candidates'!Z4", "values": [["Jeff Sun Screen Flags (v4.0.0 — *R90/R95 exclude float & mcap; unavailable in Yahoo chart API)"]]},
             {"range": "'Scan Candidates'!Z5:AC65", "values": analysis.get("screenMat") or []},
             {"range": "'Config_Export'!A30:F31", "values": [
@@ -576,6 +761,11 @@ def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | No
     if output_enabled(cfg, "eod_cache", "sheet_api"):
         ensure_tab(spreadsheet, "EOD_Cache", hidden=True)
         updates.append({"range": "EOD_Cache!A1:K600", "values": _pad(cache_rows, 11)})
+    try:
+        journal = read_range(spreadsheet, "'Trade Journal'!A3:AA32")
+        updates.extend(_journal_value_updates(spreadsheet, journal, {}, now_ist_date(), list(cfg.get("holidays") or []) if cfg else []))
+    except Exception:
+        pass
     batch_write(spreadsheet, updates)
     write_status(
         spreadsheet, "evening", "OK",

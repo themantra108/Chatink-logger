@@ -322,14 +322,15 @@ def _recent_ok(spreadsheet, job: str, minutes: int) -> bool:
 def _attach_dashboard_quotes(payload: dict) -> None:
     """Fetch the dashboard proxies the live scanner list does not already cover."""
     from .indicators import compute_metrics
-    from .yahoo import fetch_daily
 
     by_sym = {str(row.get("symbol") or "").upper(): row for row in payload.get("scanner") or []}
 
     def quote_row(symbol: str) -> dict:
         if symbol in by_sym:
             return by_sym[symbol]
-        daily = fetch_daily(symbol, "15mo")
+        from .fetch_cache import cached_daily_fetcher, load_eod_bars, load_eod_cache, polite_call
+
+        daily = polite_call(cached_daily_fetcher(load_eod_bars(), load_eod_cache()), symbol)
         metrics = compute_metrics(symbol, "", daily)
         return {
             "symbol": symbol,
@@ -422,9 +423,29 @@ def run_watchdog(cfg) -> int:
     return 0
 
 
+def run_sheet_migrate(cfg) -> int:
+    """Back up formulas, publish that backup, then replace computed formulas with values."""
+    from datetime import date
+
+    from .sheet_migrate import apply_migration, backup_formulas
+
+    spreadsheet = _sheet(cfg)
+    if spreadsheet is None:
+        print(json.dumps({"dry_run": True, "job": "sheet-migrate"}))
+        return 0
+    path = backup_formulas(spreadsheet, date.today())
+    print(f"Formula backup written: {path}")
+    if os.environ.get("NSE_BACKUP_PUBLISHED") != "1":
+        print("Backup is local until the data-branch publish step finishes. Re-run with NSE_BACKUP_PUBLISHED=1 to apply.")
+        return 0
+    result = apply_migration(spreadsheet, path)
+    print(json.dumps(result))
+    return 0
+
+
 def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="NSE Jeff Sun tracker jobs")
-    parser.add_argument("job", choices=["live", "evening", "backtest", "alert-morning", "alert-close", "weekly", "watchdog", "csv-publish-failed"])
+    parser.add_argument("job", choices=["live", "evening", "backtest", "alert-morning", "alert-close", "weekly", "watchdog", "csv-publish-failed", "sheet-migrate"])
     parser.add_argument("--config", default=None)
     parser.add_argument("--dry-run", action="store_true")
     parser.add_argument("--force", action="store_true")
@@ -451,6 +472,8 @@ def main(argv: list[str] | None = None) -> int:
         return run_watchdog(cfg)
     if args.job == "csv-publish-failed":
         return run_csv_publish_failed(cfg)
+    if args.job == "sheet-migrate":
+        return run_sheet_migrate(cfg)
     result = run_backtest(cfg, max_symbols=args.max_symbols, write_csv=output_enabled(cfg, "backtests", "csv"))
     print(json.dumps({"symbols": result["symbols"], "reports": result["reports"], "failed": len(result["failed"])}))
     return 0
