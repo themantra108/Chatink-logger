@@ -157,6 +157,16 @@ def build_live_payload(
                 "ltp": ltp,
                 "avg_rupee_cr": avg_rupee_cr,
                 "sma50": live_metrics.get("SMA50"),
+                "sma10": sma_last(daily["Close"], 10),
+                "sma200": live_metrics.get("SMA200"),
+                "prev_close": float(daily["Close"].iloc[-2]) if len(daily) >= 2 else None,
+                "above_50": bool(live_metrics.get("Above_50DMA")),
+                "above_200": bool(live_metrics.get("Above_200DMA")),
+                "rising_200": bool(
+                    live_metrics.get("SMA200") is not None
+                    and sma_last(daily["Close"], 200, 20) is not None
+                    and live_metrics["SMA200"] > sma_last(daily["Close"], 200, 20)
+                ),
                 "atr14": live_metrics.get("ATR14"),
                 "vars": vars_,
                 "day_high": day_high,

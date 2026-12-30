@@ -15,7 +15,7 @@ def load_config(path: str | Path | None = None) -> dict[str, Any]:
     cfg_path = Path(path) if path else DEFAULT_CONFIG
     with cfg_path.open(encoding="utf-8") as fh:
         cfg = json.load(fh)
-    if cfg.get("version") != "v3.9.0":
+    if cfg.get("version") != "v4.0.0":
         raise ValueError(f"Unexpected config version: {cfg.get('version')}")
     return cfg
 

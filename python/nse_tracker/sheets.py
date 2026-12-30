@@ -88,15 +88,9 @@ def read_holidays(spreadsheet) -> list[str]:
 
 
 def read_scanner(spreadsheet) -> tuple[list[str], dict[str, str]]:
-    rows = read_range(spreadsheet, "'Live Auto-Scanner'!A3:B38")
-    symbols, cats = [], {}
-    for row in rows:
-        sym = str(row[0]).strip().upper() if row else ""
-        if not sym:
-            continue
-        symbols.append(sym)
-        cats[sym] = str(row[1]).strip() if len(row) > 1 else ""
-    return symbols, cats
+    from .sheet_params import read_scanner_symbols
+
+    return read_scanner_symbols(spreadsheet)
 
 
 def state_get(spreadsheet, key: str) -> str:
@@ -251,37 +245,7 @@ def write_live(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None 
             ]},
         ])
 
-    exec_rows = read_range(spreadsheet, "'9:45 AM Execution'!A4:A18")
-    pvol_col, high_col, low_col = [], [], []
-    for row in exec_rows:
-        sym = str(row[0]).strip().upper() if row else ""
-        item = by_sym.get(sym) or {}
-        pvol_col.append([_num(item.get("pvol"))])
-        high_col.append([_num(item.get("day_high"))])
-        low_col.append([_num(item.get("day_low"))])
-    if exec_rows:
-        updates.extend([
-            {"range": "'9:45 AM Execution'!C4:C18", "values": pvol_col},
-            {"range": "'9:45 AM Execution'!H4:I18", "values": [[high_col[i][0], low_col[i][0]] for i in range(len(high_col))]},
-        ])
-
-    dash = []
-    if isinstance(nifty.get("ltp"), (int, float)):
-        dash.append({"range": "'Dashboard & Sizing'!B18", "values": [[nifty["ltp"]]]})
-    if isinstance(nifty.get("sma20"), (int, float)):
-        dash.append({"range": "'Dashboard & Sizing'!B19", "values": [[nifty["sma20"]]]})
-    if isinstance(nifty.get("sma50"), (int, float)):
-        dash.append({"range": "'Dashboard & Sizing'!B20", "values": [[nifty["sma50"]]]})
-    if isinstance(nifty.get("ext_atr"), (int, float)):
-        dash.append({"range": "'Dashboard & Sizing'!B22", "values": [[nifty["ext_atr"]]]})
-    if isinstance(nifty.get("open"), (int, float)) and isinstance(nifty.get("prev_close"), (int, float)) and nifty["prev_close"]:
-        gap = nifty["open"] / nifty["prev_close"] - 1
-        text = (
-            f"{gap * 100:.2f}% (open {nifty['open']} vs prev close {nifty['prev_close']})"
-            + (" — CAUTION: NIFTY GAP UP > threshold (R426)" if payload.get("gap_caution") else " — no gap-up caution")
-        )
-        dash.append({"range": "'Dashboard & Sizing'!B58", "values": [[text]]})
-    updates.extend(dash)
+    updates.extend(_v4_live_updates(spreadsheet, payload, cfg, by_sym))
     batch_write(spreadsheet, updates)
     write_status(
         spreadsheet,
@@ -293,6 +257,156 @@ def write_live(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None 
         payload.get("version") or "",
         cfg=cfg,
     )
+
+
+def _v4_live_updates(spreadsheet, payload, cfg, by_sym) -> list[dict[str, Any]]:
+    from .journal_cues import journal_columns
+    from .layout import (
+        DASH_BREADTH_PROXY,
+        DASH_DEATH_CROSS,
+        DASH_EQUAL_WEIGHT,
+        DASH_EXT,
+        DASH_GAP,
+        DASH_NIFTY,
+        DASH_SECTORS,
+        DASH_UNIVERSE_BREADTH,
+        JOURNAL_CUE,
+        JOURNAL_STALL,
+        JOURNAL_T3,
+        JOURNAL_TRAIL,
+        SCANNER_STAGE,
+        SECTION_C_STATUS,
+        SECTOR_ROWS,
+        TODAY_QUEUE,
+        TODAY_STATUS,
+        TODAY_UPDATED,
+    )
+    from .queue import build_queue, death_cross_text, macro_blocks
+    from .sheet_params import overlay_sheet_params, read_focus_list, read_journal
+
+    cfg = cfg or {}
+    try:
+        cfg = overlay_sheet_params(cfg, spreadsheet)
+    except Exception:
+        pass
+    run_ist = payload.get("run_ist") or ""
+    nifty = payload.get("nifty") or {}
+    scanner = payload.get("scanner") or []
+    updates: list[dict[str, Any]] = []
+
+    if isinstance(nifty.get("ltp"), (int, float)) or isinstance(nifty.get("sma20"), (int, float)):
+        updates.append({
+            "range": DASH_NIFTY,
+            "values": [[_num(nifty.get("ltp"))], [_num(nifty.get("sma20"))], [_num(nifty.get("sma50"))]],
+        })
+    if isinstance(nifty.get("ext_atr"), (int, float)):
+        updates.append({"range": DASH_EXT, "values": [[nifty["ext_atr"]]]})
+    breadth = payload.get("breadth_proxy")
+    if isinstance(breadth, (int, float)):
+        updates.append({"range": DASH_BREADTH_PROXY, "values": [[breadth]]})
+    updates.append({
+        "range": DASH_DEATH_CROSS,
+        "values": [[death_cross_text(nifty.get("sma10"), nifty.get("sma20"), cfg.get("channel") or "NO")]],
+    })
+    scanned = [row for row in scanner if isinstance(row.get("ltp"), (int, float))]
+    if scanned:
+        above_50 = sum(1 for row in scanned if row.get("above_50")) / len(scanned)
+        near_high = sum(1 for row in scanned if isinstance(row.get("off_52w_pct"), (int, float)) and row["off_52w_pct"] >= -5) / len(scanned)
+        rising = sum(1 for row in scanned if row.get("rising_200")) / len(scanned)
+        plus_1m = sum(1 for row in scanned if isinstance(row.get("ret_1m_pct"), (int, float)) and row["ret_1m_pct"] > 0) / len(scanned)
+        updates.append({
+            "range": DASH_UNIVERSE_BREADTH,
+            "values": [
+                [f"{above_50:.0%} >50D | {near_high:.0%} near 52W high"],
+                [f"{rising:.0%} rising 200D | {plus_1m:.0%} +1M"],
+            ],
+        })
+    if isinstance(nifty.get("open"), (int, float)) and isinstance(nifty.get("prev_close"), (int, float)) and nifty["prev_close"]:
+        gap = nifty["open"] / nifty["prev_close"] - 1
+        text = (
+            f"{gap * 100:.2f}% (open {nifty['open']} vs prev close {nifty['prev_close']})"
+            + (" — CAUTION: NIFTY GAP UP > threshold (R426)" if payload.get("gap_caution") else " — no gap-up caution")
+        )
+        updates.append({"range": DASH_GAP, "values": [[text]]})
+    sector_quotes = payload.get("sector_quotes") or {}
+    sector_values = []
+    for _row, symbol in SECTOR_ROWS:
+        item = sector_quotes.get(symbol) or by_sym.get(symbol) or {}
+        ret = item.get("ret_1m_pct")
+        sector_values.append([
+            _num(item.get("ltp")),
+            (ret / 100.0) if isinstance(ret, (int, float)) else "",
+        ])
+    if any(row[0] != "" for row in sector_values):
+        updates.append({"range": DASH_SECTORS, "values": sector_values})
+    equal = payload.get("equal_weight") or {}
+    if isinstance(equal.get("ltp"), (int, float)):
+        updates.append({"range": DASH_EQUAL_WEIGHT, "values": [[equal.get("ltp"), _num(equal.get("close_1m_ago"))]]})
+
+    holidays = payload.get("holidays") or list(cfg.get("holidays") or [])
+    focus = []
+    journal = []
+    try:
+        focus = read_focus_list(spreadsheet)
+        journal = read_journal(spreadsheet)
+    except Exception:
+        focus, journal = [], []
+    today = payload.get("today")
+    if today is None:
+        from .calendar import now_ist
+        today = now_ist().date()
+    entries_today = 0
+    for row in journal:
+        raw = str(row[1])[:10] if len(row) > 1 else ""
+        if raw == str(today):
+            entries_today += 1
+    context = {
+        "run_ist": run_ist,
+        "today": today,
+        "holidays": holidays,
+        "death_cross": death_cross_text(nifty.get("sma10"), nifty.get("sma20"), cfg.get("channel") or "NO"),
+        "nifty_ext": nifty.get("ext_atr"),
+        "entries_today": entries_today,
+        "one_r": cfg.get("one_r"),
+        "max_pos_inr": cfg.get("max_pos_inr"),
+        "exec_mode": cfg.get("exec_mode") or "9:45 AM ORH",
+        "macro_block": macro_blocks(cfg.get("macro_events") or [], today, holidays),
+        "now": payload.get("now"),
+    }
+    if context["one_r"] is None and cfg.get("rules"):
+        capital = cfg["rules"].get("capital_inr") or 0
+        risk = (cfg["rules"].get("risk_pct") or {}).get(cfg["rules"].get("active_regime"), 0)
+        context["one_r"] = capital * risk
+        context["max_pos_inr"] = capital * (cfg["rules"].get("max_single_pos_pct") or 0)
+    queue = build_queue(focus, scanner, cfg, context)
+    updates.append({"range": TODAY_QUEUE, "values": queue})
+    updates.append({"range": TODAY_STATUS, "values": [[f"GitHub live job {payload.get('status') or 'OK'}"]]})
+    updates.append({"range": TODAY_UPDATED, "values": [[run_ist]]})
+    updates.append({"range": SECTION_C_STATUS, "values": [[f"Live metrics written {run_ist}"]]})
+    updates.append({"range": SCANNER_STAGE, "values": _scanner_stage_column(spreadsheet, by_sym)})
+
+    quotes = dict(by_sym)
+    quotes.update(payload.get("journal_quotes") or {})
+    cols = journal_columns(journal, quotes, today, holidays, cfg if cfg.get("rules") else {"rules": {"stall_min_days": 3, "stall_max_r": 0.5}})
+    updates.extend([
+        {"range": JOURNAL_CUE, "values": cols["cue"]},
+        {"range": JOURNAL_T3, "values": cols["t3"]},
+        {"range": JOURNAL_TRAIL, "values": cols["trail"]},
+        {"range": JOURNAL_STALL, "values": cols["stall"]},
+    ])
+    return updates
+
+
+def _scanner_stage_column(spreadsheet, by_sym) -> list[list[Any]]:
+    rows = read_range(spreadsheet, "'Live Auto-Scanner'!A3:A38")
+    out = []
+    for row in rows:
+        sym = str(row[0]).strip().upper() if row else ""
+        item = by_sym.get(sym) or {}
+        out.append([item.get("stage2") or ""])
+    while len(out) < 36:
+        out.append([""])
+    return out[:36]
 
 
 def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None = None) -> None:
@@ -358,7 +472,7 @@ def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | No
             {"range": "'Scan Candidates'!A6:N65", "values": analysis.get("candMat") or []},
             {"range": "'Scan Candidates'!P6:V30", "values": analysis.get("indMat") or []},
             {"range": "'Scan Candidates'!W5:X65", "values": analysis.get("rsMat") or []},
-            {"range": "'Scan Candidates'!Z4", "values": [["Jeff Sun Screen Flags (v3.9.0 — *R90/R95 exclude float & mcap; unavailable in Yahoo chart API)"]]},
+            {"range": "'Scan Candidates'!Z4", "values": [["Jeff Sun Screen Flags (v4.0.0 — *R90/R95 exclude float & mcap; unavailable in Yahoo chart API)"]]},
             {"range": "'Scan Candidates'!Z5:AC65", "values": analysis.get("screenMat") or []},
             {"range": "'Config_Export'!A30:F31", "values": [
                 ["Evening Breadth & Market Diary (GitHub Actions)", run_ist, analysis.get("asOf"), "OK",
