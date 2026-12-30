@@ -12,11 +12,11 @@ Edit `config/tracker.json` if the sheet is replaced:
 
 | Key | Default id | Role |
 |---|---|---|
-| `sheets.tracker_id` | `1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0` | NSE Swing Trading Tracker dashboard |
+| `sheets.tracker_id` | Stored in `config/tracker.json`. Not repeated in this public doc. | NSE Swing Trading Tracker dashboard |
 
-`GOOGLE_SHEET_ID` overrides that value when set. Workflows read the config file, so a fork can change the id without editing YAML.
+`GOOGLE_SHEET_ID` overrides that value when set. Workflows read the config file, so a fork can change the id without editing YAML. The id can also be supplied as the `GOOGLE_SHEET_ID` Actions secret.
 
-Tracker sheet: https://docs.google.com/spreadsheets/d/1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0/edit
+Open the tracker sheet from the Google Sheets home. The id is the value in `config/tracker.json`.
 
 ## 1. Reuse the existing Google credential secret
 
@@ -26,7 +26,7 @@ The service-account email for the existing secret is `hemant@chartink-scraper.ia
 
 ## 2. Share the tracker sheet with that email
 
-1. Open the [tracker sheet](https://docs.google.com/spreadsheets/d/1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0/edit).
+1. Open the tracker sheet named in `config/tracker.json`.
 2. **Share** → paste `hemant@chartink-scraper.iam.gserviceaccount.com` → role **Editor** → uncheck notify → Share.
 
 Only this tracker sheet needs to be shared.
