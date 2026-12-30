@@ -120,76 +120,76 @@ Defaults to `config/jeff_original_guide.json` (Jeff Sun's original guide adapted
 pass `LEGACY_CONFIG_PATH` to load the v4.0.0 baseline `config/tracker.json`.
 """
 function load_config(path::AbstractString = DEFAULT_CONFIG_PATH)::TrackerConfig
-    raw = JSON3.read(read(path, String))
-    sess = raw.session
-    r = raw.rules
-    ch = raw.charges
-    ev = raw.evening
-    lv = raw.live
-    bm = raw.benchmarks
+    raw = JSON.parsefile(path)
+    sess = raw["session"]
+    r = raw["rules"]
+    ch = raw["charges"]
+    ev = raw["evening"]
+    lv = raw["live"]
+    bm = raw["benchmarks"]
 
-    risk_pct = Dict{String, Float64}(String(k) => Float64(v) for (k, v) in pairs(r.risk_pct))
+    risk_pct = Dict{String, Float64}(String(k) => Float64(v) for (k, v) in r["risk_pct"])
     dispatch = Dict{String, DispatchRule}(
         String(k) => DispatchRule(
-            Float64(v.max_ext_50ma_atr),
-            Float64(v.min_adr20_pct),
-            Float64(v.min_liq_cr),
-            Bool(v.require_rvol),
+            Float64(v["max_ext_50ma_atr"]),
+            Float64(v["min_adr20_pct"]),
+            Float64(v["min_liq_cr"]),
+            Bool(v["require_rvol"]),
         )
-        for (k, v) in pairs(raw.dispatch)
+        for (k, v) in raw["dispatch"]
     )
     holidays = Date[]
-    for h in raw.holidays
+    for h in raw["holidays"]
         d = _parse_iso_date(h)
         d !== nothing && push!(holidays, d)
     end
-    rvol_lb = haskey(r, :rvol_lookback) ? Int(r.rvol_lookback) : 20
-    excl_ind = haskey(ev, :exclude_industries) ? [String(x) for x in ev.exclude_industries] : String[]
+    rvol_lb = haskey(r, "rvol_lookback") ? Int(r["rvol_lookback"]) : 20
+    excl_ind = haskey(ev, "exclude_industries") ? [String(x) for x in ev["exclude_industries"]] : String[]
 
     return TrackerConfig(
-        String(raw.version),
-        String(raw.timezone),
-        SessionConfig(String(sess.open), String(sess.close), String(sess.orh_ready)),
+        String(raw["version"]),
+        String(raw["timezone"]),
+        SessionConfig(String(sess["open"]), String(sess["close"]), String(sess["orh_ready"])),
         RulesConfig(
             risk_pct,
-            Float64(r.lod_cap_atr),
-            Float64(r.lod_cap_atr_strict),
+            Float64(r["lod_cap_atr"]),
+            Float64(r["lod_cap_atr_strict"]),
             rvol_lb,
-            Float64(r.min_rvol),
-            Float64(r.pvol_haircut),
-            Int(r.session_minutes),
-            Int(r.pvol_min_elapsed_minutes),
-            Float64(r.nifty_extension_pause_atr),
-            Int(r.max_new_entries_per_session),
-            Float64(r.max_single_pos_pct),
-            Float64(r.nifty_gap_caution),
-            Int(r.stall_min_days),
-            Float64(r.stall_max_r),
-            Int(r.win_rate_audit_min_trades),
-            Float64(r.win_rate_audit_threshold),
-            Int(r.earnings_check_valid_trading_days),
-            Float64(r.ticket_size_soft_cap_inr),
-            Float64(r.capital_inr),
-            String(r.active_regime),
+            Float64(r["min_rvol"]),
+            Float64(r["pvol_haircut"]),
+            Int(r["session_minutes"]),
+            Int(r["pvol_min_elapsed_minutes"]),
+            Float64(r["nifty_extension_pause_atr"]),
+            Int(r["max_new_entries_per_session"]),
+            Float64(r["max_single_pos_pct"]),
+            Float64(r["nifty_gap_caution"]),
+            Int(r["stall_min_days"]),
+            Float64(r["stall_max_r"]),
+            Int(r["win_rate_audit_min_trades"]),
+            Float64(r["win_rate_audit_threshold"]),
+            Int(r["earnings_check_valid_trading_days"]),
+            Float64(r["ticket_size_soft_cap_inr"]),
+            Float64(r["capital_inr"]),
+            String(r["active_regime"]),
         ),
         dispatch,
         ChargesConfig(
-            Float64(ch.brokerage_cnc_inr),
-            Float64(ch.stt_buy_pct),
-            Float64(ch.stt_sell_pct),
-            Float64(ch.exchange_txn_pct),
-            Float64(ch.sebi_pct),
-            Float64(ch.stamp_buy_pct),
-            Float64(ch.gst_pct),
-            Float64(ch.dp_charge_per_sell_day_inr),
-            Float64(ch.round_trip_stat_pct),
+            Float64(ch["brokerage_cnc_inr"]),
+            Float64(ch["stt_buy_pct"]),
+            Float64(ch["stt_sell_pct"]),
+            Float64(ch["exchange_txn_pct"]),
+            Float64(ch["sebi_pct"]),
+            Float64(ch["stamp_buy_pct"]),
+            Float64(ch["gst_pct"]),
+            Float64(ch["dp_charge_per_sell_day_inr"]),
+            Float64(ch["round_trip_stat_pct"]),
         ),
-        EveningConfig(Int(ev.min_coverage), Int(ev.chunk), Int(ev.max_candidates), String(ev.yahoo_range), excl_ind),
-        LiveConfig(String(lv.delay_label), Int(lv.stale_after_minutes), Int(lv.skip_if_updated_within_minutes)),
+        EveningConfig(Int(ev["min_coverage"]), Int(ev["chunk"]), Int(ev["max_candidates"]), String(ev["yahoo_range"]), excl_ind),
+        LiveConfig(String(lv["delay_label"]), Int(lv["stale_after_minutes"]), Int(lv["skip_if_updated_within_minutes"])),
         holidays,
-        [String(s) for s in raw.scanner_symbols],
-        [String(s) for s in raw.sector_etfs],
-        BenchmarksConfig(String(bm.nifty), String(bm.equal_weight), String(bm.niftybees)),
+        [String(s) for s in raw["scanner_symbols"]],
+        [String(s) for s in raw["sector_etfs"]],
+        BenchmarksConfig(String(bm["nifty"]), String(bm["equal_weight"]), String(bm["niftybees"])),
     )
 end
 

@@ -1,5 +1,5 @@
 """
-Yahoo Finance v8 chart API client using HTTP.jl + JSON3.jl.
+Yahoo Finance v8 chart API client using HTTP.jl + JSON.jl.
 Mirrors the query1/query2 host fallback and NSE `.NS` normalization.
 Live quotes remain delayed; always confirm on Zerodha Kite before placing orders.
 """
@@ -20,10 +20,10 @@ function fetch_yahoo_chart(symbol::AbstractString, interval::AbstractString, ran
         url = "https://$(host)/v8/finance/chart/$(HTTP.escapeuri(ysym))?interval=$(interval)&range=$(range_str)"
         try
             resp = HTTP.get(url, YAHOO_HEADERS; readtimeout = timeout, connect_timeout = timeout, status_exception = true)
-            payload = JSON3.read(String(resp.body))
-            chart = get(payload, :chart, nothing)
+            payload = JSON.parse(String(resp.body))
+            chart = get(payload, "chart", nothing)
             chart === nothing && error("empty chart payload")
-            results = get(chart, :result, nothing)
+            results = get(chart, "result", nothing)
             (results === nothing || isempty(results)) && error("no chart result for $(ysym)")
             return results[1]
         catch err
@@ -36,9 +36,9 @@ end
 _to_f64(x)::Float64 = (x === nothing || x isa Missing) ? NaN : Float64(x)
 
 function chart_to_daily(result)::OHLCVSeries
-    ts_raw = get(result, :timestamp, nothing)
+    ts_raw = get(result, "timestamp", nothing)
     (ts_raw === nothing || isempty(ts_raw)) && return OHLCVSeries(Date[], Float64[], Float64[], Float64[], Float64[], Float64[])
-    q = getproperty(result.indicators, :quote)[1]
+    q = result["indicators"]["quote"][1]
     n = length(ts_raw)
     dates = Vector{Date}(undef, n)
     opn = Vector{Float64}(undef, n)
@@ -48,19 +48,20 @@ function chart_to_daily(result)::OHLCVSeries
     vol = Vector{Float64}(undef, n)
     for i in 1:n
         dates[i] = Date(unix_to_ist(ts_raw[i]))
-        opn[i] = _to_f64(q.open[i])
-        hi[i] = _to_f64(q.high[i])
-        lo[i] = _to_f64(q.low[i])
-        cl[i] = _to_f64(q.close[i])
-        vol[i] = isfinite(_to_f64(q.volume[i])) ? _to_f64(q.volume[i]) : 0.0
+        opn[i] = _to_f64(q["open"][i])
+        hi[i] = _to_f64(q["high"][i])
+        lo[i] = _to_f64(q["low"][i])
+        cl[i] = _to_f64(q["close"][i])
+        v = _to_f64(q["volume"][i])
+        vol[i] = isfinite(v) ? v : 0.0
     end
     return filter_valid(OHLCVSeries(dates, opn, hi, lo, cl, vol))
 end
 
 function chart_to_intraday(result)::IntradaySeries
-    ts_raw = get(result, :timestamp, nothing)
+    ts_raw = get(result, "timestamp", nothing)
     (ts_raw === nothing || isempty(ts_raw)) && return IntradaySeries(DateTime[], Float64[], Float64[], Float64[], Float64[], Float64[])
-    q = getproperty(result.indicators, :quote)[1]
+    q = result["indicators"]["quote"][1]
     ts = DateTime[]
     opn = Float64[]
     hi = Float64[]
@@ -68,16 +69,18 @@ function chart_to_intraday(result)::IntradaySeries
     cl = Float64[]
     vol = Float64[]
     for i in eachindex(ts_raw)
-        c = _to_f64(q.close[i])
-        h = _to_f64(q.high[i])
-        l = _to_f64(q.low[i])
+        c = _to_f64(q["close"][i])
+        h = _to_f64(q["high"][i])
+        l = _to_f64(q["low"][i])
         (isfinite(c) && isfinite(h) && isfinite(l)) || continue
+        o = _to_f64(q["open"][i])
+        v = _to_f64(q["volume"][i])
         push!(ts, unix_to_ist(ts_raw[i]))
-        push!(opn, isfinite(_to_f64(q.open[i])) ? _to_f64(q.open[i]) : c)
+        push!(opn, isfinite(o) ? o : c)
         push!(hi, h)
         push!(lo, l)
         push!(cl, c)
-        push!(vol, isfinite(_to_f64(q.volume[i])) ? _to_f64(q.volume[i]) : 0.0)
+        push!(vol, isfinite(v) ? v : 0.0)
     end
     return IntradaySeries(ts, opn, hi, lo, cl, vol)
 end

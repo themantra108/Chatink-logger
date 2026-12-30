@@ -32,7 +32,7 @@ julia/
 │   ├── guide_extras.jl    # Strongest Movers, ADR sizing table, 2W drawdown guard, routine
 │   ├── live.jl            # M30 ORH extraction, scanner tiers, gap caution
 │   ├── backtest.jl        # Multi-threaded sweep + proposal comparison helper
-│   ├── yahoo.jl           # Yahoo Finance v8 HTTP/JSON3 chart client
+│   ├── yahoo.jl           # Yahoo Finance v8 HTTP/JSON.jl chart client
 │   └── exports.jl         # Privacy-guarded public CSV exporters
 ├── bin/nse_tracker.jl     # CLI runner (info, demo, check-rules, sizing-table, movers, routine, evening, live, backtest)
 ├── test/runtests.jl       # Full unit + 38/38 guide rule test suite

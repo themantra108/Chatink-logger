@@ -9,7 +9,7 @@ module JeffSunNSE
 
 using Dates
 using HTTP
-using JSON3
+using JSON
 using Printf
 using Statistics
 
@@ -39,7 +39,7 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        OHLCVSeries, IntradaySeries, StockMetrics, slice_series, filter_valid,
        sma_last, ema_last, true_range, atr14, adr20_pct, compute_metrics,
        pct_rank_last, rs_rankings, nifty_up_streak, projected_volume,
-       rvol_ratio, rvol50, return_pct_over,
+       rvol_ratio, rvol50, return_pct_over, roc_pct, vars_score, is_pocket_pivot,
        ScreenFlags, compute_screens,
        M30Result, FocusItem, MacroEvent, LiveQuote, QueueContext, QueueRow,
        earnings_ok, macro_blocks, death_cross_status, queue_symbols,

@@ -369,3 +369,63 @@ function return_pct_over(raw_series::OHLCVSeries, sessions_back::Int)::Union{Flo
     (isfinite(base) && base > 0.0) || return nothing
     return (s.close[n] / base - 1.0) * 100.0
 end
+
+"""
+    roc_pct(series; period = 21) -> Union{Float64, Nothing}
+
+Rate of Change (ROC) % momentum indicator (Jeff Sun Guide tab R5 / R11).
+"""
+roc_pct(raw_series::OHLCVSeries; period::Int = 21)::Union{Float64, Nothing} =
+    return_pct_over(raw_series, period)
+
+"""
+    vars_score(stock, benchmark; return_window = 21, atr_window = 14) -> Union{Float64, Nothing}
+
+Volatility-Adjusted Relative Strength (VARS / VARW) adapted from the Jeff Sun Guide tab (R5 / R49):
+normalizes both the stock's return and the benchmark's return by their respective ATR% so a
+high-ADR name's move is only treated as RS when it beats the benchmark on a volatility-adjusted basis.
+Positive values indicate relative strength (VARS); negative values indicate relative weakness (VARW).
+"""
+function vars_score(
+    raw_stock::OHLCVSeries,
+    raw_bench::OHLCVSeries;
+    return_window::Int = 21,
+    atr_window::Int = 14,
+)::Union{Float64, Nothing}
+    s = filter_valid(raw_stock)
+    b = filter_valid(raw_bench)
+    (length(s) <= max(return_window, atr_window) || length(b) <= max(return_window, atr_window)) && return nothing
+
+    s_ret = return_pct_over(s, return_window)
+    b_ret = return_pct_over(b, return_window)
+    s_atr = sma_last(true_range(s), atr_window)
+    b_atr = sma_last(true_range(b), atr_window)
+    (s_ret === nothing || b_ret === nothing || s_atr === nothing || b_atr === nothing) && return nothing
+
+    s_atr_pct = s.close[end] > 0.0 ? (s_atr / s.close[end] * 100.0) : 0.0
+    b_atr_pct = b.close[end] > 0.0 ? (b_atr / b.close[end] * 100.0) : 0.0
+    (s_atr_pct <= 0.0 || b_atr_pct <= 0.0) && return nothing
+
+    return (s_ret / s_atr_pct) - (b_ret / b_atr_pct)
+end
+
+"""
+    is_pocket_pivot(series; lookback = 10) -> Bool
+
+Nitin R / Jeff Sun Guide (R51) Pocket Pivot:
+today closes higher than prior close AND today's volume exceeds the highest
+down-day volume over the preceding `lookback` sessions.
+"""
+function is_pocket_pivot(raw_series::OHLCVSeries; lookback::Int = 10)::Bool
+    s = filter_valid(raw_series)
+    n = length(s)
+    (n < lookback + 2 || lookback <= 0) && return false
+    s.close[n] > s.close[n - 1] || return false
+    max_down_vol = 0.0
+    @inbounds for i in (n - lookback):(n - 1)
+        if s.close[i] < s.close[i - 1] && s.volume[i] > max_down_vol
+            max_down_vol = s.volume[i]
+        end
+    end
+    return max_down_vol > 0.0 && s.volume[n] > max_down_vol
+end

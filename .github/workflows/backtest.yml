@@ -1,45 +1,36 @@
-name: Backtest sweep
+name: Backtest Sweep (Julia)
 
 on:
   workflow_dispatch:
     inputs:
-      max_symbols:
-        description: "Optional cap for a shorter dry run. Leave blank for the full Nifty 500."
+      limit:
+        description: "Number of Nifty 500 symbols to include"
         required: false
-        default: ""
+        default: "50"
 
 permissions:
   contents: read
 
-concurrency:
-  group: nse-backtest
-  cancel-in-progress: false
-
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 90
-    permissions:
-      contents: write
+    timeout-minutes: 30
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
-          ref: main
           fetch-depth: 1
-      - uses: ./.github/actions/python-setup
-      - name: Run Nifty 500 sweep 2021-present
-        env:
-          PYTHONPATH: python
+      - uses: julia-actions/setup-julia@v2
+        with:
+          version: "1.13"
+      - uses: julia-actions/cache@v2
+      - name: Instantiate dependencies
+        run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+      - name: Run multi-threaded Julia backtest sweep
         run: |
-          EXTRA=""
-          if [ -n "${{ github.event.inputs.max_symbols }}" ]; then
-            EXTRA="--max-symbols ${{ github.event.inputs.max_symbols }}"
-          fi
-          python -m nse_tracker backtest $EXTRA
-      - name: Publish CSV outputs
-        id: csv
-        continue-on-error: true
-        run: bash scripts/commit_csv.sh "Backtest sweep report"
-      - name: Fail if the CSV publish failed
-        if: steps.csv.outcome != 'success'
-        run: exit 1
+          LIMIT="${{ github.event.inputs.limit || '50' }}"
+          julia --project=julia -t auto julia/bin/nse_tracker.jl backtest --limit "$LIMIT" --out-dir julia/out/backtests
+      - name: Upload backtest report
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
+        with:
+          name: backtest-report-julia
+          path: julia/out/backtests/*

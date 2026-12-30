@@ -456,5 +456,19 @@ end
         @test build_post_market_routine(n_up, CFG).session_type == "UP_DAY"
         @test build_post_market_routine(n_dn, CFG).session_type == "DOWN_DAY"
         @test build_post_market_routine(n_fl, CFG).session_type == "FLAT_DAY"
+
+        # Jeff Sun Guide tab indicators: ROC, VARS/VARW, Pocket Pivot (R5 / R11 / R49 / R51)
+        @test roc_pct(m_a.history; period = 21) ≈ m_a.ret_1m_pct
+        s_strong = make_stage2_series(60; start_px = 100.0, step_pct = 0.006, spread_pct = 0.02, vol = 500_000.0)
+        s_weak = make_stage2_series(60; start_px = 100.0, step_pct = -0.004, spread_pct = 0.02, vol = 500_000.0)
+        s_bench = make_stage2_series(60; start_px = 20_000.0, step_pct = 0.001, spread_pct = 0.015, vol = 0.0)
+        @test vars_score(s_strong, s_bench) > 0.0
+        @test vars_score(s_weak, s_bench) < 0.0
+
+        pp_dates = [Date(2026, 6, 1) + Day(i) for i in 0:14]
+        pp_closes = [100.0, 99.0, 100.0, 98.5, 99.5, 98.0, 99.0, 97.5, 98.5, 98.0, 99.0, 98.5, 99.0, 98.8, 102.0]
+        pp_vols = [300.0, 400.0, 350.0, 420.0, 300.0, 410.0, 350.0, 430.0, 300.0, 390.0, 300.0, 380.0, 320.0, 400.0, 900.0]
+        pp_s = OHLCVSeries(pp_dates, pp_closes, pp_closes .+ 1.0, pp_closes .- 1.0, pp_closes, pp_vols)
+        @test is_pocket_pivot(pp_s; lookback = 10) == true
     end
 end
