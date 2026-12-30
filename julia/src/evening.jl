@@ -63,8 +63,14 @@ function _ticket_note(price::Float64, cfg::TrackerConfig)::String
     return "High (>₹4,583, <3 sh)"
 end
 
+function _industry_excluded(industry::AbstractString, excluded::AbstractVector{<:AbstractString})::Bool
+    isempty(excluded) && return false
+    low_ind = lowercase(strip(industry))
+    return any(tok -> occursin(lowercase(strip(tok)), low_ind), excluded)
+end
+
 """
-    analyse_evening(metrics, benchmarks, cfg; failed = [], universe_n = length(metrics)) -> EveningResult
+    analyse_evening(metrics, benchmarks, cfg; failed = [], universe_n = length(metrics), exclude_industries = [], max_ext_override = nothing) -> EveningResult
 
 Compute the complete evening Market Diary, industry RS rankings, and ranked Stage 2 candidate list.
 """
@@ -74,6 +80,8 @@ function analyse_evening(
     cfg::TrackerConfig;
     failed::Vector{Tuple{String, String}} = Tuple{String, String}[],
     universe_n::Int = length(stock_rows),
+    exclude_industries::AbstractVector{<:AbstractString} = String[],
+    max_ext_override::Union{Real, Nothing} = nothing,
 )::EveningResult
     isempty(stock_rows) && error("No stocks fetched; aborting evening analysis.")
 
@@ -135,6 +143,7 @@ function analyse_evening(
     ]
 
     rule = dispatch_rule(cfg, "Equity")
+    max_ext = max_ext_override === nothing ? rule.max_ext_50ma_atr : Float64(max_ext_override)
     rs_map = Dict{String, Union{Float64, Nothing}}()
     for r in valid
         rs_map[r.symbol] = r.ret_1m_pct === nothing ? nothing : (r.ret_1m_pct - nifty_ret_1m)
@@ -143,9 +152,10 @@ function analyse_evening(
     filtered = [
         r for r in valid if
         r.stage2 &&
+        !_industry_excluded(r.industry, exclude_industries) &&
         r.adr20_pct !== nothing && r.adr20_pct >= rule.min_adr20_pct &&
         r.avg_to_cr !== nothing && r.avg_to_cr >= rule.min_liq_cr &&
-        r.ext_50ma_atr !== nothing && 0.0 <= r.ext_50ma_atr <= rule.max_ext_50ma_atr
+        r.ext_50ma_atr !== nothing && 0.0 <= r.ext_50ma_atr <= max_ext
     ]
     sort!(
         filtered;

@@ -370,4 +370,74 @@ end
         @test normalize_yahoo_symbol("^NSEI") == "^NSEI"
         @test normalize_yahoo_symbol("INFY.NS") == "INFY.NS"
     end
+
+    @testset "Guide Extras & Proposed-Rule Toggles (Non-Destructive)" begin
+        # 50D RVOL & multi-timeframe return helpers
+        s_vol = make_stage2_series(140; step_pct = 0.008, spread_pct = 0.04, vol = 1_500_000.0)
+        @test rvol50(s_vol) ≈ 1.0
+        @test rvol_ratio(s_vol; lookback = 20) ≈ 1.0
+        @test return_pct_over(s_vol, 5) > 0.0
+        @test return_pct_over(s_vol, 126) > 100.0
+
+        # Strongest Movers weekly screeners (1W>20%, 1M>30%, 3M>50%, 6M>100%)
+        m_rocket = compute_metrics("ROCKET", "Capital Goods", make_stage2_series(150; start_px = 50.0, step_pct = 0.04, spread_pct = 0.05, vol = 5_000_000.0))
+        m_pharma = compute_metrics("BIOTECH", "Healthcare", make_stage2_series(150; start_px = 50.0, step_pct = 0.04, spread_pct = 0.05, vol = 5_000_000.0))
+        rep_all = screen_strongest_movers([m_rocket, m_pharma], CFG)
+        @test !isempty(rep_all.movers_1w)
+        @test !isempty(rep_all.movers_1m)
+        @test !isempty(rep_all.movers_3m)
+        @test !isempty(rep_all.movers_6m)
+        @test length(rep_all.multi_bucket) == 2
+
+        rep_no_bio = screen_strongest_movers([m_rocket, m_pharma], CFG; exclude_industries = ["Healthcare"])
+        @test length(rep_no_bio.multi_bucket) == 1
+        @test rep_no_bio.multi_bucket[1].symbol == "ROCKET"
+
+        # Capital-by-ADR% sizing reference table
+        tbl = build_sizing_table(CFG)
+        @test length(tbl) == 21
+        @test all(r -> r.capped_notional_inr <= CFG.rules.capital_inr * CFG.rules.max_single_pos_pct + 1e-6, tbl)
+        @test tbl[1].binding_constraint == "CAP (25%)"
+        @test tbl[end].binding_constraint == "1R RISK"
+
+        # 2-week gain drawdown guard
+        @test check_two_week_drawdown_guard(100.0, 500.0).status == "CLEAR"
+        @test check_two_week_drawdown_guard(-260.0, 500.0).status == "CAUTION"
+        @test check_two_week_drawdown_guard(-500.0, 500.0).status == "STOP_TRADING_TODAY"
+        @test check_two_week_drawdown_guard(-450.0, 0.0; one_r = 192.5).status == "STOP_TRADING_TODAY"
+
+        # Index extension read (upside pause, Jeff's 6-7x caution, extreme downside)
+        @test classify_index_extension(1.5, CFG).zone == "NORMAL"
+        @test classify_index_extension(4.5, CFG).zone == "PAUSE_NEW_RISK"
+        @test classify_index_extension(6.5, CFG).zone == "EXTREME_UPSIDE_CAUTION"
+        @test classify_index_extension(-4.5, CFG).zone == "OVERSOLD"
+        @test classify_index_extension(-6.5, CFG).zone == "EXTREME_DOWNSIDE"
+        @test classify_index_extension(nothing, CFG).zone == "DATA_MISSING"
+
+        # Evening industry exclusion & extension override toggles
+        nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        m_a = compute_metrics("CAP1", "Capital Goods", make_stage2_series(260; start_px = 100.0, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0))
+        m_h = compute_metrics("HLTH1", "Healthcare", make_stage2_series(260; start_px = 100.0, step_pct = 0.0022, spread_pct = 0.04, vol = 2_000_000.0))
+        ev_excl = analyse_evening([m_a, m_h], Dict(CFG.benchmarks.nifty => nifty), CFG; exclude_industries = ["Healthcare"])
+        @test [c.symbol for c in ev_excl.candidates] == ["CAP1"]
+
+        # Proposed-rule comparison helper
+        comp = compare_proposed_rules(
+            Dict("CAP1" => m_a.history, "HLTH1" => m_h.history),
+            nifty,
+            CFG;
+            industries = Dict("CAP1" => "Capital Goods", "HLTH1" => "Healthcare"),
+            start_date = Date(2025, 1, 1),
+        )
+        @test length(comp) == 6
+        @test comp[1].label == "Live v4.0.0 default"
+
+        # Post-market routine split (Up Day vs Down Day)
+        n_up = make_series([22_000.0, 22_200.0])
+        n_dn = make_series([22_200.0, 22_000.0])
+        n_fl = make_series([22_000.0, 22_010.0])
+        @test build_post_market_routine(n_up, CFG).session_type == "UP_DAY"
+        @test build_post_market_routine(n_dn, CFG).session_type == "DOWN_DAY"
+        @test build_post_market_routine(n_fl, CFG).session_type == "FLAT_DAY"
+    end
 end

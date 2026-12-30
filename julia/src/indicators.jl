@@ -338,3 +338,34 @@ function projected_volume(
     end
     return raw
 end
+
+"""
+    rvol_ratio(series; lookback = 20) -> Union{Float64, Nothing}
+
+Compute relative volume over a configurable session lookback (default 20;
+Jeff Sun's original guide commonly uses 50 sessions).
+"""
+function rvol_ratio(raw_series::OHLCVSeries; lookback::Int = 20)::Union{Float64, Nothing}
+    s = filter_valid(raw_series)
+    n = length(s)
+    (n < lookback || lookback <= 0) && return nothing
+    avg_v = sma_last(s.volume, lookback)
+    (avg_v === nothing || avg_v <= 0.0) && return nothing
+    return s.volume[n] / avg_v
+end
+
+rvol50(raw_series::OHLCVSeries)::Union{Float64, Nothing} = rvol_ratio(raw_series; lookback = 50)
+
+"""
+    return_pct_over(series, sessions_back) -> Union{Float64, Nothing}
+
+Compute percentage price return over `sessions_back` trading bars (e.g., 5=1W, 21=1M, 63=3M, 126=6M).
+"""
+function return_pct_over(raw_series::OHLCVSeries, sessions_back::Int)::Union{Float64, Nothing}
+    s = filter_valid(raw_series)
+    n = length(s)
+    (sessions_back <= 0 || n <= sessions_back) && return nothing
+    base = s.close[n - sessions_back]
+    (isfinite(base) && base > 0.0) || return nothing
+    return (s.close[n] / base - 1.0) * 100.0
+end

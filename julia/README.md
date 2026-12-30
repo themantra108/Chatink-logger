@@ -26,12 +26,13 @@ julia/
 │   ├── screens.jl         # R84, R90, R95, R85 reversal & tightness flags
 │   ├── queue.jl           # 9:45 M30 ORH queue & all entry/risk gates
 │   ├── journal.jl         # Exit cues, closed-trade stats, industry guard
-│   ├── evening.jl         # Breadth, industry RS table, Stage 2 candidates
+│   ├── evening.jl         # Breadth, industry RS table, Stage 2 candidates (+ excl/ext toggles)
+│   ├── guide_extras.jl    # Strongest Movers, ADR sizing table, 2W drawdown guard, routine
 │   ├── live.jl            # M30 ORH extraction, scanner tiers, gap caution
-│   ├── backtest.jl        # Multi-threaded daily-bar sweep (Threads.@threads)
+│   ├── backtest.jl        # Multi-threaded sweep + proposal comparison helper
 │   ├── yahoo.jl           # Yahoo Finance v8 HTTP/JSON3 chart client
 │   └── exports.jl         # Privacy-guarded public CSV exporters
-├── bin/nse_tracker.jl     # CLI runner (info, demo, check-rules, evening, live, backtest)
+├── bin/nse_tracker.jl     # CLI runner (info, demo, check-rules, sizing-table, movers, routine, evening, live, backtest)
 ├── test/runtests.jl       # Full unit + 38/38 guide rule test suite
 └── tools/guide_coverage.jl
 ```
@@ -48,8 +49,17 @@ julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
 # Verify 38/38 Jeff Sun guide rule coverage
 julia --project=julia julia/tools/guide_coverage.jl
 
-# Run offline end-to-end demo (Evening scan + 9:45 Queue + Journal cue + Threaded backtest)
+# Run offline end-to-end demo (Evening scan + 9:45 Queue + Journal cue + Threaded backtest + proposals)
 julia --project=julia -t auto julia/bin/nse_tracker.jl demo
+
+# Print ₹55K capital-by-ADR% position-sizing reference table
+julia --project=julia julia/bin/nse_tracker.jl sizing-table
+
+# Print Up-Day vs Down-Day post-market routine & Stalk -> Focus gates
+julia --project=julia julia/bin/nse_tracker.jl routine
+
+# Weekly Strongest Movers screeners (1W>20%, 1M>30%, 3M>50%, 6M>100%)
+julia --project=julia julia/bin/nse_tracker.jl movers --limit 500 --exclude Healthcare,Pharma
 
 # Inspect active config & universe
 julia --project=julia julia/bin/nse_tracker.jl info

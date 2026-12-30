@@ -52,6 +52,7 @@ function simulate_symbol(
     stall_r::Real = cfg.rules.stall_max_r,
     gap_caution::Real = cfg.rules.nifty_gap_caution,
     nifty_ext_cap::Real = cfg.rules.nifty_extension_pause_atr,
+    max_ext_cap::Union{Real, Nothing} = nothing,
     start_date::Date = Date(2021, 1, 1),
 )::Vector{BacktestTrade}
     trades = BacktestTrade[]
@@ -165,7 +166,8 @@ function simulate_symbol(
         atr = sma_last(@view(s_tr[1:i]), 14)
         (atr !== nothing && atr > 0) || continue
         ext = (df_s.close[i] - sma50) / atr
-        (0.0 <= ext <= dispatch.max_ext_50ma_atr) || continue
+        ext_cap = max_ext_cap === nothing ? dispatch.max_ext_50ma_atr : Float64(max_ext_cap)
+        (0.0 <= ext <= ext_cap) || continue
 
         n_ext = get(n_ext_by_date, day, nothing)
         (n_ext !== nothing && n_ext > nifty_ext_cap) && continue
@@ -291,3 +293,66 @@ function write_backtest_reports(
     write(latest_path, md)
     return (csv = csv_path, md = md_path, latest = latest_path)
 end
+
+struct ProposalComparisonRow
+    label::String
+    stock_ext_cap::Float64
+    nifty_ext_cap::Float64
+    exclude_industries::Vector{String}
+    trades::Int
+    wins::Int
+    win_rate::Float64
+    net_pnl::Float64
+    avg_r::Float64
+end
+
+"""
+    compare_proposed_rules(histories, nifty, cfg; industries = Dict(), start_date = Date(2021, 1, 1))
+
+Compare live v4.0.0 defaults side-by-side against the unapplied proposals in
+`docs/PROPOSED_RULE_CHANGES.md` (4.0x stock ext, 6.0x/7.0x Nifty pause, Healthcare/Pharma exclusion)
+without altering `config/tracker.json`.
+"""
+function compare_proposed_rules(
+    histories::Dict{String, OHLCVSeries},
+    nifty::OHLCVSeries,
+    cfg::TrackerConfig;
+    industries::Dict{String, String} = Dict{String, String}(),
+    start_date::Date = Date(2021, 1, 1),
+)::Vector{ProposalComparisonRow}
+    base_ext = dispatch_rule(cfg, "Equity"; regime = "Selective").max_ext_50ma_atr
+    base_nifty = cfg.rules.nifty_extension_pause_atr
+    scenarios = [
+        ("Live v4.0.0 default", base_ext, base_nifty, String[]),
+        ("Proposal: 4.0x stock ext", 4.0, base_nifty, String[]),
+        ("Proposal: 6.0x Nifty pause", base_ext, 6.0, String[]),
+        ("Proposal: 7.0x Nifty pause", base_ext, 7.0, String[]),
+        ("Proposal: excl Healthcare/Pharma", base_ext, base_nifty, ["Healthcare", "Pharma", "Biotech"]),
+        ("Proposal: combined (4x/6x/excl)", 4.0, 6.0, ["Healthcare", "Pharma", "Biotech"]),
+    ]
+    items = collect(histories)
+    results = Vector{ProposalComparisonRow}(undef, length(scenarios))
+    Threads.@threads for idx in eachindex(scenarios)
+        label, s_ext, n_ext, excl = scenarios[idx]
+        all_trades = BacktestTrade[]
+        for (sym, df) in items
+            ind = get(industries, sym, "")
+            !isempty(excl) && _industry_excluded(ind, excl) && continue
+            append!(
+                all_trades,
+                simulate_symbol(sym, df, nifty, cfg; nifty_ext_cap = n_ext, max_ext_cap = s_ext, start_date = start_date),
+            )
+        end
+        n = length(all_trades)
+        wins = count(t -> t.net_pnl > 0.0, all_trades)
+        net = sum(t.net_pnl for t in all_trades; init = 0.0)
+        r_vals = [t.r_multiple for t in all_trades if t.r_multiple !== nothing]
+        avg_r = isempty(r_vals) ? 0.0 : sum(r_vals) / n
+        results[idx] = ProposalComparisonRow(
+            label, s_ext, n_ext, excl, n, wins, n > 0 ? wins / n : 0.0,
+            round(net; digits = 2), round(avg_r; digits = 3),
+        )
+    end
+    return results
+end
+
