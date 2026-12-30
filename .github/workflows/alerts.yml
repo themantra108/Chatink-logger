@@ -37,7 +37,6 @@ jobs:
         run: pip install -r python/requirements.txt
       - name: Send alert
         env:
-          SHEET_ID: ${{ secrets.SHEET_ID }}
           GOOGLE_SHEET_ID: ${{ secrets.GOOGLE_SHEET_ID }}
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           GOOGLE_SERVICE_ACCOUNT_JSON: ${{ secrets.GOOGLE_SERVICE_ACCOUNT_JSON }}
