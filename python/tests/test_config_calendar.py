@@ -17,7 +17,20 @@ def test_config_keeps_live_thresholds():
     assert rules["stall_min_days"] == 3
     assert rules["stall_max_r"] == 0.5
     assert rules["risk_pct"]["Selective"] == 0.0035
-    assert len(cfg["holidays"]) == 10
+    assert cfg["holidays"] == [
+        "2027-01-26",
+        "2027-03-10",
+        "2027-03-22",
+        "2027-03-26",
+        "2027-04-14",
+        "2027-04-15",
+        "2027-04-19",
+        "2027-05-17",
+        "2027-06-16",
+        "2027-10-29",
+    ]
+    assert "TCPLPACK" not in cfg["scanner_symbols"]
+    assert "CYIENT" in cfg["scanner_symbols"]
     assert cfg["version"] == "v4.0.0"
     assert "tracker_id" not in (cfg.get("sheets") or {})
     assert "chartink_dashboard_id" not in cfg["sheets"]

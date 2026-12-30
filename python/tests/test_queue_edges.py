@@ -117,6 +117,10 @@ def test_watchlist_symbols_skip_ipo_names_and_keep_focus_order():
     assert symbols == ["ENGINERSIN", "WELSPUNLIV", "CYIENT", "STYLEBAAZA", "PRIVISCL"]
     assert cats["CYIENT"] == "Focus"
     assert "TCPLPACK" not in symbols
+    from nse_tracker.sheet_params import read_scanner_symbols
+    live_symbols, live_cats = read_scanner_symbols(sheet)
+    assert live_symbols == symbols
+    assert live_cats["ENGINERSIN"] == "Focus"
 
 
 def test_config_helpers(monkeypatch):
