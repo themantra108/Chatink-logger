@@ -21,6 +21,10 @@ venv/
 .ipynb_checkpoints/
 .pytest_cache/
 .ruff_cache/
+.coverage
+coverage.xml
+htmlcov/
+.benchmarks/
 
 # CSV outputs are published on the data branch, not committed to main
 data/*.csv

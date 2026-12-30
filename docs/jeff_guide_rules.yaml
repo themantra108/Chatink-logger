@@ -1,0 +1,299 @@
+# Catalogue of Jeff Sun guide rules as this project uses them.
+# Status is implemented, proposed, or not-applicable-India.
+# Trading thresholds are not changed by this catalogue.
+
+rules:
+  - id: JS-LOD-01
+    rule: LoD is the low of the session so far.
+    source: Rules & Screens Table 3; Jeff Sun Guide glossary; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_lod_is_the_session_low]
+  - id: JS-ENTRY-01
+    rule: Enter on the 9:45 M30 opening-range high.
+    source: Rules & Screens Table 3 rule 5; Jeff Sun Guide glossary ORH
+    status: implemented
+    code: python/nse_tracker/live.py
+    tests: [test_m30_orh_is_the_0915_bar]
+  - id: JS-ENTRY-02
+    rule: Wait until 09:45 IST before a new entry.
+    source: Rules & Screens Table 3 rule 5; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_wait_before_0945]
+  - id: JS-LOD-02
+    rule: Do not enter if LoD already exceeds 60% of ATR.
+    source: Rules & Screens Table 3 rule 1; jfsrev.substack.com guide
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_lod_cap_aborts_above_60_percent_atr]
+  - id: JS-STOP-01
+    rule: S3 is the LoD. S1 and S2 split the entry-to-LoD distance into thirds.
+    source: Rules & Screens Table 3; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_three_stop_ladder]
+  - id: JS-SIZE-01
+    rule: Size from 1R divided by entry-to-stop, capped at 25% of capital.
+    source: Rules & Screens; config rules.max_single_pos_pct; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_qty_uses_risk_and_25_percent_cap]
+  - id: JS-ENTRY-03
+    rule: At most 3 new entries per session.
+    source: Rules & Screens Table 3 rule 9
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_fourth_entry_is_blocked]
+  - id: JS-RVOL-01
+    rule: Require projected volume of at least 1.5x when the dispatch says RVOL is required.
+    source: Rules & Screens Table 3 rule 4; config rules.min_rvol
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_pvol_below_1_5_waits]
+  - id: JS-RVOL-03
+    rule: Liquid ETFs are exempt from the RVOL gate.
+    source: Rules & Screens Table 3 rule 4; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_etf_is_exempt_from_rvol]
+  - id: JS-RVOL-02
+    rule: During the session, projected volume uses a 50% haircut.
+    source: docs/AUDIT_jeff_sun_post.md; config rules.pvol_haircut
+    status: implemented
+    code: python/nse_tracker/indicators.py
+    tests: [test_pvol_haircut]
+  - id: JS-STAGE-01
+    rule: Stage 2 requires price above a rising 200-DMA and the 50-DMA above the 200-DMA.
+    source: Rules & Screens Table 3 rule 7; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/indicators.py
+    tests: [test_stage2_requires_rising_200]
+  - id: JS-SCREEN-01
+    rule: Evening candidates need ADR at or above the regime minimum.
+    source: config dispatch min_adr20_pct; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/evening.py
+    tests: [test_candidate_needs_adr]
+  - id: JS-SCREEN-02
+    rule: Evening candidates need liquidity at or above the regime minimum.
+    source: config dispatch min_liq_cr
+    status: implemented
+    code: python/nse_tracker/evening.py
+    tests: [test_candidate_needs_liquidity]
+  - id: JS-SCREEN-03
+    rule: Evening candidates need 50-DMA extension inside the regime cap.
+    source: config dispatch max_ext_50ma_atr; Rules & Screens Table 3 rule 2
+    status: implemented
+    code: python/nse_tracker/evening.py
+    tests: [test_candidate_extension_cap]
+  - id: JS-SCREEN-04
+    rule: Candidates are ranked by 1-month relative strength versus Nifty.
+    source: docs/AUDIT_jeff_sun_post.md; evening scan
+    status: implemented
+    code: python/nse_tracker/evening.py
+    tests: [test_candidates_rank_by_relative_strength]
+  - id: JS-RS-01
+    rule: RS_STS% is the 25-reading rank of the stock/Nifty RS line, and thrust combines 1-week and 1-month RS ranks.
+    source: Rules & Screens Table 12; evening scan
+    status: implemented
+    code: python/nse_tracker/indicators.py
+    tests: [test_rs_rank_and_thrust_on_hand_series]
+  - id: JS-GAP-01
+    rule: A Focus name marked gap resistance Y is NO GO.
+    source: Rules & Screens Table 3 rule 8
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_gap_resistance_blocks_go]
+  - id: JS-MACRO-01
+    rule: An IN macro event today or next session blocks a GO.
+    source: Rules & Screens MACRO_EVENTS; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_macro_event_blocks_go]
+  - id: JS-EARN-01
+    rule: A Focus earnings check of None in 10d expires after 5 trading days.
+    source: Focus list earnings gate; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_stale_earnings_check_blocks]
+  - id: JS-CHART-01
+    rule: A non-ETF Focus name needs Chart Gate A-Rated (VCP+Linear).
+    source: Rules & Screens Table 3 rule 16
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_chart_gate_required]
+  - id: JS-EXIT-01
+    rule: T1 is entry plus 2R.
+    source: Rules & Screens exit plan T+1/T+2
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_t1_is_plus_2r]
+  - id: JS-EXIT-05
+    rule: On T+1 and T+2, trim one third at +2R.
+    source: Rules & Screens exit plan T+1/T+2
+    status: implemented
+    code: python/nse_tracker/journal_cues.py
+    tests: [test_t1_cue_on_day_one]
+  - id: JS-EXIT-02
+    rule: T+3 cue is cut one third if flat and move the stop to breakeven.
+    source: Rules & Screens exit plan T+3
+    status: implemented
+    code: python/nse_tracker/journal_cues.py
+    tests: [test_t3_cue]
+  - id: JS-EXIT-03
+    rule: After T+3, trail the 10-DMA and flag a prior close below it.
+    source: Rules & Screens exit plan Day 4+; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/journal_cues.py
+    tests: [test_ten_dma_breach]
+  - id: JS-EXIT-04
+    rule: T3 scale-out is the 50-DMA plus 8 ATR.
+    source: docs/AUDIT_jeff_sun_post.md; Trade Journal T3
+    status: implemented
+    code: python/nse_tracker/journal_cues.py
+    tests: [test_t3_is_eight_atr]
+  - id: JS-STALL-01
+    rule: Stall cue when held at least 3 days and gain is below +0.5R.
+    source: Rules & Screens H114:H115; config stall rules
+    status: implemented
+    code: python/nse_tracker/journal_cues.py
+    tests: [test_stall_cue]
+  - id: JS-REGIME-01
+    rule: Pause new risk when Nifty extension is above 4 ATR.
+    source: config rules.nifty_extension_pause_atr; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_nifty_extension_pause]
+  - id: JS-GAP-02
+    rule: A Nifty gap above 1.5% is a caution and does not by itself block GO.
+    source: Rules & Screens H113; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/live.py
+    tests: [test_gap_caution_threshold]
+  - id: JS-HOLIDAY-01
+    rule: No session work on weekends or listed NSE holidays.
+    source: Rules & Screens HOLIDAYS; config holidays
+    status: implemented
+    code: python/nse_tracker/calendar.py
+    tests: [test_holiday_is_not_a_trading_day]
+  - id: JS-DEATH-01
+    rule: Stand aside when the 10-DMA is below the 20-DMA and the channel flag is YES.
+    source: Rules & Screens; Dashboard death-cross gate
+    status: implemented
+    code: python/nse_tracker/queue.py
+    tests: [test_death_cross_stands_aside]
+  - id: JS-BREADTH-01
+    rule: Evening diary records the share of the universe above the 20-DMA and 52-week highs and lows.
+    source: Jeff Sun Guide Ch. 5; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/evening.py
+    tests: [test_evening_breadth_fields]
+  - id: JS-STREAK-01
+    rule: Count consecutive Nifty up days. The sheet cautions at 4 or more. The count itself does not block a GO.
+    source: Rules & Screens Table 3 rule 11; TODAY up-day streak
+    status: implemented
+    code: python/nse_tracker/indicators.py
+    tests: [test_up_day_streak_counts_consecutive_closes]
+  - id: JS-AUTO-01
+    rule: A name more than 5.5 ATR above the 50-DMA is AUTO-PASS.
+    source: Rules & Screens Table 2
+    status: implemented
+    code: python/nse_tracker/live.py
+    tests: [test_extension_above_5_5_is_auto_pass]
+  - id: JS-EQ-01
+    rule: Evening diary records the equal-weight versus Nifty BeES ratio.
+    source: Rules & Screens Table 9; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/evening.py
+    tests: [test_equal_weight_ratio_is_written_when_both_series_exist]
+  - id: JS-LONG-01
+    rule: The tracker is long-only CNC.
+    source: Rules & Screens Table 3 rule 14
+    status: implemented
+    code: python/nse_tracker/backtest.py
+    tests: [test_backtest_is_long_only]
+  - id: JS-SCREENFLAG-01
+    rule: Screen flags R84, R90, R95 and R85 are computed from daily bars.
+    source: docs/AUDIT_jeff_sun_post.md; Rules & Screens
+    status: implemented
+    code: python/nse_tracker/screens.py
+    tests: [test_screen_flags_return_four_keys]
+  - id: JS-SESSION-01
+    rule: NSE cash session is 09:15-15:30 IST.
+    source: config session; docs/AUDIT_jeff_sun_post.md
+    status: implemented
+    code: python/nse_tracker/calendar.py
+    tests: [test_session_bounds]
+  - id: JS-INDUSTRY-01
+    rule: Warn when two or more names share an industry across the Focus list and open positions. Warning only.
+    source: Rules & Screens; Dashboard industry guardrail
+    status: implemented
+    code: sheet formula on Focus and Watchlist
+    tests: [test_industry_guard_warns_at_two]
+  - id: JS-EXT-PROP
+    rule: Post hard rule is 4x ATR from the 50-DMA. Selective dispatch currently uses 3.5x.
+    source: docs/PROPOSED_RULE_CHANGES.md; jfsrev.substack.com guide
+    status: proposed
+    code: config/tracker.json
+    tests: []
+  - id: JS-INDEX-PROP
+    rule: Post index caution is 6-7x ATR. The live pause stays 4x.
+    source: docs/PROPOSED_RULE_CHANGES.md
+    status: proposed
+    code: config/tracker.json
+    tests: []
+  - id: JS-RVOL-PROP
+    rule: Post RVOL lookback is typically 50 sessions. The tracker uses 20.
+    source: docs/PROPOSED_RULE_CHANGES.md
+    status: proposed
+    code: python/nse_tracker/indicators.py
+    tests: []
+  - id: JS-BIO-PROP
+    rule: Post excludes biotechs from the post-market scan. The evening scan does not.
+    source: docs/PROPOSED_RULE_CHANGES.md
+    status: proposed
+    code: python/nse_tracker/evening.py
+    tests: []
+  - id: JS-SHORT-01
+    rule: Parabolic short screen.
+    source: Jeff Sun Guide Chapter 3; Rules & Screens retired F&O note
+    status: not-applicable-India
+    code: none
+    tests: []
+  - id: JS-RULE15-01
+    rule: Rule 15 is subscriber-only and is not stated on the public page.
+    source: Rules & Screens Table 3 rule 15
+    status: proposed
+    code: none
+    tests: []
+  - id: JS-CHASE-01
+    rule: Never chase a missed pivot, even if only a day late.
+    source: Rules & Screens Table 3 rule 10; docs/AUDIT_jeff_sun_post.md
+    status: proposed
+    code: none
+    tests: []
+  - id: JS-RULE17-01
+    rule: Control and restraint. Seek reasons to avoid a trade.
+    source: Rules & Screens Table 3 rule 17
+    status: proposed
+    code: none
+    tests: []
+  - id: JS-BINARY-01
+    rule: Exclude binary-event biotech and pharma gap risk from scans.
+    source: Rules & Screens Table 3 rule 3; docs/PROPOSED_RULE_CHANGES.md
+    status: proposed
+    code: python/nse_tracker/evening.py
+    tests: []
+  - id: JS-LEV-01
+    rule: US leveraged and inverse ETF trading.
+    source: Jeff Sun Guide Chapter 2
+    status: not-applicable-India
+    code: none
+    tests: []
+  - id: JS-FO-01
+    rule: F&O parabolic shorts and high-OI short covering.
+    source: Rules & Screens Table 4 screens 7 and 10
+    status: not-applicable-India
+    code: none
+    tests: []

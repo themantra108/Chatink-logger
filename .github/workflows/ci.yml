@@ -3,11 +3,13 @@ name: CI
 on:
   push:
   pull_request:
+  schedule:
+    - cron: "30 18 * * *"
 
 jobs:
   python:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 15
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -17,10 +19,48 @@ jobs:
         run: pip install -r python/requirements.txt
       - name: Lint
         working-directory: python
-        run: ruff check nse_tracker tests
-      - name: Test
-        run: pytest -q
+        run: ruff check nse_tracker tests ../tools
+      - name: Unit, integration, and code coverage
         working-directory: python
+        run: pytest -q -m "not benchmark" --cov=nse_tracker --cov-report=term-missing --cov-report=xml --cov-fail-under=68
+      - name: Jeff guide rule coverage
+        run: python tools/guide_coverage.py --skip-sheet
+      - name: Upload coverage XML
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: coverage-xml
+          path: python/coverage.xml
+
+  performance:
+    if: github.event_name == 'pull_request' || github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r python/requirements.txt
+      - name: Performance budgets
+        working-directory: python
+        run: pytest -q tests/test_performance.py --benchmark-disable-gc
+
+  smoke:
+    if: github.event_name == 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install
+        run: pip install -r python/requirements.txt
+      - name: Nightly fixture smoke
+        working-directory: python
+        run: pytest -q tests/test_integration_pipelines.py tests/test_evening_live_backtest.py
 
   archive-reference:
     runs-on: ubuntu-latest
