@@ -213,7 +213,18 @@ def write_live(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None 
         },
     ]
 
-    scanner_rows = read_range(spreadsheet, "'Live Auto-Scanner'!A3:A38")
+    payload_symbols = [
+        [str(item.get("symbol") or "").upper(), str(item.get("category") or "")]
+        for item in payload.get("scanner") or []
+        if str(item.get("symbol") or "").strip()
+    ]
+    if payload_symbols:
+        padded = payload_symbols + [["", ""]] * max(0, 36 - len(payload_symbols))
+        updates.append({"range": "'Live Auto-Scanner'!A3:B38", "values": padded[:36]})
+        updates.append({"range": "'Scan Candidates'!A71:B96", "values": (payload_symbols + [["", ""]] * max(0, 26 - len(payload_symbols)))[:26]})
+        scanner_rows = [[row[0]] for row in payload_symbols]
+    else:
+        scanner_rows = read_range(spreadsheet, "'Live Auto-Scanner'!A3:A38")
     stage, adr, ret, off, ltp, avg, sma, atr = [], [], [], [], [], [], [], []
     for row in scanner_rows:
         sym = str(row[0]).strip().upper() if row else ""
@@ -878,6 +889,16 @@ def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | No
         updates.extend(_journal_value_updates(spreadsheet, journal, {}, now_ist_date(), list(cfg.get("holidays") or []) if cfg else []))
     except Exception:
         pass
+    scanner_symbols = [
+        [str(row.get("Symbol") or "").upper(), str(row.get("Industry") or "")]
+        for row in payload.get("scanner_rows") or []
+        if str(row.get("Symbol") or "").strip()
+    ]
+    if scanner_symbols:
+        updates.append({
+            "range": "'Scan Candidates'!A71:B96",
+            "values": (scanner_symbols + [["", ""]] * max(0, 26 - len(scanner_symbols)))[:26],
+        })
     updates.extend(_evening_dashboard_updates(spreadsheet, payload, cfg))
     batch_write(spreadsheet, updates)
     write_status(

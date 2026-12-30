@@ -89,6 +89,9 @@ def read_watchlist_symbols(spreadsheet) -> tuple[list[str], dict[str, str]]:
 
 
 def read_scanner_symbols(spreadsheet) -> tuple[list[str], dict[str, str]]:
+    watch_symbols, watch_cats = read_watchlist_symbols(spreadsheet)
+    if watch_symbols:
+        return watch_symbols, watch_cats
     rows = read_range(spreadsheet, SECTION_C_SYMBOLS) or read_range(spreadsheet, SCANNER_SYMBOLS)
     symbols, cats = [], {}
     for row in rows:
