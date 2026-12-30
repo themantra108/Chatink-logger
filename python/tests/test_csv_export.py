@@ -140,6 +140,11 @@ def test_docs_point_importdata_at_the_data_branch():
     assert url in readme and url in setup and url in pointer
     assert "main/data/scan_candidates.csv" not in readme
     assert "main/data/scan_candidates.csv" not in setup
+    assert "=IMPORTDATA(" not in setup
+    assert "=IMPORTDATA(" not in readme
+    script = (root / "scripts" / "commit_csv.sh").read_text(encoding="utf-8")
+    assert "HEAD:data" in script
+    assert "HEAD:main" not in script
 
 
 def test_missing_gmail_secrets_skip_send(monkeypatch):

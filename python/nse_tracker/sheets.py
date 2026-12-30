@@ -133,7 +133,7 @@ def write_status(
 ) -> None:
     if not output_enabled(cfg, "compute_status", "sheet_api"):
         return
-    ensure_tab(spreadsheet, "Compute_Status", hidden=False)
+    ensure_tab(spreadsheet, "Compute_Status", hidden=True)
     rows = read_range(spreadsheet, "Compute_Status!A1:F30")
     if not rows:
         rows = [["Job", "Last Updated (IST)", "Status", "Detail", "Delay label", "Version"]]
@@ -407,6 +407,82 @@ def _scanner_stage_column(spreadsheet, by_sym) -> list[list[Any]]:
     while len(out) < 36:
         out.append([""])
     return out[:36]
+
+
+CSV_DATA_BLOCKS = (
+    ("compute_status.csv", "A2", "A2:X19"),
+    ("scan_candidates.csv", "A21", "A21:X420"),
+    ("market_diary.csv", "Y2", "Y2:AN420"),
+)
+
+
+def write_csv_data_tab(spreadsheet, data_dir=None) -> list[str]:
+    """Replace IMPORTDATA blocks on hidden CSV Data with plain values. The sheet does not fetch."""
+    from pathlib import Path
+
+    from .csv_export import DATA_DIR, read_csv
+
+    root = Path(data_dir) if data_dir else DATA_DIR
+    ensure_tab(spreadsheet, "CSV Data", hidden=True)
+    written = []
+    for filename, start, clear_range in CSV_DATA_BLOCKS:
+        path = root / filename
+        if not path.exists():
+            continue
+        headers, rows = read_csv(path)
+        if not headers:
+            continue
+        values = [headers] + rows
+        needed_rows = int("".join(ch for ch in start if ch.isdigit()) or "2") + len(values) + 2
+        _ensure_rows(spreadsheet, "CSV Data", max(420, needed_rows))
+        spreadsheet.values_clear(f"'CSV Data'!{clear_range}")
+        end_col = _col_letter(len(headers))
+        start_col = "".join(ch for ch in start if ch.isalpha())
+        start_row = int("".join(ch for ch in start if ch.isdigit()))
+        # Market diary starts at Y, so its width is measured from Y.
+        if start_col != "A":
+            end_col = _col_letter(_col_index(start_col) + len(headers) - 1)
+        spreadsheet.values_update(
+            f"'CSV Data'!{start_col}{start_row}:{end_col}{start_row + len(values) - 1}",
+            params={"valueInputOption": "RAW"},
+            body={"values": values},
+        )
+        written.append(filename)
+    return written
+
+
+def _col_index(letters: str) -> int:
+    value = 0
+    for char in letters:
+        value = value * 26 + (ord(char) - 64)
+    return value
+
+
+def _col_letter(index: int) -> str:
+    out = ""
+    while index:
+        index, rem = divmod(index - 1, 26)
+        out = chr(65 + rem) + out
+    return out
+
+
+def _ensure_rows(spreadsheet, title: str, rows: int) -> None:
+    ws = spreadsheet.worksheet(title)
+    current = int(getattr(ws, "row_count", 0) or 0)
+    if current >= rows:
+        return
+    spreadsheet.batch_update(
+        {
+            "requests": [
+                {
+                    "updateSheetProperties": {
+                        "properties": {"sheetId": ws.id, "gridProperties": {"rowCount": rows}},
+                        "fields": "gridProperties.rowCount",
+                    }
+                }
+            ]
+        }
+    )
 
 
 def write_evening(spreadsheet, payload: dict[str, Any], cfg: dict[str, Any] | None = None) -> None:

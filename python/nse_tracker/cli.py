@@ -88,6 +88,8 @@ def run_live(cfg, force: bool, wait: bool, until: str | None = None) -> int:
         _attach_dashboard_quotes(payload)
     if not _dry():
         write_live_csvs(cfg, payload)
+    if spreadsheet is not None and not _dry():
+        _publish_csv_data(spreadsheet)
     if spreadsheet is None:
         print(json.dumps({"dry_run": True, "status": payload.get("status"), "job": "live"}))
         return 0 if payload.get("status") in {"OK", "PARTIAL", "SKIPPED"} else 1
@@ -139,6 +141,8 @@ def run_evening_job(cfg, force: bool, wait: bool, until: str | None = None) -> i
         payload["delay_label"] = ((payload.get("delay_label") or "") + " " + gmail_note).strip()
     if not _dry():
         write_evening_csvs(cfg, payload)
+    if spreadsheet is not None and not _dry():
+        _publish_csv_data(spreadsheet)
     if spreadsheet is None:
         print(json.dumps({"csv": True, "status": payload.get("status"), "job": "evening", "gmail": gmail_note or "configured"}))
         return 0 if payload.get("status") == "OK" else 1
@@ -155,7 +159,7 @@ def run_evening_job(cfg, force: bool, wait: bool, until: str | None = None) -> i
 def run_morning_alert(cfg, force: bool) -> int:
     gate = morning_gate()
     if gate == "wait_0948" and not force:
-        wait_until_ist("09:48:00", max_wait_seconds=180)
+        wait_until_ist("09:50:00", max_wait_seconds=180)
         gate = morning_gate()
     if gate == "skip" and not force:
         print("Morning alert skipped: past 10:15 IST cutoff.")
@@ -206,7 +210,7 @@ def run_morning_alert(cfg, force: bool) -> int:
 def run_close_alert(cfg, force: bool) -> int:
     gate = close_gate()
     if gate == "wait_1508" and not force:
-        wait_until_ist("15:08:00", max_wait_seconds=240)
+        wait_until_ist("15:10:00", max_wait_seconds=240)
         gate = close_gate()
     if gate == "skip" and not force:
         print("Close check skipped: past 15:25 IST cutoff.")
@@ -281,10 +285,18 @@ def run_weekly(cfg, force: bool, wait: bool) -> int:
     return 0
 
 
+def _publish_csv_data(spreadsheet) -> None:
+    from .sheets import write_csv_data_tab
+
+    written = write_csv_data_tab(spreadsheet)
+    if written:
+        print("CSV Data values written: " + ", ".join(written))
+
+
 def _status_rows(spreadsheet) -> list:
     """The v4 sheet may not have Compute_Status yet. Create it before reading."""
     try:
-        ensure_tab(spreadsheet, "Compute_Status", hidden=False)
+        ensure_tab(spreadsheet, "Compute_Status", hidden=True)
         return read_range(spreadsheet, "Compute_Status!A2:C20")
     except Exception as exc:
         print(f"Compute_Status read failed: {exc}")
@@ -383,10 +395,11 @@ def run_watchdog(cfg) -> int:
         write_job_status_csv(cfg, "sheet-health", run_ist, "FAILED", "Sheet credentials missing or sheet could not be opened")
         return 1
     try:
-        ensure_tab(spreadsheet, "Compute_Status", hidden=False)
+        ensure_tab(spreadsheet, "Compute_Status", hidden=True)
         write_status(spreadsheet, "sheet-health", "OK", "Sheet opened", run_ist, "", cfg["version"], cfg=cfg)
         if not _dry():
             write_job_status_csv(cfg, "sheet-health", run_ist, "OK", "Sheet opened")
+        _publish_csv_data(spreadsheet)
     except Exception as exc:
         print(f"Sheet health failed: {exc}")
         if not _dry():

@@ -7,9 +7,11 @@ from nse_tracker.schedule import wait_until_ist
 
 def test_morning_and_close_gates():
     assert morning_gate(datetime(2026, 12, 30, 9, 40, tzinfo=IST)) == "wait_0948"
+    assert morning_gate(datetime(2026, 12, 30, 9, 48, tzinfo=IST)) == "wait_0948"
     assert morning_gate(datetime(2026, 12, 30, 9, 50, tzinfo=IST)) == "run"
     assert morning_gate(datetime(2026, 12, 30, 10, 16, tzinfo=IST)) == "skip"
     assert close_gate(datetime(2026, 12, 30, 15, 0, tzinfo=IST)) == "wait_1508"
+    assert close_gate(datetime(2026, 12, 30, 15, 9, tzinfo=IST)) == "wait_1508"
     assert close_gate(datetime(2026, 12, 30, 15, 10, tzinfo=IST)) == "run"
     assert close_gate(datetime(2026, 12, 30, 15, 26, tzinfo=IST)) == "skip"
 

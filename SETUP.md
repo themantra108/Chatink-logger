@@ -1,10 +1,10 @@
-# v3.9.0 setup — Python on GitHub Actions
+# v4.0.0 setup — Python on GitHub Actions
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
 
 Apps Script is not used. The old project is archived at `archive/apps-script-v3.7.5/` for reference. If old Apps Script triggers are still installed on the tracker sheet, remove them: Extensions → Apps Script → Triggers → delete every trigger.
 
-The tracker sheet stays the viewing dashboard. Python jobs read and write it with a Google service account and send Gmail through SMTP. The same jobs also publish public CSV files to the unprotected `data` branch for `IMPORTDATA`. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, positions, P&L, capital, or risk values into git, issues, Actions logs, or `data/`.
+The tracker sheet stays the viewing dashboard. **Sheet = fast view. GitHub = slow or heavy compute, and GitHub writes the results into the sheet.** The sheet does not fetch external data. Python jobs read and write it with a Google service account and send Gmail through SMTP. The same jobs also publish public CSV files to the unprotected `data` branch as an archive. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, positions, P&L, capital, or risk values into git, issues, Actions logs, or the CSV archive.
 
 ## Sheet id (config, not a secret)
 
@@ -63,12 +63,14 @@ Manual buttons remain available: https://github.com/themantra108/jeff-sun-nse-sy
 | Live window | Refresh delayed quotes. Tick force if the market is closed |
 | Evening scan | Nifty 500 scan. Do not force before 15:45 IST |
 | Gmail alerts | morning, close, or weekly |
-| Backtest sweep | Nifty 500 sweep; reports land in `docs/backtests/` |
+| Backtest sweep | Nifty 500 sweep; the CSV report is published on the `data` branch |
 | Missed-run watchdog | Mark stale jobs on `Compute_Status` |
 
-## CSV files for IMPORTDATA
+## CSV archive and the CSV Data tab
 
-After the evening scan has published the `data` branch, these raw URLs are stable:
+The `data` branch is the public archive. The sheet does not call `IMPORTDATA`. After a run that writes these files, the engine copies the same values onto the hidden `CSV Data` tab: compute status at A2, scan candidates at A21, and market diary at Y2.
+
+Archive URLs:
 
 - https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv
 - https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/market_diary.csv
@@ -76,13 +78,7 @@ After the evening scan has published the `data` branch, these raw URLs are stabl
 - https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/live_quotes.csv
 - https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/eod_cache.csv
 
-In the tracker sheet, read one with:
-
-```
-=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv")
-```
-
-Google caches `IMPORTDATA` for roughly an hour. Use the CSVs for the evening scan and history. Keep the 5-minute live window on the Sheets API writes.
+Backtest CSV reports are published on the same `data` branch. They are not committed to `docs/backtests/` on `main`.
 
 `config/tracker.json` → `outputs` turns each file and each Sheets API write on or off with `csv` and `sheet_api`.
 
