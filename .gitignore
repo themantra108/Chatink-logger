@@ -1,0 +1,36 @@
+# Local secrets and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials*.json
+client_secret*.json
+service-account*.json
+service_account*.json
+token*.json
+.clasprc.json
+
+# Python and Jupyter
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.ipynb_checkpoints/
+.pytest_cache/
+.ruff_cache/
+
+# Snapshots that must not be mirrored in this public repo
+sheet-snapshot/
+sheet-snapshot/04_trade_journal.csv
+sheet-snapshot/12_ai_messages_private_assistant_conversation.csv
+
+# OS and editors
+.DS_Store
+Thumbs.db
+*~
+*.swp
+.vscode/
+.idea/

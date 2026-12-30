@@ -1,0 +1,87 @@
+# v3.9.0 setup — Python on GitHub Actions
+
+Repository: https://github.com/themantra108/jeff-sun-nse-system
+
+Apps Script is not used. The old project is archived at `archive/apps-script-v3.7.5/` for reference. If old Apps Script triggers are still installed on the tracker sheet, remove them: Extensions → Apps Script → Triggers → delete every trigger.
+
+The tracker sheet stays the viewing dashboard. Python jobs read and write it with a Google service account and send Gmail through SMTP. Secrets stay in GitHub Actions secrets. This repository is public: never paste a key, app password, Trade Journal, or P&L into git, issues, or Actions logs.
+
+## Sheet id (config, not a secret)
+
+Edit `config/tracker.json` if the sheet is replaced:
+
+| Key | Default id | Role |
+|---|---|---|
+| `sheets.tracker_id` | `1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0` | NSE Swing Trading Tracker dashboard |
+
+`GOOGLE_SHEET_ID` overrides that value when set. Workflows read the config file, so a fork can change the id without editing YAML.
+
+Tracker sheet: https://docs.google.com/spreadsheets/d/1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0/edit
+
+## 1. Create a Google service account and key
+
+1. Open [Google Cloud Console](https://console.cloud.google.com/).
+2. Create a project, for example `nse-jeff-sun-tracker`. A free project is enough.
+3. **APIs & Services → Library** → enable **Google Sheets API**.
+4. **APIs & Services → Credentials → Create credentials → Service account**.
+5. Name it `nse-tracker-sheets`. Skip optional role grants. The sheet share in step 2 is what grants access.
+6. Open the service account → **Keys → Add key → Create new key → JSON**. Download the file. Treat it like a password.
+7. Copy the service-account email (`nse-tracker-sheets@PROJECT_ID.iam.gserviceaccount.com`).
+
+## 2. Share the tracker sheet with that email
+
+1. Open the [tracker sheet](https://docs.google.com/spreadsheets/d/1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0/edit).
+2. **Share** → paste the service-account email → role **Editor** → uncheck notify → Share.
+
+Only this tracker sheet needs to be shared.
+
+## 3. Create a Gmail app password
+
+1. Use the Gmail account that should send the alerts.
+2. Turn on 2-Step Verification for that Google account.
+3. Open [App passwords](https://myaccount.google.com/apppasswords).
+4. Create an app password named `nse-tracker`. Copy the 16-character password.
+
+## 4. Add GitHub Actions secrets
+
+https://github.com/themantra108/jeff-sun-nse-system → **Settings → Secrets and variables → Actions → New repository secret**:
+
+| Secret | Value |
+|---|---|
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | Full contents of the downloaded JSON key file |
+| `GMAIL_ADDRESS` | The Gmail address that sends mail |
+| `GMAIL_APP_PASSWORD` | The 16-character app password |
+| `ALERT_EMAIL` | Where alerts should arrive. Can be the same Gmail address |
+
+Do not commit the JSON key or the app password.
+
+## 5. Manual buttons
+
+https://github.com/themantra108/jeff-sun-nse-system → **Actions**. Each workflow has **Run workflow**:
+
+| Workflow | Use |
+|---|---|
+| Live window | Refresh delayed quotes. Tick force if the market is closed |
+| Evening scan | Nifty 500 scan. Do not force before 15:45 IST |
+| Gmail alerts | morning, close, or weekly |
+| Backtest sweep | Nifty 500 sweep; reports land in `docs/backtests/` |
+| Missed-run watchdog | Mark stale jobs on `Compute_Status` |
+
+## 6. First-run checks
+
+1. Actions → **Live window** → Run workflow. Tick force if the market is closed.
+2. The job must finish green.
+3. Tracker sheet → **Compute_Status**: `live` is `OK` or `PARTIAL`, with a fresh IST timestamp and the delayed-data label.
+4. **Live Auto-Scanner** LTP / ATR / 50-DMA should be values from that run.
+5. **9:45 AM Execution** columns C, H and I should show PVol, day high and day low.
+6. After 15:45 IST on a trading day, run **Evening scan**. Scan Candidates, Market Diary, and EOD_Cache should update from the Yahoo Nifty 500 scan.
+7. Run **Gmail alerts** with morning or weekly and confirm the email arrives.
+8. On a weekend or listed NSE holiday, a live poll should exit `SKIPPED` and not write quotes.
+
+## 7. GitHub Pages
+
+GitHub Pages is no longer used. After this change is on `main`, turn Pages off: repo **Settings → Pages → Build and deployment → Source → None**. The leftover `gh-pages` branch can then be deleted.
+
+## Schedule
+
+See the README. Live polling is every 5 minutes during 09:15–15:30 IST on trading days. Evening scan is 16:45 IST. Sunday review is 19:00 IST.
