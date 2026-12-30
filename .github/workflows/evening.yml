@@ -28,7 +28,7 @@ jobs:
       - uses: julia-actions/setup-julia@v2
         with:
           version: "1.13"
-      - uses: julia-actions/cache@v2
+      - uses: julia-actions/cache@v3
       - name: Instantiate dependencies
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
       - name: Run Julia evening scan
