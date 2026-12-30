@@ -12,7 +12,7 @@ const TESTS_PATH = joinpath(ROOT, "julia", "test", "runtests.jl")
 
 function expand_ids(test_src::AbstractString)::Set{String}
     ids = Set{String}()
-    for m in eachmatch(r"JS-[A-Z0-9]+-\d+", test_src)
+    for m in eachmatch(r"JS-[A-Z0-9]+-(?:\d+|PROP)", test_src)
         push!(ids, m.match)
     end
     # Expand shorthand comments like JS-LOD-01/02 or JS-EXIT-02/03/04/05

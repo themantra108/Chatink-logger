@@ -85,12 +85,12 @@ end
     @testset "Config & Universe (Jeff Original Guide Default + Legacy v4.0.0)" begin
         @test CFG.rules.lod_cap_atr == 0.60
         @test CFG.rules.lod_cap_atr_strict == 0.50
-        @test CFG.rules.rvol_lookback == 50
+        @test CFG.rules.rvol_lookback == 50 # JS-RVOL-PROP
         @test CFG.rules.max_new_entries_per_session == 3
         @test CFG.rules.max_single_pos_pct == 0.25
-        @test CFG.rules.nifty_extension_pause_atr == 6.0
-        @test dispatch_rule(CFG, "Equity").max_ext_50ma_atr == 4.0
-        @test "Healthcare" in CFG.evening.exclude_industries
+        @test CFG.rules.nifty_extension_pause_atr == 6.0 # JS-INDEX-PROP
+        @test dispatch_rule(CFG, "Equity").max_ext_50ma_atr == 4.0 # JS-EXT-PROP
+        @test "Healthcare" in CFG.evening.exclude_industries # JS-BIO-PROP JS-BINARY-01
         uni = load_universe()
         @test length(uni) >= 450
         @test dispatch_rule(CFG, "ETF").require_rvol == false
@@ -470,5 +470,95 @@ end
         pp_vols = [300.0, 400.0, 350.0, 420.0, 300.0, 410.0, 350.0, 430.0, 300.0, 390.0, 300.0, 380.0, 320.0, 400.0, 900.0]
         pp_s = OHLCVSeries(pp_dates, pp_closes, pp_closes .+ 1.0, pp_closes .- 1.0, pp_closes, pp_vols)
         @test is_pocket_pivot(pp_s; lookback = 10) == true
+    end
+
+    @testset "Jeff Sun Screener Suite & Trading Tools" begin
+        # MA bundle (10/20/50/100/150/200) and tight flat contraction spread
+        flat = make_series(fill(100.0, 260); spread_pct = 0.02, vol = 2_000_000.0)
+        mb = ma_bundle(flat)
+        @test mb.sma100 ≈ 100.0
+        @test mb.sma150 ≈ 100.0
+        @test ma_contraction_spread(flat) ≈ 0.0 atol = 1e-9
+
+        # Full 11-screener suite
+        nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        m_s2 = compute_metrics("TREND1", "Capital Goods", make_stage2_series(260; start_px = 100.0, step_pct = 0.0022, spread_pct = 0.04, vol = 2_000_000.0))
+        m_hi = compute_metrics("ADRHI", "IT", make_stage2_series(260; start_px = 100.0, step_pct = 0.0022, spread_pct = 0.06, vol = 2_000_000.0))
+        m_etf = compute_metrics("NIFTYBEES", "ETF", make_stage2_series(260; start_px = 250.0, step_pct = 0.0010, spread_pct = 0.02, vol = 500_000.0))
+        m_mega = compute_metrics("MEGA1", "Financial Services", make_stage2_series(260; start_px = 1_500.0, step_pct = 0.0015, spread_pct = 0.025, vol = 5_000_000.0))
+        m_ipo = compute_metrics("IPO1", "Consumer Services", make_stage2_series(120; start_px = 300.0, step_pct = 0.0020, spread_pct = 0.04, vol = 1_000_000.0))
+        m_bio = compute_metrics("BIO1", "Healthcare", make_stage2_series(260; start_px = 500.0, step_pct = 0.0022, spread_pct = 0.04, vol = 2_000_000.0))
+
+        # Gap-up continuation bar (+6% open gap on 2.5x volume)
+        gs = make_stage2_series(80; start_px = 100.0, step_pct = 0.002, spread_pct = 0.03, vol = 2_000_000.0)
+        g_dates = copy(gs.dates)
+        g_opn = copy(gs.open); g_hi = copy(gs.high); g_lo = copy(gs.low); g_cl = copy(gs.close); g_vol = copy(gs.volume)
+        prev_c = g_cl[end - 1]
+        g_opn[end] = prev_c * 1.06
+        g_lo[end] = prev_c * 1.055
+        g_cl[end] = prev_c * 1.08
+        g_hi[end] = prev_c * 1.09
+        g_vol[end] = 5_000_000.0
+        m_gap = compute_metrics("GAP1", "Capital Goods", OHLCVSeries(g_dates, g_opn, g_hi, g_lo, g_cl, g_vol))
+
+        m_coil = compute_metrics("COIL1", "Capital Goods", flat)
+        report = screen_all([m_s2, m_hi, m_etf, m_mega, m_ipo, m_bio, m_gap, m_coil], nifty, CFG)
+        @test any(h -> h.symbol == "TREND1", report.stage2_trend)
+        @test !any(h -> h.symbol == "BIO1", report.stage2_trend) # Healthcare excluded by default
+        @test any(h -> h.symbol == "COIL1", report.ma_contraction)
+        @test any(h -> h.symbol == "ADRHI", report.high_adr_momentum)
+        @test any(h -> h.symbol == "IPO1", report.ipo_base)
+        @test any(h -> h.symbol == "NIFTYBEES", report.liquid_etfs)
+        @test any(h -> h.symbol == "MEGA1", report.megacap_liquid)
+        @test any(h -> h.symbol == "GAP1", report.gap_up_continuation)
+        @test !isempty(report.resilience_rs)
+
+        mktempdir() do dir
+            csv_p = write_screener_suite_csv(joinpath(dir, "screens.csv"), report)
+            @test isfile(csv_p)
+        end
+
+        # LoD Calculator (strict <=50%, standard <=60%, abort >60%)
+        p_strict = lod_calculator("TCS", 102.0, 100.0, 5.0, CFG) # 40% ATR
+        @test startswith(p_strict.status, "GO (STRICT")
+        @test p_strict.s3_lod == 100.0
+        @test p_strict.t1_2r ≈ 106.0
+        @test p_strict.t_4r ≈ 110.0
+        @test startswith(lod_calculator("TCS", 102.8, 100.0, 5.0, CFG).status, "GO (<=60%")
+        @test startswith(lod_calculator("TCS", 104.0, 100.0, 5.0, CFG).status, "ABORT")
+
+        # Multi-tier ATR% profit-scaling ladder (4x/6x/8x/10x)
+        ladder = atr_scale_out_ladder(100.0, 5.0)
+        @test [t.multiple_atr for t in ladder] == [4.0, 6.0, 8.0, 10.0]
+        @test [t.price for t in ladder] == [120.0, 130.0, 140.0, 150.0]
+
+        # Enhanced position management cue (>4R early BE, 2-step 10-DMA -> ORL, Day 4+ add)
+        e_fast = JournalEntry(entry_date = BASE_DAY - Day(1), symbol = "FAST", entry_price = 100.0, stop_price = 96.0, qty = 30)
+        q_4r = base_quote(symbol = "FAST", ltp = 117.0, sma10 = 98.0, prev_close = 105.0, sma50 = 100.0, atr14 = 5.0)
+        cue_4r = position_management_cue(e_fast, q_4r, BASE_DAY, CFG.holidays, CFG)
+        @test startswith(cue_4r.action, "TRIM + CONSOLIDATE TO BE")
+
+        e_old = JournalEntry(entry_date = BASE_DAY - Day(10), symbol = "OLD", entry_price = 100.0, stop_price = 96.0, qty = 30)
+        q_br = base_quote(symbol = "OLD", ltp = 102.0, sma10 = 103.0, prev_close = 101.0, sma50 = 100.0, atr14 = 5.0)
+        @test startswith(position_management_cue(e_old, q_br, BASE_DAY, CFG.holidays, CFG).action, "EXIT STEP 1")
+        @test startswith(position_management_cue(e_old, q_br, BASE_DAY, CFG.holidays, CFG; prior_day_breached_10dma = true).action, "EXIT STEP 2")
+
+        q_add = base_quote(symbol = "OLD", ltp = 110.0, sma10 = 105.0, prev_close = 109.0, sma50 = 100.0, atr14 = 5.0)
+        cue_add = position_management_cue(e_old, q_add, BASE_DAY, CFG.holidays, CFG; consolidating = true)
+        @test startswith(cue_add.add_cue, "ADD 50%")
+
+        # Losing streak table, expectancy summary, and seeded Monte Carlo
+        st = losing_streak_table(; trades = 500, win_rates = [0.30, 0.35, 0.40, 0.50])
+        @test [r.expected_max_streak for r in st] == [17, 14, 12, 8]
+
+        ex = expectancy_summary(; win_rate = 0.35, avg_win_r = 4.0, avg_loss_r = 0.67, risk_pct = 0.0035, trades = 100)
+        @test ex.expectancy_r > 0.9
+        @test ex.breakeven_win_rate < 0.15
+        @test ex.losses_covered_per_win > 5.9
+
+        mc = equity_curve_mc(; sims = 300, trades = 500, win_rate = 0.30, avg_win_r = 4.4, avg_loss_r = 1.0, risk_pct = 0.003, seed = 42)
+        @test mc.median_return_pct > 50.0
+        @test mc.p5_return_pct <= mc.median_return_pct <= mc.p95_return_pct
+        @test mc.worst_max_dd_pct >= mc.median_max_dd_pct >= 0.0
     end
 end
