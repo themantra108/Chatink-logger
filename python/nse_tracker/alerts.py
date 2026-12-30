@@ -29,9 +29,9 @@ def classify_verdict(verdict: str) -> dict[str, Any]:
 
 
 def morning_gate(now=None) -> str:
-    """Return run, wait_0948, or skip. Matches 09:47 retry and 10:15 cutoff."""
+    """Return run, wait_0948, or skip. The morning alert does not send before 09:50 IST."""
     stamp = hhmm(now)
-    if stamp < 947:
+    if stamp < 950:
         return "wait_0948"
     if stamp > 1015:
         return "skip"
@@ -40,7 +40,7 @@ def morning_gate(now=None) -> str:
 
 def close_gate(now=None) -> str:
     stamp = hhmm(now)
-    if stamp < 1505:
+    if stamp < 1510:
         return "wait_1508"
     if stamp > 1525:
         return "skip"

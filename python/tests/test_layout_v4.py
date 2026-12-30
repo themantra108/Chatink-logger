@@ -67,6 +67,17 @@ def test_missing_compute_status_does_not_stop_the_evening_guard():
     assert _recent_ok(MissingTab(), "evening", 40) is False
 
 
+def test_csv_data_blocks_and_hidden_status_tab():
+    from nse_tracker.sheets import CSV_DATA_BLOCKS
+
+    assert CSV_DATA_BLOCKS[0][1] == "A2"
+    assert CSV_DATA_BLOCKS[1][1] == "A21"
+    assert CSV_DATA_BLOCKS[2][1] == "Y2"
+    source = (ROOT / "python" / "nse_tracker" / "sheets.py").read_text(encoding="utf-8")
+    assert 'ensure_tab(spreadsheet, "Compute_Status", hidden=True)' in source
+    assert "=IMPORTDATA(" not in source
+
+
 def test_engine_sources_do_not_use_stale_v39_ranges():
     blob = "\n".join(path.read_text(encoding="utf-8") for path in ENGINE_FILES)
     # layout.py lists the stale ranges on purpose so this test can name them.

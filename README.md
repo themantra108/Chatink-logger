@@ -49,17 +49,17 @@ Share that sheet with the service-account email as Editor. See [SETUP.md](SETUP.
 
 Candidates come only from the Yahoo / yfinance Nifty 500 scan, as in v3.8.0.
 
-GitHub Actions publish UTF-8 CSV files on the unprotected `data` branch. The files sit at the branch root. The Google Sheet can read them with `IMPORTDATA`. Direct Sheets API writes stay in place. Each output is switched in `config/tracker.json` under `outputs` with `csv` and `sheet_api`. `main` keeps only `data/README.md`, which points at the branch.
+GitHub Actions publish UTF-8 CSV files on the unprotected `data` branch as an archive. The sheet does not import them. The engine writes the same compute-status, scan-candidate, and market-diary values onto the hidden `CSV Data` tab. Direct Sheets API writes stay in place. Each output is switched in `config/tracker.json` under `outputs` with `csv` and `sheet_api`. `main` keeps only `data/README.md`, which points at the branch.
 
 | File | Raw URL | Sheet formula |
 |---|---|---|
-| Scan candidates | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv")` |
-| Market diary | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/market_diary.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/market_diary.csv")` |
-| Compute status | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/compute_status.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/compute_status.csv")` |
-| Live quotes | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/live_quotes.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/live_quotes.csv")` |
-| EOD cache | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/eod_cache.csv | `=IMPORTDATA("https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/eod_cache.csv")` |
+| Scan candidates | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/scan_candidates.csv | Written to `CSV Data!A21` |
+| Market diary | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/market_diary.csv | Written to `CSV Data!Y2` |
+| Compute status | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/compute_status.csv | Written to `CSV Data!A2` |
+| Live quotes | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/live_quotes.csv | Live window writes the sheet directly |
+| EOD cache | https://raw.githubusercontent.com/themantra108/jeff-sun-nse-system/data/eod_cache.csv | Evening scan writes `EOD_Cache` |
 
-Google caches `IMPORTDATA` for roughly an hour, so these CSVs suit the evening scan and diary history. They are not a 5-minute live feed. Live quotes still go to the sheet through the Sheets API.
+The sheet does not fetch these URLs. Live quotes still go to the sheet through the Sheets API.
 
 On a trading day, expect about 1 evening CSV commit, 0–2 watchdog commits, and up to about 76 live commits if quotes change on every 5-minute poll from 09:15 through 15:30 IST. A live poll whose quote values are unchanged does not commit. Those commits land on the `data` branch. Backtest CSVs are published to the same branch when a sweep is run.
 
@@ -73,7 +73,7 @@ On a trading day, expect about 1 evening CSV commit, 0–2 watchdog commits, and
 | Watchdog | 10:20 and 15:30, and after a deploy or evening scan | sheet health on `Compute_Status`, and marks missed writes |
 | Evening scan | 16:45, and on a push to `main` that changes `python/`, `config/`, or `evening.yml` | Nifty 500 scan, Market Diary, Scan Candidates. Before 15:45 IST on a trading day it uses the previous session's EOD bars |
 | Sunday review | 19:00 | Gmail weekend review |
-| Backtest | on demand | Nifty 500 sweep; reports land in `docs/backtests/` |
+| Backtest | on demand | Nifty 500 sweep; the CSV report is published on the `data` branch |
 
 Evening scan and Sunday review are the only tracker jobs outside 09:15–15:30.
 
