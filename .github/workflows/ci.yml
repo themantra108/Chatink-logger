@@ -77,12 +77,15 @@ jobs:
   archive-reference:
     runs-on: ubuntu-latest
     timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
       - uses: actions/checkout@v4
         with:
           fetch-depth: 1
-      - uses: actions/setup-node@v4
-        with:
-          node-version: "20"
-      - name: Syntax-check archived Apps Script reference
-        run: node scripts/check_gs_syntax.js
+      - name: Confirm the Apps Script archive note
+        run: |
+          test -f docs/ARCHIVE.md
+          grep -q "99_Archive" docs/ARCHIVE.md
+          test ! -e archive/apps-script-v3.7.5
+          test ! -e scripts/check_gs_syntax.js

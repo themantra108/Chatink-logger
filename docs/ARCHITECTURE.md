@@ -25,7 +25,7 @@ Yahoo / NSE public data
 | `data` branch | Public CSV archive. The sheet does not import these files |
 | Gmail | Alert emails only |
 
-Apps Script is not used. The v3.7.5 project remains in `archive/apps-script-v3.7.5/`.
+Apps Script is not used. The v3.7.5 project is backed up in Drive `99_Archive`. See [ARCHIVE.md](ARCHIVE.md).
 
 Live quotes are labelled delayed. Evening candidates come from the Yahoo Nifty 500 scan.
 
