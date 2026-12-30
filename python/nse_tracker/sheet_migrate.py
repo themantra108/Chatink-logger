@@ -77,12 +77,28 @@ GRID_LIMITS = {
 }
 
 
+def _retry(call, *args, **kwargs):
+    """Retry Google Sheets reads that fail with a per-minute quota error."""
+    import time
+
+    last = None
+    for attempt in range(5):
+        try:
+            return call(*args, **kwargs)
+        except Exception as exc:
+            last = exc
+            if "429" not in str(exc) and "Quota exceeded" not in str(exc):
+                raise
+            time.sleep(15 * (attempt + 1))
+    raise last
+
+
 def _formula_grid(spreadsheet, a1: str) -> list[list[Any]]:
-    return spreadsheet.values_get(a1, params={"valueRenderOption": "FORMULA"}).get("values", [])
+    return _retry(spreadsheet.values_get, a1, params={"valueRenderOption": "FORMULA"}).get("values", [])
 
 
 def _value_grid(spreadsheet, a1: str) -> list[list[Any]]:
-    return spreadsheet.values_get(a1, params={"valueRenderOption": "UNFORMATTED_VALUE"}).get("values", [])
+    return _retry(spreadsheet.values_get, a1, params={"valueRenderOption": "UNFORMATTED_VALUE"}).get("values", [])
 
 
 def collect_formulas(spreadsheet, ranges: tuple[str, ...] | list[str]) -> list[dict[str, str]]:
@@ -132,13 +148,33 @@ def backup_formulas(spreadsheet, day: date | None = None) -> Path:
     uniq = {(item["sheet"], item["cell"]): item for item in formulas}
     BACKUP_DIR.mkdir(parents=True, exist_ok=True)
     path = BACKUP_DIR / f"formulas_pre_perf_{day.isoformat()}.json"
+    # A later run must not replace a fuller backup with the formulas that remain after migration.
+    if path.exists():
+        try:
+            existing = json.loads(path.read_text(encoding="utf-8"))
+        except json.JSONDecodeError:
+            existing = {}
+        if len(existing.get("formulas") or []) >= len(uniq):
+            return path
     path.write_text(json.dumps({"date": day.isoformat(), "formulas": list(uniq.values())}, indent=2), encoding="utf-8")
     return path
+
+
+def formulas_already_cleared(spreadsheet) -> bool:
+    """True when the computed ranges and the retired tab no longer hold formulas."""
+    ranges = list(VALUE_RANGES) + [f"'{EXECUTION_TAB}'!A1:P36"]
+    for a1 in ranges:
+        rows = _formula_grid(spreadsheet, a1)
+        if any(isinstance(cell, str) and str(cell).startswith("=") for row in rows for cell in row):
+            return False
+    return True
 
 
 def apply_migration(spreadsheet, backup_path: Path) -> dict[str, Any]:
     if not backup_path.exists():
         raise RuntimeError(f"Formula backup missing: {backup_path}")
+    if formulas_already_cleared(spreadsheet):
+        return {"replaced_ranges": 0, "trimmed": {}, "backup": str(backup_path), "noop": True}
     replaced = 0
     for a1 in VALUE_RANGES:
         formulas = _formula_grid(spreadsheet, a1)

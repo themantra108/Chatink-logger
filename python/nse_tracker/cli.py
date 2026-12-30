@@ -424,23 +424,40 @@ def run_watchdog(cfg) -> int:
 
 
 def run_sheet_migrate(cfg) -> int:
-    """Back up formulas, publish that backup, then replace computed formulas with values."""
+    """Back up formulas, then replace them. Errors are recorded and do not stop the scan."""
     from datetime import date
 
-    from .sheet_migrate import apply_migration, backup_formulas
+    from .sheet_migrate import apply_migration, backup_formulas, formulas_already_cleared
 
     spreadsheet = _sheet(cfg)
+    run_ist = now_ist().strftime("%Y-%m-%d %H:%M") + " IST"
     if spreadsheet is None:
         print(json.dumps({"dry_run": True, "job": "sheet-migrate"}))
         return 0
-    path = backup_formulas(spreadsheet, date.today())
-    print(f"Formula backup written: {path}")
-    if os.environ.get("NSE_BACKUP_PUBLISHED") != "1":
-        print("Backup is local until the data-branch publish step finishes. Re-run with NSE_BACKUP_PUBLISHED=1 to apply.")
+    try:
+        if formulas_already_cleared(spreadsheet):
+            detail = "Formulas already cleared; migration skipped"
+            print(detail)
+            write_status(spreadsheet, "sheet-migrate", "OK", detail, run_ist, "", cfg["version"], cfg=cfg)
+            return 0
+        path = backup_formulas(spreadsheet, date.today())
+        print(f"Formula backup written: {path}")
+        if os.environ.get("NSE_BACKUP_PUBLISHED") != "1":
+            print("Backup is local until the data-branch publish step finishes. Re-run with NSE_BACKUP_PUBLISHED=1 to apply.")
+            write_status(spreadsheet, "sheet-migrate", "OK", "Formula backup written", run_ist, "", cfg["version"], cfg=cfg)
+            return 0
+        result = apply_migration(spreadsheet, path)
+        print(json.dumps(result))
+        write_status(spreadsheet, "sheet-migrate", "OK", json.dumps(result)[:300], run_ist, "", cfg["version"], cfg=cfg)
         return 0
-    result = apply_migration(spreadsheet, path)
-    print(json.dumps(result))
-    return 0
+    except Exception as exc:
+        detail = f"Sheet migration failed: {exc}"
+        print(detail)
+        try:
+            write_status(spreadsheet, "sheet-migrate", "FAILED", detail[:300], run_ist, "", cfg["version"], cfg=cfg)
+        except Exception as status_exc:
+            print(f"Compute_Status write failed: {status_exc}")
+        return 0
 
 
 def main(argv: list[str] | None = None) -> int:
