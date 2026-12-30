@@ -18,20 +18,16 @@ Edit `config/tracker.json` if the sheet is replaced:
 
 Tracker sheet: https://docs.google.com/spreadsheets/d/1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0/edit
 
-## 1. Create a Google service account and key
+## 1. Reuse the existing Google credential secret
 
-1. Open [Google Cloud Console](https://console.cloud.google.com/).
-2. Create a project, for example `nse-jeff-sun-tracker`. A free project is enough.
-3. **APIs & Services → Library** → enable **Google Sheets API**.
-4. **APIs & Services → Credentials → Create credentials → Service account**.
-5. Name it `nse-tracker-sheets`. Skip optional role grants. The sheet share in step 2 is what grants access.
-6. Open the service account → **Keys → Add key → Create new key → JSON**. Download the file. Treat it like a password.
-7. Copy the service-account email (`nse-tracker-sheets@PROJECT_ID.iam.gserviceaccount.com`).
+The repository already has the Actions secret `GCP_SERVICE_ACCOUNT`. Do not create a new service-account key for this setup. The jobs read `GCP_SERVICE_ACCOUNT` first and use `GOOGLE_SERVICE_ACCOUNT_JSON` only if that fallback secret is set.
+
+The service-account email for the existing secret is `hemant@chartink-scraper.iam.gserviceaccount.com`.
 
 ## 2. Share the tracker sheet with that email
 
 1. Open the [tracker sheet](https://docs.google.com/spreadsheets/d/1ZAbHyig9vZBjSLQi4jv2-5PQcNx13aMPp8tT5A65Jf0/edit).
-2. **Share** → paste the service-account email → role **Editor** → uncheck notify → Share.
+2. **Share** → paste `hemant@chartink-scraper.iam.gserviceaccount.com` → role **Editor** → uncheck notify → Share.
 
 Only this tracker sheet needs to be shared.
 
@@ -48,7 +44,8 @@ https://github.com/themantra108/jeff-sun-nse-system → **Settings → Secrets a
 
 | Secret | Value |
 |---|---|
-| `GOOGLE_SERVICE_ACCOUNT_JSON` | Full contents of the downloaded JSON key file |
+| `GCP_SERVICE_ACCOUNT` | Already present. Reuse it. Do not replace it unless the service account changes. |
+| `GOOGLE_SERVICE_ACCOUNT_JSON` | Optional fallback. Leave unset when `GCP_SERVICE_ACCOUNT` is already stored. |
 | `GMAIL_ADDRESS` | The Gmail address that sends mail |
 | `GMAIL_APP_PASSWORD` | The 16-character app password |
 | `ALERT_EMAIL` | Where alerts should arrive. Can be the same Gmail address |
