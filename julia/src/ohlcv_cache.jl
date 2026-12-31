@@ -61,9 +61,9 @@ function merge_ohlcv(
     return (series = OHLCVSeries(all_dates, opn, hi, lo, cl, vol), reset_needed = false)
 end
 
-function load_ohlcv_cache(path::AbstractString = DEFAULT_OHLCV_CACHE_PATH)::Dict{String, OHLCVSeries}
+function load_ohlcv_cache(path::AbstractString = DEFAULT_OHLCV_CACHE_PATH)::Dict{String, DailyOHLCV}
     raw = Dict{String, Tuple{Vector{Date}, Vector{Float64}, Vector{Float64}, Vector{Float64}, Vector{Float64}, Vector{Float64}}}()
-    isfile(path) || return Dict{String, OHLCVSeries}()
+    isfile(path) || return Dict{String, DailyOHLCV}()
     open(path, "r") do io
         eof(io) && return
         readline(io) # header
@@ -82,14 +82,14 @@ function load_ohlcv_cache(path::AbstractString = DEFAULT_OHLCV_CACHE_PATH)::Dict
             l = tryparse(Float64, parts[5])
             c = tryparse(Float64, parts[6])
             v = tryparse(Float64, parts[7])
-            (o === nothing || h === nothing || l === nothing || c === nothing || v === nothing) && continue
+            (isnothing(o) || isnothing(h) || isnothing(l) || isnothing(c) || isnothing(v)) && continue
             buf = get!(raw, sym) do
                 (Date[], Float64[], Float64[], Float64[], Float64[], Float64[])
             end
             push!(buf[1], d); push!(buf[2], o); push!(buf[3], h); push!(buf[4], l); push!(buf[5], c); push!(buf[6], v)
         end
     end
-    out = Dict{String, OHLCVSeries}()
+    out = Dict{String, DailyOHLCV}()
     for (sym, buf) in raw
         out[sym] = filter_valid(OHLCVSeries(buf[1], buf[2], buf[3], buf[4], buf[5], buf[6]))
     end
@@ -98,7 +98,7 @@ end
 
 function save_ohlcv_cache(
     path::AbstractString,
-    cache::AbstractDict{String, OHLCVSeries};
+    cache::AbstractDict{String, <:OHLCVSeries};
     max_bars::Int = 320,
 )::String
     mkpath(dirname(path))
@@ -121,85 +121,85 @@ end
 """
     fetch_daily_incremental(entries, cache; full_range = "15mo", inc_range = "1mo", max_concurrency = 10, today = Date(now_ist()), fetcher = fetch_daily)
 
-Fetch daily bars using a rolling incremental cache:
-- Warm symbols (>=220 bars & last bar within 14 days) fetch only `inc_range` (`1mo`).
-- Cold or stale symbols fetch `full_range` (`15mo`).
-- Overlapping >15% close drift (splits/bonuses) automatically triggers a clean `full_range` refetch.
-- Separates async I/O fetching from CPU-parallel `Base.Threads.@threads` metric computation.
+Fetch daily bars using a rolling incremental cache with zero `Vector{Any}` boxing:
+- Uses `Threads.@spawn` + `Base.acquire(sem) do ... end` into `Vector{Union{FetchOk, FetchErr}}`.
+- Uses Julia 1.11+ `@atomic` fields on `FetchStats`.
+- Parameterizes `fetcher::F` for full specialization.
+- Warm symbols (>=220 bars & last bar within 14 days) fetch only `inc_range` (`1mo`); >15% overlap drift auto-resets.
 """
 function fetch_daily_incremental(
     entries::AbstractVector{UniverseEntry},
-    cache::AbstractDict{String, OHLCVSeries};
+    cache::AbstractDict{String, DailyOHLCV};
     full_range::AbstractString = "15mo",
     inc_range::AbstractString = "1mo",
     min_warm_bars::Int = 220,
     max_stale_days::Int = 14,
     max_concurrency::Int = 10,
     today::Date = Date(now_ist()),
-    fetcher::Function = (sym, rng) -> fetch_daily(sym, rng),
-)
+    fetcher::F = (sym, rng) -> fetch_daily(sym, rng),
+) where {F}
     sem = Base.Semaphore(max(1, max_concurrency))
     n = length(entries)
-    fetched = Vector{Any}(undef, n)
-    inc_hits = Threads.Atomic{Int}(0)
-    full_hits = Threads.Atomic{Int}(0)
-    split_resets = Threads.Atomic{Int}(0)
+    fetched = Vector{FetchResult}(undef, n)
+    stats = FetchStats()
+    full_s = String(full_range)
+    inc_s = String(inc_range)
 
-    @sync for (i, entry) in enumerate(entries)
-        @async begin
-            Base.acquire(sem)
-            try
-                cached = get(cache, entry.symbol, nothing)
-                is_warm = cached !== nothing &&
+    # Snapshot read-only lookup keys so spawned tasks never race with cache writes
+    cache_snapshot = copy(cache)
+
+    @sync for i in 1:n
+        entry = entries[i]
+        Threads.@spawn Base.acquire(sem) do
+            fetched[i] = try
+                cached = get(cache_snapshot, entry.symbol, nothing)
+                is_warm = !isnothing(cached) &&
                           length(cached) >= min_warm_bars &&
                           !isempty(cached) &&
                           Dates.value(today - cached.dates[end]) <= max_stale_days
-                rng = is_warm ? inc_range : full_range
+                rng = is_warm ? inc_s : full_s
                 fresh = fetcher(entry.symbol, rng)
                 if is_warm
-                    Threads.atomic_add!(inc_hits, 1)
+                    @atomic stats.incremental_n += 1
                     merged, reset = merge_ohlcv(cached, fresh)
                     if reset
-                        Threads.atomic_add!(split_resets, 1)
-                        merged = fetcher(entry.symbol, full_range)
+                        @atomic stats.split_resets += 1
+                        merged = fetcher(entry.symbol, full_s)
                     end
-                    fetched[i] = (:ok, entry, merged)
+                    FetchOk(entry, merged)
                 else
-                    Threads.atomic_add!(full_hits, 1)
-                    fetched[i] = (:ok, entry, fresh)
+                    @atomic stats.full_n += 1
+                    FetchOk(entry, fresh)
                 end
             catch err
-                fetched[i] = (:err, (entry.symbol, first(sprint(showerror, err), 80)))
-            finally
-                Base.release(sem)
+                FetchErr(entry.symbol, first(sprint(showerror, err), 80))
             end
         end
     end
 
-    # CPU-parallel metric computation on all available threads
-    ok_items = Tuple{UniverseEntry, OHLCVSeries}[]
+    ok_items = FetchOk[]
     failed = Tuple{String, String}[]
+    sizehint!(ok_items, n)
     for r in fetched
-        if r[1] === :ok
-            entry, series = r[2], r[3]
-            cache[entry.symbol] = series
-            push!(ok_items, (entry, series))
+        if r isa FetchOk
+            cache[r.entry.symbol] = r.series
+            push!(ok_items, r)
         else
-            push!(failed, r[2])
+            push!(failed, (r.symbol, r.reason))
         end
     end
 
     metrics = Vector{StockMetrics}(undef, length(ok_items))
     Base.Threads.@threads for i in eachindex(ok_items)
-        entry, series = ok_items[i]
-        metrics[i] = compute_metrics(entry.symbol, entry.industry, series)
+        item = ok_items[i]
+        metrics[i] = compute_metrics(item.entry.symbol, item.entry.industry, item.series)
     end
 
     return (
         metrics = metrics,
         failed = failed,
-        incremental_n = inc_hits[],
-        full_n = full_hits[],
-        split_resets = split_resets[],
+        incremental_n = @atomic(stats.incremental_n),
+        full_n = @atomic(stats.full_n),
+        split_resets = @atomic(stats.split_resets),
     )
 end

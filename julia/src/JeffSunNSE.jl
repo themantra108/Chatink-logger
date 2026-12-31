@@ -2,8 +2,8 @@
     JeffSunNSE
 
 Modern Julia 1.13+ implementation of the Jeff Sun long-only NSE cash (CNC)
-swing trading system, preserving all v4.0.0 thresholds from `config/tracker.json`
-and all 38 implemented rules in `docs/jeff_guide_rules.yaml`.
+swing trading system (`v4.1.2`), preserving all guide thresholds from
+`config/jeff_original_guide.json` and 50/50 implemented rules in `docs/jeff_guide_rules.yaml`.
 """
 module JeffSunNSE
 
@@ -18,6 +18,7 @@ using SHA
 using Statistics
 
 include("config.jl")
+include("errors.jl")
 include("calendar.jl")
 include("charges.jl")
 include("indicators.jl")
@@ -40,7 +41,18 @@ include("tools.jl")
 include("sheets_sync.jl")
 include("guide_watch.jl")
 
-export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
+# Julia 1.11+ `public` marks non-exported module API helpers cleanly without polluting namespaces
+public FetchOk, FetchErr, FetchResult, FetchStats,
+       HEALTH_EXCL_TOKENS, HEALTH_SYMBOL_TOKENS, FUNDAMENTALS_HEADERS,
+       NSE_EQUITY_L_URL, NSE_BHAVCOPY_FMT, BSE_BHAVCOPY_FMT,
+       NSE_MAINBOARD_SERIES, BSE_MAINBOARD_SERIES, INDIA_UNIVERSE_HEADERS,
+       FORBIDDEN_HEADER_TOKENS, SCAN_CANDIDATE_HEADERS, MARKET_DIARY_HEADERS,
+       COMPUTE_STATUS_HEADERS, CONFLUENCE_HEADERS, WATCHLIST_BUCKET_HEADERS,
+       THEME_HEADERS, LIVE_QUOTE_HEADERS, EOD_CACHE_HEADERS,
+       FORBIDDEN_WRITE_TABS, GUIDE_URL, FEED_URL
+
+export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNotFoundError,
+       SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        LiveConfig, BenchmarksConfig, TrackerConfig, UniverseEntry,
        REPO_ROOT, DEFAULT_CONFIG_PATH, LEGACY_CONFIG_PATH, DEFAULT_UNIVERSE_PATH,
        load_config, load_universe, dispatch_rule,
@@ -50,7 +62,7 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        prev_trading_day, trading_days_between, trading_days_held, format_ist,
        MarketCalendarEvent, annual_market_events, upcoming_market_events,
        cnc_charges, net_pnl,
-       OHLCVSeries, IntradaySeries, StockMetrics, slice_series, filter_valid,
+       OHLCVSeries, DailyOHLCV, IntradaySeries, StockMetrics, slice_series, view_series, filter_valid,
        sma_last, ema_last, true_range, atr14, adr20_pct, compute_metrics,
        pct_rank_last, rs_rankings, nifty_up_streak, projected_volume,
        rvol_ratio, rvol50, return_pct_over, roc_pct, vars_score, is_pocket_pivot,
@@ -69,8 +81,8 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        ChartinkSource, ScreenerInSource, YahooSource,
        provider_name, ProviderStatus, fetch_data,
        AbstractScreener, ScreenerSpec, GuideRuleMeta,
-       REGISTERED_SCREENERS, REGISTERED_GUIDE_RULES,
-       @screener, @guide_rule,
+       REGISTERED_SCREENERS, REGISTERED_GUIDE_RULES, CORE_SCREENERS,
+       @screener, @guide_rule, register_guide_rule!,
        SCR_STAGE2_CORE, SCR_HIGH_ADR, SCR_MEGACAP_CORE, SCR_IPO_CORE,
        IndustryRank, CandidateRow, EveningResult, analyse_evening,
        StrongestMoverRow, StrongestMoversReport, screen_strongest_movers,
@@ -85,21 +97,17 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        fetch_daily, fetch_intraday, fetch_m30, fetch_daily_batch,
        DEFAULT_OHLCV_CACHE_PATH, merge_ohlcv, load_ohlcv_cache, save_ohlcv_cache,
        fetch_daily_incremental,
-       FORBIDDEN_HEADER_TOKENS, SCAN_CANDIDATE_HEADERS, MARKET_DIARY_HEADERS,
-       COMPUTE_STATUS_HEADERS, CONFLUENCE_HEADERS, WATCHLIST_BUCKET_HEADERS,
-       THEME_HEADERS, LIVE_QUOTE_HEADERS, EOD_CACHE_HEADERS,
        write_safe_csv, write_scan_candidates_csv, write_market_diary_csv,
        write_compute_status_csv, write_confluence_csv, write_watchlist_buckets_csv,
        write_themes_csv, write_live_quotes_csv, write_eod_cache_csv,
-       NSE_EQUITY_L_URL, NSE_BHAVCOPY_FMT, BSE_BHAVCOPY_FMT,
-       NSE_MAINBOARD_SERIES, BSE_MAINBOARD_SERIES, DEFAULT_INDIA_UNIVERSE_PATH,
-       INDIA_UNIVERSE_HEADERS, IndiaUniverseRow, BhavcopyRow, UniverseDiff,
+       DEFAULT_INDIA_UNIVERSE_PATH,
+       IndiaUniverseRow, BhavcopyRow, UniverseDiff,
        parse_nse_equity_l, parse_udiff_bhavcopy, merge_india_universe,
        is_recent_ipo, diff_india_universe, stage1_bhavcopy_filter,
        save_india_universe, load_india_universe, to_universe_entries,
        fetch_nse_equity_l, fetch_latest_bhavcopy, sync_india_universe,
-       DEFAULT_FUNDAMENTALS_CACHE_PATH, FUNDAMENTALS_HEADERS, FundamentalsRecord,
-       HEALTH_EXCL_TOKENS, HEALTH_SYMBOL_TOKENS, is_health_pharma_excluded,
+       DEFAULT_FUNDAMENTALS_CACHE_PATH, FundamentalsRecord,
+       is_health_pharma_excluded,
        parse_screener_html, load_fundamentals_cache, save_fundamentals_cache,
        enrich_fundamentals_batch, verify_bhavcopy_vs_yahoo,
        ScreenerHit, ScreenerSuiteReport,
@@ -120,27 +128,55 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        LosingStreakRow, losing_streak_table,
        ExpectancySummary, expectancy_summary,
        MonteCarloResult, equity_curve_mc,
-       FORBIDDEN_WRITE_TABS, sign_rs256_jwt, fetch_sheets_access_token,
+       sign_rs256_jwt, fetch_sheets_access_token,
        sheets_read_values, sheets_batch_update_values, ensure_sheet_tab!,
        format_queue_row, build_watchlist_bucket_rows,
        build_config_export_rows, build_evening_sheet_updates,
        build_live_sheet_updates, append_market_diary_if_new, sync_to_google_sheets,
-       GUIDE_URL, FEED_URL, GuideSnapshot, GuideDiff,
+       GuideSnapshot, GuideDiff,
        parse_guide_html, parse_rss_feed, diff_guide_snapshots,
        load_watch_state, save_watch_state, write_watch_report_md,
        fetch_public_text, check_guide_updates
 
+# Self-contained inline synthetic PrecompileTools workload (always runs even without config files on disk)
 @setup_workload begin
-    cfg_path = DEFAULT_CONFIG_PATH
-    if isfile(cfg_path)
-        @compile_workload begin
-            _cfg = load_config(cfg_path)
-            _ds = [Date(2026, 1, 1) + Day(i) for i in 1:60]
-            _cl = [100.0 + 0.5 * i for i in 1:60]
-            _s = OHLCVSeries(_ds, _cl .- 0.2, _cl .+ 1.5, _cl .- 1.5, _cl, fill(200_000.0, 60))
-            _m = compute_metrics("PRECOMP", "Capital Goods", _s)
-            _ = is_health_pharma_excluded("JUBLPHARMA", "Unclassified", _cfg.evening.exclude_industries)
-            _ = asset_dispatch_rule(CashEquity(), parse_regime(_cfg.rules.active_regime), _cfg)
+    _cfg = TrackerConfig(
+        "v4.1.2-precompile",
+        "Asia/Kolkata",
+        SessionConfig("09:15", "15:30", "09:45"),
+        RulesConfig(
+            Dict("Aggressive" => 0.005, "Selective" => 0.0035, "Defensive" => 0.0025),
+            0.60, 0.50, 50, 1.5, 0.5, 375, 15, 6.0, 3, 0.25, 0.015, 3, 0.5, 10, 0.40, 5, 1500.0, 55000.0, "Selective",
+        ),
+        Dict(
+            "Equity|Selective" => DispatchRule(4.0, 3.0, 15.0, true),
+            "ETF|Selective" => DispatchRule(4.0, 1.5, 5.0, false),
+            "MegaCap|Selective" => DispatchRule(4.0, 2.0, 500.0, false),
+        ),
+        ChargesConfig(0.0, 0.001, 0.001, 0.0000297, 0.000001, 0.00015, 0.18, 15.34, 0.0022),
+        EveningConfig(450, 50, 60, "15mo", ["Healthcare", "Pharma", "Biotech"]),
+        LiveConfig("DELAYED", 20, 4),
+        Date[Date(2027, 1, 26)],
+        ["ENGINERSIN"],
+        ["NIFTYBEES"],
+        BenchmarksConfig("^NSEI", "EQUAL50ADD.NS", "NIFTYBEES.NS"),
+    )
+    _ds = [Date(2026, 1, 1) + Day(i) for i in 1:60]
+    _cl = [100.0 + 0.5 * i for i in 1:60]
+    _s = OHLCVSeries(_ds, _cl .- 0.2, _cl .+ 1.5, _cl .- 1.5, _cl, fill(200_000.0, 60))
+    _json_sample = "{\"chart\":{\"result\":[{\"timestamp\":[1700000000]}]}}"
+    @compile_workload begin
+        _parsed = JSON.parse(_json_sample)
+        _ = get(_parsed, "chart", nothing)
+        _ = sma_last(_cl, 20)
+        _ = ema_last(_cl, 20)
+        _ = view_series(_s, 10, 50)
+        _m = compute_metrics("PRECOMP", "Capital Goods", _s)
+        _ = compute_screens(_s)
+        _ = is_health_pharma_excluded("JUBLPHARMA", "Unclassified", _cfg.evening.exclude_industries)
+        _ = asset_dispatch_rule(CashEquity(), parse_regime(_cfg.rules.active_regime), _cfg)
+        for _spec in CORE_SCREENERS
+            _ = _spec.predicate(_m, _cfg)
         end
     end
 end

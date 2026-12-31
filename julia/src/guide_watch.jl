@@ -199,7 +199,7 @@ function write_watch_report_md(path::AbstractString, diff::GuideDiff, snap::Guid
     println(buf, "- [ ] Review new rules/posts against `docs/JEFF_SUN_GUIDE.md` & `docs/GUIDE_IMAGES_AND_COMMENTARY.md`")
     println(buf, "- [ ] Decide whether any rule or threshold should be proposed (never auto-applied)")
     println(buf, "- [ ] Update `docs/guide_watch_state.json` via PR once reviewed")
-    write(path, String(take!(buf)))
+    write(path, takestring!(buf))
     return String(path)
 end
 

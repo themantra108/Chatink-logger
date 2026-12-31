@@ -76,14 +76,14 @@ Compute the complete evening Market Diary, industry RS rankings, and ranked Stag
 """
 function analyse_evening(
     stock_rows::AbstractVector{StockMetrics},
-    benchmarks::Dict{String, OHLCVSeries},
+    benchmarks::AbstractDict{String, <:OHLCVSeries},
     cfg::TrackerConfig;
     failed::Vector{Tuple{String, String}} = Tuple{String, String}[],
     universe_n::Int = length(stock_rows),
     exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
     max_ext_override::Union{Real, Nothing} = nothing,
 )::EveningResult
-    isempty(stock_rows) && error("No stocks fetched; aborting evening analysis.")
+    isempty(stock_rows) && throw(CoverageError(0, universe_n, cfg.evening.min_coverage, "No stocks fetched; aborting evening analysis."))
 
     counts = Dict{Date, Int}()
     for row in stock_rows
@@ -93,7 +93,7 @@ function analyse_evening(
     valid = [r for r in stock_rows if abs(Dates.value(as_of - r.date)) <= 3]
 
     if universe_n >= cfg.evening.min_coverage && length(valid) < cfg.evening.min_coverage
-        error("Only $(length(valid))/$(universe_n) stocks fetched; below min_coverage $(cfg.evening.min_coverage).")
+        throw(CoverageError(length(valid), universe_n, cfg.evening.min_coverage, "Fetched coverage below min_coverage."))
     end
 
     nifty = get(benchmarks, cfg.benchmarks.nifty, nothing)

@@ -229,14 +229,14 @@ function _split_csv_line(line::AbstractString)::Vector{String}
             if ch == '"'
                 in_quotes = true
             elseif ch == ','
-                push!(fields, String(take!(buf)))
+                push!(fields, takestring!(buf))
             else
                 write(buf, ch)
             end
         end
         i += 1
     end
-    push!(fields, String(take!(buf)))
+    push!(fields, takestring!(buf))
     return fields
 end
 

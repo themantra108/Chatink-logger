@@ -384,7 +384,7 @@ function fetch_latest_bhavcopy(
         catch
         end
     end
-    error("No $(ex) Bhavcopy found within $(lookback_days) days of $(start_date)")
+    throw(BhavcopyNotFoundError(String(ex), start_date, lookback_days))
 end
 
 """
