@@ -367,6 +367,7 @@ function build_watchlist_bucket_rows(
     conf::ConfluenceReport;
     run_ist::AbstractString = format_ist(now_ist()),
     industry_map::AbstractDict{String, String} = Dict{String, String}(),
+    sector_alerts::AbstractDict{String, SectorExtensionAlert} = Dict{String, SectorExtensionAlert}(),
 )::Vector{Vector{Any}}
     rows = Vector{Any}[
         Any["Bucket", "Symbol / Theme", "Industry", "Hits", "ThemeRank", "Score / RS_STS", "Anti-Chase / Breadth", "Updated (IST)"],
@@ -385,11 +386,22 @@ function build_watchlist_bucket_rows(
     )
         for c in lst
             clean_sym = _strip_exchange_suffix(c.symbol)
-            push!(rows, Any[lbl, clean_sym, resolve_ind(clean_sym, c.industry), c.screen_hit_count, c.theme_rs_rank, c.confluence_score, c.anti_chase.label, run_ist])
+            ind = resolve_ind(clean_sym, c.industry)
+            tags = String[]
+            "HighADR_InsideDay" in c.screen_hits && push!(tags, "ID")
+            "PEG_Delayed" in c.screen_hits && push!(tags, "PEG")
+            sa = get(sector_alerts, ind, nothing)
+            if !isnothing(sa) && sa.extended_caution
+                push!(tags, @sprintf("SECT>%.0fx", sa.median_ext_50ma_atr))
+            end
+            ac_lbl = isempty(tags) ? c.anti_chase.label : "$(c.anti_chase.label) [$(join(tags, ","))]"
+            push!(rows, Any[lbl, clean_sym, ind, c.screen_hit_count, c.theme_rs_rank, c.confluence_score, ac_lbl, run_ist])
         end
     end
     for t in conf.top_themes
-        push!(rows, Any["TOP 5 THEME", "#$(t.rank) $(t.industry)", "$(t.stocks) stk", "", t.rank, _cell(t.rs_sts_pct), @sprintf("%.0f%% >50D | %.0f%% >20D", t.pct_gt_50dma, t.pct_gt_20dma), run_ist])
+        sa = get(sector_alerts, t.industry, nothing)
+        caution_sfx = (!isnothing(sa) && sa.extended_caution) ? @sprintf(" ⚠%.1fxATR", sa.median_ext_50ma_atr) : ""
+        push!(rows, Any["TOP 5 THEME", "#$(t.rank) $(t.industry)", "$(t.stocks) stk$(caution_sfx)", "", t.rank, _cell(t.rs_sts_pct), @sprintf("%.0f%% >50D | %.0f%% >20D", t.pct_gt_50dma, t.pct_gt_20dma), run_ist])
     end
     return rows
 end
@@ -427,17 +439,32 @@ function build_evening_sheet_updates(
     ]
     push!(updates, String(rg["scan_meta"]) => sc_meta)
 
+    sect_alerts = Dict(a.industry => a for a in compute_sector_extension_alerts(metrics, cfg))
+    conf_by_sym = Dict(_strip_exchange_suffix(c.symbol) => c for c in conf.ranked_candidates)
+
     cand_rows = Vector{Any}[]
     for c in res.candidates
+        clean_sym = _strip_exchange_suffix(c.symbol)
+        tags = String[]
+        cc = get(conf_by_sym, clean_sym, nothing)
+        if !isnothing(cc)
+            "HighADR_InsideDay" in cc.screen_hits && push!(tags, "ID")
+            "PEG_Delayed" in cc.screen_hits && push!(tags, "PEG")
+        end
+        sa = get(sect_alerts, c.industry, nothing)
+        if !isnothing(sa) && sa.extended_caution
+            push!(tags, @sprintf("SECT>%.0fx", sa.median_ext_50ma_atr))
+        end
+        note_str = isempty(tags) ? c.ticket_note : "$(c.ticket_note) [$(join(tags, ","))]"
         push!(cand_rows, Any[
-            c.rank, _strip_exchange_suffix(c.symbol), c.industry, round(c.close; digits = 2),
+            c.rank, clean_sym, c.industry, round(c.close; digits = 2),
             round(c.adr20_pct / 100.0; digits = 4), round(c.atr14; digits = 2),
             @sprintf("%.2fx", c.ext_50ma_atr), round(c.avg_to_cr; digits = 1),
             isnothing(c.rvol20) ? "" : @sprintf("%.2fx", c.rvol20),
             isnothing(c.rs_1m_vs_nifty) ? "" : round(c.rs_1m_vs_nifty / 100.0; digits = 4),
             isnothing(c.ret_3m_pct) ? "" : round(c.ret_3m_pct / 100.0; digits = 4),
             isnothing(c.off_52w_high_pct) ? "" : round(c.off_52w_high_pct / 100.0; digits = 4),
-            c.ticket_note, "Julia EOD $(res.as_of)",
+            note_str, "Julia EOD $(res.as_of)",
         ])
     end
     !isempty(cand_rows) && push!(updates, _prefix_range(String(rg["scan_candidates_prefix"]), length(cand_rows)) => cand_rows)
@@ -521,8 +548,10 @@ function build_evening_sheet_updates(
     for i in 1:5
         if i <= length(conf.top_themes)
             t = conf.top_themes[i]
+            sa = get(sect_alerts, t.industry, nothing)
+            caution_sfx = (!isnothing(sa) && sa.extended_caution) ? @sprintf(" ⚠%.1fx", sa.median_ext_50ma_atr) : ""
             push!(theme_strip, Any[
-                "TOP #$(i)", t.industry, "$(t.stocks) stk",
+                "TOP #$(i)", t.industry, "$(t.stocks) stk$(caution_sfx)",
                 @sprintf("%.0f%% >50D", t.pct_gt_50dma),
                 @sprintf("%.0f%% >20D", t.pct_gt_20dma),
                 _cell(t.rs_sts_pct),
@@ -534,9 +563,16 @@ function build_evening_sheet_updates(
     end
     push!(updates, String(rg["today_themes"]) => theme_strip)
 
+    # Refresh cosmetic v5 version labels (System_CI!F2 auto-updates Settings!I2 and Settings!F14 formulas)
+    if schema.version == "v5.0.1"
+        push!(updates, "'TODAY'!A20:A20" => Vector{Any}[Any["NEW-RISK GATES ($(schema.version))"]])
+        push!(updates, "'TODAY'!A29:A29" => Vector{Any}[Any["9:45 QUEUE — $(schema.version) (GitHub computes verdict, sizing and stops; unified single queue)"]])
+        push!(updates, "'System_CI'!F2:F2" => Vector{Any}[Any[schema.version]])
+    end
+
     # Dedicated Watchlist_Buckets / Watchlist_Feed tab (clean tickers + backfilled industries!)
     if include_bucket_tab
-        b_rows = build_watchlist_bucket_rows(conf; run_ist = run_ist, industry_map = industry_map)
+        b_rows = build_watchlist_bucket_rows(conf; run_ist = run_ist, industry_map = industry_map, sector_alerts = sect_alerts)
         while length(b_rows) < 70
             push!(b_rows, Any["" for _ in 1:8])
         end

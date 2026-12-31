@@ -25,29 +25,35 @@ jobs:
         with:
           version: "1.13"
       - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
+        with:
+          cache-name: julia-1.13-shared
       - name: Instantiate dependencies
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
       - name: Unit and rule tests
         run: julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
-      - name: Jeff guide rule coverage (54/54) & audit report check
+      - name: Rule coverage (54/54), audit report & offline CLI smoke checks (single Julia process)
         run: |
-          julia --project=julia julia/tools/guide_coverage.jl
-          julia --project=julia julia/tools/generate_audit.jl
-          julia --project=julia julia/tools/migrate_sheet_v5.jl --dry-run
+          julia --project=julia -t auto -e '
+            include("julia/bin/nse_tracker.jl")
+            for args in (
+              ["check-rules"],
+              ["audit"],
+              ["demo"],
+              ["screens", "--demo"],
+              ["confluence", "--demo"],
+              ["sheets-dry-run"],
+              ["sizing-table"],
+              ["lod", "ENGINERSIN", "201.0", "198.5", "7.5"],
+              ["reentry", "201.0", "198.5", "--prior-loss-r", "0.67"],
+              ["events", "--days", "45"],
+              ["scale-out", "192.0", "7.5"],
+              ["risk-math"],
+            )
+              println("\n>>> smoke: ", join(args, " "))
+              main(args)
+            end
+          '
           test -f docs/guide/JEFF_GUIDE_AUDIT.md
-          test -f docs/guide/JEFF_SUN_GUIDE_RAW.md
-      - name: Offline CLI smoke checks
-        run: |
-          julia --project=julia -t auto julia/bin/nse_tracker.jl demo
-          julia --project=julia julia/bin/nse_tracker.jl screens --demo
-          julia --project=julia julia/bin/nse_tracker.jl confluence --demo
-          julia --project=julia julia/bin/nse_tracker.jl sheets-dry-run
-          julia --project=julia julia/bin/nse_tracker.jl sizing-table
-          julia --project=julia julia/bin/nse_tracker.jl lod ENGINERSIN 201.0 198.5 7.5
-          julia --project=julia julia/bin/nse_tracker.jl reentry 201.0 198.5 --prior-loss-r 0.67
-          julia --project=julia julia/bin/nse_tracker.jl events --days 45
-          julia --project=julia julia/bin/nse_tracker.jl scale-out 192.0 7.5
-          julia --project=julia julia/bin/nse_tracker.jl risk-math
 
   hygiene:
     runs-on: ubuntu-latest

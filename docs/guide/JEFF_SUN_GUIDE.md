@@ -2,7 +2,7 @@
 
 > Public distillation of [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine?open=false) (Jeff Sun, CFTe — Chapters 1–16 public, `article:modified_time`: `2026-09-24T14:45:30.328Z`) adapted for **Indian equity markets**: `09:15–15:30 IST`, **All-India NSE + BSE** universe, **cash CNC long-only**, manual execution on **Zerodha Kite**.
 >
-> *Full verbatim public archive (Ch. 1–16): [JEFF_SUN_GUIDE_RAW.md](JEFF_SUN_GUIDE_RAW.md). Paywalled Chapter 17 is intentionally excluded.*
+> *Distilled from the public Substack post (Ch. 1–16; paywalled Ch. 17 excluded). Tracked via [jeff_guide_rules.yaml](jeff_guide_rules.yaml) and [guide_watch_state.json](guide_watch_state.json).*
 
 ---
 
@@ -84,7 +84,6 @@
 
 ## 5. Full Reference Catalogs & Tools
 
-- [JEFF_SUN_GUIDE_RAW.md](JEFF_SUN_GUIDE_RAW.md) — Verbatim scraped Markdown archive of public Chapters 1–16 (`article:modified_time: 2026-09-24T14:45:30.328Z`).
 - [JEFF_GUIDE_AUDIT.md](JEFF_GUIDE_AUDIT.md) — Deterministic automated audit (`54/54` implemented rules verified).
 - [GUIDE_TOOLS_AND_COMMENTARY.md](GUIDE_TOOLS_AND_COMMENTARY.md) — TradingView scripts, 14+2 screeners mapped to `JeffSunNSE.jl` (**15 automated**), execution/risk-math tools, Google Docs & Sheets v5.0.1 status, books, curated accounts, and annual market dates (`events` CLI).
 - [GUIDE_IMAGES_AND_COMMENTARY.md](GUIDE_IMAGES_AND_COMMENTARY.md) — 36/36 embedded Substack chart images, 30 Drive reference chart files (`28` guide rows), 22 curated third-party X studies, 377 `@jfsrev` X links, and 48 `[Primary X Post]` commentary entries.

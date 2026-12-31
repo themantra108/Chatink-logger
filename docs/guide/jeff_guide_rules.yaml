@@ -341,19 +341,19 @@ rules:
     tests: [test_index_extension_classification]
   - id: JS-ID-01
     rule: High ADR% + Inside Day Focus promotion scan (Stage 2, ADR20 >= 4%, strict inside bar within active ATR extension cap).
-    source: Substack Ch. 3 BONUS scan (status 1826136493452308698); docs/guide/JEFF_SUN_GUIDE_RAW.md
+    source: Substack Ch. 3 BONUS scan (status 1826136493452308698); guide_watch_state.json
     status: implemented
     code: julia/src/screeners.jl
     tests: [JS-ID-01]
   - id: JS-PEG-01
     rule: PEG / PEAD Delayed Reaction scan (heavy-volume gap-up >= 5% on RVOL >= 2.0x within 2–20 sessions, holding gap low with tight 3-day coil <= 2.5x ATR).
-    source: Substack Ch. 1, Ch. 3 (Jun 2026) & Ch. 16 FAQ (Sep 2026); docs/guide/JEFF_SUN_GUIDE_RAW.md
+    source: Substack Ch. 1, Ch. 3 (Jun 2026) & Ch. 16 FAQ (Sep 2026); guide_watch_state.json
     status: implemented
     code: julia/src/screeners.jl
     tests: [JS-PEG-01]
   - id: JS-SECTEXT-01
     rule: Monitor sector/theme median 50-DMA ATR extension (> 5.0x ATR caution) across >= 5-stock non-excluded clusters.
-    source: Substack Ch. 16 FAQ (status 1996611787199046097); docs/guide/JEFF_SUN_GUIDE_RAW.md
+    source: Substack Ch. 16 FAQ (status 1996611787199046097); guide_watch_state.json
     status: implemented
     code: julia/src/confluence.jl
     tests: [JS-SECTEXT-01]
