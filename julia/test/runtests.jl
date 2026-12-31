@@ -832,6 +832,9 @@ end
         @test !any(u -> startswith(u.first, "'TODAY'!A32:"), ev_u)
         @test any(u -> u.first == "'TODAY'!A48:G52", ev_u)
         @test any(u -> startswith(u.first, "'Watchlist_Buckets'!A1:H"), ev_u)
+        t_grid = only([u.second for u in ev_u if u.first == "'Scan Candidates'!P6:Y65"])
+        @test length(t_grid) == 60
+        @test count(r -> r[10] != "", t_grid) == count(r -> r[8] != "", t_grid) # CI T48 parity!
         @test_throws ArgumentError ensure_sheet_tab!("tok", "id", "Trade Journal")
 
         # 2. Live always writes exact 15x15 padded grid to TODAY!A32:O46 (zero stale trailing cols!)
