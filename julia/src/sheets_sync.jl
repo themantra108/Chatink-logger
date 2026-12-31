@@ -412,7 +412,7 @@ function build_evening_sheet_updates(
     metrics::AbstractVector{StockMetrics},
     cfg::TrackerConfig;
     run_ist::AbstractString = format_ist(now_ist()),
-    rule_coverage_label::AbstractString = "51/51 (100%)",
+    rule_coverage_label::AbstractString = "54/54 (100%)",
     provider_statuses::Vector{ProviderStatus} = ProviderStatus[],
     include_bucket_tab::Bool = false,
     industry_map::AbstractDict{String, String} = Dict{String, String}(),

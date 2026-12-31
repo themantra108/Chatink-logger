@@ -1,20 +1,20 @@
 # Jeff Sun NSE System
 
 ![CI](https://github.com/themantra108/jeff-sun-nse-system/actions/workflows/ci.yml/badge.svg)
-![Guide coverage](https://img.shields.io/badge/guide%20coverage-51%2F51-brightgreen)
+![Guide coverage](https://img.shields.io/badge/guide%20coverage-54%2F54-brightgreen)
 ![Stack](https://img.shields.io/badge/stack-Julia%201.13-purple)
 ![Layout](https://img.shields.io/badge/Sheet%20Schema-v5.0.1%20(10--tab)-blue)
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
 
-**100% Julia 1.13+** (`JeffSunNSE.jl v5.0.1`) long-only Indian cash (CNC) swing trading backend following [Jeff Sun's original guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine), adapted for Indian markets (`09:15–15:30 IST`, **All-India NSE + BSE** self-updating universe, Zerodha Kite CNC).
+**100% Julia 1.13+** (`JeffSunNSE.jl v5.0.1`) long-only Indian cash (CNC) swing trading backend following [Jeff Sun's original guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine?open=false), adapted for Indian markets (`09:15–15:30 IST`, **All-India NSE + BSE** self-updating universe, Zerodha Kite CNC).
 
-- **Automated Rule & System Audit (`51/51`):** [docs/guide/JEFF_GUIDE_AUDIT.md](docs/guide/JEFF_GUIDE_AUDIT.md)
-- **Canonical Guide & Beliefs:** [docs/guide/JEFF_SUN_GUIDE.md](docs/guide/JEFF_SUN_GUIDE.md)
+- **Automated Rule & System Audit (`54/54`):** [docs/guide/JEFF_GUIDE_AUDIT.md](docs/guide/JEFF_GUIDE_AUDIT.md)
+- **Canonical Guide & Beliefs:** [docs/guide/JEFF_SUN_GUIDE.md](docs/guide/JEFF_SUN_GUIDE.md) · **Full Public Archive (Ch. 1–16):** [docs/guide/JEFF_SUN_GUIDE_RAW.md](docs/guide/JEFF_SUN_GUIDE_RAW.md)
 - **Tools, Screeners, Books & Docs Audit:** [docs/guide/GUIDE_TOOLS_AND_COMMENTARY.md](docs/guide/GUIDE_TOOLS_AND_COMMENTARY.md)
 - **Images, Reference Charts & X-Post Commentary:** [docs/guide/GUIDE_IMAGES_AND_COMMENTARY.md](docs/guide/GUIDE_IMAGES_AND_COMMENTARY.md)
 - **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | **Setup:** [docs/SETUP.md](docs/SETUP.md) | **Changelog:** [docs/CHANGELOG.md](docs/CHANGELOG.md)
-- **Rule Catalogue (`51/51` verified):** [docs/guide/jeff_guide_rules.yaml](docs/guide/jeff_guide_rules.yaml)
+- **Rule Catalogue (`54/54` verified):** [docs/guide/jeff_guide_rules.yaml](docs/guide/jeff_guide_rules.yaml)
 
 ## Architecture Overview
 
@@ -23,7 +23,7 @@ Repository: https://github.com/themantra108/jeff-sun-nse-system
 | **All-India Universe (`julia/src/universe_sync.jl`)** | Self-updating ISIN-deduplicated NSE (`EQUITY_L.csv`, `.NS`) + BSE-only (`.BO`) master (`config/india_universe.csv`, ~4,000+ active equities) with automatic `<=180d` IPO tagging, delisting retirement, and 2-stage official UDiFF Bhavcopy pre-filter |
 | **Free-Tool Verification (`julia/src/providers.jl`)** | Fail-soft **Screener.in** public parser/cache (prioritizing Focus/EP/Stalk/scanner symbols for industry backfill, Market Cap, P/E, ROCE/ROE, quarterly Sales & EPS YoY%, Promoter%/free float), **Chartink** CSRF-aware cross-check, **Bhavcopy vs Yahoo** close verification logged in `Compute_Status`, and strict Healthcare/Pharma/Biotech industry + ticker-token guard |
 | **Idiomatic Julia 1.13 (`julia/src/domain_types.jl`)** | Singleton regime & asset types, typed providers, hygienic `@screener` / `@guide_rule` macros, concrete `CORE_SCREENERS` tuple, parameterized `OHLCVSeries{T,V,D}`, typed `JeffSunError` hierarchy, Julia 1.11+ `public` API, `PrecompileTools.jl` `@compile_workload`, `Aqua.jl` + `JET.jl` QA gates |
-| **Watchlists & Dual Live Windows** | 13-screener suite, confluence ranking, anti-chase flags (`4+ up-days`, `20-DMA rejection`, `earnings <=5d`, `JS-CHASE-01` `Days Since Pivot > 0`), `>=5`-stock non-Pharma Top 5 Themes strip (`TODAY!A47:G52`), atomic Section C (`Scan Candidates!A71:N96` with `Cat`/Industry), `Watchlist_Feed` hidden tab, unified 15-col `09:45 IST` Queue (`TODAY!A32:O46`), and `15:05 IST` exit evaluator |
+| **Watchlists & Dual Live Windows** | 15-screener suite, confluence ranking, anti-chase flags (`4+ up-days`, `20-DMA rejection`, `earnings <=5d`, `JS-CHASE-01` `Days Since Pivot > 0`), `>=5`-stock non-Pharma Top 5 Themes strip (`TODAY!A47:G52`), atomic Section C (`Scan Candidates!A71:N96` with `Cat`/Industry), `Watchlist_Feed` hidden tab, unified 15-col `09:45 IST` Queue (`TODAY!A32:O46`), and `15:05 IST` exit evaluator |
 | **GitHub Actions (₹0/month)** | SHA-pinned `ci.yml`, `evening.yml` (**18:15 IST** post-Bhavcopy + `data`-branch CSVs), `live.yml` (**09:20–10:15 IST** & **15:00–15:25 IST** decision windows only), `guide-watch.yml` (Sunday 19:00 IST regression-gated draft PR), `migrate-sheet-v5.yml` (opt-in `--dry-run` / `--apply`), `backtest.yml` |
 | **10-Tab Lean Sheet (`config/sheet_schema.json`)** | **6 visible:** `TODAY`, `Focus & Watchlist`, `Scan Candidates`, `Market Diary`, `Trade Journal`, `Rules & Guide` · **4 hidden:** `Settings`, `Watchlist_Feed`, `Compute_Status`, `System_CI` (`Trade Journal` and manual `Focus & Watchlist` rows preserved) |
 | **Isolated Research (`research/`)** | Separate `research/Project.toml` with reactive **Pluto.jl** (`weekend_review.jl`) and **SciML** (`Distributions.jl` / `Optimization.jl`) — zero overhead on daily Actions |
@@ -52,7 +52,7 @@ Use `--legacy` to compare against [`config/tracker.json`](config/tracker.json).
 ## Quickstart
 
 ```bash
-# Core system tests (unit + Aqua + JET), 51/51 rule coverage & automated audit
+# Core system tests (unit + Aqua + JET), 54/54 rule coverage & automated audit
 julia --project=julia -e 'using Pkg; Pkg.instantiate()'
 julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
 julia --project=julia julia/tools/guide_coverage.jl

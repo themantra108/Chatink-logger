@@ -10,49 +10,54 @@
 
 | # | Script / Feature | Link | Jeff Sun Usage | `JeffSunNSE.jl` Equivalent |
 |---|---|---|---|---|
-| 1 | **Swing Data** (ADR% / RVol / PVol / Float % / Avg $ Vol — 75k+ users) | [TradingView](https://www.tradingview.com/v/uloAa2EI/) | Intraday ADR%, 50D RVOL, PVol (50% haircut), Float%, Avg $ Vol | [indicators.jl](../julia/src/indicators.jl): `adr20_pct`, `rvol50`, `projected_volume`, `avg_to_cr` *(float N/A on Yahoo JSON)* |
+| 1 | **Swing Data** (ADR% / RVol / PVol / Float % / Avg $ Vol — 75k+ users) | [TradingView](https://www.tradingview.com/v/uloAa2EI/) | Intraday ADR%, 50D RVOL, PVol (50% haircut), Float%, Avg $ Vol | [indicators.jl](../../julia/src/indicators.jl): `adr20_pct`, `rvol50`, `projected_volume`, `avg_to_cr` *(float N/A on Yahoo JSON)* |
 | 2 | **ATR% multiple from 50-MA** (47k+ users) | [TradingView](https://www.tradingview.com/script/oimVgV7e-ATR-multiple-from-50-MA/) | Entry hard cap (`<= 4x`), scale-out ladder (`4x/6x/8x/10x`), index caution (`6–7x`) | `compute_metrics`, `atr_scale_out_ladder`, `classify_index_extension` |
 | 3 | **ATR% multiple history** (`@traderwillhu`) | [TradingView](https://www.tradingview.com/script/pAUEytKL-ATR-multiple-history/) | Historical extension distribution for micro/index regime calibration | `classify_index_extension` (upside `>6x` & downside `<=-6x` extremes) |
-| 4 | **VARS Histogram** (Volatility-Adjusted RS — 5k+ users) | [TradingView](https://www.tradingview.com/script/nbgyYwu1-Volatility-Adjusted-Relative-Strength-VARS-Histogram-Option/) · [Reddit 2023](https://www.reddit.com/r/RealDayTrading/comments/1ej6niy/volatility_adjusted_rs_indicator/) | ATR%-normalized RS vs benchmark (`SPY` -> `NIFTY`) | `vars_score` in [indicators.jl](../julia/src/indicators.jl) |
+| 4 | **VARS Histogram** (Volatility-Adjusted RS — 5k+ users) | [TradingView](https://www.tradingview.com/script/nbgyYwu1-Volatility-Adjusted-Relative-Strength-VARS-Histogram-Option/) · [Reddit 2023](https://www.reddit.com/r/RealDayTrading/comments/1ej6niy/volatility_adjusted_rs_indicator/) | ATR%-normalized RS vs benchmark (`SPY` -> `NIFTY`) | `vars_score` in [indicators.jl](../../julia/src/indicators.jl) |
 | 5 | **Simple Volume with Pocket Pivots** (`@finallynitin`) | [TradingView](https://www.tradingview.com/script/JkB0iCFp-Simple-Volume-with-Pocket-Pivots/) | Up-day volume > max down-day volume over trailing 10 sessions | `is_pocket_pivot` & `screen_pocket_pivots` |
-| 6 | **EPS & Sales** (`Fred6724`) | [TradingView](https://www.tradingview.com/script/WiaFmLGR/) | Fundamental growth confirmation (CANSLIM) | Manual check via Screener.in / TradingView |
-| 7 | **Industry Group Strength** (`Amphibiantrading`) | [TradingView](https://www.tradingview.com/script/5NsvcOVp-Industry-Group-Strength/) | Top-down 1M industry RS ranking | `analyse_evening` industry table & `screen_resilience_rs` |
+| 6 | **EPS & Sales** (`Fred6724`) | [TradingView](https://www.tradingview.com/script/WiaFmLGR/) | Fundamental growth confirmation (CANSLIM) | `ScreenerInSource` cache in [providers.jl](../../julia/src/providers.jl) |
+| 7 | **Industry Group Strength** (`Amphibiantrading`) | [TradingView](https://www.tradingview.com/script/5NsvcOVp-Industry-Group-Strength/) | Top-down 1M industry RS ranking & `>5x` sector ATR extension caution | `compute_theme_rankings` & `compute_sector_extension_alerts` |
 | 8 | **TradingView Alerts & Seasonality Table** | [TV Alerts Docs](https://www.tradingview.com/support/solutions/43000520149-introduction-to-tradingview-alerts/) | Pre-market price alerts & seasonal tailwind awareness | Manual alerts in Zerodha Kite / TradingView |
 | 9 | **Rule 16 Price Linearity** (Ch. 6) | Guide Ch. 6 (8 Jun & 3 Jul 2026) | Avoid choppy high-beta names that erode equity via stops | `price_linearity_score` (`log R²` + Kaufman Efficiency Ratio) |
 | 10 | **6-MA Chart Stack** | Guide Ch. 2 (2023–2026 templates) | `10 / 20 / 50 / 100 / 150 / 200 DMA` | `ma_bundle`, `ma_contraction_spread` |
+| 11 | **RVOL Centric Volume** (`@ETFbreakouts`, Jul 2026) | [X Post](https://x.com/jfsrev/status/2070527401118007473) | RVOL-first volume bar overlay (Ch. 2 Worthy Mentions) | `rvol50` / `projected_volume` |
+| 12 | **VCP Tightness Indicator** (`@ETFbreakouts`, Jul 2026) | [X Post](https://x.com/jfsrev/status/2070512507241000975) | Objective VCP contraction highlight (Ch. 2 Worthy Mentions) | `screen_vcp_tightness`, `screen_high_adr_inside_day` |
 
 > **Log vs Linear Chart note (Ch. 2 & Ch. 16 FAQ):** Always inspect swing charts on a **logarithmic** price scale so equal percentage moves occupy equal vertical height.
 
 ---
 
-## 2. Complete Screener Mapping (14 Post-Market + 2 Live -> `JeffSunNSE.jl`)
+## 2. Complete Screener Mapping (14 Post-Market + 2 Live -> `JeffSunNSE.jl`, 15 Automated)
 
 | # | Jeff Sun Screener (Ch. 3 & Ch. 16) | Cadence | `JeffSunNSE.jl` Function / Status |
 |---|---|---|---|
-| 1 | CANSLIM-inspired Stage 2 | Daily EOD | `screen_stage2_trend` *(EPS/Inst. txn manual on Screener.in)* |
+| 1 | CANSLIM-inspired Stage 2 | Daily EOD | `screen_stage2_trend` *(EPS/Sales cached via Screener.in)* |
 | 2 | High ADR% Hottest Stock | Daily EOD | `screen_high_adr_momentum` (`ADR20 >= 5%` preferred) |
 | 3 | Extended Bases / Cup & Handle / Tightness | Daily EOD | `screen_ma_contraction` & `screen_vcp_tightness` |
 | 4 | Strongest Movers (`1W / 1M / 3M / 6M`) | Daily/Weekly | `screen_strongest_movers` (`movers` CLI) |
-| 5 | IPO Screener | Weekly | `screen_ipo_base` (`< 252` sessions) |
+| 5 | IPO Screener | Weekly | `screen_ipo_base` (`< 252` sessions; `<=180d` auto-tagged in `universe_sync.jl`) |
 | 6 | Liquid ETFs (non-equity asset classes) | Daily EOD | `screen_liquid_etfs` (RVOL-exempt: `*BEES`, `*ETF`, `MON100`, etc.) |
 | 7 | Screen within Screen (Watchlist Tightness) | Daily EOD | `screen_vcp_tightness` (`R84 / R90 / R95`) |
-| 8 | Mean-Reversion Pullback (Watchlist) | Daily EOD | `screen_mean_reversion_pullback` *(added in this audit)* |
+| 8 | Mean-Reversion Pullback (Watchlist) | Daily EOD | `screen_mean_reversion_pullback` (`JS-MR-01`) |
 | 9 | Fixed Liquid Mega-Cap Watchlist | Daily EOD | `screen_megacap_liquid` (`>= ₹500 Cr` avg turnover, RVOL-exempt) |
 | 10 | Pocket Pivots (volume reset) | Daily EOD | `screen_pocket_pivots` |
-| 11 | Gap-Up / PEG Delayed Reaction | Daily EOD | `screen_gap_up_continuation` *(earnings reaction manual)* |
+| 11 | Gap-Up Continuation | Daily EOD | `screen_gap_up_continuation` |
 | 12 | Down-Day Resilience & VARS | Daily EOD | `screen_resilience_rs` |
-| 13 | Focus Intraday Reversal (Ch. 16 Sep 2026) | Daily/Live | `screen_focus_intraday_reversal` *(added in this audit)* |
-| 14 | Reversal / Shakeout (`R85`) | Daily EOD | `screen_reversal_setups` |
-| 15 | Live Focus List RVOL (M30 ORH) | Live `09:45 IST` | `live` + `lod` CLI (`rvol50`, `projected_volume`) |
-| 16 | Live Pre-Market Gapper RVOL | Pre-open | `nifty_gap_caution` + `screen_gap_up_continuation` |
+| 13 | Focus Intraday Reversal (Ch. 16 Sep 2026) | Daily/Live | `screen_focus_intraday_reversal` (`JS-IREV-01`) |
+| 14 | High ADR% + Inside Day (Ch. 3 BONUS) | Daily EOD | `screen_high_adr_inside_day` (`JS-ID-01`) |
+| 15 | PEG / PEAD Delayed Reaction (Jun/Sep 2026) | Daily EOD | `screen_peg_delayed_reaction` (`JS-PEG-01`) |
+| 16 | Live Focus List RVOL (M30 ORH) | Live `09:45 IST` | `live` + `lod` CLI (`rvol50`, `projected_volume`) |
+| 17 | Live Pre-Market Gapper RVOL | Pre-open | `nifty_gap_caution` + `screen_gap_up_continuation` |
 | — | Parabolic Short Screener ([Finviz](https://finviz.com/screener?v=211&p=d&f=cap_smallover%2Ctad_0_sma%3A5%3Asma%3Ad%7Cabvpct%3A50%3A%3A1%7Cclose%3A%3Aclose%3Ad&ft=4&ta=0&preset=s151569070)) | N/A | **Not applicable** — NSE cash CNC long-only (`JS-SHORT-01`) |
 | — | High Short Float & Inverse/Leveraged ETFs | N/A | **Not applicable** — no NSE cash equivalents (`JS-LEV-01`, `JS-FO-01`) |
-| — | High Velocity Quality (Weekly fundamental) | Weekly | Manual on Screener.in / TradingView (fundamental valuation data not in Yahoo JSON) |
+| — | High Velocity Quality (Weekly fundamental, Jun 2026) | Weekly | Manual on Screener.in (`ROCE`, `P/E`, `Sales/EPS YoY%` cached for Focus/EP/Stalk) |
 
-Run the full **13-screener suite** in Julia:
+Run the full **15-screener suite** in Julia:
 ```bash
 julia --project=julia julia/bin/nse_tracker.jl screens --limit 500
 ```
+
+> **Watchlist Hygiene (Ch. 4 & Sep 2026 FAQ):** Jeff also recommends a **rotating 3-set watchlist** + **Back Watchlist** (to calibrate screens) and pruning stale Stalk/Focus names ([24 Sep 2026 FAQ](https://x.com/jfsrev/status/2103121438144344076)), plus managing **Focus gap-ups** ([17 Sep 2026 FAQ](https://x.com/jfsrev/status/2100580386296533093)) and **entering after failed conventional technical breakouts** ([16 Sep 2026 FAQ](https://x.com/jfsrev/status/2100227379591618587)).
 
 ---
 
@@ -62,6 +67,8 @@ julia --project=julia julia/bin/nse_tracker.jl screens --limit 500
 |---|---|---|
 | **LoD % ATR & 3-Stop Ladder** | Ch. 6 Rule 1 (`50%` strict / `60%` hard cap) | `lod <SYM> <ENTRY> <LOD> <ATR>` (`lod_calculator`) |
 | **Re-Entry Sizing (`<= -1.0R` combined)** | Ch. 6 / `R186` (`@pedma7`) | `reentry <ENTRY> <STOP> --prior-loss-r 0.67` (`reentry_sizing_plan`) |
+| **Anti-Chase (`P+kd` missed pivot + `4+` up-days)** | Ch. 6 Rule 10 & Rule 11 | `compute_anti_chase_flags` (`JS-CHASE-01`, `days_since_pivot`) |
+| **Sector ATR Extension Caution (`> 5x ATR`)** | Ch. 16 FAQ (`1996611787199046097`) | `compute_sector_extension_alerts` (`JS-SECTEXT-01`) |
 | **Day-0 No-Cushion 50% EOD Cut** | Ch. 16 FAQ Jun 2026 / `R190` | `position_management_cue(...; has_overnight_cushion = ...)` |
 | **ATR% Scale-Out Ladder (`4x/6x/8x/10x`)** | Ch. 2 & Ch. 7 | `scale-out <SMA50> <ATR14>` (`atr_scale_out_ladder`) |
 | **2-Step `<10-DMA` Breach -> `M30 ORL` Exit** | Ch. 7 Exit Flowchart | `position_management_cue` (`EXIT STEP 1` / `EXIT STEP 2`) |
@@ -75,15 +82,15 @@ julia --project=julia julia/bin/nse_tracker.jl screens --limit 500
 
 ## 4. Google Docs & Sheets Architecture Indication (Private Hub — Public-Safe Summary)
 
-Your private Google Drive hub (`Jeff Sun Archive/`) and private workbook stay outside git. Audit verified **zero external fetch formulas** (`GOOGLEFINANCE = 0`, `IMPORT* = 0`) across all 16 tabs:
+Your private Google Drive hub (`Jeff Sun Archive/`) and private workbook stay outside git. Audit verified **zero external fetch formulas** (`GOOGLEFINANCE = 0`, `IMPORT* = 0`) and **zero `#REF!` errors** across all 10 v5 tabs:
 
-| Asset | Role | Current Audit Status (2026-12-30) |
+| Asset | Role | Current Audit Status (2026-12-31) |
 |---|---|---|
-| **Private Google Sheet** (`NSE Swing Trading Tracker`) | Thin viewing cockpit + private `Trade Journal` | **7 visible tabs:** `TODAY`, `Focus & Watchlist`, `Scan Candidates`, `Market Diary`, `Trade Journal`, `Rules & Screens` (151 rows), `Jeff Sun Guide` (468 rows). **9 hidden tabs:** `Dashboard & Sizing`, `945 AM Execution`, `Live Auto-Scanner`, `System CI & Releases`, `AI Messages`, `Config_Export`, `Compute_Status`, `EOD_Cache`, `CSV Data`. **0 `GOOGLEFINANCE` / 0 `IMPORT*`** verified! |
-| **Google Doc:** `00_README_Jeff_Sun_NSE_System` | Master private hub blueprint | *Drift noted (owner review before editing):* still references `v4.0.0`, "Python fallback", `38/38` rules, and `ruleset requires python`. Update to **Julia-only `v4.1.0`**, **50/50** implemented rules, and `archive-reference` + `julia` ruleset. |
-| **Google Doc:** `Weekend_Review_Checklist_JeffSun` | Sunday 19:00 IST 6-question review + Index Mapping + 20% STCG reserve | Aligned with Ch. 8 & Ch. 9 (`250-trade` / `6+ mo` sample target, `YYYY-MM-DD_TICKER_R-RESULT.png` naming). Minor wording refresh recommended: note active `config/jeff_original_guide.json` (`4x` stock / `6x` Nifty caution) alongside legacy `4x` Nifty pause. |
+| **Private Google Sheet** (`NSE Swing Trading Tracker`) | Lean 10-tab v5 viewing cockpit + private `Trade Journal` | **6 visible:** `TODAY`, `Focus & Watchlist`, `Scan Candidates`, `Market Diary`, `Trade Journal`, `Rules & Guide`. **4 hidden:** `Settings`, `Watchlist_Feed`, `Compute_Status`, `System_CI`. **`57/57 PASSING`**, zero formula errors. |
+| **Google Doc:** `00_README_Jeff_Sun_NSE_System` | Master private hub blueprint | *Minor stale text noted (update manually or via Docs editor):* header says `v5.0.1` but body still references `JeffSunNSE.jl v4.1.2`, `51/51` rules (now **`54/54`**), `13-screener suite` (now **15-screener**), `Jeff Sun Guide` tab (now consolidated into `Rules & Guide`), and `v4.0.0 / v4.1.0` owner line. |
+| **Google Doc:** `Weekend_Review_Checklist_JeffSun` | Sunday 19:00 IST 6-question review + Index Mapping + 20% STCG reserve | Aligned with Ch. 8 & Ch. 9 (`250-trade` / `6+ mo` sample target). Minor wording refresh recommended: update `NSE 500 Breadth` label to `All-India NSE+BSE Breadth`. |
 | **Drive Folder:** `02_Guide_Reference_Charts/` | 30 reference chart images (`R6–R236`) | Indexed in [GUIDE_IMAGES_AND_COMMENTARY.md](GUIDE_IMAGES_AND_COMMENTARY.md) (28 rows / 30 files). |
-| **Drive Folder:** `99_Archive/` | Retired Colab, Apps Script `v1–v3.7.3`, test sheet | Keep archived; review excess service-account `writer` permission on `ARCHIVED_jeff_sun_nse_system_Dashboard_test`. |
+| **Drive Folder:** `99_Archive/` | Retired Colab, Apps Script `v1–v3.7.3`, test sheet | Keep archived; review excess service-account `writer` permission if still present on retired test sheet. |
 
 ---
 

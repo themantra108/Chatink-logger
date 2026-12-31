@@ -8,9 +8,9 @@
 
 | Metric | Value |
 |---|---|
-| Total Catalogued Rules | **56** |
-| Implemented & Test-Verified | **51 / 51 (100.0%)** |
-| Implemented & Verified (Core) | 34 |
+| Total Catalogued Rules | **59** |
+| Implemented & Test-Verified | **54 / 54 (100.0%)** |
+| Implemented & Verified (Core) | 37 |
 | Adapted for NSE Cash CNC | 20 |
 | Partially Implemented / Proposed | 2 |
 | Missing | 0 |
@@ -22,7 +22,7 @@
 | Component | Status | Module / Artifact |
 |---|---|---|
 | All-India NSE+BSE ISIN-Deduplicated Universe | **Implemented & Verified** | `julia/src/universe_sync.jl` (`config/india_universe.csv`) |
-| 13-Screener Suite & Anti-Chase Flags | **Implemented & Verified** | `julia/src/screeners.jl`, `julia/src/confluence.jl` |
+| 15-Screener Suite & Anti-Chase Flags | **Implemented & Verified** | `julia/src/screeners.jl`, `julia/src/confluence.jl` |
 | 4-Bucket Watchlists (`Focus <=5`, `Stalking`, `EP`, `Top 5 Themes`) | **Implemented & Verified** | `Watchlist_Feed` hidden tab + `TODAY!A47:G52` (non-overlapping!) |
 | 09:45 IST M30 ORH Execution Queue (`TODAY!A32:O46`) | **Implemented & Verified** | `julia/src/queue.jl`, `julia/src/sheets_sync.jl` (15-col padded) |
 | 15:05 IST Closing-Window Exit Evaluator | **Adapted for NSE Cash CNC** | `julia/src/confluence.jl` (`evaluate_1505_exit_window`) |
@@ -56,7 +56,7 @@
 | `SCR-08` | `SCR_MEGACAP_CORE` | Mega-Cap Liquid (AvgTO >= Rs 500 Cr, RVOL-exempt) |
 | `SCR-06` | `SCR_IPO_CORE` | Recent IPO Base (<252 bars, liquid) |
 
-## Implemented & Verified (34)
+## Implemented & Verified (37)
 
 | ID | Rule | Status | Test Ref | Code |
 |---|---|---|---|---|
@@ -94,6 +94,9 @@
 | `JS-REENTRY-01` | Size re-entries after a stop-out while capping combined attempt loss within -1.0R. | `implemented` | YES | `julia/src/tools.jl` |
 | `JS-IREV-01` | Focus Intraday Reversal screen for names undercutting prior low and closing in upper 30% of the daily range above 50-DMA. | `implemented` | YES | `julia/src/screeners.jl` |
 | `JS-DAY0-01` | Optional 50% Day-0 EOD cut when closing without overnight cushion. | `implemented` | YES | `julia/src/tools.jl` |
+| `JS-ID-01` | High ADR% + Inside Day Focus promotion scan (Stage 2, ADR20 >= 4%, strict inside bar within active ATR extension cap). | `implemented` | YES | `julia/src/screeners.jl` |
+| `JS-PEG-01` | PEG / PEAD Delayed Reaction scan (heavy-volume gap-up >= 5% on RVOL >= 2.0x within 2–20 sessions, holding gap low with tight 3-day coil <= 2.5x ATR). | `implemented` | YES | `julia/src/screeners.jl` |
+| `JS-SECTEXT-01` | Monitor sector/theme median 50-DMA ATR extension (> 5.0x ATR caution) across >= 5-stock non-excluded clusters. | `implemented` | YES | `julia/src/confluence.jl` |
 
 ## Adapted for NSE Cash CNC (20)
 

@@ -16,6 +16,8 @@ https://jfsrev.substack.com/p/my-trading-tools-process-routine:
 11. Down-Day Resilience & VARS     (`screen_resilience_rs`)
 12. Mean-Reversion Pullback        (`screen_mean_reversion_pullback`, Ch. 3 watchlist screen)
 13. Focus Intraday Reversal        (`screen_focus_intraday_reversal`, Ch. 16 FAQ Sept 2026)
+14. High ADR% + Inside Day         (`screen_high_adr_inside_day`, Ch. 3 BONUS scan)
+15. PEG Delayed Reaction (PEAD)    (`screen_peg_delayed_reaction`, Ch. 3 / Ch. 16 Sept 2026)
 
 Note: Fundamental filters (EPS/Sales YoY, Float, Institutional Transactions) are omitted from
 automated Yahoo chart screens because chart JSON does not supply those fields; verify on
@@ -52,6 +54,8 @@ struct ScreenerSuiteReport
     resilience_rs::Vector{ScreenerHit}
     mean_reversion_pullback::Vector{ScreenerHit}
     focus_intraday_reversal::Vector{ScreenerHit}
+    high_adr_inside_day::Vector{ScreenerHit}
+    peg_delayed_reaction::Vector{ScreenerHit}
 end
 
 function _is_etf_symbol(symbol::AbstractString, industry::AbstractString = "")::Bool
@@ -386,10 +390,94 @@ function screen_focus_intraday_reversal(
     return sort!(hits; by = h -> -h.score)
 end
 
+"""14. High ADR% + Inside Day (Ch. 3 BONUS scan: Stage 2, ADR20 >= 4%, strict inside bar contracting range)."""
+function screen_high_adr_inside_day(
+    metrics::AbstractVector{StockMetrics},
+    cfg::TrackerConfig;
+    min_adr_pct::Float64 = 4.0,
+    exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
+)::Vector{ScreenerHit}
+    rule = dispatch_rule(cfg, "Equity")
+    hits = ScreenerHit[]
+    for m in metrics
+        _eligible_equity(m, cfg; exclude_industries = exclude_industries) || continue
+        (m.stage2 && m.above_50dma) || continue
+        (m.adr20_pct !== nothing && m.adr20_pct >= min_adr_pct) || continue
+        (m.ext_50ma_atr !== nothing && 0.0 <= m.ext_50ma_atr <= rule.max_ext_50ma_atr) || continue
+        s = m.history
+        n = length(s)
+        n >= 2 || continue
+        inside = s.high[n] <= s.high[n - 1] && s.low[n] >= s.low[n - 1]
+        inside || continue
+        prev_rng = s.high[n - 1] - s.low[n - 1]
+        cur_rng = s.high[n] - s.low[n]
+        tight_pct = prev_rng > 0.0 ? round((cur_rng / prev_rng) * 100.0; digits = 0) : 0.0
+        score = m.adr20_pct * 10.0 + (100.0 - tight_pct) * 0.2
+        push!(hits, _hit("HighADR_InsideDay", m, score, @sprintf("ID=%.0f%% of prev | ADR=%.1f%%", tight_pct, m.adr20_pct)))
+    end
+    return sort!(hits; by = h -> -h.score)
+end
+
+"""
+    screen_peg_delayed_reaction(metrics, cfg; ...) -> Vector{ScreenerHit}
+
+15. PEG / PEAD Delayed Reaction (Ch. 1, Ch. 3 & Ch. 16 FAQ Sep 2026):
+Finds a heavy-volume gap-up (`>= min_gap_pct`, `RVOL >= min_rvol`) from `2..lookback` sessions ago
+whose price is still holding above the gap-day low inside `max_ext_50ma_atr` with a tight 3-day range.
+"""
+function screen_peg_delayed_reaction(
+    metrics::AbstractVector{StockMetrics},
+    cfg::TrackerConfig;
+    min_gap_pct::Float64 = 5.0,
+    min_rvol::Float64 = 2.0,
+    lookback::Int = 20,
+    exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
+)::Vector{ScreenerHit}
+    rule = dispatch_rule(cfg, "Equity")
+    hits = ScreenerHit[]
+    for m in metrics
+        _eligible_equity(m, cfg; exclude_industries = exclude_industries) || continue
+        (m.above_50dma && m.atr14 !== nothing && m.atr14 > 0.0) || continue
+        (m.ext_50ma_atr !== nothing && m.ext_50ma_atr <= rule.max_ext_50ma_atr) || continue
+        s = m.history
+        n = length(s)
+        n >= 6 || continue
+        start_i = max(2, n - lookback)
+        best_gap = 0.0
+        best_age = 0
+        best_rv = 0.0
+        for i in (n - 2):-1:start_i
+            pc = s.close[i - 1]
+            pc > 0.0 || continue
+            gap_pct = (s.open[i] / pc - 1.0) * 100.0
+            gap_pct >= min_gap_pct || continue
+            vol_win_start = max(1, i - 20)
+            avg_v = mean(@view s.volume[vol_win_start:(i - 1)])
+            avg_v > 0.0 || continue
+            rv = s.volume[i] / avg_v
+            rv >= min_rvol || continue
+            # Price must hold above the gap-day low (no failed PEG)
+            min_after = minimum(@view s.low[(i + 1):n])
+            min_after >= s.low[i] || continue
+            best_gap = gap_pct
+            best_age = n - i
+            best_rv = rv
+            break
+        end
+        best_age == 0 && continue
+        # Require tightening over last 3 sessions (delayed reaction coil)
+        rng3 = (maximum(@view s.high[(n - 2):n]) - minimum(@view s.low[(n - 2):n])) / m.atr14
+        rng3 <= 2.5 || continue
+        score = best_gap * best_rv - rng3 * 2.0
+        push!(hits, _hit("PEG_Delayed", m, score, @sprintf("PEG+%dD Gap=+%.1f%% RV=%.1fx Coil=%.2fxATR", best_age, best_gap, best_rv, rng3)))
+    end
+    return sort!(hits; by = h -> -h.score)
+end
+
 """
     screen_all(metrics, nifty, cfg; exclude_industries = cfg.evening.exclude_industries) -> ScreenerSuiteReport
 
-Run all 13 Jeff Sun screeners over a single fetched universe pass.
+Run all 15 Jeff Sun screeners over a single fetched universe pass.
 """
 function screen_all(
     metrics::AbstractVector{StockMetrics},
@@ -415,6 +503,8 @@ function screen_all(
         screen_resilience_rs(metrics, nifty, cfg; exclude_industries = exclude_industries),
         screen_mean_reversion_pullback(metrics, cfg; exclude_industries = exclude_industries),
         screen_focus_intraday_reversal(metrics, cfg; exclude_industries = exclude_industries),
+        screen_high_adr_inside_day(metrics, cfg; exclude_industries = exclude_industries),
+        screen_peg_delayed_reaction(metrics, cfg; exclude_industries = exclude_industries),
     )
 end
 
@@ -427,6 +517,7 @@ function write_screener_suite_csv(path::AbstractString, report::ScreenerSuiteRep
         report.liquid_etfs, report.megacap_liquid, report.gap_up_continuation,
         report.reversal_setups, report.resilience_rs,
         report.mean_reversion_pullback, report.focus_intraday_reversal,
+        report.high_adr_inside_day, report.peg_delayed_reaction,
     )
     rows = Vector{Any}[]
     for g in groups, h in g

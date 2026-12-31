@@ -1126,4 +1126,78 @@ end
         r3 = Base.invokelatest(mig_mod.rewrite_sheet_formula, f3, "Jeff Sun Guide", "Rules & Guide"; col_shift = 11)
         @test r3 == "=SUMPRODUCT(--ISERROR('Rules & Guide'!L2:Q377))"
     end
+
+    @testset "Full Public Guide Gap Additions (JS-ID-01, JS-PEG-01, JS-SECTEXT-01)" begin
+        # JS-ID-01: High ADR% + strict Inside Day passes; non-inside bar fails
+        id_s = make_stage2_series(260; start_px = 100.0, step_pct = 0.0020, spread_pct = 0.05, vol = 2_000_000.0)
+        id_hi = copy(id_s.high); id_lo = copy(id_s.low); id_op = copy(id_s.open); id_cl = copy(id_s.close)
+        id_hi[end - 1] = id_cl[end - 1] * 1.04
+        id_lo[end - 1] = id_cl[end - 1] * 0.96
+        id_hi[end] = id_cl[end - 1] * 1.015
+        id_lo[end] = id_cl[end - 1] * 0.985
+        id_op[end] = id_cl[end - 1] * 0.995
+        id_cl[end] = id_cl[end - 1] * 1.005
+        m_id_ok = compute_metrics("IDOK", "Capital Goods", OHLCVSeries(id_s.dates, id_op, id_hi, id_lo, id_cl, id_s.volume))
+
+        id_hi_bad = copy(id_hi)
+        id_hi_bad[end] = id_hi[end - 1] * 1.02 # breaks above prior high -> not an inside day
+        m_id_bad = compute_metrics("IDNO", "Capital Goods", OHLCVSeries(id_s.dates, id_op, id_hi_bad, id_lo, id_cl, id_s.volume))
+
+        id_hits = screen_high_adr_inside_day([m_id_ok, m_id_bad], CFG)
+        @test any(h -> h.symbol == "IDOK", id_hits)
+        @test !any(h -> h.symbol == "IDNO", id_hits)
+
+        # JS-PEG-01: Heavy-volume >=5% gap-up holding gap-day low with tight 3-day coil passes; broken gap low fails
+        peg_s = make_stage2_series(260; start_px = 100.0, step_pct = 0.0010, spread_pct = 0.02, vol = 2_000_000.0)
+        p_op = copy(peg_s.open); p_hi = copy(peg_s.high); p_lo = copy(peg_s.low); p_cl = copy(peg_s.close); p_vol = copy(peg_s.volume)
+        gap_i = length(p_cl) - 4 # 4 sessions ago
+        gap_base = p_cl[gap_i - 1]
+        p_op[gap_i] = gap_base * 1.06
+        p_lo[gap_i] = gap_base * 1.05
+        p_hi[gap_i] = gap_base * 1.09
+        p_cl[gap_i] = gap_base * 1.08
+        p_vol[gap_i] = 6_000_000.0 # 3.0x avg volume
+        for k in (gap_i + 1):length(p_cl)
+            p_op[k] = gap_base * 1.075
+            p_lo[k] = gap_base * 1.065
+            p_hi[k] = gap_base * 1.085
+            p_cl[k] = gap_base * 1.08
+        end
+        m_peg_ok = compute_metrics("PEGOK", "Capital Goods", OHLCVSeries(peg_s.dates, p_op, p_hi, p_lo, p_cl, p_vol))
+
+        p_lo_bad = copy(p_lo)
+        p_lo_bad[gap_i + 2] = gap_base * 1.01 # undercuts gap-day low -> failed PEG
+        m_peg_bad = compute_metrics("PEGNO", "Capital Goods", OHLCVSeries(peg_s.dates, p_op, p_hi, p_lo_bad, p_cl, p_vol))
+
+        peg_hits = screen_peg_delayed_reaction([m_peg_ok, m_peg_bad], CFG)
+        @test any(h -> h.symbol == "PEGOK", peg_hits)
+        @test !any(h -> h.symbol == "PEGNO", peg_hits)
+
+        # JS-SECTEXT-01: >=5 non-Pharma stocks with median ext > 5.0x ATR triggers caution; Pharma & <5 excluded
+        ext_ms = StockMetrics[]
+        for i in 1:6
+            s_ext = make_stage2_series(260; start_px = 100.0 + i, step_pct = 0.0020, spread_pct = 0.02, vol = 1_000_000.0)
+            # Construct metrics with high ext_50ma_atr (>5x ATR) via sharp final rally
+            ec = copy(s_ext.close); eo = copy(s_ext.open); eh = copy(s_ext.high); el = copy(s_ext.low)
+            for k in (length(ec) - 9):length(ec)
+                ec[k] = ec[k - 1] * 1.03
+                eo[k] = ec[k - 1] * 1.005
+                eh[k] = ec[k] * 1.005
+                el[k] = eo[k] * 0.995
+            end
+            push!(ext_ms, compute_metrics("EXT$(i)", "Capital Goods", OHLCVSeries(s_ext.dates, eo, eh, el, ec, s_ext.volume)))
+            push!(ext_ms, compute_metrics("PHX$(i)", "Pharmaceuticals", OHLCVSeries(s_ext.dates, eo, eh, el, ec, s_ext.volume)))
+        end
+        # Small cluster (<5 stocks) must be ignored
+        for i in 1:3
+            s_sm = make_stage2_series(260; start_px = 120.0 + i, step_pct = 0.0020, spread_pct = 0.02, vol = 1_000_000.0)
+            push!(ext_ms, compute_metrics("SML$(i)", "Packaging", s_sm))
+        end
+        @test ext_ms[1].ext_50ma_atr !== nothing && ext_ms[1].ext_50ma_atr > 5.0
+        alerts = compute_sector_extension_alerts(ext_ms, CFG; warn_atr = 5.0, min_stocks = 5)
+        @test length(alerts) == 1
+        @test alerts[1].industry == "Capital Goods"
+        @test alerts[1].extended_caution == true
+        @test alerts[1].stocks == 6
+    end
 end
