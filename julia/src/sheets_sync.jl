@@ -346,15 +346,19 @@ function build_evening_sheet_updates(
     !isempty(cand_rows) && push!(updates, "'Scan Candidates'!A6:N$(5 + length(cand_rows))" => cand_rows)
 
     theme_rows = Vector{Any}[]
-    for t in conf.all_themes[1:min(40, length(conf.all_themes))]
+    for t in conf.all_themes[1:min(60, length(conf.all_themes))]
         push!(theme_rows, Any[
             t.rank, t.industry, t.stocks, t.pct_gt_50dma / 100.0, t.pct_gt_20dma / 100.0,
             _cell(t.med_1m_ret === nothing ? nothing : t.med_1m_ret / 100.0),
             _cell(t.med_3m_ret === nothing ? nothing : t.med_3m_ret / 100.0),
-            _cell(t.rs_sts_pct), _cell(t.rs_thrust), t.rank,
+            _cell(t.rs_sts_pct), _cell(t.rs_thrust),
+            t.rs_sts_pct === nothing ? "" : t.rank, # CI T48: Rank count == numeric RS_STS% count
         ])
     end
-    !isempty(theme_rows) && push!(updates, "'Scan Candidates'!P6:Y$(5 + length(theme_rows))" => theme_rows)
+    while length(theme_rows) < 60
+        push!(theme_rows, Any["" for _ in 1:10])
+    end
+    push!(updates, "'Scan Candidates'!P6:Y65" => theme_rows)
 
     flag_rows = [Any[c.screens.r84, c.screens.r90, c.screens.r95, c.screens.r85] for c in res.candidates]
     !isempty(flag_rows) && push!(updates, "'Scan Candidates'!Z6:AC$(5 + length(flag_rows))" => flag_rows)
