@@ -1,0 +1,7 @@
+scenario,config,trades,wins,losses,win_rate_pct,avg_win_r,avg_loss_r,wlsr,profit_factor,max_losing_streak,net_pnl_inr,expectancy_r
+"Jeff Original (50D RVOL, Ch.1-16, -1.0R stop)",jeff_original_guide.json,235,31,204,13.19,3.318,-1.045,3.175,0.505,36,-18477.14,-0.469
+"Jeff Original (50D RVOL, 3-stop -0.67R)",jeff_original_guide.json,235,31,204,13.19,3.318,-0.778,4.263,0.679,36,-8930.24,-0.238
+"Jeff Original (no RVOL gate, -0.67R)",jeff_original_guide.json,692,133,559,19.22,2.629,-0.757,3.473,0.840,27,-11819.40,-0.106
+"Jeff Original (no JS-CHASE-01, -0.67R)",jeff_original_guide.json,367,61,306,16.62,2.797,-0.774,3.614,0.744,38,-10615.28,-0.180
+"Legacy tracker.json (20D RVOL, -1.0R stop)",tracker.json,264,36,228,13.64,3.757,-1.084,3.465,0.574,27,-18246.12,-0.424
+"Legacy tracker.json (no RVOL, -1.0R stop)",tracker.json,799,138,661,17.27,2.372,-1.020,2.325,0.493,36,-59897.02,-0.434

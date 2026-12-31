@@ -3,20 +3,24 @@ uuid = "c4b1e9a2-7f30-4d8c-b6e2-8a19c5d3e7f1"
 version = "1.0.0"
 authors = ["themantra108"]
 
-# Isolated research environment for reactive Pluto.jl weekend reviews
-# and SciML Monte Carlo drawdown stress-testing / parameter sweeps.
-# Kept separate from julia/Project.toml so daily GitHub Actions remain fast.
-
 [deps]
+Arrow = "69666777-d1a9-59fb-9406-91d4454c9d45"
+DataFrames = "a93c6f00-e57d-5684-b7b6-d8193f3e46c0"
 Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
 Distributions = "31c24e10-a181-5473-b8eb-7969acd0382f"
-Optimization = "7f7a1694-90dd-40f0-9382-eb15da57f501"
-Pluto = "c3e4b0f8-55cb-11ea-2926-15256bba3e81"
+DuckDB = "d2f5444f-75bc-4fdf-ac35-56f514c445e1"
+JSON = "682c06a0-de6a-54ab-a142-c8b1cf79cde6"
+Optimization = "7f7a1694-90dd-40f0-9382-eb1efda571ba"
+Pluto = "c3e4b0f8-55cb-11ea-2926-15256bba5781"
 Random = "9a3f8284-a2c9-5f02-9a11-845980a1fd5c"
 Statistics = "10745b16-79ce-11e8-11f9-7d13ad32a3b2"
 
 [compat]
+Arrow = "3.0.0"
+DataFrames = "1.8.3"
 Distributions = "0.25"
+DuckDB = "2.0.1"
+JSON = "1.15.0"
 Optimization = "4, 5"
 Pluto = "0.20"
 julia = "1.11"
