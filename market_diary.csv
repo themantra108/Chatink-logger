@@ -1,2 +1,2 @@
 AsOf,Regime,ValidN,UniverseN,NiftyClose,EW_Ratio,PctGt20DMA,PctGt50DMA,PctGt200DMA,NH_52W,NL_52W,NiftyUpStreak,Stage2Candidates,Notes
-2026-12-31,Selective,1031,1031,25093.45,1.2165,20.6,31.8,36.2,3,70,1,60,">50D: 31.8% | >200D: 36.2% | Stage2 Cand: 60 | Top Ind: Healthcare (82% >50D), Consumer Services (61% >50D) [auto, as-of 2026-12-31]"
+2026-12-31,Selective,1031,1031,25067.05,1.2165,19.6,31.3,35.7,3,71,0,60,">50D: 31.3% | >200D: 35.7% | Stage2 Cand: 60 | Top Ind: Healthcare (82% >50D), Consumer Services (61% >50D) [auto, as-of 2026-12-31]"

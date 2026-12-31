@@ -1,16 +1,31 @@
 symbol,sector,industry,market_cap_cr,stock_pe,roce_pct,roe_pct,sales_yoy_pct,eps_yoy_pct,promoter_pct,free_float_pct,source,fetched_at
+ADANIENT,Metals & Minerals Trading,Trading - Minerals,301274.00,93.70,5.80,4.48,75.10,-60.30,71.97,28.03,screener.in,2026-12-31
+AEQUS,Aerospace & Defense,Aerospace & Defense,15828.00,20.80,1.69,-9.96,45.00,-136.40,59.09,40.91,screener.in,2026-12-31
 ANJALILAB,Consumer Durables,"Gems, Jewellery And Watches",13892.00,69.10,44.80,48.00,,,84.89,15.11,screener.in,2026-12-31
 ARROWGREEN,Industrial Products,Packaging,1054.00,14.40,29.60,21.70,39.30,59.70,65.65,34.35,screener.in,2026-12-31
 ASHOKA,Construction,Civil Construction,2898.00,4.64,26.40,15.10,-18.70,-252.20,54.47,45.53,screener.in,2026-12-31
 AXISCADES,Aerospace & Defense,Aerospace & Defense,7775.00,1892.00,15.40,11.50,30.70,103.70,44.82,55.18,screener.in,2026-12-31
 BAJAJHCARE,Pharmaceuticals & Biotechnology,Pharmaceuticals,1639.00,28.20,11.50,8.26,18.90,19.00,58.58,41.42,screener.in,2026-12-31
+BHARTIARTL,Telecom - Services,Telecom - Cellular & Fixed line services,1211597.00,36.30,17.60,20.30,16.70,19.60,50.07,49.93,screener.in,2026-12-31
+BSE,Capital Markets,Exchange and Data Platform,167640.00,54.40,60.00,46.00,34.20,44.30,,,screener.in,2026-12-31
 CARLINDIA,Beverages,Breweries & Distilleries,28602.00,51.40,32.30,24.00,,,85.00,15.00,screener.in,2026-12-31
+ETERNAL,Retailing,E-Retail/ E-Commerce,394603.00,800.00,2.48,0.94,77.60,85.70,,,screener.in,2026-12-31
 GENESYS,IT - Services,IT Enabled Services,1042.00,35.60,8.32,5.72,14.30,-51.00,32.72,67.28,screener.in,2026-12-31
+HDFCBANK,Banks,Private Sector Bank,1294587.00,16.20,7.02,13.60,,5.30,0.00,100.00,screener.in,2026-12-31
+ICICIBANK,Banks,Private Sector Bank,1169041.00,19.80,7.18,15.90,,21.70,,,screener.in,2026-12-31
+INFY,IT - Software,Computers - Software & Consulting,441837.00,14.00,40.00,31.90,10.70,8.70,13.90,86.10,screener.in,2026-12-31
 JPL,Telecom - Services,Telecom - Cellular & Fixed line services,1252014.00,40.10,12.10,9.41,,,64.48,35.52,screener.in,2026-12-31
+MONEYVIEW,Financial Technology (Fintech),Financial Technology (Fintech),7261.00,13.80,18.30,19.00,,,19.31,80.69,screener.in,2026-12-31
 MPIMANIPAL,Financial Technology (Fintech),Financial Technology (Fintech),7122.00,27.80,43.30,45.60,51.40,128.10,53.92,46.08,screener.in,2026-12-31
+PAISALO,Finance,Non Banking Financial Company (NBFC),6862.00,25.80,12.40,14.40,,26.30,44.35,55.65,screener.in,2026-12-31
 PCJEWELLER,Consumer Durables,"Gems, Jewellery And Watches",12471.00,13.90,9.60,9.96,27.80,17.20,37.64,62.36,screener.in,2026-12-31
 PRISMOYO,Leisure Services,"Tour, Travel Related Services",30197.00,29.30,12.00,18.40,,,63.27,36.73,screener.in,2026-12-31
+RELIANCE,Petroleum Products,Refineries & Marketing,1653743.00,20.20,10.30,8.91,29.80,40.70,50.44,49.56,screener.in,2026-12-31
 SBC,Textiles & Apparels,Garments & Apparels,3177.00,83.10,18.40,37.20,92.90,41.20,50.96,49.04,screener.in,2026-12-31
+SBIN,Banks,Public Sector Bank,989354.00,11.60,6.13,15.40,,20.00,55.45,44.55,screener.in,2026-12-31
 SDE,Aerospace & Defense,Aerospace & Defense,21081.00,0.00,2.00,2.00,,,52.11,47.89,screener.in,2026-12-31
 SUPREET,Chemicals & Petrochemicals,Specialty Chemicals,1386.00,23.50,19.40,22.20,,,52.32,47.68,screener.in,2026-12-31
+SWIGGY,Retailing,E-Retail/ E-Commerce,54199.00,61.50,-24.10,-29.10,36.10,23.70,,,screener.in,2026-12-31
+TCS,IT - Software,Computers - Software & Consulting,906693.00,16.60,63.00,51.80,11.20,15.00,71.77,28.23,screener.in,2026-12-31
+TFCILTD,Finance,Financial Institution,4611.00,54.00,10.40,9.87,,-6.80,3.85,96.15,screener.in,2026-12-31
 UJINPHARMA,Chemicals & Petrochemicals,Trading - Chemicals,1450.00,23.90,22.00,30.50,,,61.24,38.76,screener.in,2026-12-31

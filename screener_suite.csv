@@ -1,606 +1,561 @@
 Screener,Symbol,Industry,Close,ADR20_pct,Avg_TO_Cr,Ext_50MA_ATR,RVOL50,Score,Detail
 Stage2,QUICKHEAL.NS,Unclassified,217.46,8.5,355.3,1.72,0.04,52.272,Ext=1.72x ATR | 1M=52.3%
-Stage2,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,40.923,Ext=3.14x ATR | 1M=40.9%
-Stage2,SETL.NS,Unclassified,505.15,5.52,40.3,2.98,0.46,33.957,Ext=2.98x ATR | 1M=34.0%
-Stage2,CHEMPLASTS.NS,Unclassified,336.75,7.16,70.3,3.41,0.07,30.914,Ext=3.41x ATR | 1M=30.9%
-Stage2,AJAXENGG.NS,Unclassified,750.1,4.74,16.4,3.81,1.2,27.373,Ext=3.81x ATR | 1M=27.4%
-Stage2,CENTUM.NS,Unclassified,5021.3,4.81,108.2,2.88,0.19,24.92,Ext=2.88x ATR | 1M=24.9%
-Stage2,ARFIN.NS,Unclassified,114.41,4.77,31.7,2.28,0.33,21.416,Ext=2.28x ATR | 1M=21.4%
-Stage2,BLSE.NS,Unclassified,182.46,4.76,28.4,2.82,0.47,20.802,Ext=2.82x ATR | 1M=20.8%
-Stage2,AKUMS.NS,Unclassified,905.0,3.59,41.0,3.02,0.35,19.915,Ext=3.02x ATR | 1M=19.9%
-Stage2,HLEGLAS.NS,Unclassified,490.75,5.15,16.1,1.84,0.21,19.418,Ext=1.84x ATR | 1M=19.4%
-Stage2,FINEORG.NS,Unclassified,6782.5,4.47,34.7,2.95,0.25,17.263,Ext=2.95x ATR | 1M=17.3%
-Stage2,INOXINDIA.NS,Capital Goods,2595.6,4.34,124.8,3.46,0.14,17.045,Ext=3.46x ATR | 1M=17.0%
-Stage2,GALAPREC.NS,Unclassified,1305.5,6.8,66.5,1.11,0.43,16.792,Ext=1.11x ATR | 1M=16.8%
-Stage2,HARSHA.NS,Unclassified,507.6,4.31,81.6,2.55,0.22,16.302,Ext=2.55x ATR | 1M=16.3%
-Stage2,GOKEX.NS,Unclassified,913.75,4.08,125.6,3.64,0.17,15.017,Ext=3.64x ATR | 1M=15.0%
-Stage2,CORONA.NS,Unclassified,2613.3,3.97,25.6,2.8,0.33,14.368,Ext=2.80x ATR | 1M=14.4%
-Stage2,CYIENT.NS,Information Technology,1415.4,4.2,146.0,2.62,0.06,14.173,Ext=2.62x ATR | 1M=14.2%
-Stage2,INDOCO.NS,Unclassified,255.01,4.83,32.7,2.15,0.04,12.577,Ext=2.15x ATR | 1M=12.6%
-Stage2,AARTIPHARM.NS,Unclassified,1153.8,4.43,60.8,2.4,0.12,12.407,Ext=2.40x ATR | 1M=12.4%
-Stage2,BBOX.NS,Information Technology,987.15,6.47,305.5,0.99,0.38,12.329,Ext=0.99x ATR | 1M=12.3%
-Stage2,SOLARA.NS,Unclassified,717.75,4.24,26.9,1.44,0.14,11.982,Ext=1.44x ATR | 1M=12.0%
-Stage2,QUADFUTURE.NS,Unclassified,454.1,5.93,55.6,1.09,0.14,11.6,Ext=1.09x ATR | 1M=11.6%
-Stage2,BELRISE.NS,Automobile and Auto Components,273.35,3.95,441.1,2.8,0.25,11.503,Ext=2.80x ATR | 1M=11.5%
-Stage2,DATAPATTNS.NS,Capital Goods,4925.9,4.18,652.7,2.7,0.3,11.446,Ext=2.70x ATR | 1M=11.4%
-Stage2,VSSL.NS,Unclassified,411.05,4.67,19.2,1.59,0.15,11.185,Ext=1.59x ATR | 1M=11.2%
-Stage2,SHRIPISTON.NS,Automobile and Auto Components,4701.5,3.61,51.7,1.7,0.25,11.089,Ext=1.70x ATR | 1M=11.1%
-Stage2,BLUESTONE.NS,Unclassified,769.85,3.93,30.8,1.72,0.1,10.706,Ext=1.72x ATR | 1M=10.7%
-Stage2,ENGINERSIN.NS,Construction,341.5,4.08,153.6,3.35,0.31,10.697,Ext=3.35x ATR | 1M=10.7%
-Stage2,FLUOROCHEM.NS,Chemicals,5446.8,3.45,93.6,2.86,0.41,10.669,Ext=2.86x ATR | 1M=10.7%
-Stage2,MINDACORP.NS,Automobile and Auto Components,795.75,3.7,64.3,2.58,0.28,10.207,Ext=2.58x ATR | 1M=10.2%
-Stage2,KSHINTL.NS,Unclassified,1114.5,5.06,83.3,1.65,0.15,9.944,Ext=1.65x ATR | 1M=9.9%
-Stage2,SPAL.NS,Unclassified,212.2,7.33,37.6,1.0,0.12,9.427,Ext=1.00x ATR | 1M=9.4%
-Stage2,ARROWGREEN.NS,Packaging,699.0,5.38,26.5,0.16,7.24,9.407,Ext=0.16x ATR | 1M=9.4%
-Stage2,APLLTD.NS,Unclassified,1119.6,3.61,61.3,2.73,0.22,9.24,Ext=2.73x ATR | 1M=9.2%
-Stage2,GROWW.NS,Financial Services,246.13,3.25,559.7,3.21,0.25,9.062,Ext=3.21x ATR | 1M=9.1%
-Stage2,THELEELA.NS,Unclassified,772.25,3.91,42.5,2.71,0.2,8.791,Ext=2.71x ATR | 1M=8.8%
-Stage2,PGIL.NS,Unclassified,1659.4,3.95,29.8,2.7,0.41,8.756,Ext=2.70x ATR | 1M=8.8%
-Stage2,URBANCO.NS,Consumer Services,198.45,4.44,185.1,2.88,0.14,8.692,Ext=2.88x ATR | 1M=8.7%
-Stage2,MOTILALOFS.NS,Financial Services,1331.0,3.2,170.4,3.81,0.25,8.662,Ext=3.81x ATR | 1M=8.7%
-Stage2,STARHEALTH.NS,Financial Services,622.6,3.29,34.9,2.36,0.15,8.429,Ext=2.36x ATR | 1M=8.4%
-Stage2,TALBROAUTO.NS,Unclassified,435.55,4.69,39.0,1.76,0.11,8.346,Ext=1.76x ATR | 1M=8.3%
-Stage2,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,309.7,3.63,31.2,2.5,0.23,8.045,Ext=2.50x ATR | 1M=8.0%
-Stage2,HONASA.NS,Fast Moving Consumer Goods,566.0,3.66,129.3,2.46,0.2,8.005,Ext=2.46x ATR | 1M=8.0%
-Stage2,AVALON.NS,Unclassified,2137.4,5.05,59.3,0.95,0.23,7.873,Ext=0.95x ATR | 1M=7.9%
-Stage2,SHAILY.NS,Unclassified,3694.1,3.9,58.0,2.44,0.17,7.832,Ext=2.44x ATR | 1M=7.8%
-Stage2,NRBBEARING.NS,Unclassified,510.15,4.31,18.1,1.78,0.25,7.763,Ext=1.78x ATR | 1M=7.8%
-Stage2,SANSERA.NS,Automobile and Auto Components,5319.5,3.5,144.7,2.8,0.57,7.114,Ext=2.80x ATR | 1M=7.1%
-Stage2,ROTO.NS,Unclassified,72.46,5.25,39.7,0.66,0.14,6.543,Ext=0.66x ATR | 1M=6.5%
-Stage2,PHOENIXLTD.NS,Realty,2391.5,3.16,189.2,2.73,0.34,6.417,Ext=2.73x ATR | 1M=6.4%
-Stage2,JYOTICNC.NS,Capital Goods,1203.3,3.69,64.7,3.14,0.31,6.233,Ext=3.14x ATR | 1M=6.2%
-Stage2,ASTRAMICRO.NS,Unclassified,1844.8,4.17,103.0,2.14,0.23,5.883,Ext=2.14x ATR | 1M=5.9%
-Stage2,ALIVUS.NS,Unclassified,1517.6,3.12,28.6,1.9,0.11,5.786,Ext=1.90x ATR | 1M=5.8%
-Stage2,ATHERENERG.NS,Automobile and Auto Components,2067.4,3.58,329.6,2.03,0.38,5.749,Ext=2.03x ATR | 1M=5.7%
-Stage2,PARAGMILK.NS,Unclassified,358.5,5.9,118.5,1.66,0.3,5.643,Ext=1.66x ATR | 1M=5.6%
-Stage2,INDGN.NS,Unclassified,705.3,3.11,36.3,2.31,0.18,5.529,Ext=2.31x ATR | 1M=5.5%
-Stage2,GREAVESCOT.NS,Unclassified,351.5,5.67,118.3,3.42,0.06,5.12,Ext=3.42x ATR | 1M=5.1%
-Stage2,CPPLUS.NS,Capital Goods,4488.4,4.19,109.0,1.66,0.59,5.046,Ext=1.66x ATR | 1M=5.0%
-Stage2,DIACABS.NS,Unclassified,373.5,4.62,76.2,0.07,0.29,5.019,Ext=0.07x ATR | 1M=5.0%
-Stage2,SYNCOMF.NS,Unclassified,29.01,7.64,139.5,2.04,0.4,4.995,Ext=2.04x ATR | 1M=5.0%
-Stage2,AEQUS.NS,Unclassified,236.03,3.83,51.1,0.61,0.14,4.893,Ext=0.61x ATR | 1M=4.9%
-Stage2,SHADOWFAX.NS,Unclassified,328.2,3.61,74.2,1.96,0.11,4.806,Ext=1.96x ATR | 1M=4.8%
-Stage2,KRISHNADEF.NS,Unclassified,1383.0,5.46,21.4,0.76,0.49,4.33,Ext=0.76x ATR | 1M=4.3%
-Stage2,VENUSPIPES.NS,Unclassified,1807.2,3.31,17.2,0.62,0.11,4.125,Ext=0.62x ATR | 1M=4.1%
-Stage2,SHARDAMOTR.NS,Unclassified,1095.0,3.97,15.7,2.17,0.21,3.777,Ext=2.17x ATR | 1M=3.8%
-Stage2,BOSCHLTD.NS,Automobile and Auto Components,2785.0,3.89,556.4,1.26,0.29,3.532,Ext=1.26x ATR | 1M=3.5%
-Stage2,UNIMECH.NS,Unclassified,1920.0,4.61,36.1,1.01,0.19,3.015,Ext=1.01x ATR | 1M=3.0%
-Stage2,ICIL.NS,Unclassified,660.45,4.44,33.2,2.43,0.15,2.938,Ext=2.43x ATR | 1M=2.9%
-Stage2,SAMBHV.NS,Unclassified,182.12,3.43,23.4,1.61,0.18,2.893,Ext=1.61x ATR | 1M=2.9%
-Stage2,SUDARSCHEM.NS,Unclassified,1119.3,3.72,23.1,0.31,0.17,2.759,Ext=0.31x ATR | 1M=2.8%
-Stage2,SHILPAMED.NS,Unclassified,920.1,4.76,68.5,0.0,0.21,2.461,Ext=0.00x ATR | 1M=2.5%
-Stage2,PWL.NS,Consumer Services,141.9,3.54,112.3,1.27,0.15,2.351,Ext=1.27x ATR | 1M=2.4%
-Stage2,AARTIDRUGS.NS,Unclassified,502.7,3.95,27.3,0.73,0.08,1.658,Ext=0.73x ATR | 1M=1.7%
-Stage2,MEESHO.NS,Consumer Services,267.7,3.77,298.8,1.78,0.11,1.555,Ext=1.78x ATR | 1M=1.6%
-Stage2,GMMPFAUDLR.NS,Unclassified,1446.1,5.12,47.1,1.16,0.18,1.552,Ext=1.16x ATR | 1M=1.6%
-Stage2,PARAS.NS,Unclassified,1450.0,5.43,416.7,1.02,0.22,1.363,Ext=1.02x ATR | 1M=1.4%
-Stage2,GABRIEL.NS,Automobile and Auto Components,1516.0,3.79,49.1,0.88,0.23,1.134,Ext=0.88x ATR | 1M=1.1%
-Stage2,BECTORFOOD.NS,Unclassified,220.29,4.03,21.1,0.73,0.08,1.106,Ext=0.73x ATR | 1M=1.1%
-Stage2,ARVIND.NS,Unclassified,524.7,3.1,28.6,0.36,0.1,1.069,Ext=0.36x ATR | 1M=1.1%
-Stage2,SYRMA.NS,Capital Goods,1632.2,4.0,209.1,0.91,0.53,1.002,Ext=0.91x ATR | 1M=1.0%
-Stage2,AMAGI.NS,Unclassified,592.2,3.98,30.8,1.4,0.69,0.886,Ext=1.40x ATR | 1M=0.9%
-Stage2,BSE.NS,Financial Services,4113.7,3.02,1453.6,1.71,0.46,0.826,Ext=1.71x ATR | 1M=0.8%
-Stage2,QPOWER.NS,Unclassified,1639.5,4.43,37.8,1.13,0.34,0.781,Ext=1.13x ATR | 1M=0.8%
-Stage2,SJS.NS,Unclassified,2182.4,3.06,16.6,1.21,0.12,0.59,Ext=1.21x ATR | 1M=0.6%
-Stage2,UNOMINDA.NS,Automobile and Auto Components,1394.5,3.01,125.5,2.02,0.22,0.165,Ext=2.02x ATR | 1M=0.2%
-Stage2,RPEL.NS,Unclassified,1995.0,5.08,38.8,0.83,0.21,-0.533,Ext=0.83x ATR | 1M=-0.5%
-Stage2,KMEW.NS,Unclassified,700.1,4.13,28.2,0.29,0.29,-0.751,Ext=0.29x ATR | 1M=-0.8%
-Stage2,BALRAMCHIN.NS,Fast Moving Consumer Goods,663.55,3.33,68.8,0.36,0.19,-0.829,Ext=0.36x ATR | 1M=-0.8%
-Stage2,KALYANKJIL.NS,Consumer Durables,697.5,3.95,644.1,2.03,0.85,-0.916,Ext=2.03x ATR | 1M=-0.9%
-Stage2,MTARTECH.NS,Capital Goods,6966.0,3.15,156.7,1.66,0.07,-1.156,Ext=1.66x ATR | 1M=-1.2%
-Stage2,CEMPRO.NS,Construction,1303.9,3.95,28.1,0.02,0.11,-1.317,Ext=0.02x ATR | 1M=-1.3%
-Stage2,DYNAMATECH.NS,Unclassified,14563.0,3.05,15.4,2.06,0.38,-1.328,Ext=2.06x ATR | 1M=-1.3%
-Stage2,PTCIL.NS,Capital Goods,25020.0,4.35,98.5,0.11,0.16,-1.535,Ext=0.11x ATR | 1M=-1.5%
-Stage2,ANGELONE.NS,Financial Services,378.9,3.65,300.5,1.93,0.22,-1.597,Ext=1.93x ATR | 1M=-1.6%
-Stage2,PROTEAN.NS,Unclassified,685.7,4.67,39.7,0.38,0.15,-1.762,Ext=0.38x ATR | 1M=-1.8%
-Stage2,EIHOTEL.NS,Consumer Services,342.75,3.48,20.9,1.02,0.13,-1.833,Ext=1.02x ATR | 1M=-1.8%
-Stage2,BEML.NS,Capital Goods,2337.4,3.8,176.3,1.8,0.14,-2.135,Ext=1.80x ATR | 1M=-2.1%
-Stage2,ACE.NS,Capital Goods,1317.7,3.12,43.5,2.18,0.26,-2.882,Ext=2.18x ATR | 1M=-2.9%
-Stage2,SHALPAINTS.NS,Unclassified,110.11,6.1,214.7,0.3,1.32,-3.91,Ext=0.30x ATR | 1M=-3.9%
-Stage2,IGIL.NS,Services,451.95,3.98,53.5,0.9,0.08,-4.034,Ext=0.90x ATR | 1M=-4.0%
-Stage2,IDEAFORGE.NS,Unclassified,801.25,5.77,52.1,0.64,0.12,-4.448,Ext=0.64x ATR | 1M=-4.4%
-Stage2,ABDL.NS,Fast Moving Consumer Goods,827.55,3.99,34.9,1.34,0.14,-5.119,Ext=1.34x ATR | 1M=-5.1%
-Stage2,MCX.NS,Financial Services,3886.0,3.1,761.1,1.57,0.27,-5.236,Ext=1.57x ATR | 1M=-5.2%
-Stage2,TIMETECHNO.NS,Unclassified,199.94,3.85,59.7,1.28,0.42,-5.314,Ext=1.28x ATR | 1M=-5.3%
-Stage2,LODHA.NS,Realty,1200.0,3.57,174.1,0.64,0.25,-5.579,Ext=0.64x ATR | 1M=-5.6%
-Stage2,ACMESOLAR.NS,Power,408.35,3.03,32.5,0.02,0.23,-5.78,Ext=0.02x ATR | 1M=-5.8%
-Stage2,AFFLE.NS,Information Technology,1545.6,3.6,57.7,0.11,0.13,-6.174,Ext=0.11x ATR | 1M=-6.2%
-Stage2,WELSPUNLIV.NS,Textiles,265.5,3.71,98.9,0.39,0.1,-6.184,Ext=0.39x ATR | 1M=-6.2%
-Stage2,KDDL.NS,Unclassified,4460.2,3.85,18.5,1.24,0.17,-7.236,Ext=1.24x ATR | 1M=-7.2%
-Stage2,TEXRAIL.NS,Unclassified,114.1,3.35,15.4,0.59,0.21,-9.602,Ext=0.59x ATR | 1M=-9.6%
-Stage2,ARIS.NS,Unclassified,180.64,6.9,36.6,0.5,0.09,-9.91,Ext=0.50x ATR | 1M=-9.9%
-Stage2,PDSL.NS,Unclassified,429.65,4.44,21.8,0.77,0.06,-10.115,Ext=0.77x ATR | 1M=-10.1%
-Stage2,HMAAGRO.NS,Unclassified,33.74,6.03,21.1,0.15,0.13,-19.743,Ext=0.15x ATR | 1M=-19.7%
-MA_Contraction,TATACAP.NS,Financial Services,339.4,1.92,39.5,0.41,0.08,-2.148,6-MA spread=2.1%
-MA_Contraction,GRASIM.NS,Construction Materials,3128.9,2.18,192.4,0.68,0.31,-2.892,6-MA spread=2.9%
-MA_Contraction,AFFLE.NS,Information Technology,1545.6,3.6,57.7,0.11,0.13,-3.347,6-MA spread=3.3%
-MA_Contraction,APOLLOTYRE.NS,Automobile and Auto Components,424.75,2.71,45.9,0.39,0.27,-3.584,6-MA spread=3.6%
-MA_Contraction,MRF.NS,Automobile and Auto Components,134055.0,1.38,36.9,3.91,0.34,-3.597,6-MA spread=3.6%
-MA_Contraction,DEEPAKNTR.NS,Chemicals,1571.5,2.68,24.0,0.26,0.1,-4.276,6-MA spread=4.3%
-MA_Contraction,SIEMENS.NS,Capital Goods,3701.8,2.44,134.0,0.97,0.13,-4.434,6-MA spread=4.4%
-MA_Contraction,PIDILITIND.NS,Chemicals,1572.4,2.12,112.9,0.46,0.09,-4.674,6-MA spread=4.7%
-MA_Contraction,ICICIGI.NS,Financial Services,1706.1,2.15,92.0,1.23,0.29,-4.678,6-MA spread=4.7%
-MA_Contraction,INDOCO.NS,Unclassified,255.01,4.83,32.7,2.15,0.04,-4.758,6-MA spread=4.8%
-MA_Contraction,TITAN.NS,Consumer Durables,4713.7,2.33,450.8,0.38,0.21,-4.777,6-MA spread=4.8%
-MA_Contraction,EMAMILTD.NS,Fast Moving Consumer Goods,424.55,2.97,57.5,1.64,0.53,-4.848,6-MA spread=4.8%
-MA_Contraction,IOC.NS,Oil Gas & Consumable Fuels,145.65,1.8,152.6,1.31,0.24,-4.851,6-MA spread=4.9%
-MA_Contraction,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.13,361.4,0.44,0.71,-5.029,6-MA spread=5.0%
-MA_Contraction,DELHIVERY.NS,Services,461.7,2.15,108.8,1.95,0.08,-5.65,6-MA spread=5.7%
-MA_Contraction,CLEANMAX.NS,Power,1289.4,2.66,19.9,0.68,0.08,-5.762,6-MA spread=5.8%
-MA_Contraction,HDFCLIFE.NS,Financial Services,575.35,2.31,118.4,0.26,0.27,-5.769,6-MA spread=5.8%
-MA_Contraction,AUBANK.NS,Financial Services,951.8,2.3,220.8,0.02,0.88,-5.918,6-MA spread=5.9%
-MA_Contraction,TEXRAIL.NS,Unclassified,114.1,3.35,15.4,0.59,0.21,-5.946,6-MA spread=5.9%
-MA_Contraction,SJS.NS,Unclassified,2182.4,3.06,16.6,1.21,0.12,-6.016,6-MA spread=6.0%
-MA_Contraction,HDFCAMC.NS,Financial Services,2647.8,2.33,155.4,0.94,0.08,-6.032,6-MA spread=6.0%
-MA_Contraction,POWERGRID.NS,Power,269.0,1.87,218.1,1.2,0.3,-6.263,6-MA spread=6.3%
-MA_Contraction,FRACTAL.NS,Information Technology,846.7,3.22,39.3,1.46,0.07,-6.328,6-MA spread=6.3%
-MA_Contraction,GHCL.NS,Unclassified,437.55,3.68,17.6,0.5,0.1,-6.511,6-MA spread=6.5%
-MA_Contraction,HINDPETRO.NS,Oil Gas & Consumable Fuels,392.15,1.95,142.8,1.66,0.13,-6.559,6-MA spread=6.6%
-MA_Contraction,ICICIAMC.NS,Financial Services,2945.1,1.67,58.5,0.91,0.09,-6.58,6-MA spread=6.6%
-MA_Contraction,RELIGARE.NS,Unclassified,230.92,2.73,17.2,1.16,0.09,-6.616,6-MA spread=6.6%
-MA_Contraction,ABB.NS,Capital Goods,7436.0,2.19,159.4,2.12,0.17,-6.966,6-MA spread=7.0%
-MA_Contraction,HINDALCO.NS,Metals & Mining,916.5,1.92,452.2,0.05,0.73,-6.977,6-MA spread=7.0%
-MA_Contraction,LT.NS,Construction,4152.4,1.64,664.3,0.96,0.1,-7.216,6-MA spread=7.2%
-MA_Contraction,EXIDEIND.NS,Automobile and Auto Components,395.2,2.87,56.0,1.47,0.21,-7.37,6-MA spread=7.4%
-MA_Contraction,ABREL.NS,Realty,1193.3,3.15,17.1,0.09,0.13,-7.373,6-MA spread=7.4%
-MA_Contraction,NESTLEIND.NS,Fast Moving Consumer Goods,1286.2,1.78,116.2,0.52,0.12,-7.643,6-MA spread=7.6%
-MA_Contraction,TIMKEN.NS,Capital Goods,3151.1,2.44,18.7,1.54,0.2,-7.693,6-MA spread=7.7%
-MA_Contraction,INDUSINDBK.NS,Financial Services,996.15,2.82,279.9,2.17,0.16,-7.699,6-MA spread=7.7%
-MA_Contraction,ITC.NS,Fast Moving Consumer Goods,294.8,1.91,393.5,0.77,0.12,-7.841,6-MA spread=7.8%
-MA_Contraction,ENRIN.NS,Capital Goods,3235.0,2.85,140.3,1.31,0.13,-8.077,6-MA spread=8.1%
-MA_Contraction,ABCAPITAL.NS,Financial Services,403.25,2.29,83.7,0.54,0.37,-8.138,6-MA spread=8.1%
+Stage2,NELCAST.NS,Unclassified,201.33,7.86,70.8,2.79,4.63,37.614,Ext=2.79x ATR | 1M=37.6%
+Stage2,SETL.NS,Unclassified,504.7,5.52,40.3,2.97,0.47,33.837,Ext=2.97x ATR | 1M=33.8%
+Stage2,CHEMPLASTS.NS,Unclassified,336.2,7.17,70.3,3.37,0.08,30.7,Ext=3.37x ATR | 1M=30.7%
+Stage2,AJAXENGG.NS,Unclassified,748.95,4.74,16.4,3.78,1.2,27.178,Ext=3.78x ATR | 1M=27.2%
+Stage2,CENTUM.NS,Unclassified,5007.7,4.81,108.2,2.82,0.2,24.582,Ext=2.82x ATR | 1M=24.6%
+Stage2,ARFIN.NS,Unclassified,114.33,4.77,31.9,2.26,0.44,21.331,Ext=2.26x ATR | 1M=21.3%
+Stage2,BLSE.NS,Unclassified,181.38,4.76,28.5,2.7,0.49,20.087,Ext=2.70x ATR | 1M=20.1%
+Stage2,HLEGLAS.NS,Unclassified,491.0,5.15,16.1,1.85,0.21,19.479,Ext=1.85x ATR | 1M=19.5%
+Stage2,AKUMS.NS,Unclassified,901.1,3.59,41.0,2.91,0.36,19.398,Ext=2.91x ATR | 1M=19.4%
+Stage2,FINEORG.NS,Unclassified,6768.5,4.49,34.7,2.89,0.26,17.021,Ext=2.89x ATR | 1M=17.0%
+Stage2,INOXINDIA.NS,Capital Goods,2587.0,4.34,124.9,3.38,0.14,16.658,Ext=3.38x ATR | 1M=16.7%
+Stage2,HARSHA.NS,Unclassified,507.4,4.31,81.6,2.54,0.23,16.256,Ext=2.54x ATR | 1M=16.3%
+Stage2,GALAPREC.NS,Unclassified,1298.8,6.8,66.5,1.04,0.43,16.193,Ext=1.04x ATR | 1M=16.2%
+Stage2,GOKEX.NS,Unclassified,914.75,4.08,125.7,3.66,0.19,15.143,Ext=3.66x ATR | 1M=15.1%
+Stage2,CYIENT.NS,Information Technology,1413.9,4.2,146.0,2.6,0.07,14.052,Ext=2.60x ATR | 1M=14.1%
+Stage2,CORONA.NS,Unclassified,2605.6,3.97,25.6,2.71,0.33,14.031,Ext=2.71x ATR | 1M=14.0%
+Stage2,BBOX.NS,Information Technology,989.65,6.47,305.6,1.03,0.4,12.614,Ext=1.03x ATR | 1M=12.6%
+Stage2,INDOCO.NS,Unclassified,254.8,4.83,32.7,2.13,0.04,12.485,Ext=2.13x ATR | 1M=12.5%
+Stage2,AARTIPHARM.NS,Unclassified,1143.9,4.47,60.9,2.19,0.14,11.442,Ext=2.19x ATR | 1M=11.4%
+Stage2,QUADFUTURE.NS,Unclassified,453.3,5.93,55.6,1.06,0.14,11.403,Ext=1.06x ATR | 1M=11.4%
+Stage2,DATAPATTNS.NS,Capital Goods,4923.0,4.18,652.9,2.68,0.31,11.38,Ext=2.68x ATR | 1M=11.4%
+Stage2,BELRISE.NS,Automobile and Auto Components,272.61,3.95,441.2,2.74,0.26,11.201,Ext=2.74x ATR | 1M=11.2%
+Stage2,SOLARA.NS,Unclassified,712.55,4.24,26.9,1.3,0.16,11.171,Ext=1.30x ATR | 1M=11.2%
+Stage2,SHRIPISTON.NS,Automobile and Auto Components,4697.8,3.61,51.7,1.68,0.26,11.001,Ext=1.68x ATR | 1M=11.0%
+Stage2,VSSL.NS,Unclassified,410.3,4.67,19.2,1.56,0.15,10.982,Ext=1.56x ATR | 1M=11.0%
+Stage2,BLUESTONE.NS,Unclassified,769.0,3.93,30.8,1.69,0.1,10.584,Ext=1.69x ATR | 1M=10.6%
+Stage2,ENGINERSIN.NS,Construction,341.05,4.08,153.9,3.31,0.33,10.551,Ext=3.31x ATR | 1M=10.6%
+Stage2,MINDACORP.NS,Automobile and Auto Components,793.0,3.7,64.3,2.49,0.28,9.826,Ext=2.49x ATR | 1M=9.8%
+Stage2,KSHINTL.NS,Unclassified,1113.2,5.06,83.3,1.63,0.16,9.816,Ext=1.63x ATR | 1M=9.8%
+Stage2,FLUOROCHEM.NS,Chemicals,5395.0,3.46,93.7,2.57,0.45,9.617,Ext=2.57x ATR | 1M=9.6%
+Stage2,ARROWGREEN.NS,Packaging,700.3,5.38,26.5,0.19,7.3,9.61,Ext=0.19x ATR | 1M=9.6%
+Stage2,SPAL.NS,Unclassified,212.45,7.33,37.6,1.01,0.12,9.555,Ext=1.01x ATR | 1M=9.6%
+Stage2,APLLTD.NS,Unclassified,1117.5,3.62,61.4,2.68,0.25,9.035,Ext=2.68x ATR | 1M=9.0%
+Stage2,GROWW.NS,Financial Services,245.46,3.25,560.1,3.12,0.26,8.765,Ext=3.12x ATR | 1M=8.8%
+Stage2,MOTILALOFS.NS,Financial Services,1332.0,3.2,170.5,3.83,0.27,8.744,Ext=3.83x ATR | 1M=8.7%
+Stage2,PGIL.NS,Unclassified,1658.2,3.95,29.8,2.69,0.42,8.677,Ext=2.69x ATR | 1M=8.7%
+Stage2,STARHEALTH.NS,Financial Services,623.45,3.29,34.9,2.41,0.17,8.577,Ext=2.41x ATR | 1M=8.6%
+Stage2,THELEELA.NS,Unclassified,769.95,3.91,42.5,2.63,0.2,8.467,Ext=2.63x ATR | 1M=8.5%
+Stage2,URBANCO.NS,Consumer Services,197.91,4.44,185.1,2.81,0.14,8.396,Ext=2.81x ATR | 1M=8.4%
+Stage2,TALBROAUTO.NS,Unclassified,434.4,4.69,39.0,1.71,0.11,8.06,Ext=1.71x ATR | 1M=8.1%
+Stage2,HONASA.NS,Fast Moving Consumer Goods,565.75,3.66,129.3,2.45,0.2,7.957,Ext=2.45x ATR | 1M=8.0%
+Stage2,SHAILY.NS,Unclassified,3683.5,3.9,58.0,2.37,0.18,7.522,Ext=2.37x ATR | 1M=7.5%
+Stage2,NRBBEARING.NS,Unclassified,509.0,4.31,18.1,1.73,0.26,7.52,Ext=1.73x ATR | 1M=7.5%
+Stage2,AVALON.NS,Unclassified,2128.5,5.05,59.3,0.87,0.23,7.424,Ext=0.87x ATR | 1M=7.4%
+Stage2,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,306.6,3.65,31.3,2.22,0.27,6.963,Ext=2.22x ATR | 1M=7.0%
+Stage2,SANSERA.NS,Automobile and Auto Components,5302.3,3.5,144.8,2.71,0.58,6.768,Ext=2.71x ATR | 1M=6.8%
+Stage2,ALIVUS.NS,Unclassified,1523.3,3.12,28.6,2.01,0.12,6.183,Ext=2.01x ATR | 1M=6.2%
+Stage2,PHOENIXLTD.NS,Realty,2373.0,3.19,189.2,2.47,0.35,5.593,Ext=2.47x ATR | 1M=5.6%
+Stage2,INDGN.NS,Unclassified,705.4,3.11,36.4,2.32,0.24,5.544,Ext=2.32x ATR | 1M=5.5%
+Stage2,JYOTICNC.NS,Capital Goods,1193.1,3.69,64.9,2.9,0.35,5.332,Ext=2.90x ATR | 1M=5.3%
+Stage2,ASTRAMICRO.NS,Unclassified,1834.9,4.17,103.0,2.01,0.24,5.315,Ext=2.01x ATR | 1M=5.3%
+Stage2,ROTO.NS,Unclassified,71.52,5.25,39.7,0.45,0.15,5.161,Ext=0.45x ATR | 1M=5.2%
+Stage2,SYNCOMF.NS,Unclassified,29.04,7.64,139.6,2.05,0.42,5.103,Ext=2.05x ATR | 1M=5.1%
+Stage2,GREAVESCOT.NS,Unclassified,351.05,5.67,118.3,3.4,0.07,4.985,Ext=3.40x ATR | 1M=5.0%
+Stage2,ATHERENERG.NS,Automobile and Auto Components,2052.4,3.58,329.8,1.84,0.39,4.982,Ext=1.84x ATR | 1M=5.0%
+Stage2,SHADOWFAX.NS,Unclassified,328.3,3.61,74.3,1.97,0.12,4.838,Ext=1.97x ATR | 1M=4.8%
+Stage2,AEQUS.NS,Aerospace & Defense,235.73,3.83,51.1,0.57,0.14,4.76,Ext=0.57x ATR | 1M=4.8%
+Stage2,DIACABS.NS,Unclassified,372.5,4.62,76.2,0.02,0.3,4.738,Ext=0.02x ATR | 1M=4.7%
+Stage2,CPPLUS.NS,Capital Goods,4465.0,4.2,109.2,1.53,0.63,4.498,Ext=1.53x ATR | 1M=4.5%
+Stage2,PARAGMILK.NS,Unclassified,353.4,5.9,118.8,1.42,0.36,4.14,Ext=1.42x ATR | 1M=4.1%
+Stage2,VENUSPIPES.NS,Unclassified,1804.4,3.31,17.2,0.58,0.12,3.964,Ext=0.58x ATR | 1M=4.0%
+Stage2,KRISHNADEF.NS,Unclassified,1375.7,5.46,21.4,0.66,0.51,3.779,Ext=0.66x ATR | 1M=3.8%
+Stage2,SHARDAMOTR.NS,Unclassified,1093.7,3.97,15.7,2.14,0.21,3.654,Ext=2.14x ATR | 1M=3.7%
+Stage2,BOSCHLTD.NS,Automobile and Auto Components,2785.0,3.89,556.6,1.26,0.3,3.532,Ext=1.26x ATR | 1M=3.5%
+Stage2,PWL.NS,Consumer Services,142.89,3.56,112.4,1.46,0.17,3.065,Ext=1.46x ATR | 1M=3.1%
+Stage2,UNIMECH.NS,Unclassified,1917.2,4.61,36.2,0.98,0.2,2.865,Ext=0.98x ATR | 1M=2.9%
+Stage2,SAMBHV.NS,Unclassified,182.06,3.43,23.4,1.6,0.18,2.859,Ext=1.60x ATR | 1M=2.9%
+Stage2,ICIL.NS,Unclassified,658.0,4.44,33.2,2.36,0.15,2.556,Ext=2.36x ATR | 1M=2.6%
+Stage2,SUDARSCHEM.NS,Unclassified,1115.7,3.72,23.1,0.22,0.17,2.428,Ext=0.22x ATR | 1M=2.4%
+Stage2,MEESHO.NS,Consumer Services,267.6,3.77,298.9,1.76,0.11,1.517,Ext=1.76x ATR | 1M=1.5%
+Stage2,GMMPFAUDLR.NS,Unclassified,1441.4,5.12,47.1,1.1,0.19,1.222,Ext=1.10x ATR | 1M=1.2%
+Stage2,ARVIND.NS,Unclassified,525.35,3.1,28.6,0.39,0.11,1.194,Ext=0.39x ATR | 1M=1.2%
+Stage2,AARTIDRUGS.NS,Unclassified,499.9,3.96,27.3,0.59,0.09,1.092,Ext=0.59x ATR | 1M=1.1%
+Stage2,BECTORFOOD.NS,Unclassified,220.25,4.03,21.1,0.73,0.08,1.088,Ext=0.73x ATR | 1M=1.1%
+Stage2,PARAS.NS,Unclassified,1445.8,5.43,416.8,0.97,0.23,1.07,Ext=0.97x ATR | 1M=1.1%
+Stage2,GABRIEL.NS,Automobile and Auto Components,1513.6,3.79,49.1,0.83,0.23,0.974,Ext=0.83x ATR | 1M=1.0%
+Stage2,AMAGI.NS,Unclassified,591.95,3.98,30.8,1.39,0.71,0.843,Ext=1.39x ATR | 1M=0.8%
+Stage2,SYRMA.NS,Capital Goods,1625.4,4.0,209.3,0.81,0.55,0.582,Ext=0.81x ATR | 1M=0.6%
+Stage2,QPOWER.NS,Unclassified,1635.7,4.43,37.8,1.08,0.36,0.547,Ext=1.08x ATR | 1M=0.5%
+Stage2,BSE.NS,Financial Services,4102.2,3.02,1454.9,1.63,0.48,0.544,Ext=1.63x ATR | 1M=0.5%
+Stage2,SJS.NS,Unclassified,2179.8,3.06,16.7,1.17,0.16,0.47,Ext=1.17x ATR | 1M=0.5%
+Stage2,UNOMINDA.NS,Automobile and Auto Components,1391.4,3.01,125.6,1.95,0.23,-0.057,Ext=1.95x ATR | 1M=-0.1%
+Stage2,KMEW.NS,Unclassified,699.2,4.13,28.2,0.26,0.29,-0.879,Ext=0.26x ATR | 1M=-0.9%
+Stage2,BALRAMCHIN.NS,Fast Moving Consumer Goods,662.75,3.33,68.9,0.31,0.2,-0.949,Ext=0.31x ATR | 1M=-0.9%
+Stage2,MTARTECH.NS,Capital Goods,6960.5,3.15,156.7,1.64,0.07,-1.234,Ext=1.64x ATR | 1M=-1.2%
+Stage2,RPEL.NS,Unclassified,1980.6,5.08,38.8,0.71,0.24,-1.251,Ext=0.71x ATR | 1M=-1.3%
+Stage2,KALYANKJIL.NS,Consumer Durables,693.85,3.95,644.9,1.9,0.87,-1.435,Ext=1.90x ATR | 1M=-1.4%
+Stage2,PTCIL.NS,Capital Goods,25035.0,4.35,98.6,0.13,0.17,-1.476,Ext=0.13x ATR | 1M=-1.5%
+Stage2,ANGELONE.NS,Financial Services,379.05,3.65,300.7,1.94,0.23,-1.558,Ext=1.94x ATR | 1M=-1.6%
+Stage2,DYNAMATECH.NS,Unclassified,14501.0,3.05,15.5,1.93,0.39,-1.748,Ext=1.93x ATR | 1M=-1.7%
+Stage2,PROTEAN.NS,Unclassified,685.25,4.67,39.7,0.37,0.15,-1.827,Ext=0.37x ATR | 1M=-1.8%
+Stage2,EIHOTEL.NS,Consumer Services,342.2,3.48,20.9,0.98,0.13,-1.991,Ext=0.98x ATR | 1M=-2.0%
+Stage2,BEML.NS,Capital Goods,2324.1,3.81,176.5,1.64,0.16,-2.692,Ext=1.64x ATR | 1M=-2.7%
+Stage2,ACE.NS,Capital Goods,1312.4,3.12,43.6,2.06,0.27,-3.272,Ext=2.06x ATR | 1M=-3.3%
+Stage2,SHALPAINTS.NS,Unclassified,110.58,6.1,215.0,0.34,1.37,-3.499,Ext=0.34x ATR | 1M=-3.5%
+Stage2,IGIL.NS,Services,449.0,3.98,53.6,0.73,0.09,-4.661,Ext=0.73x ATR | 1M=-4.7%
+Stage2,IDEAFORGE.NS,Unclassified,797.15,5.77,52.1,0.55,0.12,-4.937,Ext=0.55x ATR | 1M=-4.9%
+Stage2,ABDL.NS,Fast Moving Consumer Goods,826.4,3.99,34.9,1.3,0.15,-5.251,Ext=1.30x ATR | 1M=-5.3%
+Stage2,TIMETECHNO.NS,Unclassified,199.39,3.85,59.7,1.21,0.42,-5.574,Ext=1.21x ATR | 1M=-5.6%
+Stage2,MCX.NS,Financial Services,3866.9,3.1,761.5,1.42,0.28,-5.701,Ext=1.42x ATR | 1M=-5.7%
+Stage2,LODHA.NS,Realty,1197.5,3.57,174.1,0.58,0.26,-5.775,Ext=0.58x ATR | 1M=-5.8%
+Stage2,AFFLE.NS,Information Technology,1545.3,3.6,57.7,0.1,0.14,-6.192,Ext=0.10x ATR | 1M=-6.2%
+Stage2,WELSPUNLIV.NS,Textiles,265.2,3.71,99.0,0.37,0.11,-6.29,Ext=0.37x ATR | 1M=-6.3%
+Stage2,KDDL.NS,Unclassified,4463.0,3.86,18.5,1.25,0.19,-7.177,Ext=1.25x ATR | 1M=-7.2%
+Stage2,TEXRAIL.NS,Unclassified,114.15,3.35,15.4,0.61,0.22,-9.563,Ext=0.61x ATR | 1M=-9.6%
+Stage2,ARIS.NS,Unclassified,180.23,6.9,36.6,0.47,0.1,-10.114,Ext=0.47x ATR | 1M=-10.1%
+Stage2,PDSL.NS,Unclassified,429.35,4.44,21.8,0.76,0.06,-10.178,Ext=0.76x ATR | 1M=-10.2%
+Stage2,HMAAGRO.NS,Unclassified,33.66,6.03,21.1,0.12,0.13,-19.933,Ext=0.12x ATR | 1M=-19.9%
+MA_Contraction,TATACAP.NS,Financial Services,338.25,1.92,39.5,0.25,0.08,-2.153,6-MA spread=2.2%
+MA_Contraction,GRASIM.NS,Construction Materials,3125.3,2.18,192.9,0.62,0.36,-2.892,6-MA spread=2.9%
+MA_Contraction,AFFLE.NS,Information Technology,1545.3,3.6,57.7,0.1,0.14,-3.347,6-MA spread=3.3%
+MA_Contraction,MRF.NS,Automobile and Auto Components,133655.0,1.38,37.0,3.69,0.37,-3.572,6-MA spread=3.6%
+MA_Contraction,APOLLOTYRE.NS,Automobile and Auto Components,425.5,2.71,45.9,0.44,0.28,-3.592,6-MA spread=3.6%
+MA_Contraction,DEEPAKNTR.NS,Chemicals,1569.9,2.68,24.0,0.22,0.1,-4.278,6-MA spread=4.3%
+MA_Contraction,SIEMENS.NS,Capital Goods,3696.5,2.44,134.0,0.92,0.14,-4.423,6-MA spread=4.4%
+MA_Contraction,PIDILITIND.NS,Chemicals,1571.5,2.12,112.9,0.43,0.09,-4.672,6-MA spread=4.7%
+MA_Contraction,ICICIGI.NS,Financial Services,1704.9,2.15,92.0,1.2,0.3,-4.678,6-MA spread=4.7%
+MA_Contraction,INDOCO.NS,Unclassified,254.8,4.83,32.7,2.13,0.04,-4.754,6-MA spread=4.8%
+MA_Contraction,TITAN.NS,Consumer Durables,4705.3,2.33,450.9,0.29,0.21,-4.776,6-MA spread=4.8%
+MA_Contraction,IOC.NS,Oil Gas & Consumable Fuels,145.48,1.8,152.7,1.24,0.25,-4.842,6-MA spread=4.8%
+MA_Contraction,EMAMILTD.NS,Fast Moving Consumer Goods,430.0,2.97,57.6,2.06,0.57,-4.972,6-MA spread=5.0%
+MA_Contraction,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.14,362.4,0.44,0.76,-5.029,6-MA spread=5.0%
+MA_Contraction,DELHIVERY.NS,Services,461.7,2.15,108.9,1.95,0.09,-5.65,6-MA spread=5.7%
+MA_Contraction,CLEANMAX.NS,Power,1285.6,2.66,19.9,0.57,0.09,-5.762,6-MA spread=5.8%
+MA_Contraction,HDFCLIFE.NS,Financial Services,576.0,2.31,118.5,0.31,0.28,-5.773,6-MA spread=5.8%
+MA_Contraction,AUBANK.NS,Financial Services,952.1,2.3,221.0,0.04,0.9,-5.917,6-MA spread=5.9%
+MA_Contraction,TEXRAIL.NS,Unclassified,114.15,3.35,15.4,0.61,0.22,-5.948,6-MA spread=5.9%
+MA_Contraction,SJS.NS,Unclassified,2179.8,3.06,16.7,1.17,0.16,-6.015,6-MA spread=6.0%
+MA_Contraction,HDFCAMC.NS,Financial Services,2644.2,2.33,155.4,0.88,0.08,-6.019,6-MA spread=6.0%
+MA_Contraction,POWERGRID.NS,Power,269.55,1.87,218.3,1.3,0.31,-6.26,6-MA spread=6.3%
+MA_Contraction,FRACTAL.NS,Information Technology,845.55,3.25,39.4,1.4,0.1,-6.329,6-MA spread=6.3%
+MA_Contraction,GHCL.NS,Unclassified,437.05,3.68,17.6,0.47,0.11,-6.501,6-MA spread=6.5%
+MA_Contraction,HINDPETRO.NS,Oil Gas & Consumable Fuels,392.15,1.95,143.0,1.66,0.16,-6.559,6-MA spread=6.6%
+MA_Contraction,ICICIAMC.NS,Financial Services,2944.1,1.67,58.5,0.89,0.1,-6.581,6-MA spread=6.6%
+MA_Contraction,RELIGARE.NS,Unclassified,230.5,2.73,17.2,1.1,0.09,-6.619,6-MA spread=6.6%
+MA_Contraction,ABB.NS,Capital Goods,7418.5,2.19,159.4,2.02,0.18,-6.942,6-MA spread=6.9%
+MA_Contraction,LT.NS,Construction,4143.0,1.64,664.8,0.83,0.12,-7.194,6-MA spread=7.2%
+MA_Contraction,ABREL.NS,Realty,1191.2,3.16,17.1,0.04,0.14,-7.376,6-MA spread=7.4%
+MA_Contraction,EXIDEIND.NS,Automobile and Auto Components,389.5,2.91,56.2,0.93,0.27,-7.393,6-MA spread=7.4%
+MA_Contraction,NESTLEIND.NS,Fast Moving Consumer Goods,1285.3,1.78,116.5,0.48,0.16,-7.644,6-MA spread=7.6%
+MA_Contraction,INDUSINDBK.NS,Financial Services,993.8,2.82,280.0,2.09,0.16,-7.675,6-MA spread=7.7%
+MA_Contraction,TIMKEN.NS,Capital Goods,3153.4,2.44,18.7,1.57,0.21,-7.692,6-MA spread=7.7%
+MA_Contraction,ITC.NS,Fast Moving Consumer Goods,294.75,1.91,393.6,0.76,0.13,-7.84,6-MA spread=7.8%
+MA_Contraction,ENRIN.NS,Capital Goods,3225.2,2.86,140.5,1.19,0.15,-8.069,6-MA spread=8.1%
+MA_Contraction,ABCAPITAL.NS,Financial Services,402.5,2.29,83.8,0.45,0.38,-8.129,6-MA spread=8.1%
 MA_Contraction,INDIGOPNTS.NS,Unclassified,1066.0,2.27,33.5,2.53,0.1,-8.413,6-MA spread=8.4%
-MA_Contraction,BHARATFORG.NS,Automobile and Auto Components,1805.0,2.74,317.4,0.04,0.16,-8.455,6-MA spread=8.5%
-MA_Contraction,HINDUNILVR.NS,Fast Moving Consumer Goods,2121.9,1.94,334.3,1.61,0.11,-8.5,6-MA spread=8.5%
-MA_Contraction,BLACKBUCK.NS,Unclassified,537.45,3.23,20.5,0.13,0.2,-8.576,6-MA spread=8.6%
-MA_Contraction,BBL.NS,Unclassified,2782.0,4.45,29.1,2.09,0.47,-8.586,6-MA spread=8.6%
-MA_Contraction,KFINTECH.NS,Financial Services,978.7,2.96,81.7,1.29,0.26,-8.73,6-MA spread=8.7%
-MA_Contraction,BAJFINANCE.NS,Financial Services,1084.2,2.56,638.4,1.05,0.27,-9.039,6-MA spread=9.0%
-MA_Contraction,TIMETECHNO.NS,Unclassified,199.94,3.85,59.7,1.28,0.42,-9.039,6-MA spread=9.0%
-MA_Contraction,M&M.NS,Automobile and Auto Components,3392.7,2.1,529.6,1.45,0.16,-9.095,6-MA spread=9.1%
-MA_Contraction,BECTORFOOD.NS,Unclassified,220.29,4.03,21.1,0.73,0.08,-9.525,6-MA spread=9.5%
-MA_Contraction,AXISBANK.NS,Financial Services,1388.4,1.85,728.2,1.44,0.1,-9.773,6-MA spread=9.8%
-MA_Contraction,ECLERX.NS,Services,1630.3,3.58,19.7,0.32,0.12,-10.161,6-MA spread=10.2%
-MA_Contraction,SOLARINDS.NS,Chemicals,20075.0,2.64,185.6,1.26,0.42,-10.175,6-MA spread=10.2%
-MA_Contraction,JUBLINGREA.NS,Chemicals,615.6,3.85,138.0,0.91,0.11,-10.428,6-MA spread=10.4%
-MA_Contraction,BALRAMCHIN.NS,Fast Moving Consumer Goods,663.55,3.33,68.8,0.36,0.19,-10.768,6-MA spread=10.8%
-MA_Contraction,MTARTECH.NS,Capital Goods,6966.0,3.15,156.7,1.66,0.07,-11.318,6-MA spread=11.3%
-MA_Contraction,AEQUS.NS,Unclassified,236.03,3.83,51.1,0.61,0.14,-11.413,6-MA spread=11.4%
-MA_Contraction,ARVIND.NS,Unclassified,524.7,3.1,28.6,0.36,0.1,-11.762,6-MA spread=11.8%
-MA_Contraction,MFSL.NS,Financial Services,1393.9,2.84,80.9,1.02,0.63,-11.824,6-MA spread=11.8%
-MA_Contraction,JSWHL.NS,Unclassified,12590.0,5.33,76.5,1.58,0.36,-11.855,6-MA spread=11.9%
-MA_Contraction,RBLBANK.NS,Financial Services,405.25,2.92,198.8,1.48,0.13,-11.864,6-MA spread=11.9%
-MA_Contraction,EICHERMOT.NS,Automobile and Auto Components,8455.0,1.86,279.7,3.71,0.23,-11.944,6-MA spread=11.9%
-MA_Contraction,SENORES.NS,Unclassified,1177.0,3.34,16.2,0.15,0.38,-11.991,6-MA spread=12.0%
-MA_Contraction,AMAGI.NS,Unclassified,592.2,3.98,30.8,1.4,0.69,-11.999,6-MA spread=12.0%
-VCP_Tight,CHEMPLASTS.NS,Unclassified,336.75,7.16,70.3,3.41,0.07,12.895,R84 R90 5/20=0.71
-VCP_Tight,BLS.NS,Consumer Services,275.46,5.68,227.4,2.25,0.17,12.239,R84 5/20=0.78
-VCP_Tight,JYOTICNC.NS,Capital Goods,1203.3,3.69,64.7,3.14,0.31,11.907,R84 R90 5/20=0.81
-VCP_Tight,BLSE.NS,Unclassified,182.46,4.76,28.4,2.82,0.47,10.751,R84 R90 5/20=0.92
-VCP_Tight,AEGISLOG.NS,Oil Gas & Consumable Fuels,1613.8,4.1,120.2,4.64,0.17,10.542,R84 R90 5/20=0.95
-VCP_Tight,AEQUS.NS,Unclassified,236.03,3.83,51.1,0.61,0.14,10.373,R84 R90 5/20=0.96
-VCP_Tight,RKFORGE.NS,Automobile and Auto Components,909.65,3.53,76.2,4.09,0.29,10.273,R84 R90 5/20=0.97
-VCP_Tight,KWIL.NS,Unclassified,42.82,4.0,39.0,1.58,0.33,9.905,R84 R90 5/20=1.01
-VCP_Tight,ENDURANCE.NS,Automobile and Auto Components,3040.0,3.56,88.1,3.68,0.23,9.833,R84 5/20=1.02
-VCP_Tight,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,9.792,R84 R90 5/20=1.02
-VCP_Tight,EMUDHRA.NS,Unclassified,609.95,5.94,35.3,4.19,0.25,9.275,R84 R90 5/20=1.07
-VCP_Tight,SHADOWFAX.NS,Unclassified,328.2,3.61,74.2,1.96,0.11,9.275,R84 R90 5/20=1.07
-VCP_Tight,THELEELA.NS,Unclassified,772.25,3.91,42.5,2.71,0.2,9.268,R84 R90 5/20=1.07
-VCP_Tight,AMAGI.NS,Unclassified,592.2,3.98,30.8,1.4,0.69,8.768,R84 R90 5/20=1.12
-VCP_Tight,AJAXENGG.NS,Unclassified,750.1,4.74,16.4,3.81,1.2,8.767,R84 5/20=1.12
-VCP_Tight,AETHER.NS,Chemicals,2094.3,3.83,77.1,4.36,0.33,8.322,R84 R90 5/20=1.17
-VCP_Tight,SEDEMAC.NS,Unclassified,3723.8,4.2,46.5,2.78,0.41,8.204,R84 5/20=1.18
-VCP_Tight,ASTRAMICRO.NS,Unclassified,1844.8,4.17,103.0,2.14,0.23,7.921,R84 R90 5/20=1.21
-VCP_Tight,YATRA.NS,Unclassified,101.97,3.26,28.9,6.14,0.03,7.145,5/20=0.29
+MA_Contraction,BHARATFORG.NS,Automobile and Auto Components,1804.8,2.74,317.5,0.03,0.16,-8.455,6-MA spread=8.5%
+MA_Contraction,HINDUNILVR.NS,Fast Moving Consumer Goods,2118.9,1.94,334.6,1.54,0.13,-8.494,6-MA spread=8.5%
+MA_Contraction,BBL.NS,Unclassified,2777.9,4.45,29.1,2.05,0.49,-8.571,6-MA spread=8.6%
+MA_Contraction,BLACKBUCK.NS,Unclassified,536.15,3.24,20.5,0.05,0.21,-8.587,6-MA spread=8.6%
+MA_Contraction,KFINTECH.NS,Financial Services,977.55,2.96,81.8,1.26,0.28,-8.718,6-MA spread=8.7%
+MA_Contraction,TIMETECHNO.NS,Unclassified,199.39,3.85,59.7,1.21,0.42,-9.026,6-MA spread=9.0%
+MA_Contraction,BAJFINANCE.NS,Financial Services,1084.6,2.56,639.1,1.06,0.28,-9.04,6-MA spread=9.0%
+MA_Contraction,M&M.NS,Automobile and Auto Components,3387.0,2.1,530.7,1.37,0.19,-9.078,6-MA spread=9.1%
+MA_Contraction,BECTORFOOD.NS,Unclassified,220.25,4.03,21.1,0.73,0.08,-9.523,6-MA spread=9.5%
+MA_Contraction,AXISBANK.NS,Financial Services,1385.6,1.85,728.5,1.32,0.11,-9.763,6-MA spread=9.8%
+MA_Contraction,SOLARINDS.NS,Chemicals,19990.0,2.64,185.7,1.1,0.44,-10.154,6-MA spread=10.2%
+MA_Contraction,ECLERX.NS,Services,1630.1,3.58,19.7,0.32,0.12,-10.161,6-MA spread=10.2%
+MA_Contraction,JUBLINGREA.NS,Chemicals,614.35,3.85,138.1,0.87,0.11,-10.431,6-MA spread=10.4%
+MA_Contraction,BALRAMCHIN.NS,Fast Moving Consumer Goods,662.75,3.33,68.9,0.31,0.2,-10.768,6-MA spread=10.8%
+MA_Contraction,MTARTECH.NS,Capital Goods,6960.5,3.15,156.7,1.64,0.07,-11.31,6-MA spread=11.3%
+MA_Contraction,AEQUS.NS,Aerospace & Defense,235.73,3.83,51.1,0.57,0.14,-11.412,6-MA spread=11.4%
+MA_Contraction,ARVIND.NS,Unclassified,525.35,3.1,28.6,0.39,0.11,-11.775,6-MA spread=11.8%
+MA_Contraction,MFSL.NS,Financial Services,1396.2,2.84,81.0,1.08,0.64,-11.821,6-MA spread=11.8%
+MA_Contraction,JSWHL.NS,Unclassified,12541.0,5.33,76.5,1.52,0.37,-11.822,6-MA spread=11.8%
+MA_Contraction,RBLBANK.NS,Financial Services,404.4,2.92,198.9,1.4,0.15,-11.842,6-MA spread=11.8%
+MA_Contraction,EICHERMOT.NS,Automobile and Auto Components,8425.0,1.86,280.1,3.52,0.25,-11.906,6-MA spread=11.9%
+MA_Contraction,AMAGI.NS,Unclassified,591.95,3.98,30.8,1.39,0.71,-11.999,6-MA spread=12.0%
+VCP_Tight,CHEMPLASTS.NS,Unclassified,336.2,7.17,70.3,3.37,0.08,12.849,R84 R90 5/20=0.72
+VCP_Tight,JYOTICNC.NS,Capital Goods,1193.1,3.69,64.9,2.9,0.35,11.907,R84 R90 5/20=0.81
+VCP_Tight,BLSE.NS,Unclassified,181.38,4.76,28.5,2.7,0.49,10.751,R84 R90 5/20=0.92
+VCP_Tight,PWL.NS,Consumer Services,142.89,3.56,112.4,1.46,0.17,10.731,R84 R90 5/20=0.93
+VCP_Tight,AEGISLOG.NS,Oil Gas & Consumable Fuels,1604.6,4.1,120.3,4.5,0.18,10.542,R84 R90 5/20=0.95
+VCP_Tight,AEQUS.NS,Aerospace & Defense,235.73,3.83,51.1,0.57,0.14,10.373,R84 R90 5/20=0.96
+VCP_Tight,RKFORGE.NS,Automobile and Auto Components,907.35,3.53,76.3,4.02,0.31,10.273,R84 R90 5/20=0.97
+VCP_Tight,KWIL.NS,Unclassified,42.74,4.0,39.0,1.54,0.34,9.905,R84 R90 5/20=1.01
+VCP_Tight,ENDURANCE.NS,Automobile and Auto Components,3028.0,3.56,88.1,3.58,0.24,9.833,R84 5/20=1.02
+VCP_Tight,NELCAST.NS,Unclassified,201.33,7.86,70.8,2.79,4.63,9.792,R84 R90 5/20=1.02
+VCP_Tight,SHADOWFAX.NS,Unclassified,328.3,3.61,74.3,1.97,0.12,9.275,R84 R90 5/20=1.07
+VCP_Tight,AMAGI.NS,Unclassified,591.95,3.98,30.8,1.39,0.71,8.768,R84 R90 5/20=1.12
+VCP_Tight,AJAXENGG.NS,Unclassified,748.95,4.74,16.4,3.78,1.2,8.767,R84 5/20=1.12
+VCP_Tight,AETHER.NS,Chemicals,2090.0,3.83,77.1,4.3,0.34,8.322,R84 R90 5/20=1.17
+VCP_Tight,SEDEMAC.NS,Unclassified,3719.3,4.2,46.5,2.75,0.42,8.204,R84 5/20=1.18
+VCP_Tight,GABRIEL.NS,Automobile and Auto Components,1513.6,3.79,49.1,0.83,0.23,7.6,R84 R90 5/20=1.24
+VCP_Tight,YATRA.NS,Unclassified,101.95,3.26,28.9,6.13,0.03,7.145,5/20=0.29
 VCP_Tight,QUICKHEAL.NS,Unclassified,217.46,8.5,355.3,1.72,0.04,5.83,5/20=0.42
-VCP_Tight,ECLERX.NS,Services,1630.3,3.58,19.7,0.32,0.12,5.311,R84 5/20=1.47
-VCP_Tight,FORCEMOT.NS,Automobile and Auto Components,26330.0,3.62,333.5,5.67,0.2,4.122,5/20=0.59
-VCP_Tight,PROTEAN.NS,Unclassified,685.7,4.67,39.7,0.38,0.15,3.947,5/20=0.61
-VCP_Tight,CORONA.NS,Unclassified,2613.3,3.97,25.6,2.8,0.33,3.943,5/20=0.61
-VCP_Tight,PDSL.NS,Unclassified,429.65,4.44,21.8,0.77,0.06,3.894,5/20=0.61
-VCP_Tight,GOKEX.NS,Unclassified,913.75,4.08,125.6,3.64,0.17,3.771,5/20=0.62
-VCP_Tight,HPL.NS,Unclassified,263.0,6.56,140.1,0.13,0.04,3.709,5/20=0.63
-VCP_Tight,VEEGALAND.NS,Unclassified,142.83,5.0,65.5,0.12,0.03,3.628,5/20=0.64
-VCP_Tight,CENTUM.NS,Unclassified,5021.3,4.81,108.2,2.88,0.19,3.607,5/20=0.64
-VCP_Tight,BANKINDIA.NS,Financial Services,157.44,3.57,230.3,0.37,0.08,3.601,5/20=0.64
-VCP_Tight,AARTIPHARM.NS,Unclassified,1153.8,4.43,60.8,2.4,0.12,3.545,5/20=0.65
-VCP_Tight,RBLBANK.NS,Financial Services,405.25,2.92,198.8,1.48,0.13,3.423,5/20=0.66
-VCP_Tight,ROTO.NS,Unclassified,72.46,5.25,39.7,0.66,0.14,3.382,5/20=0.66
-VCP_Tight,KITEX.NS,Unclassified,163.89,6.44,144.2,1.9,0.07,3.337,5/20=0.67
-VCP_Tight,GHCL.NS,Unclassified,437.55,3.68,17.6,0.5,0.1,3.325,5/20=0.67
-VCP_Tight,DMART.NS,Consumer Services,3498.8,2.18,108.2,0.9,0.18,3.321,5/20=0.67
-VCP_Tight,EIHOTEL.NS,Consumer Services,342.75,3.48,20.9,1.02,0.13,3.193,5/20=0.68
-VCP_Tight,BALRAMCHIN.NS,Fast Moving Consumer Goods,663.55,3.33,68.8,0.36,0.19,3.14,5/20=0.69
-VCP_Tight,BECTORFOOD.NS,Unclassified,220.29,4.03,21.1,0.73,0.08,3.115,5/20=0.69
-VCP_Tight,SWIGGY.NS,Consumer Services,196.34,5.99,1319.9,0.3,0.4,3.065,5/20=0.69
-PocketPivot,ARROWGREEN.NS,Packaging,699.0,5.38,26.5,0.16,7.24,7.238,PP(10D) | RVOL50=7.24x
-PocketPivot,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,4.423,PP(10D) | RVOL50=4.42x
-PocketPivot,TORNTPOWER.NS,Power,1239.9,2.38,22.1,1.65,0.91,0.906,PP(10D) | RVOL50=0.91x
-PocketPivot,IVALUE.NS,Unclassified,328.71,9.31,214.7,3.08,0.79,0.794,PP(10D) | RVOL50=0.79x
-PocketPivot,LUMAXTECH.NS,Unclassified,2759.0,4.31,48.1,4.25,0.44,0.44,PP(10D) | RVOL50=0.44x
-HighADR_5+,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,77.995,ADR=7.9% | 1M=40.9% | 3M=74.1%
+VCP_Tight,FORCEMOT.NS,Automobile and Auto Components,26280.0,3.62,333.5,5.61,0.2,4.122,5/20=0.59
+VCP_Tight,PROTEAN.NS,Unclassified,685.25,4.67,39.7,0.37,0.15,3.947,5/20=0.61
+VCP_Tight,CORONA.NS,Unclassified,2605.6,3.97,25.6,2.71,0.33,3.943,5/20=0.61
+VCP_Tight,PDSL.NS,Unclassified,429.35,4.44,21.8,0.76,0.06,3.894,5/20=0.61
+VCP_Tight,GOKEX.NS,Unclassified,914.75,4.08,125.7,3.66,0.19,3.771,5/20=0.62
+VCP_Tight,HPL.NS,Unclassified,262.19,6.56,140.1,0.09,0.04,3.709,5/20=0.63
+VCP_Tight,VEEGALAND.NS,Unclassified,142.17,5.0,65.5,0.01,0.03,3.628,5/20=0.64
+VCP_Tight,CENTUM.NS,Unclassified,5007.7,4.81,108.2,2.82,0.2,3.607,5/20=0.64
+VCP_Tight,BANKINDIA.NS,Financial Services,157.19,3.57,230.3,0.33,0.09,3.577,5/20=0.64
+VCP_Tight,RBLBANK.NS,Financial Services,404.4,2.92,198.9,1.4,0.15,3.423,5/20=0.66
+VCP_Tight,ROTO.NS,Unclassified,71.52,5.25,39.7,0.45,0.15,3.382,5/20=0.66
+VCP_Tight,KITEX.NS,Unclassified,163.52,6.44,144.3,1.86,0.07,3.337,5/20=0.67
+VCP_Tight,DMART.NS,Consumer Services,3501.2,2.18,108.2,0.93,0.18,3.321,5/20=0.67
+VCP_Tight,GHCL.NS,Unclassified,437.05,3.68,17.6,0.47,0.11,3.267,5/20=0.67
+VCP_Tight,AARTIPHARM.NS,Unclassified,1143.9,4.47,60.9,2.19,0.14,3.263,5/20=0.67
+VCP_Tight,EIHOTEL.NS,Consumer Services,342.2,3.48,20.9,0.98,0.13,3.193,5/20=0.68
+VCP_Tight,BALRAMCHIN.NS,Fast Moving Consumer Goods,662.75,3.33,68.9,0.31,0.2,3.14,5/20=0.69
+VCP_Tight,BECTORFOOD.NS,Unclassified,220.25,4.03,21.1,0.73,0.08,3.115,5/20=0.69
+VCP_Tight,SWIGGY.NS,Consumer Services,196.01,5.99,1320.3,0.27,0.41,3.065,5/20=0.69
+PocketPivot,ARROWGREEN.NS,Packaging,700.3,5.38,26.5,0.19,7.3,7.303,PP(10D) | RVOL50=7.30x
+PocketPivot,NELCAST.NS,Unclassified,201.33,7.86,70.8,2.79,4.63,4.63,PP(10D) | RVOL50=4.63x
+PocketPivot,TORNTPOWER.NS,Power,1239.8,2.4,22.2,1.63,0.98,0.976,PP(10D) | RVOL50=0.98x
+PocketPivot,IVALUE.NS,Unclassified,327.5,9.31,214.9,3.04,0.83,0.828,PP(10D) | RVOL50=0.83x
+PocketPivot,LUMAXTECH.NS,Unclassified,2755.9,4.31,48.1,4.23,0.45,0.448,PP(10D) | RVOL50=0.45x
 HighADR_5+,QUICKHEAL.NS,Unclassified,217.46,8.5,355.3,1.72,0.04,76.218,ADR=8.5% | 1M=52.3% | 3M=47.9%
-HighADR_5+,CHEMPLASTS.NS,Unclassified,336.75,7.16,70.3,3.41,0.07,66.18,ADR=7.2% | 1M=30.9% | 3M=70.5%
-HighADR_5+,SETL.NS,Unclassified,505.15,5.52,40.3,2.98,0.46,46.7,ADR=5.5% | 1M=34.0% | 3M=25.5%
-HighADR_5+,GREAVESCOT.NS,Unclassified,351.5,5.67,118.3,3.42,0.06,29.977,ADR=5.7% | 1M=5.1% | 3M=49.7%
-HighADR_5+,HLEGLAS.NS,Unclassified,490.75,5.15,16.1,1.84,0.21,27.932,ADR=5.1% | 1M=19.4% | 3M=17.0%
-HighADR_5+,BBOX.NS,Information Technology,987.15,6.47,305.5,0.99,0.38,24.045,ADR=6.5% | 1M=12.3% | 3M=23.4%
-HighADR_5+,GALAPREC.NS,Unclassified,1305.5,6.8,66.5,1.11,0.43,24.041,ADR=6.8% | 1M=16.8% | 3M=14.5%
-HighADR_5+,KRISHNADEF.NS,Unclassified,1383.0,5.46,21.4,0.76,0.49,23.013,ADR=5.5% | 1M=4.3% | 3M=37.4%
-HighADR_5+,PARAGMILK.NS,Unclassified,358.5,5.9,118.5,1.66,0.3,20.837,ADR=5.9% | 1M=5.6% | 3M=30.4%
-HighADR_5+,SYNCOMF.NS,Unclassified,29.01,7.64,139.5,2.04,0.4,20.332,ADR=7.6% | 1M=5.0% | 3M=30.7%
-HighADR_5+,SHALPAINTS.NS,Unclassified,110.11,6.1,214.7,0.3,1.32,20.089,ADR=6.1% | 1M=-3.9% | 3M=48.0%
-HighADR_5+,KSHINTL.NS,Unclassified,1114.5,5.06,83.3,1.65,0.15,16.543,ADR=5.1% | 1M=9.9% | 3M=13.2%
-HighADR_5+,SPAL.NS,Unclassified,212.2,7.33,37.6,1.0,0.12,14.367,ADR=7.3% | 1M=9.4% | 3M=9.9%
-HighADR_5+,ROTO.NS,Unclassified,72.46,5.25,39.7,0.66,0.14,14.234,ADR=5.3% | 1M=6.5% | 3M=15.4%
-HighADR_5+,ARIS.NS,Unclassified,180.64,6.9,36.6,0.5,0.09,8.2,ADR=6.9% | 1M=-9.9% | 3M=36.2%
-HighADR_5+,RPEL.NS,Unclassified,1995.0,5.08,38.8,0.83,0.21,8.16,ADR=5.1% | 1M=-0.5% | 3M=17.4%
-HighADR_5+,PARAS.NS,Unclassified,1450.0,5.43,416.7,1.02,0.22,6.496,ADR=5.4% | 1M=1.4% | 3M=10.3%
-HighADR_5+,AVALON.NS,Unclassified,2137.4,5.05,59.3,0.95,0.23,3.77,ADR=5.0% | 1M=7.9% | 3M=-8.2%
-HighADR_5+,QUADFUTURE.NS,Unclassified,454.1,5.93,55.6,1.09,0.14,3.07,ADR=5.9% | 1M=11.6% | 3M=-17.1%
-HighADR_5+,IDEAFORGE.NS,Unclassified,801.25,5.77,52.1,0.64,0.12,1.474,ADR=5.8% | 1M=-4.4% | 3M=11.8%
-HighADR_5+,HMAAGRO.NS,Unclassified,33.74,6.03,21.1,0.15,0.13,0.607,ADR=6.0% | 1M=-19.7% | 3M=40.7%
-HighADR_5+,GMMPFAUDLR.NS,Unclassified,1446.1,5.12,47.1,1.16,0.18,0.403,ADR=5.1% | 1M=1.6% | 3M=-2.3%
-HighADR_5+,ARROWGREEN.NS,Packaging,699.0,5.38,26.5,0.16,7.24,-2.009,ADR=5.4% | 1M=9.4% | 3M=-22.8%
-IPO_Base,SHADOWFAX.NS,Unclassified,328.2,3.61,74.2,1.96,0.11,-3.754,228 bars | OffHigh=-3.8%
-IPO_Base,SEDEMAC.NS,Unclassified,3723.8,4.2,46.5,2.78,0.41,-3.758,198 bars | OffHigh=-3.8%
-IPO_Base,MKJEWELS.NS,Unclassified,202.41,5.8,61.0,,,-4.429,38 bars | OffHigh=-4.4%
-IPO_Base,HDFIRE.NS,Unclassified,321.5,4.91,16.8,,,-5.441,48 bars | OffHigh=-5.4%
-IPO_Base,DHOOTTRANS.NS,Unclassified,1834.4,3.82,72.6,2.69,0.34,-5.443,92 bars | OffHigh=-5.4%
-IPO_Base,RENTOMOJO.NS,Unclassified,646.15,4.54,58.3,1.85,0.26,-5.465,70 bars | OffHigh=-5.5%
-IPO_Base,MANIPALHOS.NS,Unclassified,788.2,3.27,55.2,2.87,0.07,-6.267,101 bars | OffHigh=-6.3%
-IPO_Base,SYMBIOTEC.NS,Unclassified,1704.3,4.6,78.8,2.29,0.15,-7.016,81 bars | OffHigh=-7.0%
-IPO_Base,NSE.BO,Unclassified,2542.75,2.7,1304.7,4.49,0.21,-7.503,65 bars | OffHigh=-7.5%
-IPO_Base,ZETWERK.NS,Unclassified,231.44,5.59,158.3,,,-8.522,46 bars | OffHigh=-8.5%
-IPO_Base,INDOMIM.NS,Unclassified,1484.4,3.94,118.8,2.74,0.22,-9.427,104 bars | OffHigh=-9.4%
-IPO_Base,TEMPSENS.NS,Unclassified,573.8,4.22,52.7,1.54,0.08,-9.616,84 bars | OffHigh=-9.6%
-IPO_Base,SMT.NS,Unclassified,633.05,5.75,40.7,,,-11.338,47 bars | OffHigh=-11.3%
-IPO_Base,ARMEE.NS,Unclassified,328.65,4.42,17.6,1.81,0.32,-12.36,61 bars | OffHigh=-12.4%
-IPO_Base,MILKYMIST.NS,Unclassified,321.1,4.19,38.9,0.62,0.46,-13.683,92 bars | OffHigh=-13.7%
-IPO_Base,TONBO.NS,Unclassified,1730.2,5.29,247.1,,,-15.476,47 bars | OffHigh=-15.5%
-IPO_Base,KWIL.NS,Unclassified,42.82,4.0,39.0,1.58,0.33,-15.509,215 bars | OffHigh=-15.5%
-IPO_Base,CLEANMAX.NS,Power,1289.4,2.66,19.9,0.68,0.08,-16.055,205 bars | OffHigh=-16.1%
-IPO_Base,BONDADA.NS,Unclassified,258.45,5.46,20.7,,,-16.088,42 bars | OffHigh=-16.1%
-IPO_Base,AMAGI.NS,Unclassified,592.2,3.98,30.8,1.4,0.69,-18.587,231 bars | OffHigh=-18.6%
-IPO_Base,FRACTAL.NS,Information Technology,846.7,3.22,39.3,1.46,0.07,-24.267,214 bars | OffHigh=-24.3%
-MegaCap,HDFCBANK.NS,Financial Services,837.7,1.8,1888.1,1.75,0.15,1888.082,TO=₹1888 Cr | RVOL-exempt
-MegaCap,ICICIBANK.NS,Financial Services,1626.3,1.66,1599.0,1.97,0.15,1599.006,TO=₹1599 Cr | RVOL-exempt
-MegaCap,BSE.NS,Financial Services,4113.7,3.02,1453.6,1.71,0.46,1453.579,TO=₹1454 Cr | RVOL-exempt
-MegaCap,SWIGGY.NS,Consumer Services,196.34,5.99,1319.9,0.3,0.4,1319.88,TO=₹1320 Cr | RVOL-exempt
-MegaCap,NSE.BO,Unclassified,2542.75,2.7,1304.7,4.49,0.21,1304.663,TO=₹1305 Cr | RVOL-exempt
-MegaCap,ETERNAL.NS,Consumer Services,409.45,2.23,889.4,4.5,0.15,889.389,TO=₹889 Cr | RVOL-exempt
-MegaCap,MCX.NS,Financial Services,3886.0,3.1,761.1,1.57,0.27,761.078,TO=₹761 Cr | RVOL-exempt
-MegaCap,AXISBANK.NS,Financial Services,1388.4,1.85,728.2,1.44,0.1,728.192,TO=₹728 Cr | RVOL-exempt
-MegaCap,KOTAKBANK.NS,Financial Services,511.9,2.12,675.4,1.69,0.32,675.353,TO=₹675 Cr | RVOL-exempt
-MegaCap,LT.NS,Construction,4152.4,1.64,664.3,0.96,0.1,664.297,TO=₹664 Cr | RVOL-exempt
-MegaCap,DATAPATTNS.NS,Capital Goods,4925.9,4.18,652.7,2.7,0.3,652.731,TO=₹653 Cr | RVOL-exempt
-MegaCap,KALYANKJIL.NS,Consumer Durables,697.5,3.95,644.1,2.03,0.85,644.125,TO=₹644 Cr | RVOL-exempt
-MegaCap,BAJFINANCE.NS,Financial Services,1084.2,2.56,638.4,1.05,0.27,638.409,TO=₹638 Cr | RVOL-exempt
-MegaCap,GROWW.NS,Financial Services,246.13,3.25,559.7,3.21,0.25,559.708,TO=₹560 Cr | RVOL-exempt
-MegaCap,BOSCHLTD.NS,Automobile and Auto Components,2785.0,3.89,556.4,1.26,0.29,556.386,TO=₹556 Cr | RVOL-exempt
-MegaCap,HAL.NS,Capital Goods,5348.0,2.42,532.6,1.2,0.43,532.555,TO=₹533 Cr | RVOL-exempt
-MegaCap,M&M.NS,Automobile and Auto Components,3392.7,2.1,529.6,1.45,0.16,529.601,TO=₹530 Cr | RVOL-exempt
-GapUp_Cont,POLYCAB.NS,Capital Goods,7322.0,2.44,322.0,-1.18,5.23,30.554,Gap=+5.8% | RVOL50=5.23x
-Reversal,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,1.931,ShakeoutReclaim Bullish Engulfing
-Reversal,PATANJALI.NS,Fast Moving Consumer Goods,237.05,6.91,510.5,-5.11,1.95,1.27,Bullish Harami
-Reversal,ASHOKLEY.NS,Capital Goods,133.64,2.35,287.5,-5.22,0.88,1.217,Bullish Harami
-Reversal,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.13,361.4,0.44,0.71,1.077,ShakeoutReclaim
-Reversal,PARAGMILK.NS,Unclassified,358.5,5.9,118.5,1.66,0.3,1.054,ShakeoutReclaim
-Reversal,CONCOR.NS,Services,394.75,2.17,61.1,-2.71,0.19,1.048,Bullish Engulfing
-Reversal,DABUR.NS,Fast Moving Consumer Goods,373.3,2.35,58.3,-1.58,0.44,1.047,Bullish Harami
-Reversal,E2E.NS,Unclassified,421.7,4.95,50.2,-3.35,0.2,1.035,ShakeoutReclaim Hammer
-Reversal,BSE.NS,Financial Services,4113.7,3.02,1453.6,1.71,0.46,1.028,Bullish Harami
-Reversal,INDSWFTLAB.NS,Unclassified,288.15,5.65,15.3,-2.43,0.2,1.009,Bullish Engulfing
-Reversal,TRENT.NS,Consumer Services,3343.6,2.57,435.7,2.21,0.28,1.008,ShakeoutReclaim Hammer
-Reversal,AKUMS.NS,Unclassified,905.0,3.59,41.0,3.02,0.35,1.005,Hammer
-Reversal,MARINE.NS,Unclassified,408.25,4.96,57.5,-0.84,0.39,1.0,Bullish Harami
-Reversal,NSDL.BO,Unclassified,734.85,1.88,28.9,-1.78,0.23,0.991,ShakeoutReclaim
-Reversal,GENUSPOWER.NS,Unclassified,213.8,3.91,34.4,-5.09,0.37,0.972,Bullish Harami
-Reversal,KDDL.NS,Unclassified,4460.2,3.85,18.5,1.24,0.17,0.971,ShakeoutReclaim Bullish Engulfing
-Reversal,HEROMOTOCO.NS,Automobile and Auto Components,5289.5,2.38,328.2,-0.55,0.32,0.971,ShakeoutReclaim Hammer
-Reversal,SMLMAH.NS,Unclassified,4050.4,3.48,22.3,-3.8,0.4,0.964,ShakeoutReclaim
-Reversal,HSCL.NS,Chemicals,541.3,3.96,216.4,-0.78,0.28,0.963,ShakeoutReclaim
-Reversal,VISL.NS,Metals & Mining,19.89,3.52,22.2,-5.32,0.99,0.958,ShakeoutReclaim
-Reversal,ASIANPAINT.NS,Consumer Durables,2445.2,2.01,165.9,-0.99,0.18,0.956,ShakeoutReclaim
-Reversal,MOTILALOFS.NS,Financial Services,1331.0,3.2,170.4,3.81,0.25,0.956,ShakeoutReclaim Bullish Engulfing
-Reversal,INOXWIND.NS,Capital Goods,46.46,4.87,136.7,-3.39,0.76,0.954,"Doji, Long Lower Shadow"
-Reversal,SHRIRAMFIN.NS,Financial Services,837.45,2.6,775.3,-3.15,0.22,0.953,Bullish Harami
-Reversal,IGIL.NS,Services,451.95,3.98,53.5,0.9,0.08,0.949,Bullish Harami
-Reversal,INDUSTOWER.NS,Telecommunication,359.7,1.99,101.3,-2.85,0.33,0.949,ShakeoutReclaim
-Reversal,TATASTEEL.NS,Metals & Mining,157.02,1.79,325.3,-4.14,0.24,0.926,Bullish Harami
-Reversal,JUBLFOOD.NS,Consumer Services,406.35,2.89,87.1,-1.28,0.47,0.918,ShakeoutReclaim Long Lower Shadow
-Reversal,INOXGREEN.NS,Unclassified,116.77,4.96,18.0,0.47,0.05,0.917,ShakeoutReclaim
-Reversal,EICHERMOT.NS,Automobile and Auto Components,8455.0,1.86,279.7,3.71,0.23,0.916,ShakeoutReclaim Hammer
-Reversal,CHEMPLASTS.NS,Unclassified,336.75,7.16,70.3,3.41,0.07,0.916,ShakeoutReclaim Bullish Engulfing
-Reversal,GOLDIAM.NS,Unclassified,267.65,3.52,41.4,-2.26,0.11,0.904,"ShakeoutReclaim Doji, Hammer"
-Reversal,TATACONSUM.NS,Fast Moving Consumer Goods,1078.6,2.51,131.2,-0.56,0.45,0.903,Bullish Harami
-Reversal,MARICO.NS,Fast Moving Consumer Goods,938.8,1.96,145.6,1.94,0.21,0.902,ShakeoutReclaim
-Reversal,BEL.NS,Capital Goods,400.0,2.12,483.1,-0.15,0.29,0.902,Hammer
-Reversal,CDSL.NS,Financial Services,1319.1,2.68,198.8,-1.3,0.31,0.901,ShakeoutReclaim
-Reversal,JAMNAAUTO.NS,Unclassified,112.33,2.67,16.7,-5.39,0.21,0.899,ShakeoutReclaim
-Reversal,IVALUE.NS,Unclassified,328.71,9.31,214.7,3.08,0.79,0.89,Bullish Harami
-Reversal,AMBER.NS,Consumer Durables,6034.5,3.01,113.2,-2.46,0.29,0.886,"Doji, Long Lower Shadow"
-Reversal,TVSMOTOR.NS,Automobile and Auto Components,4316.3,2.35,308.8,-0.27,0.3,0.871,ShakeoutReclaim Hammer
-Reversal,RAYMONDLSL.NS,Unclassified,525.55,5.19,56.9,-0.61,0.06,0.866,ShakeoutReclaim
-Reversal,SBC.NS,Garments & Apparels,66.61,5.31,116.7,-0.95,0.68,0.865,Long Lower Shadow
-Reversal,SUZLON.NS,Capital Goods,30.41,3.18,186.3,-4.55,0.36,0.857,Hammer
-Reversal,GOODLUCK.NS,Unclassified,462.3,4.48,17.9,-2.5,0.73,0.855,ShakeoutReclaim
-Reversal,BLUESTONE.NS,Unclassified,769.85,3.93,30.8,1.72,0.1,0.847,"Doji, Long Lower Shadow"
-Reversal,JKTYRE.NS,Automobile and Auto Components,332.55,2.61,15.4,-1.91,0.13,0.844,Hammer
-Reversal,EDELWEISS.NS,Unclassified,111.17,3.26,34.4,-2.59,0.14,0.842,"ShakeoutReclaim Doji, Long Lower Shadow"
-Reversal,SWSOLAR.NS,Unclassified,140.99,3.4,22.7,-2.33,0.18,0.842,ShakeoutReclaim
-Reversal,PAISALO.NS,Unclassified,71.3,3.86,72.6,-1.19,0.3,0.834,Long Lower Shadow
-Reversal,BECTORFOOD.NS,Unclassified,220.29,4.03,21.1,0.73,0.08,0.833,ShakeoutReclaim
-Reversal,RAILTEL.NS,Telecommunication,210.7,3.9,25.2,-2.85,0.7,0.825,Bullish Harami
-Reversal,JIOFIN.NS,Financial Services,198.05,2.0,221.2,-4.04,0.35,0.824,Bullish Harami
-Reversal,IXIGO.NS,Unclassified,149.26,4.76,32.3,-1.09,0.04,0.822,ShakeoutReclaim
-Reversal,EMIL.NS,Unclassified,128.63,4.43,28.6,-2.34,0.16,0.821,ShakeoutReclaim Bullish Engulfing
-Reversal,FIVESTAR.NS,Financial Services,337.35,3.32,35.3,-4.89,0.09,0.821,ShakeoutReclaim
-Reversal,ENGINERSIN.NS,Construction,341.5,4.08,153.6,3.35,0.31,0.815,Bullish Engulfing
-Reversal,TATATECH.NS,Information Technology,645.15,2.61,35.2,-1.88,0.14,0.815,Bullish Harami
-Reversal,TVSSCS.NS,Unclassified,101.08,4.09,37.8,-3.55,0.23,0.809,Hammer
-Reversal,RPEL.NS,Unclassified,1995.0,5.08,38.8,0.83,0.21,0.803,ShakeoutReclaim
-Reversal,WEBELSOLAR.NS,Unclassified,61.3,5.66,16.2,-1.78,0.26,0.799,ShakeoutReclaim
-Reversal,IRCON.NS,Construction,100.45,3.11,28.2,-1.43,0.4,0.797,Hammer
-Reversal,HEROMOTORS.NS,Unclassified,94.55,3.97,40.8,-4.07,0.35,0.797,ShakeoutReclaim
-Reversal,KANOHAR.NS,Unclassified,913.6,3.89,54.3,-2.0,0.08,0.794,ShakeoutReclaim
-Reversal,VOGL.NS,Oil Gas & Consumable Fuels,23.35,4.41,44.4,-3.99,0.31,0.793,Bullish Harami
-Reversal,KMEW.NS,Unclassified,700.1,4.13,28.2,0.29,0.29,0.793,Hammer
-Reversal,SWANCORP.NS,Chemicals,249.24,5.42,51.5,0.24,0.32,0.79,"Doji, Long Lower Shadow"
-Reversal,KITEX.NS,Unclassified,163.89,6.44,144.2,1.9,0.07,0.79,"ShakeoutReclaim Doji, Long Lower Shadow"
-Reversal,HIKAL.NS,Unclassified,220.71,4.51,62.5,-0.25,0.05,0.787,Hammer
-Reversal,ROLEXRINGS.NS,Unclassified,185.87,4.47,43.0,-0.49,0.3,0.787,ShakeoutReclaim
-Reversal,JSWHL.NS,Unclassified,12590.0,5.33,76.5,1.58,0.36,0.782,ShakeoutReclaim Doji
-Reversal,RPOWER.NS,Power,14.37,3.12,20.1,-5.29,0.36,0.779,ShakeoutReclaim
-Reversal,GMMPFAUDLR.NS,Unclassified,1446.1,5.12,47.1,1.16,0.18,0.778,"Doji, Long Lower Shadow"
-Reversal,SAMBHV.NS,Unclassified,182.12,3.43,23.4,1.61,0.18,0.777,Long Lower Shadow
-Reversal,DELHIVERY.NS,Services,461.7,2.15,108.8,1.95,0.08,0.771,"ShakeoutReclaim Doji, Long Lower Shadow"
-Reversal,VBL.NS,Fast Moving Consumer Goods,413.9,2.63,162.6,-0.84,0.15,0.769,Bullish Harami
-Reversal,GRASIM.NS,Construction Materials,3128.9,2.18,192.4,0.68,0.31,0.769,Long Lower Shadow
-Reversal,AWL.NS,Fast Moving Consumer Goods,153.1,2.11,19.7,-3.2,0.13,0.765,ShakeoutReclaim
-Reversal,LUMAXTECH.NS,Unclassified,2759.0,4.31,48.1,4.25,0.44,0.765,ShakeoutReclaim Doji
-Reversal,MRF.NS,Automobile and Auto Components,134055.0,1.38,36.9,3.91,0.34,0.76,ShakeoutReclaim
-Reversal,APOLLO.NS,Unclassified,404.65,3.3,230.2,-1.89,0.23,0.759,"Doji, Long Lower Shadow"
-Reversal,MIDHANI.NS,Unclassified,379.65,3.33,40.3,-0.46,0.14,0.758,Bullish Harami
-Reversal,RAYMONDREL.NS,Unclassified,516.65,4.04,17.0,-3.32,0.13,0.757,Bullish Harami
-Reversal,ANANDRATHI.NS,Financial Services,2478.3,1.69,68.8,2.09,0.31,0.757,"Doji, Long Lower Shadow"
-Reversal,BHARATFORG.NS,Automobile and Auto Components,1805.0,2.74,317.4,0.04,0.16,0.752,Bullish Harami
-Reversal,ICIL.NS,Unclassified,660.45,4.44,33.2,2.43,0.15,0.745,"Doji, Long Lower Shadow"
-Reversal,PARASHLTH.NS,Unclassified,874.95,4.05,24.2,,,0.744,ShakeoutReclaim
-Reversal,HDFIRE.NS,Unclassified,321.5,4.91,16.8,,,0.742,ShakeoutReclaim
-Reversal,AEGISLOG.NS,Oil Gas & Consumable Fuels,1613.8,4.1,120.2,4.64,0.17,0.74,"Doji, Long Lower Shadow"
-Reversal,SHIPROCKET.NS,Unclassified,113.2,4.24,58.9,-1.66,0.07,0.734,ShakeoutReclaim Bullish Engulfing
-Reversal,NMDC.NS,Metals & Mining,63.36,1.74,66.7,-3.53,0.29,0.73,Bullish Harami
-Reversal,UPL.NS,Chemicals,468.35,2.79,101.1,-4.87,0.11,0.721,Bullish Harami
-Reversal,NTPC.NS,Power,314.0,1.86,271.7,-0.69,0.18,0.719,Bullish Harami
-Reversal,APARINDS.NS,Capital Goods,14365.0,4.17,287.7,-0.91,0.47,0.719,Bullish Harami
-Reversal,JPPOWER.NS,Power,10.44,3.56,41.3,-4.88,0.69,0.717,Bullish Harami
-Reversal,JBMA.NS,Automobile and Auto Components,428.15,4.44,86.6,-1.93,0.2,0.716,ShakeoutReclaim
-Reversal,HDFCAMC.NS,Financial Services,2647.8,2.33,155.4,0.94,0.08,0.716,"ShakeoutReclaim Doji, Long Lower Shadow"
-Reversal,LTF.NS,Financial Services,257.8,3.0,109.7,-0.91,0.3,0.715,Bullish Harami
-Reversal,SAIL.NS,Metals & Mining,144.7,2.65,387.8,-4.12,0.58,0.714,Bullish Harami
-Reversal,GOKEX.NS,Unclassified,913.75,4.08,125.6,3.64,0.17,0.706,Long Lower Shadow
-Reversal,SKIPPER.NS,Unclassified,483.0,2.66,15.7,-1.42,0.08,0.705,Long Lower Shadow
-Reversal,DLF.NS,Realty,773.95,2.17,170.6,0.92,0.12,0.704,ShakeoutReclaim Long Lower Shadow
-Reversal,RELIANCE.NS,Oil Gas & Consumable Fuels,1221.5,1.8,1814.7,-3.35,0.11,0.69,"Bullish Harami, Doji"
-Reversal,IGL.NS,Oil Gas & Consumable Fuels,140.91,2.59,15.6,-1.14,0.13,0.679,Bullish Harami
-Reversal,SFCTECH.NS,Unclassified,431.4,5.5,34.2,,,0.663,"Doji, Long Lower Shadow"
-Reversal,SAREGAMA.NS,Unclassified,526.25,4.11,22.9,-2.57,0.08,0.66,Bullish Harami
-Reversal,TARIL.NS,Capital Goods,259.15,2.78,21.9,-4.47,0.26,0.659,Bullish Harami
-Reversal,GPIL.NS,Capital Goods,198.57,3.15,16.7,-1.55,0.15,0.642,Bullish Harami
-Reversal,ATGL.NS,Oil Gas & Consumable Fuels,449.45,2.58,30.6,-5.56,1.41,0.637,Inverted Hammer
-Reversal,JAIBALAJI.NS,Unclassified,61.64,5.18,83.1,-0.47,0.06,0.631,Bullish Harami
-Reversal,HDFCBANK.NS,Financial Services,837.7,1.8,1888.1,1.75,0.15,0.62,Bullish Harami
-Reversal,AVANTIFEED.NS,Fast Moving Consumer Goods,724.0,4.58,229.5,-0.06,0.07,0.603,"Bullish Harami, Doji"
-Reversal,KOTAKBANK.NS,Financial Services,511.9,2.12,675.4,1.69,0.32,0.569,Bullish Harami
-Reversal,BHEL.NS,Capital Goods,437.6,2.87,353.7,0.74,0.62,0.568,Bullish Harami
-Reversal,LLOYDSENGG.NS,Unclassified,69.54,3.78,34.0,-4.18,0.28,0.549,Bullish Harami
-Reversal,SAGILITY.NS,Information Technology,39.83,2.89,89.6,-3.64,0.15,0.543,Bullish Harami
-Reversal,FINCABLES.NS,Capital Goods,967.5,4.04,66.9,-4.26,0.9,0.51,Bullish Harami
-Reversal,CMLL.NS,Unclassified,529.15,4.25,28.4,-0.62,0.12,0.499,"Bullish Harami, Doji"
-Reversal,360ONE.NS,Financial Services,1280.3,2.85,104.1,2.87,0.22,0.494,Bullish Harami
-Reversal,NETWEB.NS,Information Technology,3976.6,3.27,246.5,-2.01,0.19,0.492,Bullish Harami
-Reversal,KARURVYSYA.NS,Financial Services,299.8,4.28,182.5,-3.72,0.29,0.491,Bullish Harami
-Reversal,MANORAMA.NS,Unclassified,1593.4,3.33,20.2,-4.0,0.49,0.472,Inverted Hammer
-Reversal,TATACHEM.NS,Chemicals,623.65,3.28,82.9,-1.04,0.05,0.46,Bullish Harami
-Reversal,VEDPOWER.NS,Power,32.75,4.08,57.7,-0.45,0.26,0.446,Bullish Engulfing
-Reversal,PCJEWELLER.NS,"Gems, Jewellery And Watches",12.19,5.06,448.3,-3.96,0.31,0.444,Bullish Harami
-Reversal,LLOYDSME.NS,Metals & Mining,1455.6,3.52,92.8,-3.55,0.43,0.437,"Bullish Harami, Doji"
-Reversal,REDINGTON.NS,Services,308.6,3.76,92.4,-2.03,0.18,0.418,"Bullish Harami, Doji"
-Reversal,SONATSOFTW.NS,Unclassified,192.81,3.5,19.6,-5.05,0.25,0.414,Bullish Harami
-Reversal,RENUKA.NS,Unclassified,17.15,4.62,22.7,-1.93,0.09,0.413,Bullish Harami
-Reversal,ITC.NS,Fast Moving Consumer Goods,294.8,1.91,393.5,0.77,0.12,0.411,Bullish Harami
-Reversal,CAMS.NS,Financial Services,690.75,2.95,103.1,-1.02,0.41,0.392,Bullish Harami
-Reversal,MRPL.NS,Oil Gas & Consumable Fuels,142.87,2.54,38.7,-5.23,0.08,0.375,"Bullish Harami, Doji"
-Reversal,AFCONS.NS,Construction,170.69,3.55,40.7,-6.35,0.32,0.364,Inverted Hammer
-Reversal,ADANIGREEN.NS,Power,1046.8,3.05,259.4,-5.83,0.21,0.362,Bullish Harami
-Reversal,NLCINDIA.NS,Power,208.31,2.68,37.2,-3.13,0.23,0.355,"Bullish Harami, Doji"
-Reversal,CLEAN.NS,Chemicals,605.35,3.33,26.6,-3.26,0.19,0.325,"Bullish Harami, Doji"
-Reversal,JPL.NS,Telecom - Cellular & Fixed line services,1358.8,1.29,346.2,,,0.314,"Bullish Harami, Doji"
-Reversal,RAIN.NS,Unclassified,137.55,3.75,42.2,-5.44,0.24,0.312,Bullish Harami
-Reversal,ICICIBANK.NS,Financial Services,1626.3,1.66,1599.0,1.97,0.15,0.295,Bullish Harami
-Reversal,SBIFUNDS.NS,Unclassified,492.1,2.3,69.7,-1.09,0.1,0.292,Inverted Hammer
-Reversal,ARFIN.NS,Unclassified,114.41,4.77,31.7,2.28,0.33,0.284,Bullish Harami
-Reversal,JSWSTEEL.NS,Metals & Mining,1298.6,1.9,160.1,-0.4,0.25,0.266,"Bullish Harami, Doji"
-Reversal,SCI.NS,Services,210.79,4.23,186.3,-3.2,0.16,0.237,Inverted Hammer
-Reversal,LICHSGFIN.NS,Financial Services,546.25,3.18,134.6,-0.87,0.12,0.221,Inverted Hammer
-Reversal,SETL.NS,Unclassified,505.15,5.52,40.3,2.98,0.46,0.218,Inverted Hammer
-Reversal,JINDALSTEL.NS,Metals & Mining,1082.4,2.32,71.3,-0.95,0.28,0.208,"Bullish Harami, Doji"
-Reversal,DHANBANK.NS,Unclassified,36.32,5.45,63.5,-0.87,0.03,0.202,Inverted Hammer
-Reversal,GSPLTRANS.NS,Unclassified,94.9,3.83,16.1,-3.09,0.28,0.198,Inverted Hammer
-Reversal,THELEELA.NS,Unclassified,772.25,3.91,42.5,2.71,0.2,0.154,"Doji, Inverted Hammer"
-Reversal,GAIL.NS,Oil Gas & Consumable Fuels,178.81,2.41,207.3,-1.09,0.15,0.141,"Doji, Inverted Hammer"
-Reversal,INOXINDIA.NS,Capital Goods,2595.6,4.34,124.8,3.46,0.14,0.081,Inverted Hammer
-Reversal,ZETWERK.NS,Unclassified,231.44,5.59,158.3,,,0.074,Inverted Hammer
-Reversal,STLNETWORK.NS,Unclassified,40.89,5.09,28.0,-0.27,0.28,0.071,"Doji, Inverted Hammer"
-Resilience_VARS,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,8.963,VARS=8.96 | Day=+8.9%
-Resilience_VARS,IVALUE.NS,Unclassified,328.71,9.31,214.7,3.08,0.79,8.289,VARS=8.29 | Day=+4.3%
-Resilience_VARS,AJAXENGG.NS,Unclassified,750.1,4.74,16.4,3.81,1.2,8.268,VARS=8.27 | Day=+2.1%
-Resilience_VARS,CHEMPLASTS.NS,Unclassified,336.75,7.16,70.3,3.41,0.07,7.61,VARS=7.61 | Day=+1.1%
-Resilience_VARS,CRAFTSMAN.NS,Automobile and Auto Components,13851.0,3.49,55.2,4.05,0.41,6.821,VARS=6.82 | Day=+1.5%
-Resilience_VARS,MANIPALHOS.NS,Unclassified,788.2,3.27,55.2,2.87,0.07,6.791,VARS=6.79 | Day=+0.6%
-Resilience_VARS,MOTILALOFS.NS,Financial Services,1331.0,3.2,170.4,3.81,0.25,5.774,VARS=5.77 | Day=+0.5%
-Resilience_VARS,ENGINERSIN.NS,Construction,341.5,4.08,153.6,3.35,0.31,5.725,VARS=5.72 | Day=+1.4%
-Resilience_VARS,SHRIPISTON.NS,Automobile and Auto Components,4701.5,3.61,51.7,1.7,0.25,5.557,VARS=5.56 | Day=+0.1%
-Resilience_VARS,EICHERMOT.NS,Automobile and Auto Components,8455.0,1.86,279.7,3.71,0.23,5.468,VARS=5.47 | Day=+0.7%
-Resilience_VARS,LUMAXTECH.NS,Unclassified,2759.0,4.31,48.1,4.25,0.44,5.438,VARS=5.44 | Day=+0.5%
-Resilience_VARS,TORNTPOWER.NS,Power,1239.9,2.38,22.1,1.65,0.91,4.887,VARS=4.89 | Day=+2.3%
-Resilience_VARS,SENORES.NS,Unclassified,1177.0,3.34,16.2,0.15,0.38,4.771,VARS=4.77 | Day=+4.0%
-Resilience_VARS,JAINREC.NS,Metals & Mining,300.7,3.68,34.2,1.53,0.4,4.658,VARS=4.66 | Day=+0.0%
-Resilience_VARS,360ONE.NS,Financial Services,1280.3,2.85,104.1,2.87,0.22,4.509,VARS=4.51 | Day=+1.3%
-Resilience_VARS,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.13,361.4,0.44,0.71,4.451,VARS=4.45 | Day=+1.8%
-Resilience_VARS,ASTRAMICRO.NS,Unclassified,1844.8,4.17,103.0,2.14,0.23,4.277,VARS=4.28 | Day=+1.3%
-Resilience_VARS,KWIL.NS,Unclassified,42.82,4.0,39.0,1.58,0.33,3.706,VARS=3.71 | Day=+0.8%
-Resilience_VARS,JUBLINGREA.NS,Chemicals,615.6,3.85,138.0,0.91,0.11,3.51,VARS=3.51 | Day=+0.8%
-Resilience_VARS,MRF.NS,Automobile and Auto Components,134055.0,1.38,36.9,3.91,0.34,3.461,VARS=3.46 | Day=+0.3%
-Resilience_VARS,HINDALCO.NS,Metals & Mining,916.5,1.92,452.2,0.05,0.73,3.162,VARS=3.16 | Day=+4.7%
-Resilience_VARS,JMFINANCIL.NS,Financial Services,111.2,2.62,23.0,0.22,0.26,3.135,VARS=3.14 | Day=+0.5%
-Resilience_VARS,AMAGI.NS,Unclassified,592.2,3.98,30.8,1.4,0.69,3.092,VARS=3.09 | Day=+1.0%
-Resilience_VARS,TRENT.NS,Consumer Services,3343.6,2.57,435.7,2.21,0.28,3.068,VARS=3.07 | Day=+1.0%
-Resilience_VARS,SOLARINDS.NS,Chemicals,20075.0,2.64,185.6,1.26,0.42,2.797,VARS=2.80 | Day=+1.0%
-Resilience_VARS,RPEL.NS,Unclassified,1995.0,5.08,38.8,0.83,0.21,2.753,VARS=2.75 | Day=+1.1%
-Resilience_VARS,INDHOTEL.NS,Consumer Services,912.55,2.72,311.7,1.44,0.28,2.636,VARS=2.64 | Day=+0.6%
-Resilience_VARS,BALRAMCHIN.NS,Fast Moving Consumer Goods,663.55,3.33,68.8,0.36,0.19,2.546,VARS=2.55 | Day=+3.5%
-Resilience_VARS,ICICIGI.NS,Financial Services,1706.1,2.15,92.0,1.23,0.29,1.761,VARS=1.76 | Day=+0.1%
-Resilience_VARS,DMART.NS,Consumer Services,3498.8,2.18,108.2,0.9,0.18,1.332,VARS=1.33 | Day=+2.6%
-Resilience_VARS,KDDL.NS,Unclassified,4460.2,3.85,18.5,1.24,0.17,0.725,VARS=0.72 | Day=+1.2%
-Resilience_VARS,MILKYMIST.NS,Unclassified,321.1,4.19,38.9,0.62,0.46,-0.061,VARS=-0.06 | Day=+2.9%
-Resilience_VARS,TEXRAIL.NS,Unclassified,114.1,3.35,15.4,0.59,0.21,-0.136,VARS=-0.14 | Day=+1.3%
-MeanRev_Pullback,GALAPREC.NS,Unclassified,1305.5,6.8,66.5,1.11,0.43,1.996,DistTo10/20MA=0.00xATR
-MeanRev_Pullback,FLUOROCHEM.NS,Chemicals,5446.8,3.45,93.6,2.86,0.41,1.975,DistTo10/20MA=0.02xATR
-MeanRev_Pullback,MEESHO.NS,Consumer Services,267.7,3.77,298.8,1.78,0.11,1.966,DistTo10/20MA=0.03xATR
-MeanRev_Pullback,AKUMS.NS,Unclassified,905.0,3.59,41.0,3.02,0.35,1.957,DistTo10/20MA=0.04xATR
-MeanRev_Pullback,BAJFINANCE.NS,Financial Services,1084.2,2.56,638.4,1.05,0.27,1.953,DistTo10/20MA=-0.05xATR
-MeanRev_Pullback,ABDL.NS,Fast Moving Consumer Goods,827.55,3.99,34.9,1.34,0.14,1.945,DistTo10/20MA=0.06xATR
-MeanRev_Pullback,NRBBEARING.NS,Unclassified,510.15,4.31,18.1,1.78,0.25,1.943,DistTo10/20MA=0.06xATR
-MeanRev_Pullback,SAMBHV.NS,Unclassified,182.12,3.43,23.4,1.61,0.18,1.927,DistTo10/20MA=-0.07xATR
-MeanRev_Pullback,DYNAMATECH.NS,Unclassified,14563.0,3.05,15.4,2.06,0.38,1.927,DistTo10/20MA=-0.07xATR
-MeanRev_Pullback,PARAGMILK.NS,Unclassified,358.5,5.9,118.5,1.66,0.3,1.923,DistTo10/20MA=-0.08xATR
-MeanRev_Pullback,TIMETECHNO.NS,Unclassified,199.94,3.85,59.7,1.28,0.42,1.916,DistTo10/20MA=-0.08xATR
-MeanRev_Pullback,LENSKART.NS,Consumer Services,721.6,2.41,316.7,0.77,0.35,1.882,DistTo10/20MA=0.12xATR
-MeanRev_Pullback,SUDARSCHEM.NS,Unclassified,1119.3,3.72,23.1,0.31,0.17,1.88,DistTo10/20MA=-0.12xATR
-MeanRev_Pullback,AARTIPHARM.NS,Unclassified,1153.8,4.43,60.8,2.4,0.12,1.879,DistTo10/20MA=-0.12xATR
-MeanRev_Pullback,PROTEAN.NS,Unclassified,685.7,4.67,39.7,0.38,0.15,1.868,DistTo10/20MA=-0.13xATR
-MeanRev_Pullback,UNIMECH.NS,Unclassified,1920.0,4.61,36.1,1.01,0.19,1.862,DistTo10/20MA=-0.14xATR
-MeanRev_Pullback,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,309.7,3.63,31.2,2.5,0.23,1.86,DistTo10/20MA=-0.14xATR
-MeanRev_Pullback,SANSERA.NS,Automobile and Auto Components,5319.5,3.5,144.7,2.8,0.57,1.857,DistTo10/20MA=0.14xATR
-MeanRev_Pullback,SPAL.NS,Unclassified,212.2,7.33,37.6,1.0,0.12,1.848,DistTo10/20MA=-0.15xATR
-MeanRev_Pullback,BSE.NS,Financial Services,4113.7,3.02,1453.6,1.71,0.46,1.84,DistTo10/20MA=-0.16xATR
-MeanRev_Pullback,ABCAPITAL.NS,Financial Services,403.25,2.29,83.7,0.54,0.37,1.837,DistTo10/20MA=-0.16xATR
-MeanRev_Pullback,PWL.NS,Consumer Services,141.9,3.54,112.3,1.27,0.15,1.836,DistTo10/20MA=-0.16xATR
-MeanRev_Pullback,ITCHOTELS.NS,Consumer Services,199.77,2.57,99.1,3.05,0.11,1.82,DistTo10/20MA=0.18xATR
-MeanRev_Pullback,ATHERENERG.NS,Automobile and Auto Components,2067.4,3.58,329.6,2.03,0.38,1.809,DistTo10/20MA=-0.19xATR
-MeanRev_Pullback,COFORGE.NS,Information Technology,2237.2,2.92,439.0,1.87,0.15,1.805,DistTo10/20MA=-0.20xATR
-MeanRev_Pullback,GRASIM.NS,Construction Materials,3128.9,2.18,192.4,0.68,0.31,1.799,DistTo10/20MA=0.20xATR
-MeanRev_Pullback,INDGN.NS,Unclassified,705.3,3.11,36.3,2.31,0.18,1.795,DistTo10/20MA=0.21xATR
-MeanRev_Pullback,STARHEALTH.NS,Financial Services,622.6,3.29,34.9,2.36,0.15,1.789,DistTo10/20MA=0.21xATR
-MeanRev_Pullback,ABB.NS,Capital Goods,7436.0,2.19,159.4,2.12,0.17,1.784,DistTo10/20MA=-0.22xATR
-MeanRev_Pullback,KALYANKJIL.NS,Consumer Durables,697.5,3.95,644.1,2.03,0.85,1.771,DistTo10/20MA=-0.23xATR
-MeanRev_Pullback,ICICIBANK.NS,Financial Services,1626.3,1.66,1599.0,1.97,0.15,1.768,DistTo10/20MA=-0.23xATR
-MeanRev_Pullback,KFINTECH.NS,Financial Services,978.7,2.96,81.7,1.29,0.26,1.765,DistTo10/20MA=-0.23xATR
-MeanRev_Pullback,SYNCOMF.NS,Unclassified,29.01,7.64,139.5,2.04,0.4,1.761,DistTo10/20MA=-0.24xATR
-MeanRev_Pullback,DATAPATTNS.NS,Capital Goods,4925.9,4.18,652.7,2.7,0.3,1.761,DistTo10/20MA=0.24xATR
-MeanRev_Pullback,CEMPRO.NS,Construction,1303.9,3.95,28.1,0.02,0.11,1.76,DistTo10/20MA=-0.24xATR
-MeanRev_Pullback,TITAN.NS,Consumer Durables,4713.7,2.33,450.8,0.38,0.21,1.755,DistTo10/20MA=-0.25xATR
-MeanRev_Pullback,GREAVESCOT.NS,Unclassified,351.5,5.67,118.3,3.42,0.06,1.754,DistTo10/20MA=-0.25xATR
-MeanRev_Pullback,CYIENT.NS,Information Technology,1415.4,4.2,146.0,2.62,0.06,1.743,DistTo10/20MA=-0.26xATR
-MeanRev_Pullback,KDDL.NS,Unclassified,4460.2,3.85,18.5,1.24,0.17,1.741,DistTo10/20MA=0.26xATR
-MeanRev_Pullback,KOTAKBANK.NS,Financial Services,511.9,2.12,675.4,1.69,0.32,1.735,DistTo10/20MA=-0.27xATR
-MeanRev_Pullback,URBANCO.NS,Consumer Services,198.45,4.44,185.1,2.88,0.14,1.726,DistTo10/20MA=0.27xATR
-MeanRev_Pullback,ACE.NS,Capital Goods,1317.7,3.12,43.5,2.18,0.26,1.721,DistTo10/20MA=-0.28xATR
-MeanRev_Pullback,SYRMA.NS,Capital Goods,1632.2,4.0,209.1,0.91,0.53,1.711,DistTo10/20MA=-0.29xATR
-MeanRev_Pullback,ARROWGREEN.NS,Packaging,699.0,5.38,26.5,0.16,7.24,1.71,DistTo10/20MA=0.29xATR
-MeanRev_Pullback,ACMESOLAR.NS,Power,408.35,3.03,32.5,0.02,0.23,1.706,DistTo10/20MA=0.29xATR
-MeanRev_Pullback,POONAWALLA.NS,Financial Services,523.7,2.72,72.9,2.16,0.17,1.7,DistTo10/20MA=0.30xATR
-MeanRev_Pullback,AVALON.NS,Unclassified,2137.4,5.05,59.3,0.95,0.23,1.683,DistTo10/20MA=-0.32xATR
-MeanRev_Pullback,BHEL.NS,Capital Goods,437.6,2.87,353.7,0.74,0.62,1.669,DistTo10/20MA=-0.33xATR
-MeanRev_Pullback,AEQUS.NS,Unclassified,236.03,3.83,51.1,0.61,0.14,1.655,DistTo10/20MA=0.34xATR
-MeanRev_Pullback,KSHINTL.NS,Unclassified,1114.5,5.06,83.3,1.65,0.15,1.654,DistTo10/20MA=0.35xATR
-MeanRev_Pullback,PNB.NS,Financial Services,141.85,2.83,317.7,0.51,0.13,1.646,DistTo10/20MA=-0.35xATR
-MeanRev_Pullback,APLLTD.NS,Unclassified,1119.6,3.61,61.3,2.73,0.22,1.642,DistTo10/20MA=0.36xATR
-MeanRev_Pullback,ANANDRATHI.NS,Financial Services,2478.3,1.69,68.8,2.09,0.31,1.642,DistTo10/20MA=0.36xATR
-MeanRev_Pullback,MARICO.NS,Fast Moving Consumer Goods,938.8,1.96,145.6,1.94,0.21,1.628,DistTo10/20MA=-0.37xATR
-MeanRev_Pullback,AFFLE.NS,Information Technology,1545.6,3.6,57.7,0.11,0.13,1.627,DistTo10/20MA=0.37xATR
-MeanRev_Pullback,UNOMINDA.NS,Automobile and Auto Components,1394.5,3.01,125.5,2.02,0.22,1.613,DistTo10/20MA=0.39xATR
-MeanRev_Pullback,CORONA.NS,Unclassified,2613.3,3.97,25.6,2.8,0.33,1.608,DistTo10/20MA=0.39xATR
-MeanRev_Pullback,SOLARA.NS,Unclassified,717.75,4.24,26.9,1.44,0.14,1.585,DistTo10/20MA=0.42xATR
-MeanRev_Pullback,AXISBANK.NS,Financial Services,1388.4,1.85,728.2,1.44,0.1,1.569,DistTo10/20MA=-0.43xATR
-MeanRev_Pullback,BECTORFOOD.NS,Unclassified,220.29,4.03,21.1,0.73,0.08,1.568,DistTo10/20MA=-0.43xATR
-MeanRev_Pullback,NYKAA.NS,Consumer Services,379.1,2.64,187.2,2.02,0.13,1.563,DistTo10/20MA=0.44xATR
-MeanRev_Pullback,BOSCHLTD.NS,Automobile and Auto Components,2785.0,3.89,556.4,1.26,0.29,1.555,DistTo10/20MA=-0.45xATR
-MeanRev_Pullback,KPRMILL.NS,Textiles,1217.7,2.98,39.9,1.2,0.18,1.554,DistTo10/20MA=-0.45xATR
-MeanRev_Pullback,RBLBANK.NS,Financial Services,405.25,2.92,198.8,1.48,0.13,1.552,DistTo10/20MA=-0.45xATR
-MeanRev_Pullback,SHILPAMED.NS,Unclassified,920.1,4.76,68.5,0.0,0.21,1.546,DistTo10/20MA=-0.45xATR
-MeanRev_Pullback,ANGELONE.NS,Financial Services,378.9,3.65,300.5,1.93,0.22,1.538,DistTo10/20MA=-0.46xATR
-MeanRev_Pullback,SJS.NS,Unclassified,2182.4,3.06,16.6,1.21,0.12,1.524,DistTo10/20MA=0.48xATR
-MeanRev_Pullback,SHAILY.NS,Unclassified,3694.1,3.9,58.0,2.44,0.17,1.511,DistTo10/20MA=0.49xATR
-MeanRev_Pullback,ARFIN.NS,Unclassified,114.41,4.77,31.7,2.28,0.33,1.506,DistTo10/20MA=-0.49xATR
-MeanRev_Pullback,SOLARINDS.NS,Chemicals,20075.0,2.64,185.6,1.26,0.42,1.502,DistTo10/20MA=0.50xATR
-MeanRev_Pullback,VSSL.NS,Unclassified,411.05,4.67,19.2,1.59,0.15,1.501,DistTo10/20MA=0.50xATR
-MeanRev_Pullback,RPEL.NS,Unclassified,1995.0,5.08,38.8,0.83,0.21,1.49,DistTo10/20MA=0.51xATR
-MeanRev_Pullback,CPPLUS.NS,Capital Goods,4488.4,4.19,109.0,1.66,0.59,1.487,DistTo10/20MA=0.51xATR
-MeanRev_Pullback,PGIL.NS,Unclassified,1659.4,3.95,29.8,2.7,0.41,1.483,DistTo10/20MA=0.52xATR
-MeanRev_Pullback,TEXRAIL.NS,Unclassified,114.1,3.35,15.4,0.59,0.21,1.467,DistTo10/20MA=0.53xATR
-MeanRev_Pullback,QUADFUTURE.NS,Unclassified,454.1,5.93,55.6,1.09,0.14,1.467,DistTo10/20MA=0.53xATR
-MeanRev_Pullback,HONASA.NS,Fast Moving Consumer Goods,566.0,3.66,129.3,2.46,0.2,1.442,DistTo10/20MA=0.56xATR
-MeanRev_Pullback,SHADOWFAX.NS,Unclassified,328.2,3.61,74.2,1.96,0.11,1.429,DistTo10/20MA=0.57xATR
-MeanRev_Pullback,INDHOTEL.NS,Consumer Services,912.55,2.72,311.7,1.44,0.28,1.426,DistTo10/20MA=0.57xATR
-MeanRev_Pullback,FINEORG.NS,Unclassified,6782.5,4.47,34.7,2.95,0.25,1.418,DistTo10/20MA=0.58xATR
-MeanRev_Pullback,INDUSINDBK.NS,Financial Services,996.15,2.82,279.9,2.17,0.16,1.415,DistTo10/20MA=0.59xATR
-MeanRev_Pullback,360ONE.NS,Financial Services,1280.3,2.85,104.1,2.87,0.22,1.378,DistTo10/20MA=0.62xATR
-MeanRev_Pullback,SONACOMS.NS,Automobile and Auto Components,1003.5,2.62,188.4,3.01,0.17,1.372,DistTo10/20MA=0.63xATR
-MeanRev_Pullback,PRIVISCL.NS,Chemicals,4030.0,2.48,55.9,3.87,0.25,1.321,DistTo10/20MA=0.68xATR
-MeanRev_Pullback,TALBROAUTO.NS,Unclassified,435.55,4.69,39.0,1.76,0.11,1.3,DistTo10/20MA=0.70xATR
-MeanRev_Pullback,CHEMPLASTS.NS,Unclassified,336.75,7.16,70.3,3.41,0.07,1.286,DistTo10/20MA=0.71xATR
-MeanRev_Pullback,GOKEX.NS,Unclassified,913.75,4.08,125.6,3.64,0.17,1.284,DistTo10/20MA=0.72xATR
-MeanRev_Pullback,HLEGLAS.NS,Unclassified,490.75,5.15,16.1,1.84,0.21,1.263,DistTo10/20MA=0.74xATR
-MeanRev_Pullback,JYOTICNC.NS,Capital Goods,1203.3,3.69,64.7,3.14,0.31,1.232,DistTo10/20MA=0.77xATR
-MeanRev_Pullback,GABRIEL.NS,Automobile and Auto Components,1516.0,3.79,49.1,0.88,0.23,1.189,DistTo10/20MA=0.81xATR
-MeanRev_Pullback,MINDACORP.NS,Automobile and Auto Components,795.75,3.7,64.3,2.58,0.28,1.166,DistTo10/20MA=0.83xATR
-MeanRev_Pullback,ASTRAMICRO.NS,Unclassified,1844.8,4.17,103.0,2.14,0.23,1.149,DistTo10/20MA=0.85xATR
-MeanRev_Pullback,THELEELA.NS,Unclassified,772.25,3.91,42.5,2.71,0.2,1.146,DistTo10/20MA=0.85xATR
-MeanRev_Pullback,KRISHANA.NS,Unclassified,253.0,2.47,21.8,2.25,0.23,1.084,DistTo10/20MA=0.92xATR
-MeanRev_Pullback,EICHERMOT.NS,Automobile and Auto Components,8455.0,1.86,279.7,3.71,0.23,1.075,DistTo10/20MA=0.92xATR
-MeanRev_Pullback,INOXINDIA.NS,Capital Goods,2595.6,4.34,124.8,3.46,0.14,1.073,DistTo10/20MA=0.93xATR
-MeanRev_Pullback,BALRAMCHIN.NS,Fast Moving Consumer Goods,663.55,3.33,68.8,0.36,0.19,1.072,DistTo10/20MA=0.93xATR
-MeanRev_Pullback,GROWW.NS,Financial Services,246.13,3.25,559.7,3.21,0.25,1.068,DistTo10/20MA=0.93xATR
-MeanRev_Pullback,SETL.NS,Unclassified,505.15,5.52,40.3,2.98,0.46,1.06,DistTo10/20MA=0.94xATR
-MeanRev_Pullback,ETERNAL.NS,Consumer Services,409.45,2.23,889.4,4.5,0.15,1.05,DistTo10/20MA=0.95xATR
-MeanRev_Pullback,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.13,361.4,0.44,0.71,1.041,DistTo10/20MA=0.96xATR
-MeanRev_Pullback,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,1.012,DistTo10/20MA=0.99xATR
-Focus_IntradayRev,AKUMS.NS,Unclassified,905.0,3.59,41.0,3.02,0.35,102.585,ClosePos=92% | UndercutPriorLow
-Focus_IntradayRev,MOTILALOFS.NS,Financial Services,1331.0,3.2,170.4,3.81,0.25,99.562,ClosePos=89% | UndercutPriorLow
-Focus_IntradayRev,CHEMPLASTS.NS,Unclassified,336.75,7.16,70.3,3.41,0.07,98.657,ClosePos=90% | UndercutPriorLow
-Focus_IntradayRev,KIRLPNU.NS,Unclassified,714.45,4.58,18.0,2.03,0.07,98.605,ClosePos=87% | UndercutPriorLow
-Focus_IntradayRev,ARMEE.NS,Unclassified,328.65,4.42,17.6,1.81,0.32,98.284,ClosePos=87% | UndercutPriorLow
-Focus_IntradayRev,PARAGMILK.NS,Unclassified,358.5,5.9,118.5,1.66,0.3,97.992,ClosePos=98% | UndercutPriorLow
-Focus_IntradayRev,EICHERMOT.NS,Automobile and Auto Components,8455.0,1.86,279.7,3.71,0.23,97.542,ClosePos=86% | UndercutPriorLow
-Focus_IntradayRev,INOXGREEN.NS,Unclassified,116.77,4.96,18.0,0.47,0.05,97.034,ClosePos=90% | UndercutPriorLow
-Focus_IntradayRev,STARHEALTH.NS,Financial Services,622.6,3.29,34.9,2.36,0.15,96.437,ClosePos=86% | UndercutPriorLow
-Focus_IntradayRev,APOLLOTYRE.NS,Automobile and Auto Components,424.75,2.71,45.9,0.39,0.27,96.005,ClosePos=95% | UndercutPriorLow
-Focus_IntradayRev,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.13,361.4,0.44,0.71,94.002,ClosePos=90% | UndercutPriorLow
-Focus_IntradayRev,ACE.NS,Capital Goods,1317.7,3.12,43.5,2.18,0.26,93.971,ClosePos=94% | UndercutPriorLow
-Focus_IntradayRev,TRENT.NS,Consumer Services,3343.6,2.57,435.7,2.21,0.28,93.783,ClosePos=94% | UndercutPriorLow
-Focus_IntradayRev,NELCAST.NS,Unclassified,206.17,7.86,70.6,3.14,4.42,93.318,ClosePos=83% | UndercutPriorLow
-Focus_IntradayRev,KDDL.NS,Unclassified,4460.2,3.85,18.5,1.24,0.17,92.979,ClosePos=93% | UndercutPriorLow
-Focus_IntradayRev,HMAAGRO.NS,Unclassified,33.74,6.03,21.1,0.15,0.13,90.514,ClosePos=91% | UndercutPriorLow
-Focus_IntradayRev,KRISHANA.NS,Unclassified,253.0,2.47,21.8,2.25,0.23,89.809,ClosePos=85% | UndercutPriorLow
-Focus_IntradayRev,VSSL.NS,Unclassified,411.05,4.67,19.2,1.59,0.15,88.554,ClosePos=77% | UndercutPriorLow
-Focus_IntradayRev,ROTO.NS,Unclassified,72.46,5.25,39.7,0.66,0.14,88.236,ClosePos=83% | UndercutPriorLow
-Focus_IntradayRev,RELIGARE.NS,Unclassified,230.92,2.73,17.2,1.16,0.09,86.551,ClosePos=78% | UndercutPriorLow
-Focus_IntradayRev,MARICO.NS,Fast Moving Consumer Goods,938.8,1.96,145.6,1.94,0.21,86.281,ClosePos=85% | UndercutPriorLow
-Focus_IntradayRev,QUADFUTURE.NS,Unclassified,454.1,5.93,55.6,1.09,0.14,83.47,ClosePos=74% | UndercutPriorLow
-Focus_IntradayRev,BECTORFOOD.NS,Unclassified,220.29,4.03,21.1,0.73,0.08,81.369,ClosePos=81% | UndercutPriorLow
-Focus_IntradayRev,ABCAPITAL.NS,Financial Services,403.25,2.29,83.7,0.54,0.37,80.093,ClosePos=80% | UndercutPriorLow
-Focus_IntradayRev,VEEGALAND.NS,Unclassified,142.83,5.0,65.5,0.12,0.03,78.641,ClosePos=79% | UndercutPriorLow
-Focus_IntradayRev,AFFLE.NS,Information Technology,1545.6,3.6,57.7,0.11,0.13,77.826,ClosePos=78% | UndercutPriorLow
-Focus_IntradayRev,MIIL.NS,Unclassified,731.8,4.52,18.6,0.7,0.57,77.531,ClosePos=71% | UndercutPriorLow
-Focus_IntradayRev,KITEX.NS,Unclassified,163.89,6.44,144.2,1.9,0.07,77.149,ClosePos=77% | UndercutPriorLow
-Focus_IntradayRev,CEMPRO.NS,Construction,1303.9,3.95,28.1,0.02,0.11,76.0,ClosePos=70% | UndercutPriorLow
-Focus_IntradayRev,VENUSPIPES.NS,Unclassified,1807.2,3.31,17.2,0.62,0.11,75.467,ClosePos=72% | UndercutPriorLow
-Focus_IntradayRev,HINDUNILVR.NS,Fast Moving Consumer Goods,2121.9,1.94,334.3,1.61,0.11,75.308,ClosePos=75% | UndercutPriorLow
-Focus_IntradayRev,RPEL.NS,Unclassified,1995.0,5.08,38.8,0.83,0.21,75.034,ClosePos=75% | UndercutPriorLow
-Focus_IntradayRev,DELHIVERY.NS,Services,461.7,2.15,108.8,1.95,0.08,75.0,ClosePos=75% | UndercutPriorLow
-Focus_IntradayRev,PDSL.NS,Unclassified,429.65,4.44,21.8,0.77,0.06,72.656,ClosePos=73% | UndercutPriorLow
-Focus_IntradayRev,SHALPAINTS.NS,Unclassified,110.11,6.1,214.7,0.3,1.32,72.438,ClosePos=72% | UndercutPriorLow
-Focus_IntradayRev,EIHOTEL.NS,Consumer Services,342.75,3.48,20.9,1.02,0.13,70.732,ClosePos=71% | UndercutPriorLow
+HighADR_5+,NELCAST.NS,Unclassified,201.33,7.86,70.8,2.79,4.63,72.643,ADR=7.9% | 1M=37.6% | 3M=70.1%
+HighADR_5+,CHEMPLASTS.NS,Unclassified,336.2,7.17,70.3,3.37,0.08,65.827,ADR=7.2% | 1M=30.7% | 3M=70.3%
+HighADR_5+,SETL.NS,Unclassified,504.7,5.52,40.3,2.97,0.47,46.525,ADR=5.5% | 1M=33.8% | 3M=25.4%
+HighADR_5+,GREAVESCOT.NS,Unclassified,351.05,5.67,118.3,3.4,0.07,29.747,ADR=5.7% | 1M=5.0% | 3M=49.5%
+HighADR_5+,HLEGLAS.NS,Unclassified,491.0,5.15,16.1,1.85,0.21,28.022,ADR=5.1% | 1M=19.5% | 3M=17.1%
+HighADR_5+,BBOX.NS,Information Technology,989.65,6.47,305.6,1.03,0.4,24.486,ADR=6.5% | 1M=12.6% | 3M=23.7%
+HighADR_5+,GALAPREC.NS,Unclassified,1298.8,6.8,66.5,1.04,0.43,23.147,ADR=6.8% | 1M=16.2% | 3M=13.9%
+HighADR_5+,KRISHNADEF.NS,Unclassified,1375.7,5.46,21.4,0.66,0.51,22.1,ADR=5.5% | 1M=3.8% | 3M=36.6%
+HighADR_5+,SHALPAINTS.NS,Unclassified,110.58,6.1,215.0,0.34,1.37,20.815,ADR=6.1% | 1M=-3.5% | 3M=48.6%
+HighADR_5+,SYNCOMF.NS,Unclassified,29.04,7.64,139.6,2.05,0.42,20.509,ADR=7.6% | 1M=5.1% | 3M=30.8%
+HighADR_5+,PARAGMILK.NS,Unclassified,353.4,5.9,118.8,1.42,0.36,18.406,ADR=5.9% | 1M=4.1% | 3M=28.5%
+HighADR_5+,KSHINTL.NS,Unclassified,1113.2,5.06,83.3,1.63,0.16,16.349,ADR=5.1% | 1M=9.8% | 3M=13.1%
+HighADR_5+,SPAL.NS,Unclassified,212.45,7.33,37.6,1.01,0.12,14.56,ADR=7.3% | 1M=9.6% | 3M=10.0%
+HighADR_5+,ROTO.NS,Unclassified,71.52,5.25,39.7,0.45,0.15,12.104,ADR=5.3% | 1M=5.2% | 3M=13.9%
+HighADR_5+,ARIS.NS,Unclassified,180.23,6.9,36.6,0.47,0.1,7.841,ADR=6.9% | 1M=-10.1% | 3M=35.9%
+HighADR_5+,RPEL.NS,Unclassified,1980.6,5.08,38.8,0.71,0.24,7.019,ADR=5.1% | 1M=-1.3% | 3M=16.5%
+HighADR_5+,PARAS.NS,Unclassified,1445.8,5.43,416.8,0.97,0.23,6.043,ADR=5.4% | 1M=1.1% | 3M=9.9%
+HighADR_5+,AVALON.NS,Unclassified,2128.5,5.05,59.3,0.87,0.23,3.129,ADR=5.0% | 1M=7.4% | 3M=-8.6%
+HighADR_5+,QUADFUTURE.NS,Unclassified,453.3,5.93,55.6,1.06,0.14,2.801,ADR=5.9% | 1M=11.4% | 3M=-17.2%
+HighADR_5+,IDEAFORGE.NS,Unclassified,797.15,5.77,52.1,0.55,0.12,0.699,ADR=5.8% | 1M=-4.9% | 3M=11.3%
+HighADR_5+,HMAAGRO.NS,Unclassified,33.66,6.03,21.1,0.12,0.13,0.25,ADR=6.0% | 1M=-19.9% | 3M=40.4%
+HighADR_5+,GMMPFAUDLR.NS,Unclassified,1441.4,5.12,47.1,1.1,0.19,-0.085,ADR=5.1% | 1M=1.2% | 3M=-2.6%
+HighADR_5+,ARROWGREEN.NS,Packaging,700.3,5.38,26.5,0.19,7.3,-1.733,ADR=5.4% | 1M=9.6% | 3M=-22.7%
+IPO_Base,SHADOWFAX.NS,Unclassified,328.3,3.61,74.3,1.97,0.12,-3.724,228 bars | OffHigh=-3.7%
+IPO_Base,SEDEMAC.NS,Unclassified,3719.3,4.2,46.5,2.75,0.42,-3.874,198 bars | OffHigh=-3.9%
+IPO_Base,MKJEWELS.NS,Unclassified,201.99,5.8,61.0,,,-4.627,38 bars | OffHigh=-4.6%
+IPO_Base,HDFIRE.NS,Unclassified,321.0,4.91,16.8,,,-5.588,48 bars | OffHigh=-5.6%
+IPO_Base,RENTOMOJO.NS,Unclassified,641.85,4.57,58.5,1.7,0.29,-6.094,70 bars | OffHigh=-6.1%
+IPO_Base,DHOOTTRANS.NS,Unclassified,1812.4,3.86,72.8,2.34,0.37,-6.577,92 bars | OffHigh=-6.6%
+IPO_Base,SYMBIOTEC.NS,Unclassified,1697.8,4.62,78.9,2.2,0.16,-7.371,81 bars | OffHigh=-7.4%
+IPO_Base,NSE.BO,Unclassified,2540.75,2.7,1305.3,4.47,0.22,-7.575,65 bars | OffHigh=-7.6%
+IPO_Base,ZETWERK.NS,Unclassified,231.0,5.59,158.3,,,-8.696,46 bars | OffHigh=-8.7%
+IPO_Base,INDOMIM.NS,Unclassified,1482.0,3.94,118.8,2.7,0.23,-9.573,104 bars | OffHigh=-9.6%
+IPO_Base,TEMPSENS.NS,Unclassified,571.15,4.24,52.7,1.43,0.09,-10.034,84 bars | OffHigh=-10.0%
+IPO_Base,SMT.NS,Unclassified,629.0,5.77,40.7,,,-11.905,47 bars | OffHigh=-11.9%
+IPO_Base,ARMEE.NS,Unclassified,328.85,4.42,17.6,1.82,0.32,-12.307,61 bars | OffHigh=-12.3%
+IPO_Base,MILKYMIST.NS,Unclassified,320.75,4.2,39.0,0.59,0.5,-13.777,92 bars | OffHigh=-13.8%
+IPO_Base,TONBO.NS,Unclassified,1726.4,5.29,247.3,,,-15.662,47 bars | OffHigh=-15.7%
+IPO_Base,KWIL.NS,Unclassified,42.74,4.0,39.0,1.54,0.34,-15.667,215 bars | OffHigh=-15.7%
+IPO_Base,BONDADA.NS,Unclassified,259.05,5.46,20.7,,,-15.893,42 bars | OffHigh=-15.9%
+IPO_Base,CLEANMAX.NS,Power,1285.6,2.66,19.9,0.57,0.09,-16.302,205 bars | OffHigh=-16.3%
+IPO_Base,AMAGI.NS,Unclassified,591.95,3.98,30.8,1.39,0.71,-18.621,231 bars | OffHigh=-18.6%
+IPO_Base,FRACTAL.NS,Information Technology,845.55,3.25,39.4,1.4,0.1,-24.369,214 bars | OffHigh=-24.4%
+MegaCap,HDFCBANK.NS,Financial Services,837.75,1.8,1889.7,1.75,0.16,1889.651,TO=₹1890 Cr | RVOL-exempt
+MegaCap,ICICIBANK.NS,Financial Services,1625.1,1.66,1600.2,1.93,0.16,1600.219,TO=₹1600 Cr | RVOL-exempt
+MegaCap,BSE.NS,Financial Services,4102.2,3.02,1454.9,1.63,0.48,1454.928,TO=₹1455 Cr | RVOL-exempt
+MegaCap,SWIGGY.NS,Consumer Services,196.01,5.99,1320.3,0.27,0.41,1320.331,TO=₹1320 Cr | RVOL-exempt
+MegaCap,NSE.BO,Unclassified,2540.75,2.7,1305.3,4.47,0.22,1305.3,TO=₹1305 Cr | RVOL-exempt
+MegaCap,ETERNAL.NS,Consumer Services,409.35,2.23,889.9,4.49,0.16,889.893,TO=₹890 Cr | RVOL-exempt
+MegaCap,MCX.NS,Financial Services,3866.9,3.1,761.5,1.42,0.28,761.549,TO=₹762 Cr | RVOL-exempt
+MegaCap,AXISBANK.NS,Financial Services,1385.6,1.85,728.5,1.32,0.11,728.492,TO=₹728 Cr | RVOL-exempt
+MegaCap,KOTAKBANK.NS,Financial Services,511.8,2.12,676.7,1.68,0.35,676.692,TO=₹677 Cr | RVOL-exempt
+MegaCap,LT.NS,Construction,4143.0,1.64,664.8,0.83,0.12,664.809,TO=₹665 Cr | RVOL-exempt
+MegaCap,DATAPATTNS.NS,Capital Goods,4923.0,4.18,652.9,2.68,0.31,652.892,TO=₹653 Cr | RVOL-exempt
+MegaCap,KALYANKJIL.NS,Consumer Durables,693.85,3.95,644.9,1.9,0.87,644.88,TO=₹645 Cr | RVOL-exempt
+MegaCap,BAJFINANCE.NS,Financial Services,1084.6,2.56,639.1,1.06,0.28,639.057,TO=₹639 Cr | RVOL-exempt
+MegaCap,GROWW.NS,Financial Services,245.46,3.25,560.1,3.12,0.26,560.132,TO=₹560 Cr | RVOL-exempt
+MegaCap,BOSCHLTD.NS,Automobile and Auto Components,2785.0,3.89,556.6,1.26,0.3,556.565,TO=₹557 Cr | RVOL-exempt
+MegaCap,HAL.NS,Capital Goods,5338.5,2.42,532.8,1.14,0.45,532.831,TO=₹533 Cr | RVOL-exempt
+MegaCap,M&M.NS,Automobile and Auto Components,3387.0,2.1,530.7,1.37,0.19,530.671,TO=₹531 Cr | RVOL-exempt
+GapUp_Cont,POLYCAB.NS,Capital Goods,7315.0,2.44,323.5,-1.21,5.32,31.086,Gap=+5.8% | RVOL50=5.32x
+Reversal,TIRUMALCHM.NS,Unclassified,108.9,5.77,18.1,-1.16,28.61,7.957,Bullish Engulfing
+Reversal,NELCAST.NS,Unclassified,201.33,7.86,70.8,2.79,4.63,1.822,ShakeoutReclaim Bullish Engulfing
+Reversal,GILLETTE.NS,Fast Moving Consumer Goods,7062.5,2.16,16.9,-1.59,1.91,1.477,Bullish Harami
+Reversal,PATANJALI.NS,Fast Moving Consumer Goods,236.85,6.91,510.8,-5.12,1.97,1.264,Bullish Harami
+Reversal,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.14,362.4,0.44,0.76,1.06,ShakeoutReclaim
+Reversal,ASHOKLEY.NS,Capital Goods,133.17,2.35,288.0,-5.34,0.91,1.044,Bullish Harami
+Reversal,BRIGADE.NS,Realty,546.95,3.45,15.5,-1.29,0.38,1.035,ShakeoutReclaim
+Reversal,APOLLOTYRE.NS,Automobile and Auto Components,425.5,2.71,45.9,0.44,0.28,1.029,ShakeoutReclaim
+Reversal,MOTILALOFS.NS,Financial Services,1332.0,3.2,170.5,3.83,0.27,0.994,ShakeoutReclaim Bullish Engulfing
+Reversal,JAMNAAUTO.NS,Unclassified,112.96,2.69,16.8,-5.12,0.29,0.989,ShakeoutReclaim
+Reversal,EMAMILTD.NS,Fast Moving Consumer Goods,430.0,2.97,57.6,2.06,0.57,0.971,Long Lower Shadow
+Reversal,BSOFT.NS,Information Technology,259.95,3.29,64.3,-5.6,0.15,0.967,ShakeoutReclaim
+Reversal,SHRIRAMFIN.NS,Financial Services,837.7,2.6,775.7,-3.14,0.23,0.962,Bullish Harami
+Reversal,INOXWIND.NS,Capital Goods,46.46,4.87,136.9,-3.39,0.79,0.962,"Doji, Long Lower Shadow"
+Reversal,MARINE.NS,Unclassified,407.5,4.96,57.6,-0.88,0.4,0.96,Bullish Harami
+Reversal,DABUR.NS,Fast Moving Consumer Goods,372.4,2.35,58.4,-1.67,0.46,0.958,Bullish Harami
+Reversal,BSE.NS,Financial Services,4102.2,3.02,1454.9,1.63,0.48,0.95,Bullish Harami
+Reversal,RBA.NS,Unclassified,87.59,3.72,26.6,-0.99,0.11,0.944,"Doji, Hammer"
+Reversal,VISL.NS,Metals & Mining,19.85,3.52,22.2,-5.37,1.03,0.942,ShakeoutReclaim
+Reversal,TRENT.NS,Consumer Services,3338.3,2.57,435.9,2.15,0.3,0.942,ShakeoutReclaim Hammer
+Reversal,KDDL.NS,Unclassified,4463.0,3.86,18.5,1.25,0.19,0.94,ShakeoutReclaim Bullish Engulfing
+Reversal,HSCL.NS,Chemicals,540.9,3.96,216.4,-0.8,0.28,0.94,ShakeoutReclaim
+Reversal,JUBLFOOD.NS,Consumer Services,406.35,2.89,87.4,-1.28,0.53,0.932,ShakeoutReclaim Long Lower Shadow
+Reversal,ASIANPAINT.NS,Consumer Durables,2443.9,2.01,166.0,-1.01,0.19,0.931,ShakeoutReclaim
+Reversal,SMLMAH.NS,Unclassified,4043.4,3.48,22.3,-3.84,0.4,0.924,ShakeoutReclaim
+Reversal,AKUMS.NS,Unclassified,901.1,3.59,41.0,2.91,0.36,0.911,"Doji, Long Lower Shadow"
+Reversal,TATASTEEL.NS,Metals & Mining,156.96,1.79,325.4,-4.16,0.25,0.909,Bullish Harami
+Reversal,CONCOR.NS,Services,393.65,2.18,61.1,-2.82,0.22,0.9,Bullish Engulfing
+Reversal,PAISALO.NS,Non Banking Financial Company (NBFC),71.41,3.86,72.6,-1.16,0.33,0.894,"Doji, Long Lower Shadow"
+Reversal,NSDL.BO,Unclassified,732.95,1.88,29.0,-1.9,0.26,0.885,ShakeoutReclaim
+Reversal,MARICO.NS,Fast Moving Consumer Goods,938.3,1.96,145.8,1.91,0.23,0.878,ShakeoutReclaim
+Reversal,TATACONSUM.NS,Fast Moving Consumer Goods,1078.1,2.51,131.3,-0.58,0.46,0.877,Bullish Harami
+Reversal,PARAGMILK.NS,Unclassified,353.4,5.9,118.8,1.42,0.36,0.865,ShakeoutReclaim
+Reversal,IVALUE.NS,Unclassified,327.5,9.31,214.9,3.04,0.83,0.843,Bullish Harami
+Reversal,TVSSCS.NS,Unclassified,101.15,4.09,37.9,-3.54,0.26,0.842,Hammer
+Reversal,CDSL.NS,Financial Services,1317.1,2.68,198.9,-1.35,0.32,0.837,ShakeoutReclaim
+Reversal,GENUSPOWER.NS,Unclassified,213.0,3.91,34.4,-5.18,0.38,0.836,Bullish Harami
+Reversal,INDSWFTLAB.NS,Unclassified,285.8,5.65,15.3,-2.56,0.21,0.833,Bullish Engulfing
+Reversal,E2E.NS,Unclassified,417.6,4.95,50.2,-3.52,0.21,0.83,"ShakeoutReclaim Doji, Long Lower Shadow"
+Reversal,BECTORFOOD.NS,Unclassified,220.25,4.03,21.1,0.73,0.08,0.826,ShakeoutReclaim
+Reversal,SUZLON.NS,Capital Goods,30.39,3.18,186.4,-4.57,0.37,0.826,Hammer
+Reversal,WEBELSOLAR.NS,Unclassified,61.35,5.66,16.2,-1.76,0.29,0.826,ShakeoutReclaim
+Reversal,CHEMPLASTS.NS,Unclassified,336.2,7.17,70.3,3.37,0.08,0.819,ShakeoutReclaim Bullish Engulfing
+Reversal,INOXGREEN.NS,Unclassified,116.53,4.96,18.0,0.43,0.05,0.818,ShakeoutReclaim
+Reversal,EMIL.NS,Unclassified,128.59,4.43,28.6,-2.34,0.17,0.815,ShakeoutReclaim Bullish Engulfing
+Reversal,BLUESTONE.NS,Unclassified,769.0,3.93,30.8,1.69,0.1,0.798,"Doji, Long Lower Shadow"
+Reversal,EICHERMOT.NS,Automobile and Auto Components,8425.0,1.86,280.1,3.52,0.25,0.797,ShakeoutReclaim
+Reversal,TVSMOTOR.NS,Automobile and Auto Components,4307.3,2.35,309.1,-0.35,0.32,0.794,Hammer
+Reversal,INDHOTEL.NS,Consumer Services,914.45,2.72,312.3,1.51,0.31,0.792,ShakeoutReclaim
+Reversal,VBL.NS,Fast Moving Consumer Goods,414.0,2.63,162.7,-0.83,0.17,0.788,Bullish Harami
+Reversal,ENGINERSIN.NS,Construction,341.05,4.08,153.9,3.31,0.33,0.787,Bullish Engulfing
+Reversal,IRCON.NS,Construction,100.42,3.11,28.2,-1.44,0.42,0.787,Hammer
+Reversal,JIOFIN.NS,Financial Services,197.91,2.0,221.3,-4.08,0.36,0.78,Bullish Harami
+Reversal,FIVESTAR.NS,Financial Services,337.0,3.32,35.5,-4.92,0.23,0.777,ShakeoutReclaim
+Reversal,DELHIVERY.NS,Services,461.7,2.15,108.9,1.95,0.09,0.772,"ShakeoutReclaim Doji, Long Lower Shadow"
+Reversal,BBOX.NS,Information Technology,989.65,6.47,305.6,1.03,0.4,0.771,ShakeoutReclaim
+Reversal,SAMBHV.NS,Unclassified,182.06,3.43,23.4,1.6,0.18,0.764,Long Lower Shadow
+Reversal,GOLDIAM.NS,Unclassified,266.6,3.52,41.4,-2.35,0.11,0.761,Hammer
+Reversal,RAILTEL.NS,Telecommunication,210.28,3.9,25.2,-2.9,0.72,0.758,Bullish Harami
+Reversal,AMBER.NS,Consumer Durables,6011.5,3.01,113.3,-2.58,0.3,0.757,Long Lower Shadow
+Reversal,JKTYRE.NS,Automobile and Auto Components,332.2,2.61,15.4,-1.94,0.14,0.756,Hammer
+Reversal,VOGL.NS,Oil Gas & Consumable Fuels,23.33,4.41,44.4,-4.01,0.32,0.754,Bullish Harami
+Reversal,HIKAL.NS,Unclassified,220.51,4.51,62.5,-0.26,0.06,0.751,Hammer
+Reversal,KMEW.NS,Unclassified,699.2,4.13,28.2,0.26,0.29,0.75,Hammer
+Reversal,BHARATFORG.NS,Automobile and Auto Components,1804.8,2.74,317.5,0.03,0.16,0.749,Bullish Harami
+Reversal,RAYMONDLSL.NS,Unclassified,524.6,5.19,56.9,-0.64,0.07,0.748,ShakeoutReclaim
+Reversal,EDELWEISS.NS,Unclassified,111.0,3.26,34.4,-2.63,0.15,0.743,"ShakeoutReclaim Doji, Long Lower Shadow"
+Reversal,ROLEXRINGS.NS,Unclassified,185.48,4.47,43.0,-0.53,0.3,0.742,ShakeoutReclaim
+Reversal,AWL.NS,Fast Moving Consumer Goods,153.04,2.11,19.7,-3.21,0.14,0.741,ShakeoutReclaim
+Reversal,GOKEX.NS,Unclassified,914.75,4.08,125.7,3.66,0.19,0.74,Long Lower Shadow
+Reversal,IGIL.NS,Services,449.0,3.98,53.6,0.73,0.09,0.733,Bullish Harami
+Reversal,MUFIN.NS,Unclassified,119.35,3.51,41.8,-3.06,0.25,0.73,"Doji, Long Lower Shadow"
+Reversal,SAIL.NS,Metals & Mining,144.72,2.65,387.9,-4.11,0.59,0.719,Bullish Harami
+Reversal,KITEX.NS,Unclassified,163.52,6.44,144.3,1.86,0.07,0.712,"Doji, Long Lower Shadow"
+Reversal,IXIGO.NS,Unclassified,148.75,4.76,32.3,-1.16,0.05,0.708,ShakeoutReclaim
+Reversal,SBILIFE.NS,Financial Services,1723.1,2.13,130.2,-1.08,0.16,0.705,"Doji, Long Lower Shadow"
+Reversal,HDFIRE.NS,Unclassified,321.0,4.91,16.8,,,0.703,ShakeoutReclaim
+Reversal,MOIL.NS,Unclassified,235.14,2.89,15.2,1.98,0.52,0.69,Bullish Harami
+Reversal,KANOHAR.NS,Unclassified,910.2,3.89,54.3,-2.09,0.08,0.688,ShakeoutReclaim
+Reversal,NTPC.NS,Power,313.85,1.86,271.9,-0.72,0.19,0.683,Bullish Harami
+Reversal,APARINDS.NS,Capital Goods,14334.0,4.17,287.9,-0.96,0.49,0.68,Bullish Harami
+Reversal,HEGRAPHITE.NS,Unclassified,574.2,4.91,44.4,,,0.671,Hammer
+Reversal,REDINGTON.NS,Services,310.75,3.76,92.5,-1.84,0.19,0.662,Bullish Harami
+Reversal,TARIL.NS,Capital Goods,259.15,2.78,21.9,-4.47,0.27,0.661,Bullish Harami
+Reversal,RAYMONDREL.NS,Unclassified,515.65,4.04,17.0,-3.36,0.14,0.65,Bullish Harami
+Reversal,IGL.NS,Oil Gas & Consumable Fuels,140.82,2.59,15.6,-1.16,0.14,0.649,Bullish Harami
+Reversal,SHIPROCKET.NS,Unclassified,112.9,4.24,58.9,-1.74,0.07,0.639,Bullish Engulfing
+Reversal,UPL.NS,Chemicals,467.9,2.79,101.1,-4.9,0.12,0.633,Bullish Harami
+Reversal,NMDC.NS,Metals & Mining,63.2,1.74,66.8,-3.66,0.3,0.632,Bullish Harami
+Reversal,JPPOWER.NS,Power,10.41,3.56,41.3,-4.94,0.7,0.629,"Bullish Harami, Doji"
+Reversal,HDFCBANK.NS,Financial Services,837.75,1.8,1889.7,1.75,0.16,0.628,Bullish Harami
+Reversal,JAIBALAJI.NS,Unclassified,61.63,5.18,83.1,-0.47,0.07,0.624,Bullish Harami
+Reversal,BLS.NS,Consumer Services,274.65,5.68,227.5,2.21,0.17,0.617,Bullish Harami
+Reversal,ATGL.NS,Oil Gas & Consumable Fuels,449.05,2.58,30.6,-5.59,1.43,0.616,Inverted Hammer
+Reversal,SAREGAMA.NS,Unclassified,525.65,4.11,22.9,-2.59,0.08,0.613,Bullish Harami
+Reversal,LTF.NS,Financial Services,257.05,3.0,109.7,-1.0,0.31,0.579,Bullish Harami
+Reversal,MIDHANI.NS,Unclassified,378.1,3.33,40.3,-0.58,0.15,0.576,Bullish Harami
+Reversal,SAGILITY.NS,Information Technology,39.85,2.89,89.6,-3.62,0.15,0.572,Bullish Harami
+Reversal,EIEL.NS,Unclassified,145.19,4.08,17.7,-3.28,0.84,0.565,Inverted Hammer
+Reversal,KOTAKBANK.NS,Financial Services,511.8,2.12,676.7,1.68,0.35,0.564,Bullish Harami
+Reversal,BHEL.NS,Capital Goods,436.95,2.87,354.0,0.7,0.63,0.52,Bullish Harami
+Reversal,GPIL.NS,Capital Goods,197.73,3.15,16.7,-1.68,0.15,0.486,Bullish Harami
+Reversal,LLOYDSME.NS,Metals & Mining,1457.6,3.52,92.8,-3.52,0.44,0.485,"Bullish Harami, Doji"
+Reversal,FINCABLES.NS,Capital Goods,965.7,4.04,67.0,-4.3,0.92,0.461,Bullish Harami
+Reversal,MANORAMA.NS,Unclassified,1591.8,3.33,20.2,-4.02,0.5,0.443,Inverted Hammer
+Reversal,CAMS.NS,Financial Services,691.6,2.95,103.2,-0.98,0.42,0.441,Bullish Harami
+Reversal,GUJENERGY.NS,Unclassified,223.09,2.89,22.9,-0.71,0.13,0.426,Inverted Hammer
+Reversal,360ONE.NS,Financial Services,1278.7,2.85,104.1,2.83,0.23,0.418,"Bullish Harami, Doji"
+Reversal,NETWEB.NS,Information Technology,3968.5,3.27,246.6,-2.06,0.19,0.412,Bullish Harami
+Reversal,LLOYDSENGG.NS,Unclassified,69.26,3.78,34.2,-4.28,0.36,0.408,Bullish Harami
+Reversal,ITC.NS,Fast Moving Consumer Goods,294.75,1.91,393.6,0.76,0.13,0.392,Bullish Harami
+Reversal,VEDPOWER.NS,Power,32.68,4.08,57.7,-0.5,0.26,0.388,Bullish Engulfing
+Reversal,AFCONS.NS,Construction,170.82,3.55,40.8,-6.33,0.33,0.383,Inverted Hammer
+Reversal,SONATSOFTW.NS,Unclassified,192.61,3.5,19.6,-5.08,0.25,0.378,Bullish Harami
+Reversal,PCJEWELLER.NS,"Gems, Jewellery And Watches",12.16,5.06,448.7,-4.0,0.33,0.349,Bullish Harami
+Reversal,GLASSWALL.NS,Unclassified,222.7,4.55,59.0,-1.98,0.08,0.344,Inverted Hammer
+Reversal,LICHSGFIN.NS,Financial Services,546.85,3.18,134.7,-0.83,0.12,0.31,Inverted Hammer
+Reversal,JPL.NS,Telecom - Cellular & Fixed line services,1358.5,1.29,346.3,,,0.286,"Bullish Harami, Doji"
+Reversal,SBIFUNDS.NS,Unclassified,492.0,2.3,69.7,-1.1,0.1,0.28,Inverted Hammer
+Reversal,ARFIN.NS,Unclassified,114.33,4.77,31.9,2.26,0.44,0.272,"Bullish Harami, Doji"
+Reversal,JINDALSTEL.NS,Metals & Mining,1082.4,2.33,71.4,-0.95,0.29,0.27,"Bullish Harami, Doji"
+Reversal,RENUKA.NS,Unclassified,17.08,4.62,22.7,-2.01,0.09,0.261,"Bullish Harami, Doji"
+Reversal,KARURVYSYA.NS,Financial Services,297.8,4.28,182.7,-3.88,0.32,0.256,Bullish Harami
+Reversal,ICICIBANK.NS,Financial Services,1625.1,1.66,1600.2,1.93,0.16,0.238,Bullish Harami
+Reversal,ADANIGREEN.NS,Power,1044.3,3.05,259.5,-5.9,0.23,0.232,Bullish Harami
+Reversal,SETL.NS,Unclassified,504.7,5.52,40.3,2.97,0.47,0.2,"Doji, Inverted Hammer"
+Reversal,DHANBANK.NS,Unclassified,36.31,5.45,63.6,-0.87,0.04,0.185,Inverted Hammer
+Reversal,STLNETWORK.NS,Unclassified,41.0,5.09,28.1,-0.22,0.31,0.177,"Doji, Inverted Hammer"
+Reversal,TMB.NS,Unclassified,682.0,3.39,15.4,-5.18,0.11,0.176,Inverted Hammer
+Reversal,GSPLTRANS.NS,Unclassified,94.83,3.83,16.1,-3.11,0.29,0.176,Inverted Hammer
+Reversal,CASTROLIND.NS,Oil Gas & Consumable Fuels,188.71,1.0,21.4,-1.4,0.1,0.175,Inverted Hammer
+Reversal,ADANIENSOL.NS,Power,1204.8,3.42,254.9,-3.14,0.34,0.175,Inverted Hammer
+Reversal,SCI.NS,Services,210.37,4.23,186.3,-3.24,0.16,0.154,"Doji, Inverted Hammer"
+Reversal,MVELECTRO.NS,Unclassified,654.85,3.99,35.7,-3.23,0.04,0.119,Inverted Hammer
+Reversal,THELEELA.NS,Unclassified,769.95,3.91,42.5,2.63,0.2,0.104,Inverted Hammer
+Reversal,ZETWERK.NS,Unclassified,231.0,5.59,158.3,,,0.035,Inverted Hammer
+Resilience_VARS,AJAXENGG.NS,Unclassified,748.95,4.74,16.4,3.78,1.2,8.312,VARS=8.31 | Day=+2.0%
+Resilience_VARS,IVALUE.NS,Unclassified,327.5,9.31,214.9,3.04,0.83,8.294,VARS=8.29 | Day=+3.9%
+Resilience_VARS,CHEMPLASTS.NS,Unclassified,336.2,7.17,70.3,3.37,0.08,7.65,VARS=7.65 | Day=+1.0%
+Resilience_VARS,CRAFTSMAN.NS,Automobile and Auto Components,13841.0,3.49,55.2,4.03,0.43,6.885,VARS=6.89 | Day=+1.5%
+Resilience_VARS,MOTILALOFS.NS,Financial Services,1332.0,3.2,170.5,3.83,0.27,5.894,VARS=5.89 | Day=+0.5%
+Resilience_VARS,MOIL.NS,Unclassified,235.14,2.89,15.2,1.98,0.52,5.785,VARS=5.78 | Day=+0.9%
+Resilience_VARS,ENGINERSIN.NS,Construction,341.05,4.08,153.9,3.31,0.33,5.773,VARS=5.77 | Day=+1.3%
+Resilience_VARS,SHRIPISTON.NS,Automobile and Auto Components,4697.8,3.61,51.7,1.68,0.26,5.624,VARS=5.62 | Day=+0.0%
+Resilience_VARS,LUMAXTECH.NS,Unclassified,2755.9,4.31,48.1,4.23,0.45,5.495,VARS=5.50 | Day=+0.3%
+Resilience_VARS,EICHERMOT.NS,Automobile and Auto Components,8425.0,1.86,280.1,3.52,0.25,5.346,VARS=5.35 | Day=+0.3%
+Resilience_VARS,TORNTPOWER.NS,Power,1239.8,2.4,22.2,1.63,0.98,4.955,VARS=4.95 | Day=+2.3%
+Resilience_VARS,SENORES.NS,Unclassified,1175.0,3.35,16.2,0.1,0.41,4.792,VARS=4.79 | Day=+3.8%
+Resilience_VARS,360ONE.NS,Financial Services,1278.7,2.85,104.1,2.83,0.23,4.551,VARS=4.55 | Day=+1.2%
+Resilience_VARS,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.14,362.4,0.44,0.76,4.537,VARS=4.54 | Day=+1.8%
+Resilience_VARS,ASTRAMICRO.NS,Unclassified,1834.9,4.17,103.0,2.01,0.24,4.222,VARS=4.22 | Day=+0.7%
+Resilience_VARS,KWIL.NS,Unclassified,42.74,4.0,39.0,1.54,0.34,3.749,VARS=3.75 | Day=+0.6%
+Resilience_VARS,JUBLINGREA.NS,Chemicals,614.35,3.85,138.1,0.87,0.11,3.555,VARS=3.56 | Day=+0.6%
+Resilience_VARS,MRF.NS,Automobile and Auto Components,133655.0,1.38,37.0,3.69,0.37,3.329,VARS=3.33 | Day=+0.0%
+Resilience_VARS,JMFINANCIL.NS,Financial Services,111.06,2.62,23.1,0.17,0.28,3.179,VARS=3.18 | Day=+0.4%
+Resilience_VARS,AMAGI.NS,Unclassified,591.95,3.98,30.8,1.39,0.71,3.171,VARS=3.17 | Day=+0.9%
+Resilience_VARS,TRENT.NS,Consumer Services,3338.3,2.57,435.9,2.15,0.3,3.095,VARS=3.10 | Day=+0.9%
+Resilience_VARS,INDHOTEL.NS,Consumer Services,914.45,2.72,312.3,1.51,0.31,2.8,VARS=2.80 | Day=+0.8%
+Resilience_VARS,SOLARINDS.NS,Chemicals,19990.0,2.64,185.7,1.1,0.44,2.722,VARS=2.72 | Day=+0.6%
+Resilience_VARS,RPEL.NS,Unclassified,1980.6,5.08,38.8,0.71,0.24,2.72,VARS=2.72 | Day=+0.4%
+Resilience_VARS,BALRAMCHIN.NS,Fast Moving Consumer Goods,662.75,3.33,68.9,0.31,0.2,2.594,VARS=2.59 | Day=+3.3%
+Resilience_VARS,DMART.NS,Consumer Services,3501.2,2.18,108.2,0.93,0.18,1.453,VARS=1.45 | Day=+2.7%
+Resilience_VARS,KDDL.NS,Unclassified,4463.0,3.86,18.5,1.25,0.19,0.845,VARS=0.84 | Day=+1.2%
+Resilience_VARS,MILKYMIST.NS,Unclassified,320.75,4.2,39.0,0.59,0.5,0.018,VARS=0.02 | Day=+2.8%
+Resilience_VARS,TEXRAIL.NS,Unclassified,114.15,3.35,15.4,0.61,0.22,-0.034,VARS=-0.03 | Day=+1.3%
+MeanRev_Pullback,NRBBEARING.NS,Unclassified,509.0,4.31,18.1,1.73,0.26,1.993,DistTo10/20MA=0.01xATR
+MeanRev_Pullback,ABDL.NS,Fast Moving Consumer Goods,826.4,3.99,34.9,1.3,0.15,1.978,DistTo10/20MA=0.02xATR
+MeanRev_Pullback,MEESHO.NS,Consumer Services,267.6,3.77,298.9,1.76,0.11,1.976,DistTo10/20MA=0.02xATR
+MeanRev_Pullback,PWL.NS,Consumer Services,142.89,3.56,112.4,1.46,0.17,1.973,DistTo10/20MA=0.03xATR
+MeanRev_Pullback,BAJFINANCE.NS,Financial Services,1084.6,2.56,639.1,1.06,0.28,1.966,DistTo10/20MA=-0.03xATR
+MeanRev_Pullback,SANSERA.NS,Automobile and Auto Components,5302.3,3.5,144.8,2.71,0.58,1.946,DistTo10/20MA=0.05xATR
+MeanRev_Pullback,LENSKART.NS,Consumer Services,720.55,2.41,317.0,0.72,0.36,1.939,DistTo10/20MA=0.06xATR
+MeanRev_Pullback,GALAPREC.NS,Unclassified,1298.8,6.8,66.5,1.04,0.43,1.939,DistTo10/20MA=-0.06xATR
+MeanRev_Pullback,AKUMS.NS,Unclassified,901.1,3.59,41.0,2.91,0.36,1.938,DistTo10/20MA=-0.06xATR
+MeanRev_Pullback,SAMBHV.NS,Unclassified,182.06,3.43,23.4,1.6,0.18,1.918,DistTo10/20MA=-0.08xATR
+MeanRev_Pullback,SPAL.NS,Unclassified,212.45,7.33,37.6,1.01,0.12,1.86,DistTo10/20MA=-0.14xATR
+MeanRev_Pullback,PROTEAN.NS,Unclassified,685.25,4.67,39.7,0.37,0.15,1.856,DistTo10/20MA=-0.14xATR
+MeanRev_Pullback,TIMETECHNO.NS,Unclassified,199.39,3.85,59.7,1.21,0.42,1.854,DistTo10/20MA=-0.15xATR
+MeanRev_Pullback,GRASIM.NS,Construction Materials,3125.3,2.18,192.9,0.62,0.36,1.851,DistTo10/20MA=0.15xATR
+MeanRev_Pullback,POONAWALLA.NS,Financial Services,521.5,2.74,73.0,2.0,0.17,1.845,DistTo10/20MA=0.16xATR
+MeanRev_Pullback,UNIMECH.NS,Unclassified,1917.2,4.61,36.2,0.98,0.2,1.834,DistTo10/20MA=-0.17xATR
+MeanRev_Pullback,ITCHOTELS.NS,Consumer Services,199.7,2.57,99.2,3.03,0.12,1.833,DistTo10/20MA=0.17xATR
+MeanRev_Pullback,COFORGE.NS,Information Technology,2237.0,2.92,439.2,1.87,0.16,1.802,DistTo10/20MA=-0.20xATR
+MeanRev_Pullback,DYNAMATECH.NS,Unclassified,14501.0,3.05,15.5,1.93,0.39,1.796,DistTo10/20MA=-0.20xATR
+MeanRev_Pullback,SUDARSCHEM.NS,Unclassified,1115.7,3.72,23.1,0.22,0.17,1.795,DistTo10/20MA=-0.21xATR
+MeanRev_Pullback,INDGN.NS,Unclassified,705.4,3.11,36.4,2.32,0.24,1.79,DistTo10/20MA=0.21xATR
+MeanRev_Pullback,URBANCO.NS,Consumer Services,197.91,4.44,185.1,2.81,0.14,1.788,DistTo10/20MA=0.21xATR
+MeanRev_Pullback,DATAPATTNS.NS,Capital Goods,4923.0,4.18,652.9,2.68,0.31,1.775,DistTo10/20MA=0.22xATR
+MeanRev_Pullback,SYNCOMF.NS,Unclassified,29.04,7.64,139.6,2.05,0.42,1.775,DistTo10/20MA=-0.22xATR
+MeanRev_Pullback,BSE.NS,Financial Services,4102.2,3.02,1454.9,1.63,0.48,1.763,DistTo10/20MA=-0.24xATR
+MeanRev_Pullback,ANANDRATHI.NS,Financial Services,2472.3,1.69,69.0,1.96,0.35,1.761,DistTo10/20MA=0.24xATR
+MeanRev_Pullback,ABCAPITAL.NS,Financial Services,402.5,2.29,83.8,0.45,0.38,1.756,DistTo10/20MA=-0.24xATR
+MeanRev_Pullback,FLUOROCHEM.NS,Chemicals,5395.0,3.46,93.7,2.57,0.45,1.749,DistTo10/20MA=-0.25xATR
+MeanRev_Pullback,STARHEALTH.NS,Financial Services,623.45,3.29,34.9,2.41,0.17,1.747,DistTo10/20MA=0.25xATR
+MeanRev_Pullback,GREAVESCOT.NS,Unclassified,351.05,5.67,118.3,3.4,0.07,1.733,DistTo10/20MA=-0.27xATR
+MeanRev_Pullback,ICICIBANK.NS,Financial Services,1625.1,1.66,1600.2,1.93,0.16,1.729,DistTo10/20MA=-0.27xATR
+MeanRev_Pullback,KFINTECH.NS,Financial Services,977.55,2.96,81.8,1.26,0.28,1.728,DistTo10/20MA=-0.27xATR
+MeanRev_Pullback,KOTAKBANK.NS,Financial Services,511.8,2.12,676.7,1.68,0.35,1.726,DistTo10/20MA=-0.27xATR
+MeanRev_Pullback,KDDL.NS,Unclassified,4463.0,3.86,18.5,1.25,0.19,1.726,DistTo10/20MA=0.27xATR
+MeanRev_Pullback,SOLARA.NS,Unclassified,712.55,4.24,26.9,1.3,0.16,1.724,DistTo10/20MA=0.28xATR
+MeanRev_Pullback,CYIENT.NS,Information Technology,1413.9,4.2,146.0,2.6,0.07,1.718,DistTo10/20MA=-0.28xATR
+MeanRev_Pullback,AARTIPHARM.NS,Unclassified,1143.9,4.47,60.9,2.19,0.14,1.703,DistTo10/20MA=-0.30xATR
+MeanRev_Pullback,PARAGMILK.NS,Unclassified,353.4,5.9,118.8,1.42,0.36,1.697,DistTo10/20MA=-0.30xATR
+MeanRev_Pullback,CORONA.NS,Unclassified,2605.6,3.97,25.6,2.71,0.33,1.695,DistTo10/20MA=0.31xATR
+MeanRev_Pullback,APLLTD.NS,Unclassified,1117.5,3.62,61.4,2.68,0.25,1.688,DistTo10/20MA=0.31xATR
+MeanRev_Pullback,ABB.NS,Capital Goods,7418.5,2.19,159.4,2.02,0.18,1.686,DistTo10/20MA=-0.31xATR
+MeanRev_Pullback,AEQUS.NS,Aerospace & Defense,235.73,3.83,51.1,0.57,0.14,1.686,DistTo10/20MA=0.31xATR
+MeanRev_Pullback,UNOMINDA.NS,Automobile and Auto Components,1391.4,3.01,125.6,1.95,0.23,1.681,DistTo10/20MA=0.32xATR
+MeanRev_Pullback,KSHINTL.NS,Unclassified,1113.2,5.06,83.3,1.63,0.16,1.678,DistTo10/20MA=0.32xATR
+MeanRev_Pullback,ARROWGREEN.NS,Packaging,700.3,5.38,26.5,0.19,7.3,1.678,DistTo10/20MA=0.32xATR
+MeanRev_Pullback,TITAN.NS,Consumer Durables,4705.3,2.33,450.9,0.29,0.21,1.674,DistTo10/20MA=-0.33xATR
+MeanRev_Pullback,SOLARINDS.NS,Chemicals,19990.0,2.64,185.7,1.1,0.44,1.652,DistTo10/20MA=0.35xATR
+MeanRev_Pullback,KALYANKJIL.NS,Consumer Durables,693.85,3.95,644.9,1.9,0.87,1.643,DistTo10/20MA=-0.36xATR
+MeanRev_Pullback,AFFLE.NS,Information Technology,1545.3,3.6,57.7,0.1,0.14,1.631,DistTo10/20MA=0.37xATR
+MeanRev_Pullback,NYKAA.NS,Consumer Services,378.45,2.64,187.2,1.95,0.13,1.63,DistTo10/20MA=0.37xATR
+MeanRev_Pullback,ATHERENERG.NS,Automobile and Auto Components,2052.4,3.58,329.8,1.84,0.39,1.627,DistTo10/20MA=-0.37xATR
+MeanRev_Pullback,BHEL.NS,Capital Goods,436.95,2.87,354.0,0.7,0.63,1.623,DistTo10/20MA=-0.38xATR
+MeanRev_Pullback,SYRMA.NS,Capital Goods,1625.4,4.0,209.3,0.81,0.55,1.617,DistTo10/20MA=-0.38xATR
+MeanRev_Pullback,ACE.NS,Capital Goods,1312.4,3.12,43.6,2.06,0.27,1.614,DistTo10/20MA=-0.39xATR
+MeanRev_Pullback,CPPLUS.NS,Capital Goods,4465.0,4.2,109.2,1.53,0.63,1.614,DistTo10/20MA=0.39xATR
+MeanRev_Pullback,AVALON.NS,Unclassified,2128.5,5.05,59.3,0.87,0.23,1.605,DistTo10/20MA=-0.39xATR
+MeanRev_Pullback,MARICO.NS,Fast Moving Consumer Goods,938.3,1.96,145.8,1.91,0.23,1.604,DistTo10/20MA=-0.40xATR
+MeanRev_Pullback,RPEL.NS,Unclassified,1980.6,5.08,38.8,0.71,0.24,1.604,DistTo10/20MA=0.40xATR
+MeanRev_Pullback,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,306.6,3.65,31.3,2.22,0.27,1.602,DistTo10/20MA=-0.40xATR
+MeanRev_Pullback,SHAILY.NS,Unclassified,3683.5,3.9,58.0,2.37,0.18,1.575,DistTo10/20MA=0.42xATR
+MeanRev_Pullback,BECTORFOOD.NS,Unclassified,220.25,4.03,21.1,0.73,0.08,1.563,DistTo10/20MA=-0.44xATR
+MeanRev_Pullback,SJS.NS,Unclassified,2179.8,3.06,16.7,1.17,0.16,1.561,DistTo10/20MA=0.44xATR
+MeanRev_Pullback,BOSCHLTD.NS,Automobile and Auto Components,2785.0,3.89,556.6,1.26,0.3,1.555,DistTo10/20MA=-0.45xATR
+MeanRev_Pullback,ANGELONE.NS,Financial Services,379.05,3.65,300.7,1.94,0.23,1.548,DistTo10/20MA=-0.45xATR
+MeanRev_Pullback,VSSL.NS,Unclassified,410.3,4.67,19.2,1.56,0.15,1.536,DistTo10/20MA=0.46xATR
+MeanRev_Pullback,PNB.NS,Financial Services,141.3,2.85,318.2,0.38,0.16,1.532,DistTo10/20MA=-0.47xATR
+MeanRev_Pullback,KPRMILL.NS,Textiles,1216.2,2.98,40.0,1.16,0.2,1.511,DistTo10/20MA=-0.49xATR
+MeanRev_Pullback,PGIL.NS,Unclassified,1658.2,3.95,29.8,2.69,0.42,1.498,DistTo10/20MA=0.50xATR
+MeanRev_Pullback,QUADFUTURE.NS,Unclassified,453.3,5.93,55.6,1.06,0.14,1.494,DistTo10/20MA=0.51xATR
+MeanRev_Pullback,INDUSINDBK.NS,Financial Services,993.8,2.82,280.0,2.09,0.16,1.491,DistTo10/20MA=0.51xATR
+MeanRev_Pullback,JYOTICNC.NS,Capital Goods,1193.1,3.69,64.9,2.9,0.35,1.472,DistTo10/20MA=0.53xATR
+MeanRev_Pullback,FINEORG.NS,Unclassified,6768.5,4.49,34.7,2.89,0.26,1.462,DistTo10/20MA=0.54xATR
+MeanRev_Pullback,TEXRAIL.NS,Unclassified,114.15,3.35,15.4,0.61,0.22,1.455,DistTo10/20MA=0.54xATR
+MeanRev_Pullback,HONASA.NS,Fast Moving Consumer Goods,565.75,3.66,129.3,2.45,0.2,1.454,DistTo10/20MA=0.55xATR
+MeanRev_Pullback,SHADOWFAX.NS,Unclassified,328.3,3.61,74.3,1.97,0.12,1.421,DistTo10/20MA=0.58xATR
+MeanRev_Pullback,360ONE.NS,Financial Services,1278.7,2.85,104.1,2.83,0.23,1.42,DistTo10/20MA=0.58xATR
+MeanRev_Pullback,SONACOMS.NS,Automobile and Auto Components,1002.9,2.62,188.5,2.98,0.18,1.393,DistTo10/20MA=0.61xATR
+MeanRev_Pullback,INDHOTEL.NS,Consumer Services,914.45,2.72,312.3,1.51,0.31,1.36,DistTo10/20MA=0.64xATR
+MeanRev_Pullback,TALBROAUTO.NS,Unclassified,434.4,4.69,39.0,1.71,0.11,1.349,DistTo10/20MA=0.65xATR
+MeanRev_Pullback,PRIVISCL.NS,Chemicals,4027.0,2.48,55.9,3.84,0.26,1.349,DistTo10/20MA=0.65xATR
+MeanRev_Pullback,NELCAST.NS,Unclassified,201.33,7.86,70.8,2.79,4.63,1.345,DistTo10/20MA=0.65xATR
+MeanRev_Pullback,CHEMPLASTS.NS,Unclassified,336.2,7.17,70.3,3.37,0.08,1.312,DistTo10/20MA=0.69xATR
+MeanRev_Pullback,ASTRAMICRO.NS,Unclassified,1834.9,4.17,103.0,2.01,0.24,1.273,DistTo10/20MA=0.73xATR
+MeanRev_Pullback,EICHERMOT.NS,Automobile and Auto Components,8425.0,1.86,280.1,3.52,0.25,1.26,DistTo10/20MA=0.74xATR
+MeanRev_Pullback,GOKEX.NS,Unclassified,914.75,4.08,125.7,3.66,0.19,1.259,DistTo10/20MA=0.74xATR
+MeanRev_Pullback,HLEGLAS.NS,Unclassified,491.0,5.15,16.1,1.85,0.21,1.256,DistTo10/20MA=0.74xATR
+MeanRev_Pullback,MINDACORP.NS,Automobile and Auto Components,793.0,3.7,64.3,2.49,0.28,1.252,DistTo10/20MA=0.75xATR
+MeanRev_Pullback,GABRIEL.NS,Automobile and Auto Components,1513.6,3.79,49.1,0.83,0.23,1.232,DistTo10/20MA=0.77xATR
+MeanRev_Pullback,THELEELA.NS,Unclassified,769.95,3.91,42.5,2.63,0.2,1.22,DistTo10/20MA=0.78xATR
+MeanRev_Pullback,GROWW.NS,Financial Services,245.46,3.25,560.1,3.12,0.26,1.152,DistTo10/20MA=0.85xATR
+MeanRev_Pullback,INOXINDIA.NS,Capital Goods,2587.0,4.34,124.9,3.38,0.14,1.145,DistTo10/20MA=0.86xATR
+MeanRev_Pullback,KRISHANA.NS,Unclassified,252.66,2.47,21.8,2.2,0.24,1.133,DistTo10/20MA=0.87xATR
+MeanRev_Pullback,BALRAMCHIN.NS,Fast Moving Consumer Goods,662.75,3.33,68.9,0.31,0.2,1.111,DistTo10/20MA=0.89xATR
+MeanRev_Pullback,SETL.NS,Unclassified,504.7,5.52,40.3,2.97,0.47,1.073,DistTo10/20MA=0.93xATR
+MeanRev_Pullback,ETERNAL.NS,Consumer Services,409.35,2.23,889.9,4.49,0.16,1.062,DistTo10/20MA=0.94xATR
+MeanRev_Pullback,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.14,362.4,0.44,0.76,1.044,DistTo10/20MA=0.96xATR
+MeanRev_Pullback,VENUSPIPES.NS,Unclassified,1804.4,3.31,17.2,0.58,0.12,1.034,DistTo10/20MA=0.97xATR
+Focus_IntradayRev,MOTILALOFS.NS,Financial Services,1332.0,3.2,170.5,3.83,0.27,103.066,ClosePos=93% | UndercutPriorLow
+Focus_IntradayRev,STARHEALTH.NS,Financial Services,623.45,3.29,34.9,2.41,0.17,100.859,ClosePos=90% | UndercutPriorLow
+Focus_IntradayRev,KIRLPNU.NS,Unclassified,714.65,4.58,18.1,2.03,0.07,99.811,ClosePos=88% | UndercutPriorLow
+Focus_IntradayRev,ARMEE.NS,Unclassified,328.85,4.42,17.6,1.82,0.32,99.772,ClosePos=89% | UndercutPriorLow
+Focus_IntradayRev,APOLLOTYRE.NS,Automobile and Auto Components,425.5,2.71,45.9,0.44,0.28,97.446,ClosePos=96% | UndercutPriorLow
+Focus_IntradayRev,AKUMS.NS,Unclassified,901.1,3.59,41.0,2.91,0.36,92.778,ClosePos=82% | UndercutPriorLow
+Focus_IntradayRev,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,2.14,362.4,0.44,0.76,91.011,ClosePos=87% | UndercutPriorLow
+Focus_IntradayRev,KDDL.NS,Unclassified,4463.0,3.86,18.5,1.25,0.19,89.141,ClosePos=89% | UndercutPriorLow
+Focus_IntradayRev,CHEMPLASTS.NS,Unclassified,336.2,7.17,70.3,3.37,0.08,88.681,ClosePos=80% | UndercutPriorLow
+Focus_IntradayRev,HMAAGRO.NS,Unclassified,33.66,6.03,21.1,0.12,0.13,87.352,ClosePos=87% | UndercutPriorLow
+Focus_IntradayRev,INOXGREEN.NS,Unclassified,116.53,4.96,18.0,0.43,0.05,86.986,ClosePos=80% | UndercutPriorLow
+Focus_IntradayRev,TRENT.NS,Consumer Services,3338.3,2.57,435.9,2.15,0.3,86.773,ClosePos=87% | UndercutPriorLow
+Focus_IntradayRev,EICHERMOT.NS,Automobile and Auto Components,8425.0,1.86,280.1,3.52,0.25,84.814,ClosePos=74% | UndercutPriorLow
+Focus_IntradayRev,KRISHANA.NS,Unclassified,252.66,2.47,21.8,2.2,0.24,84.656,ClosePos=80% | UndercutPriorLow
+Focus_IntradayRev,EMAMILTD.NS,Fast Moving Consumer Goods,430.0,2.97,57.6,2.06,0.57,83.465,ClosePos=83% | UndercutPriorLow
+Focus_IntradayRev,MARICO.NS,Fast Moving Consumer Goods,938.3,1.96,145.8,1.91,0.23,83.349,ClosePos=82% | UndercutPriorLow
+Focus_IntradayRev,VSSL.NS,Unclassified,410.3,4.67,19.2,1.56,0.15,83.114,ClosePos=72% | UndercutPriorLow
+Focus_IntradayRev,SHALPAINTS.NS,Unclassified,110.58,6.1,215.0,0.34,1.37,80.742,ClosePos=81% | UndercutPriorLow
+Focus_IntradayRev,BECTORFOOD.NS,Unclassified,220.25,4.03,21.1,0.73,0.08,80.608,ClosePos=81% | UndercutPriorLow
+Focus_IntradayRev,PARAGMILK.NS,Unclassified,353.4,5.9,118.8,1.42,0.36,77.51,ClosePos=78% | UndercutPriorLow
+Focus_IntradayRev,AFFLE.NS,Information Technology,1545.3,3.6,57.7,0.1,0.14,77.174,ClosePos=77% | UndercutPriorLow
+Focus_IntradayRev,ACE.NS,Capital Goods,1312.4,3.12,43.6,2.06,0.27,75.177,ClosePos=75% | UndercutPriorLow
+Focus_IntradayRev,DELHIVERY.NS,Services,461.7,2.15,108.9,1.95,0.09,75.0,ClosePos=75% | UndercutPriorLow
+Focus_IntradayRev,ABCAPITAL.NS,Financial Services,402.5,2.29,83.8,0.45,0.38,73.148,ClosePos=73% | UndercutPriorLow
+Focus_IntradayRev,INDHOTEL.NS,Consumer Services,914.45,2.72,312.3,1.51,0.31,71.46,ClosePos=71% | UndercutPriorLow
