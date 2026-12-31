@@ -1,0 +1,16 @@
+symbol,sector,industry,market_cap_cr,stock_pe,roce_pct,roe_pct,sales_yoy_pct,eps_yoy_pct,promoter_pct,free_float_pct,source,fetched_at
+ANJALILAB,Consumer Durables,"Gems, Jewellery And Watches",13892.00,69.10,44.80,48.00,,,84.89,15.11,screener.in,2026-12-31
+ARROWGREEN,Industrial Products,Packaging,1054.00,14.40,29.60,21.70,39.30,59.70,65.65,34.35,screener.in,2026-12-31
+ASHOKA,Construction,Civil Construction,2898.00,4.64,26.40,15.10,-18.70,-252.20,54.47,45.53,screener.in,2026-12-31
+AXISCADES,Aerospace & Defense,Aerospace & Defense,7775.00,1892.00,15.40,11.50,30.70,103.70,44.82,55.18,screener.in,2026-12-31
+BAJAJHCARE,Pharmaceuticals & Biotechnology,Pharmaceuticals,1639.00,28.20,11.50,8.26,18.90,19.00,58.58,41.42,screener.in,2026-12-31
+CARLINDIA,Beverages,Breweries & Distilleries,28602.00,51.40,32.30,24.00,,,85.00,15.00,screener.in,2026-12-31
+GENESYS,IT - Services,IT Enabled Services,1042.00,35.60,8.32,5.72,14.30,-51.00,32.72,67.28,screener.in,2026-12-31
+JPL,Telecom - Services,Telecom - Cellular & Fixed line services,1252014.00,40.10,12.10,9.41,,,64.48,35.52,screener.in,2026-12-31
+MPIMANIPAL,Financial Technology (Fintech),Financial Technology (Fintech),7122.00,27.80,43.30,45.60,51.40,128.10,53.92,46.08,screener.in,2026-12-31
+PCJEWELLER,Consumer Durables,"Gems, Jewellery And Watches",12471.00,13.90,9.60,9.96,27.80,17.20,37.64,62.36,screener.in,2026-12-31
+PRISMOYO,Leisure Services,"Tour, Travel Related Services",30197.00,29.30,12.00,18.40,,,63.27,36.73,screener.in,2026-12-31
+SBC,Textiles & Apparels,Garments & Apparels,3177.00,83.10,18.40,37.20,92.90,41.20,50.96,49.04,screener.in,2026-12-31
+SDE,Aerospace & Defense,Aerospace & Defense,21081.00,0.00,2.00,2.00,,,52.11,47.89,screener.in,2026-12-31
+SUPREET,Chemicals & Petrochemicals,Specialty Chemicals,1386.00,23.50,19.40,22.20,,,52.32,47.68,screener.in,2026-12-31
+UJINPHARMA,Chemicals & Petrochemicals,Trading - Chemicals,1450.00,23.90,22.00,30.50,,,61.24,38.76,screener.in,2026-12-31
