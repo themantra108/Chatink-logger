@@ -19,14 +19,16 @@ Repository: https://github.com/themantra108/jeff-sun-nse-system
 
 | Layer | Role |
 |---|---|
-| **Julia 1.13 (`julia/`)** | Evening scan, 13-screener suite, live M30 ORH math, LoD/3-stop/re-entry/scale-out/events/risk-math tools, Rule 16 linearity, multi-threaded backtests, weekly guide/X/image watcher |
-| **GitHub Actions + Issues + PRs** | Scheduled compute, CSV/report artifacts, nightly CI + hygiene check, **weekly Sunday 19:00 IST guide & X-post watcher**, SHA-pinned Actions, Dependabot, `Auto rule` ruleset |
-| **Private Google Sheet (Thin View)** | Manual `Focus & Watchlist` (VCP chart gate, earnings, gap flag) & private `Trade Journal` — verified **0 `GOOGLEFINANCE` / 0 `IMPORT*`** across all 16 tabs |
+| **Julia 1.13 (`julia/`)** | Concurrent evening scan, 13-screener suite, confluence & 4-bucket watchlists (`Focus <=5`, `Stalking`, `EP`, `Top 5 Themes`), anti-chase flags, dual `09:45`/`15:05` live windows, RS256 Google Sheets sync, multi-threaded backtests, guide/X/image watcher |
+| **GitHub Actions + Issues + PRs** | Automated `data`-branch CSVs, Sheet API sync (`Config_Export` from `jeff_original_guide.json`), nightly CI + hygiene gate, **weekly Sunday 19:00 IST regression-gated draft-PR watcher**, SHA-pinned Actions, Dependabot |
+| **Private Google Sheet (Thin View)** | Auto-synced viewing tabs (0 `GOOGLEFINANCE` / 0 `IMPORT*`); `Trade Journal` & `AI Messages` hard-protected from writes |
 | **Zerodha Kite** | Live price confirmation & manual CNC order execution (Yahoo quotes are delayed) |
 
 ## Public-Repo Privacy Note
 
-This repository is **public**. Never commit credentials, service-account keys, Gmail passwords, `Trade Journal` rows, open positions, P&L, capital, risk values, or sheet snapshots. Both [`julia/src/exports.jl`](julia/src/exports.jl) and the CI `hygiene` job enforce this automatically.
+This repository is **public**. Never commit credentials, service-account keys, Gmail passwords, `Trade Journal` rows, open positions, P&L, capital, risk values, or sheet snapshots. Both [`julia/src/exports.jl`](julia/src/exports.jl), [`julia/src/sheets_sync.jl`](julia/src/sheets_sync.jl), and the CI `hygiene` job enforce this automatically.
+
+To enable live Google Sheets sync in GitHub Actions, set repo secret **`TRACKER_SHEET_ID`** alongside the existing **`GCP_SERVICE_ACCOUNT`** secret.
 
 ## Active Defaults (`config/jeff_original_guide.json`)
 
@@ -41,7 +43,7 @@ Use `--legacy` to compare against [`config/tracker.json`](config/tracker.json).
 | Excluded scan industries | **Healthcare, Pharma, Biotech** | Eliminates binary-gap drug/biotech risk |
 | Max new entries / session | **3** | Cash CNC long-only, wait until `09:45 IST` M30 ORH |
 | Risk / trade (`Selective`) | **0.35%** | `25%` single-position cap, ₹55K starting reference |
-| Exits & scale-out | **`4× / 6× / 8× / 10×+` ATR, `>4R` BE, Day-0 no-cushion, `T+3`, `10-DMA → ORL`** | Day 4+ `<4× ATR` consolidation add cue |
+| Exits & scale-out | **`4× / 6× / 8× / 10×+` ATR, `>4R` BE, Day-0 `15:05` 50% cut, `T+3`, `10/20-DMA`** | Day 4+ `<4× ATR` consolidation add cue |
 
 ## Quickstart
 
@@ -50,8 +52,10 @@ julia --project=julia -e 'using Pkg; Pkg.instantiate()'
 julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
 julia --project=julia julia/tools/guide_coverage.jl
 
-# Screeners & tools
+# Screeners, confluence & Sheet sync
 julia --project=julia julia/bin/nse_tracker.jl screens --demo
+julia --project=julia julia/bin/nse_tracker.jl confluence --demo
+julia --project=julia julia/bin/nse_tracker.jl sheets-dry-run
 julia --project=julia julia/bin/nse_tracker.jl lod ENGINERSIN 201.0 198.5 7.5
 julia --project=julia julia/bin/nse_tracker.jl reentry 201.0 198.5 --prior-loss-r 0.67
 julia --project=julia julia/bin/nse_tracker.jl events --days 45
@@ -60,7 +64,7 @@ julia --project=julia julia/bin/nse_tracker.jl risk-math
 julia --project=julia julia/bin/nse_tracker.jl sizing-table
 julia --project=julia julia/bin/nse_tracker.jl routine
 
-# Weekly guide, X-post & image watch check (runs every Sunday 19:00 IST on GitHub Actions)
+# Weekly guide, X-post & image watch check (Sunday 19:00 IST -> regression-gated draft PR)
 julia --project=julia julia/bin/nse_tracker.jl watch-guide
 ```
 

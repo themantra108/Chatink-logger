@@ -9,9 +9,14 @@ on:
         description: "Number of Nifty 500 symbols to scan"
         required: false
         default: "500"
+      publish_data_branch:
+        description: "Push sanitized public CSVs to the data branch"
+        type: boolean
+        required: false
+        default: true
 
 permissions:
-  contents: read
+  contents: write
 
 concurrency:
   group: evening-julia
@@ -31,13 +36,44 @@ jobs:
       - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
       - name: Instantiate dependencies
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
-      - name: Run Julia evening scan and 11-screener suite
+      - name: Run concurrent Julia evening scan, 13-screener suite, confluence, and Sheet sync
+        env:
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          TRACKER_SHEET_ID: ${{ secrets.TRACKER_SHEET_ID }}
         run: |
           LIMIT="${{ github.event.inputs.limit || '500' }}"
-          julia --project=julia -t auto julia/bin/nse_tracker.jl evening --limit "$LIMIT" --out-dir julia/out
-          julia --project=julia -t auto julia/bin/nse_tracker.jl screens --limit "$LIMIT" --out-dir julia/out
+          julia --project=julia -t auto julia/bin/nse_tracker.jl evening \
+            --limit "$LIMIT" \
+            --out-dir julia/out \
+            --concurrency 8 \
+            --sync-sheets
       - name: Upload CSV scan outputs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: evening-csv-julia
           path: julia/out/*.csv
+      - name: Publish sanitized public CSVs to data branch
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.publish_data_branch != 'false' }}
+        run: |
+          set -euo pipefail
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          TMP_DIR="$(mktemp -d)"
+          trap 'rm -rf "$TMP_DIR"' EXIT
+          cp julia/out/*.csv "$TMP_DIR/"
+          git fetch origin data --depth=1
+          git worktree add "$TMP_DIR/wt" origin/data
+          git -C "$TMP_DIR/wt" checkout -B data origin/data
+          for f in scan_candidates.csv market_diary.csv compute_status.csv screener_suite.csv confluence_candidates.csv watchlist_buckets.csv themes_rs.csv eod_cache.csv; do
+            if [ -f "$TMP_DIR/$f" ]; then
+              cp "$TMP_DIR/$f" "$TMP_DIR/wt/$f"
+            fi
+          done
+          cd "$TMP_DIR/wt"
+          if git status --porcelain | grep -q .; then
+            git add -A
+            git commit -m "chore(data): update sanitized evening CSVs ($(date -u +%Y-%m-%d))"
+            git push origin data
+          else
+            echo "No CSV changes to publish."
+          fi

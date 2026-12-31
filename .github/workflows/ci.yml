@@ -35,6 +35,8 @@ jobs:
         run: |
           julia --project=julia -t auto julia/bin/nse_tracker.jl demo
           julia --project=julia julia/bin/nse_tracker.jl screens --demo
+          julia --project=julia julia/bin/nse_tracker.jl confluence --demo
+          julia --project=julia julia/bin/nse_tracker.jl sheets-dry-run
           julia --project=julia julia/bin/nse_tracker.jl sizing-table
           julia --project=julia julia/bin/nse_tracker.jl lod ENGINERSIN 201.0 198.5 7.5
           julia --project=julia julia/bin/nse_tracker.jl reentry 201.0 198.5 --prior-loss-r 0.67

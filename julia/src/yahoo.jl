@@ -93,3 +93,44 @@ fetch_intraday(symbol::AbstractString; interval::AbstractString = "5m", range_st
 
 fetch_m30(symbol::AbstractString)::IntradaySeries =
     chart_to_intraday(fetch_yahoo_chart(symbol, "30m", "5d"))
+
+"""
+    fetch_daily_batch(entries; range_str = "15mo", max_concurrency = 8, fetcher = fetch_daily) -> (metrics, failed)
+
+Fetch daily bars concurrently across `entries::Vector{UniverseEntry}` using bounded
+async tasks (`Base.Semaphore`), cutting 500-symbol evening runtime substantially while
+staying polite to Yahoo Finance rate limits.
+"""
+function fetch_daily_batch(
+    entries::AbstractVector{UniverseEntry};
+    range_str::AbstractString = "15mo",
+    max_concurrency::Int = 8,
+    fetcher::Function = (sym, rng) -> fetch_daily(sym, rng),
+)
+    sem = Base.Semaphore(max(1, max_concurrency))
+    results = Vector{Any}(undef, length(entries))
+    @sync for (i, entry) in enumerate(entries)
+        @async begin
+            Base.acquire(sem)
+            try
+                series = fetcher(entry.symbol, range_str)
+                results[i] = (:ok, compute_metrics(entry.symbol, entry.industry, series))
+            catch err
+                results[i] = (:err, (entry.symbol, first(sprint(showerror, err), 80)))
+            finally
+                Base.release(sem)
+            end
+        end
+    end
+    metrics = StockMetrics[]
+    failed = Tuple{String, String}[]
+    for r in results
+        if r[1] === :ok
+            push!(metrics, r[2])
+        else
+            push!(failed, r[2])
+        end
+    end
+    return (metrics = metrics, failed = failed)
+end
+

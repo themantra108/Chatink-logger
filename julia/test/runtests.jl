@@ -657,4 +657,99 @@ end
         up = upcoming_market_events(Date(2026, 12, 20); within_days = 15, holidays = CFG.holidays)
         @test any(e -> e.date == Date(2026, 12, 29), up)
     end
+
+    @testset "Confluence, 4-Bucket Watchlists, 15:05 Window & Sheets Sync" begin
+        # Anti-chase flags: 4+ up days, 20-DMA rejection, earnings <= 5d
+        up_closes = [100.0 + i for i in 1:30]
+        s_up = make_series(up_closes; spread_pct = 0.01, vol = 1_000_000.0)
+        ac_up = compute_anti_chase_flags(s_up; today = s_up.dates[end], earnings_date = s_up.dates[end] + Day(3))
+        @test ac_up.up_days_4plus == true
+        @test ac_up.earnings_within_5d == true
+        @test ac_up.has_any_flag == true
+        @test occursin("4+UP", ac_up.label) && occursin("EARN<=5D", ac_up.label)
+
+        # 20-DMA rejection candle: high above SMA20, close below SMA20 in lower half
+        rej_base = fill(100.0, 25)
+        s_rej_tmp = make_series(rej_base; spread_pct = 0.01, vol = 1_000_000.0)
+        r_hi = copy(s_rej_tmp.high); r_lo = copy(s_rej_tmp.low); r_cl = copy(s_rej_tmp.close); r_op = copy(s_rej_tmp.open)
+        r_hi[end] = 102.0; r_lo[end] = 96.0; r_op[end] = 101.0; r_cl[end] = 97.0
+        s_rej = OHLCVSeries(s_rej_tmp.dates, r_op, r_hi, r_lo, r_cl, s_rej_tmp.volume)
+        @test detect_dma20_rejection(s_rej) == true
+
+        # Confluence report & 4-bucket feeds (Focus strictly <= 5)
+        nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        metrics = [
+            compute_metrics("SYM$(i)", i <= 4 ? "Capital Goods" : "IT", make_stage2_series(260; start_px = 150.0 + 10i, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0))
+            for i in 1:8
+        ]
+        suite = screen_all(metrics, nifty, CFG)
+        conf = build_confluence_report(metrics, nifty, suite, CFG)
+        @test !isempty(conf.ranked_candidates)
+        @test length(conf.focus) <= 5
+        @test length(conf.top_themes) >= 2
+        @test conf.ranked_candidates[1].screen_hit_count >= conf.ranked_candidates[end].screen_hit_count
+
+        # Safe CSV exporters for confluence, buckets, themes, and EOD cache
+        mktempdir() do dir
+            @test isfile(write_confluence_csv(joinpath(dir, "conf.csv"), conf))
+            @test isfile(write_watchlist_buckets_csv(joinpath(dir, "bkt.csv"), conf))
+            @test isfile(write_themes_csv(joinpath(dir, "thm.csv"), conf))
+            @test isfile(write_eod_cache_csv(joinpath(dir, "eod.csv"), metrics))
+        end
+
+        # Dual live windows (09:45 entry & 15:05 exit)
+        @test classify_live_window(DateTime(2026, 12, 30, 9, 10)) == "PRE_OPEN"
+        @test classify_live_window(DateTime(2026, 12, 30, 9, 30)) == "OPENING_RANGE"
+        @test classify_live_window(DateTime(2026, 12, 30, 9, 45)) == "09:45_ENTRY"
+        @test classify_live_window(DateTime(2026, 12, 30, 12, 0)) == "INTRADAY"
+        @test classify_live_window(DateTime(2026, 12, 30, 15, 5)) == "15:05_EXIT"
+        @test classify_live_window(DateTime(2026, 12, 30, 16, 0)) == "AFTER_HOURS"
+
+        e_d0 = JournalEntry(entry_date = BASE_DAY, symbol = "BELOW", entry_price = 100.0, stop_price = 96.0, qty = 20)
+        q_d0 = base_quote(symbol = "BELOW", ltp = 98.5, sma10 = 97.0, prev_close = 99.0, sma50 = 95.0, atr14 = 5.0)
+        @test occursin("CUT 50%", evaluate_1505_exit_window(e_d0, q_d0, BASE_DAY, CFG.holidays, CFG; sma20 = 94.0).action)
+
+        d3 = prev_trading_day(prev_trading_day(prev_trading_day(BASE_DAY, CFG.holidays), CFG.holidays), CFG.holidays)
+        e_d3 = JournalEntry(entry_date = d3, symbol = "DAY3", entry_price = 100.0, stop_price = 96.0, qty = 20)
+        q_d3 = base_quote(symbol = "DAY3", ltp = 101.0, sma10 = 99.0, prev_close = 100.5, sma50 = 95.0, atr14 = 5.0)
+        @test occursin("T+3", evaluate_1505_exit_window(e_d3, q_d3, BASE_DAY, CFG.holidays, CFG; sma20 = 96.0).action)
+
+        q_b20 = base_quote(symbol = "DAY3", ltp = 95.0, sma10 = 99.0, prev_close = 100.0, sma50 = 94.0, atr14 = 5.0)
+        @test occursin("20-DMA BREACH", evaluate_1505_exit_window(e_d3, q_b20, BASE_DAY, CFG.holidays, CFG; sma20 = 97.0).action)
+
+        # Concurrent batch fetcher (offline stub)
+        entries = [UniverseEntry("SYM1", "Capital Goods"), UniverseEntry("BAD", "IT")]
+        b_res = fetch_daily_batch(entries; max_concurrency = 2, fetcher = (sym, _) -> sym == "BAD" ? error("boom") : metrics[1].history)
+        @test length(b_res.metrics) == 1 && b_res.metrics[1].symbol == "SYM1"
+        @test length(b_res.failed) == 1 && b_res.failed[1][1] == "BAD"
+
+        # Google Sheets payload builders & hard write-protection guard
+        cfg_rows = build_config_export_rows(CFG)
+        @test cfg_rows[1][1] == "key"
+        @test any(r -> r[1] == "eq_sel_max_ext_atr" && r[2] == 4.0, cfg_rows)
+        @test any(r -> r[1] == "nifty_extension_pause_atr" && r[2] == 6.0, cfg_rows)
+
+        ev = analyse_evening(metrics, Dict(CFG.benchmarks.nifty => nifty), CFG)
+        ev_updates = build_evening_sheet_updates(ev, conf, metrics, CFG)
+        @test sync_to_google_sheets(ev_updates; dry_run = true).status == "DRY_RUN"
+        @test sync_to_google_sheets(ev_updates; sa_json = "", sheet_id = "").status == "SKIPPED"
+        @test_throws ArgumentError sync_to_google_sheets(["'Trade Journal'!A1:B2" => Vector{Any}[Any["x"]]]; dry_run = true)
+        @test_throws ArgumentError sync_to_google_sheets(["'AI Messages'!A1:B2" => Vector{Any}[Any["x"]]]; dry_run = true)
+
+        # Live sheet payload builder
+        lp = LivePayload("live", CFG.version, "OK", "ok", "2026-12-30 15:05 IST", "DELAYED", 1.2, 0.002, false, 1, [q_d0], Tuple{String, String}[])
+        live_updates = build_live_sheet_updates(lp, CFG; window = "15:05_EXIT", closing_cues = [evaluate_1505_exit_window(e_d0, q_d0, BASE_DAY, CFG.holidays, CFG; sma20 = 94.0)])
+        @test sync_to_google_sheets(live_updates; dry_run = true).status == "DRY_RUN"
+
+        # Real RS256 JWT signing with ephemeral RSA key via openssl
+        mktempdir() do dir
+            kp = joinpath(dir, "test_key.pem")
+            run(pipeline(`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out $(kp)`, stderr = devnull))
+            pem = read(kp, String)
+            jwt = sign_rs256_jwt(Dict("client_email" => "test@example.iam.gserviceaccount.com", "private_key" => pem); now_epoch = 1_700_000_000)
+            parts = split(jwt, '.')
+            @test length(parts) == 3
+            @test all(!isempty, parts)
+        end
+    end
 end
