@@ -1,4 +1,5 @@
 symbol,yahoo_ticker,isin,exchange,series,listing_date,industry,active_flag,last_turnover_cr,last_close
+TITANSEC,TITANSEC.NS,INE090D01017,NSE,EQ,2027-01-01,Unclassified,true,0.0,0.0
 SUPREET,SUPREET.NS,INE0LDS01021,NSE,EQ,2026-12-30,Unclassified,true,132.032,149.73
 SDE,SDE.NS,INE0H1W01021,NSE,EQ,2026-12-30,Unclassified,true,111.429,94.99
 KBUILD,KBUILD.NS,INE1L6W01015,NSE,BE,2026-12-30,Unclassified,true,5.874,127.41
