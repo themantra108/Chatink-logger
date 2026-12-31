@@ -377,24 +377,47 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     println(res.notes)
 
     if sync_sheets || dry_run_sheets
+        schema_ver = _parse_flag(args, "--schema", "v4")
+        schema = load_sheet_schema(schema_ver)
+        # Build clean industry_map from All-India universe + Screener.in fundamentals cache
+        ind_map = Dict{String, String}()
+        for r in india_rows
+            if !isempty(strip(r.industry)) && lowercase(strip(r.industry)) != "unclassified"
+                ind_map[uppercase(r.symbol)] = r.industry
+            end
+        end
+        for (sym, rec) in load_fundamentals_cache(fund_cache_path)
+            !isempty(strip(rec.industry)) && (ind_map[uppercase(sym)] = rec.industry)
+        end
+
+        bucket_tab = String(schema.ranges["watchlist_buckets_tab"])
         use_bucket_tab = dry_run_sheets
         if sync_sheets && !dry_run_sheets && !isempty(strip(get(ENV, "GCP_SERVICE_ACCOUNT", ""))) && !isempty(strip(get(ENV, "TRACKER_SHEET_ID", "")))
             try
                 tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
-                created = ensure_sheet_tab!(tok, strip(ENV["TRACKER_SHEET_ID"]), "Watchlist_Buckets"; rows = 100, cols = 8)
-                created && println("Created dedicated tab: Watchlist_Buckets")
+                created = ensure_sheet_tab!(tok, strip(ENV["TRACKER_SHEET_ID"]), bucket_tab; rows = 100, cols = 8)
+                created && println("Created dedicated tab: $(bucket_tab)")
                 use_bucket_tab = true
             catch err
-                @warn "Could not ensure Watchlist_Buckets tab; syncing core tabs only" err
+                @warn "Could not ensure $(bucket_tab) tab; syncing core tabs only" err
             end
         end
-        updates = build_evening_sheet_updates(res, conf, metrics, cfg; provider_statuses = provider_statuses, include_bucket_tab = use_bucket_tab)
+        updates = build_evening_sheet_updates(
+            res, conf, metrics, cfg;
+            provider_statuses = provider_statuses,
+            include_bucket_tab = use_bucket_tab,
+            industry_map = ind_map,
+            schema = schema,
+        )
         sr = sync_to_google_sheets(updates; dry_run = dry_run_sheets)
-        println("Google Sheets sync: $(sr.status) — $(sr.message)")
+        println("Google Sheets sync ($(schema.version)): $(sr.status) — $(sr.message)")
         if sr.status == "SYNCED"
             tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
-            appended = append_market_diary_if_new(tok, strip(ENV["TRACKER_SHEET_ID"]), res)
-            println("Market Diary row appended: $(appended)")
+            src_label = isempty(india_rows) ?
+                "Yahoo EOD concurrent (n=$(res.valid_n)/$(res.universe_n))" :
+                "All-India NSE+BSE Bhavcopy + Yahoo (n=$(res.valid_n)/$(res.universe_n))"
+            appended = append_market_diary_if_new(tok, strip(ENV["TRACKER_SHEET_ID"]), res; breadth_source = src_label, schema = schema)
+            println("Market Diary row appended (false = refreshed Col I/K in place): $(appended)")
         end
     end
 end

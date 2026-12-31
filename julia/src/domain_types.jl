@@ -222,3 +222,4 @@ register_guide_rule!("JS-HEALTH-EXCL", "Exclude Healthcare/Pharma/Biotech", "Uni
 register_guide_rule!("JS-UNIV-INDIA", "All-India NSE+BSE ISIN-Deduplicated Universe", "Universe Filter", "adapted", "julia/src/universe_sync.jl", "EQUITY_L + NSE/BSE UDiFF Bhavcopies, 2-stage funnel")
 register_guide_rule!("JS-FUND-SCR", "Fundamental Backfill (Sales/EPS YoY, MCap, Float)", "Fundamentals", "implemented", "julia/src/providers.jl", "Fail-soft public Screener.in parser + CSV cache")
 register_guide_rule!("JS-CROSS-VERIFY", "Bhavcopy vs Yahoo Close Cross-Verification", "Data Integrity", "implemented", "julia/src/providers.jl", "Logs mean/max price drift in Compute_Status")
+register_guide_rule!("JS-CHASE-01", "Never Chase a Missed Pivot (Days Since Pivot > 0)", "Anti-Chase", "implemented", "julia/src/confluence.jl", "Flags CHASE(P+Nd) and blocks Focus promotion when Days Since Pivot > 0")

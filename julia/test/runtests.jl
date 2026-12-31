@@ -682,8 +682,8 @@ end
         # Confluence report & 4-bucket feeds (Focus strictly <= 5)
         nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
         metrics = [
-            compute_metrics("SYM$(i)", i <= 4 ? "Capital Goods" : "IT", make_stage2_series(260; start_px = 150.0 + 10i, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0))
-            for i in 1:8
+            compute_metrics("SYM$(i)", i <= 5 ? "Capital Goods" : "IT", make_stage2_series(260; start_px = 150.0 + 10i, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0))
+            for i in 1:10
         ]
         suite = screen_all(metrics, nifty, CFG)
         conf = build_confluence_report(metrics, nifty, suite, CFG)
@@ -1004,5 +1004,74 @@ end
             JET.@test_opt target_modules = (JeffSunNSE,) ema_last(cl64, 20)
             JET.@test_call target_modules = (JeffSunNSE,) compute_metrics("JET1", "Capital Goods", s_ok)
         end
+    end
+
+    @testset "v5 Sheet Schema, Live Sheet Data Bug Fixes & JS-CHASE-01" begin
+        # 1. Config-driven schema loader (v4 current live & v5 clean 10-tab lean)
+        s_v4 = load_sheet_schema("v4")
+        s_v5 = load_sheet_schema("v5")
+        @test s_v4.ranges["today_queue"] == "'TODAY'!A32:O46"
+        @test s_v4.ranges["section_c"] == "'Scan Candidates'!A71:N96"
+        @test s_v5.ranges["today_queue"] == "'TODAY'!A20:O34"
+        @test s_v5.ranges["watchlist_buckets_tab"] == "Watchlist_Feed"
+
+        # 2. Atomic Section C write (ticker-ordered 26-row matrix, blank-padded)
+        q1 = base_quote(symbol = "ENGINERSIN.NS", ltp = 340.0, sma10 = 335.0, prev_close = 338.0, sma50 = 320.0, atr14 = 10.0)
+        q2 = base_quote(symbol = "CYIENT.NS", ltp = 1420.0, sma10 = 1400.0, prev_close = 1410.0, sma50 = 1350.0, atr14 = 40.0)
+        sec_c = format_section_c_rows([q2, q1]; symbol_order = ["ENGINERSIN", "CYIENT"], total_rows = 26)
+        @test length(sec_c) == 26
+        @test all(r -> length(r) == 14, sec_c)
+        @test sec_c[1][1] == "ENGINERSIN" && sec_c[1][9] == 340.0
+        @test sec_c[2][1] == "CYIENT" && sec_c[2][9] == 1420.0
+        @test all(==(""), sec_c[3])
+
+        # 3. Live payload writes Section C A71:N96 + mirrors Nifty Gap on TODAY!D25 & Dashboard!B66
+        lp_gap = LivePayload("live", CFG.version, "OK", "ok", "2026-12-31 09:45 IST", "DELAYED", 1.1, 0.021, true, 2, [q2, q1], Tuple{String, String}[])
+        live_u = build_live_sheet_updates(lp_gap, CFG; window = "09:45_ENTRY", symbol_order = ["ENGINERSIN", "CYIENT"])
+        @test any(u -> u.first == "'Scan Candidates'!A71:N96", live_u)
+        t_gap = only([u.second[1][1] for u in live_u if u.first == "'TODAY'!D25:D25"])
+        d_gap = only([u.second[1][1] for u in live_u if u.first == "'Dashboard & Sizing'!B66:B66"])
+        @test t_gap == d_gap && occursin("CAUTION", t_gap)
+
+        # 4. TODAY!A47:G47 clean TOP 5 THEMES header + Top 5 Themes enforces >=5 stocks & excludes Pharma/Healthcare
+        nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        ms_themes = vcat(
+            [compute_metrics("CG$(i).NS", "Capital Goods", make_stage2_series(260; start_px = 150.0 + i, step_pct = 0.002, spread_pct = 0.04, vol = 2_000_000.0)) for i in 1:6],
+            [compute_metrics("PH$(i).NS", "Pharmaceuticals", make_stage2_series(260; start_px = 250.0 + i, step_pct = 0.003, spread_pct = 0.04, vol = 2_000_000.0)) for i in 1:6],
+            [compute_metrics("SOLO1.NS", "Packaging", make_stage2_series(260; start_px = 180.0, step_pct = 0.004, spread_pct = 0.04, vol = 2_000_000.0))],
+            [compute_metrics("UNC1.NS", "Unclassified", make_stage2_series(260; start_px = 200.0, step_pct = 0.002, spread_pct = 0.04, vol = 2_000_000.0))],
+        )
+        su = screen_all(ms_themes, nifty, CFG)
+        cf = build_confluence_report(ms_themes, nifty, su, CFG)
+        @test all(t -> t.stocks >= 5, cf.top_themes)
+        @test all(t -> t.industry != "Pharmaceuticals" && t.industry != "Packaging" && t.industry != "Unclassified", cf.top_themes)
+        @test any(t -> t.industry == "Capital Goods", cf.top_themes)
+
+        # 5. Watchlist_Buckets strips .NS/.BO suffixes & backfills Unclassified industries
+        b_rows = build_watchlist_bucket_rows(cf; industry_map = Dict("UNC1" => "Specialty Chemicals"))
+        sym_cells = [r[2] for r in b_rows[2:end] if r[1] != "TOP 5 THEME"]
+        @test all(s -> !endswith(s, ".NS") && !endswith(s, ".BO"), sym_cells)
+        unc_rows = filter(r -> r[2] == "UNC1", b_rows)
+        if !isempty(unc_rows)
+            @test unc_rows[1][3] == "Specialty Chemicals"
+        end
+
+        ev = analyse_evening(ms_themes, Dict(CFG.benchmarks.nifty => nifty), CFG)
+        ev_u = build_evening_sheet_updates(ev, cf, ms_themes, CFG; include_bucket_tab = true, industry_map = Dict("UNC1" => "Specialty Chemicals"))
+        hdr47 = only([u.second[1] for u in ev_u if u.first == "'TODAY'!A47:G47"])
+        @test hdr47[1] == "TOP 5 THEMES"
+
+        # 6. JS-CHASE-01: days_since_pivot flags missed pivots (> 0) and allows fresh day-0 pivots (== 0)
+        flat_px = fill(100.0, 30)
+        s_day0 = make_series(vcat(flat_px, [106.0]); spread_pct = 0.01, vol = 1_000_000.0)
+        @test days_since_pivot(s_day0; breakout_window = 20) == 0
+        ac0 = compute_anti_chase_flags(s_day0)
+        @test ac0.missed_pivot == false
+
+        s_late = make_series(vcat(flat_px, [106.0, 107.0, 108.0]); spread_pct = 0.01, vol = 1_000_000.0)
+        @test days_since_pivot(s_late; breakout_window = 20) == 2
+        ac_late = compute_anti_chase_flags(s_late)
+        @test ac_late.missed_pivot == true
+        @test occursin("CHASE(P+2d)", ac_late.label)
     end
 end

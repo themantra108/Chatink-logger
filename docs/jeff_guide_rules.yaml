@@ -270,9 +270,9 @@ rules:
   - id: JS-CHASE-01
     rule: Never chase a missed pivot, even if only a day late.
     source: Rules & Screens Table 3 rule 10; docs/AUDIT_jeff_sun_post.md
-    status: proposed
-    code: none
-    tests: []
+    status: implemented
+    code: julia/src/confluence.jl
+    tests: [test_days_since_pivot_anti_chase]
   - id: JS-RULE17-01
     rule: Control and restraint. Seek reasons to avoid a trade.
     source: Rules & Screens Table 3 rule 17
