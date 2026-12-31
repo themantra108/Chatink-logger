@@ -1,0 +1,131 @@
+Bucket,BucketRank,Symbol,Theme,Close,ScreenHitCount,ThemeRSRank,ConfluenceScore,AntiChase,Detail
+FOCUS,1,ATHERENERG,Automobile and Auto Components,2090.4,3,3,124.61,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#3
+FOCUS,2,INDUSINDBK,Financial Services,1000.0,3,4,124.25,OK,Hits=MACoil+Reversal+MeanRevPB | Theme=#4
+FOCUS,3,DATAPATTNS,Capital Goods,4965.6,3,11,115.78,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#11
+FOCUS,4,ENGINERSIN,Construction,344.05,3,16,108.88,OK,Hits=Stage2+Reversal+ResilienceRS | Theme=#16
+FOCUS,5,MINDACORP,Automobile and Auto Components,795.95,2,3,101.11,OK,Hits=Stage2+MeanRevPB | Theme=#3
+STALKING,1,BOSCHLTD,Automobile and Auto Components,2800.0,4,3,143.48,OK,Hits=Stage2+MegaCap+Reversal+MeanRevPB | Theme=#3
+STALKING,2,RBLBANK,Financial Services,406.2,4,4,142.68,OK,Hits=MACoil+VCP+Reversal+MeanRevPB | Theme=#4
+STALKING,3,JSWSTEEL,Metals & Mining,1311.8,4,7,132.78,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB | Theme=#7
+STALKING,4,AEGISLOG,Oil Gas & Consumable Fuels,1624.2,3,5,124.9,OK,Hits=VCP+Reversal+ResilienceRS | Theme=#5
+STALKING,5,GROWW,Financial Services,245.51,3,4,121.95,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#4
+STALKING,6,360ONE,Financial Services,1286.1,3,4,120.06,OK,Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#4
+STALKING,7,TRENT,Consumer Services,3318.6,3,2,118.75,OK,Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#2
+STALKING,8,BSE,Financial Services,4092.4,3,4,117.84,OK,Hits=MegaCap+Reversal+MeanRevPB | Theme=#4
+STALKING,9,ICICIBANK,Financial Services,1633.0,3,4,115.01,OK,Hits=MegaCap+Reversal+MeanRevPB | Theme=#4
+STALKING,10,KOTAKBANK,Financial Services,512.25,3,4,113.2,OK,Hits=MegaCap+Reversal+MeanRevPB | Theme=#4
+STALKING,11,AXISBANK,Financial Services,1391.1,3,4,112.45,OK,Hits=MACoil+MegaCap+MeanRevPB | Theme=#4
+STALKING,12,M&M,Automobile and Auto Components,3401.7,3,3,111.47,OK,Hits=MACoil+MegaCap+Reversal | Theme=#3
+STALKING,13,SOLARINDS,Chemicals,20160.0,3,8,111.25,OK,Hits=MACoil+ResilienceRS+MeanRevPB | Theme=#8
+STALKING,14,JYOTICNC,Capital Goods,1200.5,3,11,110.88,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#11
+STALKING,15,CPPLUS,Capital Goods,4564.9,3,11,109.98,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#11
+STALKING,16,MTARTECH,Capital Goods,6977.5,3,11,109.07,OK,Hits=Stage2+MACoil+Reversal | Theme=#11
+STALKING,17,WELCORP,Capital Goods,2357.3,3,11,107.5,OK,Hits=Stage2+ResilienceRS+MeanRevPB | Theme=#11
+STALKING,18,ABDL,Fast Moving Consumer Goods,845.0,3,12,101.62,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#12
+STALKING,19,ETERNAL,Consumer Services,409.85,2,2,101.09,OK,Hits=MegaCap+MeanRevPB | Theme=#2
+STALKING,20,KALYANKJIL,Consumer Durables,693.1,3,18,100.82,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#18
+STALKING,21,SHRIPISTON,Automobile and Auto Components,4683.1,2,3,99.87,OK,Hits=Stage2+VCP | Theme=#3
+STALKING,22,STARHEALTH,Financial Services,619.5,2,4,98.84,OK,Hits=Stage2+MeanRevPB | Theme=#4
+STALKING,23,SBIN,Financial Services,1074.9,3,4,98.72,OK,Hits=MACoil+MegaCap+Reversal | Theme=#4
+STALKING,24,URBANCO,Consumer Services,197.22,2,2,98.34,OK,Hits=Stage2+MeanRevPB | Theme=#2
+STALKING,25,BAJAJHLDNG,Financial Services,11516.0,3,4,98.18,OK,Hits=Stage2+MACoil+MeanRevPB | Theme=#4
+STALKING,26,HINDPETRO,Oil Gas & Consumable Fuels,393.9,2,5,97.86,OK,Hits=MACoil+VCP | Theme=#5
+STALKING,27,SANSERA,Automobile and Auto Components,5457.0,2,3,97.74,OK,Hits=Stage2+MeanRevPB | Theme=#3
+STALKING,28,POONAWALLA,Financial Services,528.15,2,4,97.31,OK,Hits=Reversal+MeanRevPB | Theme=#4
+STALKING,29,PWL,Consumer Services,141.55,2,2,94.87,OK,Hits=Stage2+MeanRevPB | Theme=#2
+STALKING,30,MEESHO,Consumer Services,268.05,2,2,94.58,OK,Hits=Stage2+MeanRevPB | Theme=#2
+STALKING,31,GABRIEL,Automobile and Auto Components,1517.4,2,3,93.99,OK,Hits=Stage2+MeanRevPB | Theme=#3
+STALKING,32,BHARATFORG,Automobile and Auto Components,1807.0,2,3,92.5,OK,Hits=MACoil+Reversal | Theme=#3
+STALKING,33,MFSL,Financial Services,1407.5,2,4,91.52,OK,Hits=MACoil+Reversal | Theme=#4
+STALKING,34,FLUOROCHEM,Chemicals,5450.0,2,8,90.39,OK,Hits=Stage2+MeanRevPB | Theme=#8
+STALKING,35,PETRONET,Oil Gas & Consumable Fuels,335.1,2,5,90.0,OK,Hits=Reversal+MeanRevPB | Theme=#5
+STALKING,36,CLEANMAX,Power,1293.8,2,6,88.89,OK,Hits=MACoil+IPO | Theme=#6
+STALKING,37,JUBLINGREA,Chemicals,615.3,2,8,87.64,OK,Hits=MACoil+ResilienceRS | Theme=#8
+STALKING,38,HINDALCO,Metals & Mining,919.0,2,7,87.5,OK,Hits=MACoil+ResilienceRS | Theme=#7
+STALKING,39,ECLERX,Services,1635.3,2,10,87.5,OK,Hits=MACoil+VCP | Theme=#10
+STALKING,40,HONASA,Fast Moving Consumer Goods,563.95,2,12,85.77,OK,Hits=Stage2+MeanRevPB | Theme=#12
+STALKING,41,ICICIGI,Financial Services,1709.8,2,4,85.73,OK,Hits=MACoil+ResilienceRS | Theme=#4
+STALKING,42,BHEL,Capital Goods,443.1,2,11,84.38,OK,Hits=Reversal+MeanRevPB | Theme=#11
+STALKING,43,SYRMA,Capital Goods,1644.0,2,11,84.22,OK,Hits=Stage2+MeanRevPB | Theme=#11
+STALKING,44,BIRET,Realty,319.44,2,13,84.03,OK,Hits=MACoil+Reversal | Theme=#13
+STALKING,45,DELHIVERY,Services,461.05,2,10,83.75,OK,Hits=MACoil+Reversal | Theme=#10
+STALKING,46,PTCIL,Capital Goods,25395.0,3,11,82.5,20DMA-REJ,Hits=Stage2+VCP+MeanRevPB | Theme=#11 | WARN:20DMA-REJ
+STALKING,47,MCX,Financial Services,3861.0,2,4,79.09,OK,Hits=Stage2+MegaCap | Theme=#4
+STALKING,48,FORCEMOT,Automobile and Auto Components,26495.0,1,3,78.6,OK,Hits=VCP | Theme=#3
+STALKING,49,GRASIM,Construction Materials,3121.0,2,14,78.5,OK,Hits=MACoil+MeanRevPB | Theme=#14
+STALKING,50,ACMESOLAR,Power,409.85,2,6,77.83,OK,Hits=Stage2+MeanRevPB | Theme=#6
+STALKING,51,BLS,Consumer Services,275.7,1,2,77.55,OK,Hits=VCP | Theme=#2
+STALKING,52,FRACTAL,Information Technology,847.8,2,15,77.5,OK,Hits=MACoil+IPO | Theme=#15
+STALKING,53,ENDURANCE,Automobile and Auto Components,3028.8,1,3,76.32,OK,Hits=VCP | Theme=#3
+STALKING,54,TITAN,Consumer Durables,4716.0,2,18,75.89,OK,Hits=MACoil+MeanRevPB | Theme=#18
+STALKING,55,IGIL,Services,446.75,2,10,75.28,OK,Hits=Stage2+Reversal | Theme=#10
+STALKING,56,EXIDEIND,Automobile and Auto Components,398.55,1,3,74.58,OK,Hits=MACoil | Theme=#3
+STALKING,57,ITCHOTELS,Consumer Services,200.17,2,2,73.75,4+UP(4d),Hits=ResilienceRS+MeanRevPB | Theme=#2 | WARN:4+UP(4d)
+STALKING,58,NYKAA,Consumer Services,378.5,1,2,73.71,OK,Hits=MeanRevPB | Theme=#2
+STALKING,59,SONACOMS,Automobile and Auto Components,1013.0,1,3,73.02,OK,Hits=MeanRevPB | Theme=#3
+STALKING,60,ICICIAMC,Financial Services,2946.2,1,4,72.91,OK,Hits=MACoil | Theme=#4
+STALKING,61,GODREJIND,Diversified,1032.9,2,9,72.53,OK,Hits=MACoil+Reversal | Theme=#9
+STALKING,62,SWIGGY,Consumer Services,196.23,2,2,72.28,20DMA-REJ,Hits=VCP+MegaCap | Theme=#2 | WARN:20DMA-REJ
+STALKING,63,AEGISVOPAK,Oil Gas & Consumable Fuels,311.1,2,5,71.89,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#5 | WARN:20DMA-REJ
+STALKING,64,POLICYBZR,Financial Services,1252.1,1,4,71.54,OK,Hits=VCP | Theme=#4
+STALKING,65,PRIVISCL,Chemicals,4053.7,1,8,71.23,OK,Hits=MeanRevPB | Theme=#8
+STALKING,66,ANANDRATHI,Financial Services,2474.5,1,4,70.82,OK,Hits=MeanRevPB | Theme=#4
+STALKING,67,LODHA,Realty,1203.9,2,13,70.28,OK,Hits=Stage2+MeanRevPB | Theme=#13
+STALKING,68,AETHER,Chemicals,2086.0,1,8,69.23,OK,Hits=VCP | Theme=#8
+STALKING,69,LENSKART,Consumer Services,722.6,1,2,69.15,OK,Hits=MeanRevPB | Theme=#2
+STALKING,70,KFINTECH,Financial Services,983.4,2,4,67.61,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#4 | WARN:20DMA-REJ
+STALKING,71,INOXINDIA,Capital Goods,2644.0,1,11,67.53,OK,Hits=Stage2 | Theme=#11
+STALKING,72,UNOMINDA,Automobile and Auto Components,1399.7,2,3,67.5,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#3 | WARN:20DMA-REJ
+STALKING,73,BANKBARODA,Financial Services,287.25,1,4,67.12,OK,Hits=VCP | Theme=#4
+STALKING,74,IOC,Oil Gas & Consumable Fuels,146.27,1,5,66.84,OK,Hits=MACoil | Theme=#5
+STALKING,75,POWERGRID,Power,268.8,1,6,66.5,OK,Hits=MACoil | Theme=#6
+STALKING,76,TATACAP,Financial Services,339.5,1,4,66.38,OK,Hits=MACoil | Theme=#4
+STALKING,77,ITC,Fast Moving Consumer Goods,294.25,2,12,66.33,OK,Hits=MACoil+Reversal | Theme=#12
+STALKING,78,APOLLOTYRE,Automobile and Auto Components,420.6,1,3,65.84,OK,Hits=MACoil | Theme=#3
+STALKING,79,TIMKEN,Capital Goods,3177.4,1,11,63.68,OK,Hits=MACoil | Theme=#11
+STALKING,80,DEEPAKNTR,Chemicals,1569.7,1,8,61.25,OK,Hits=MACoil | Theme=#8
+STALKING,81,ABB,Capital Goods,7459.0,2,11,60.2,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#11 | WARN:20DMA-REJ
+STALKING,82,PHOENIXLTD,Realty,2393.0,1,13,60.18,OK,Hits=Stage2 | Theme=#13
+STALKING,83,BANKINDIA,Financial Services,157.95,1,4,58.81,OK,Hits=VCP | Theme=#4
+STALKING,84,DMART,Consumer Services,3495.1,2,2,58.61,20DMA-REJ,Hits=VCP+ResilienceRS | Theme=#2 | WARN:20DMA-REJ
+STALKING,85,HDFCLIFE,Financial Services,573.75,1,4,58.47,OK,Hits=MACoil | Theme=#4
+STALKING,86,BEML,Capital Goods,2368.0,2,11,57.61,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#11 | WARN:20DMA-REJ
+STALKING,87,ENRIN,Capital Goods,3260.2,1,11,57.01,OK,Hits=MACoil | Theme=#11
+STALKING,88,EMAMILTD,Fast Moving Consumer Goods,424.4,1,12,56.38,OK,Hits=MACoil | Theme=#12
+STALKING,89,CYIENT,Information Technology,1411.7,2,15,55.6,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#15 | WARN:20DMA-REJ
+STALKING,90,PNB,Financial Services,142.71,1,4,55.05,OK,Hits=MeanRevPB | Theme=#4
+STALKING,91,LT,Construction,4153.0,2,16,53.6,20DMA-REJ,Hits=MACoil+MegaCap | Theme=#16 | WARN:20DMA-REJ
+STALKING,92,HINDUNILVR,Fast Moving Consumer Goods,2106.1,1,12,51.16,OK,Hits=MACoil | Theme=#12
+STALKING,93,ABREL,Realty,1201.3,1,13,39.0,OK,Hits=MACoil | Theme=#13
+STALKING,94,WELSPUNLIV,Textiles,264.2,1,19,37.76,OK,Hits=Stage2 | Theme=#19
+STALKING,95,COROMANDEL,Chemicals,1943.0,1,8,37.37,20DMA-REJ,Hits=MACoil | Theme=#8 | WARN:20DMA-REJ
+STALKING,96,SIEMENS,Capital Goods,3722.4,1,11,34.61,20DMA-REJ,Hits=MACoil | Theme=#11 | WARN:20DMA-REJ
+STALKING,97,AUBANK,Financial Services,951.3,1,4,33.25,20DMA-REJ,Hits=MACoil | Theme=#4 | WARN:20DMA-REJ
+STALKING,98,PIDILITIND,Chemicals,1570.4,1,8,31.57,20DMA-REJ,Hits=MACoil | Theme=#8 | WARN:20DMA-REJ
+STALKING,99,EMBASSY,Realty,424.61,1,13,30.43,20DMA-REJ,Hits=MACoil | Theme=#13 | WARN:20DMA-REJ
+STALKING,100,COFORGE,Information Technology,2242.5,1,15,30.35,20DMA-REJ,Hits=MeanRevPB | Theme=#15 | WARN:20DMA-REJ
+STALKING,101,NESTLEIND,Fast Moving Consumer Goods,1279.1,1,12,25.8,20DMA-REJ,Hits=MACoil | Theme=#12 | WARN:20DMA-REJ
+EPISODIC_PIVOT,1,EICHERMOT,Automobile and Auto Components,8452.5,5,3,176.17,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#3
+EPISODIC_PIVOT,2,BAJAJ-AUTO,Automobile and Auto Components,10565.0,5,3,170.38,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#3
+EPISODIC_PIVOT,3,BELRISE,Automobile and Auto Components,277.91,4,3,150.89,OK,Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#3
+EPISODIC_PIVOT,4,INDHOTEL,Consumer Services,917.05,4,2,143.75,OK,Hits=Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#2
+EPISODIC_PIVOT,5,BAJFINANCE,Financial Services,1093.0,4,4,142.06,OK,Hits=MACoil+MegaCap+MeanRevPB+IntradayRev | Theme=#4
+EPISODIC_PIVOT,6,ANGELONE,Financial Services,381.1,4,4,141.25,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#4
+EPISODIC_PIVOT,7,MRF,Automobile and Auto Components,134390.0,4,3,129.92,4+UP(6d),Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#3 | WARN:4+UP(6d)
+EPISODIC_PIVOT,8,BBOX,Information Technology,993.3,4,15,128.46,OK,Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#15
+EPISODIC_PIVOT,9,ACE,Capital Goods,1314.8,4,11,127.6,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#11
+EPISODIC_PIVOT,10,MOTILALOFS,Financial Services,1323.6,3,4,123.78,OK,Hits=Stage2+MeanRevPB+IntradayRev | Theme=#4
+EPISODIC_PIVOT,11,ABCAPITAL,Financial Services,404.1,4,4,122.67,OK,Hits=MACoil+Reversal+MeanRevPB+IntradayRev | Theme=#4
+EPISODIC_PIVOT,12,AFFLE,Information Technology,1547.7,4,15,118.63,OK,Hits=Stage2+MACoil+MeanRevPB+IntradayRev | Theme=#15
+EPISODIC_PIVOT,13,EIHOTEL,Consumer Services,342.8,3,2,117.39,OK,Hits=Stage2+VCP+IntradayRev | Theme=#2
+EPISODIC_PIVOT,14,HDFCAMC,Financial Services,2654.6,3,4,117.06,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#4
+EPISODIC_PIVOT,15,AZAD,Capital Goods,2576.6,3,11,107.83,OK,Hits=Stage2+Reversal+IntradayRev | Theme=#11
+EPISODIC_PIVOT,16,RKFORGE,Automobile and Auto Components,911.6,2,3,101.22,OK,Hits=VCP+IntradayRev | Theme=#3
+EPISODIC_PIVOT,17,MARICO,Fast Moving Consumer Goods,935.9,2,12,81.74,OK,Hits=Reversal+IntradayRev | Theme=#12
+EPISODIC_PIVOT,18,POLYCAB,Capital Goods,7462.0,1,11,55.15,OK,Hits=GapUpEP | Theme=#11
+EPISODIC_PIVOT,19,HINDCOPPER,Metals & Mining,381.9,1,7,44.35,OK,Hits=GapUpEP | Theme=#7
+TOP_5_THEME,1,Healthcare,Healthcare,,44,1,0.772,OK,84.1% >50D | 52.3% >20D
+TOP_5_THEME,2,Consumer Services,Consumer Services,,23,2,0.656,OK,60.9% >50D | 43.5% >20D
+TOP_5_THEME,3,Automobile and Auto Components,Automobile and Auto Components,,40,3,0.61,OK,55.0% >50D | 40.0% >20D
+TOP_5_THEME,4,Financial Services,Financial Services,,98,4,0.554,OK,32.7% >50D | 18.4% >20D
+TOP_5_THEME,5,Oil Gas & Consumable Fuels,Oil Gas & Consumable Fuels,,19,5,0.5389,OK,26.3% >50D | 15.8% >20D

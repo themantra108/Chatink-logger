@@ -1,0 +1,348 @@
+Screener,Symbol,Industry,Close,ADR20_pct,Avg_TO_Cr,Ext_50MA_ATR,RVOL50,Score,Detail
+Stage2,INOXINDIA,Capital Goods,2644.0,4.32,124.6,3.89,0.09,19.228,Ext=3.89x ATR | 1M=19.2%
+Stage2,CYIENT,Information Technology,1411.7,4.2,145.8,2.56,0.05,13.874,Ext=2.56x ATR | 1M=13.9%
+Stage2,BELRISE,Automobile and Auto Components,277.91,3.95,439.9,3.14,0.16,13.363,Ext=3.14x ATR | 1M=13.4%
+Stage2,BBOX,Information Technology,993.3,6.46,304.1,1.09,0.21,13.029,Ext=1.09x ATR | 1M=13.0%
+Stage2,DATAPATTNS,Capital Goods,4965.6,4.18,650.9,2.9,0.22,12.344,Ext=2.90x ATR | 1M=12.3%
+Stage2,ENGINERSIN,Construction,344.05,4.08,152.8,3.55,0.19,11.523,Ext=3.55x ATR | 1M=11.5%
+Stage2,FLUOROCHEM,Chemicals,5450.0,3.45,93.3,2.88,0.33,10.734,Ext=2.88x ATR | 1M=10.7%
+Stage2,SHRIPISTON,Automobile and Auto Components,4683.1,3.61,51.6,1.61,0.18,10.654,Ext=1.61x ATR | 1M=10.7%
+Stage2,MINDACORP,Automobile and Auto Components,795.95,3.7,64.2,2.59,0.23,10.235,Ext=2.59x ATR | 1M=10.2%
+Stage2,SANSERA,Automobile and Auto Components,5457.0,3.42,143.3,3.65,0.34,9.883,Ext=3.65x ATR | 1M=9.9%
+Stage2,GROWW,Financial Services,245.51,3.25,556.5,3.13,0.17,8.787,Ext=3.13x ATR | 1M=8.8%
+Stage2,AEGISVOPAK,Oil Gas & Consumable Fuels,311.1,3.63,31.1,2.62,0.16,8.533,Ext=2.62x ATR | 1M=8.5%
+Stage2,MOTILALOFS,Financial Services,1323.6,3.18,169.6,3.66,0.17,8.058,Ext=3.66x ATR | 1M=8.1%
+Stage2,URBANCO,Consumer Services,197.22,4.44,184.7,2.73,0.1,8.018,Ext=2.73x ATR | 1M=8.0%
+Stage2,STARHEALTH,Financial Services,619.5,3.29,34.7,2.2,0.05,7.889,Ext=2.20x ATR | 1M=7.9%
+Stage2,HONASA,Fast Moving Consumer Goods,563.95,3.66,129.1,2.37,0.16,7.614,Ext=2.37x ATR | 1M=7.6%
+Stage2,ATHERENERG,Automobile and Auto Components,2090.4,3.58,327.2,2.31,0.28,6.926,Ext=2.31x ATR | 1M=6.9%
+Stage2,CPPLUS,Capital Goods,4564.9,4.19,108.1,2.08,0.42,6.836,Ext=2.08x ATR | 1M=6.8%
+Stage2,PHOENIXLTD,Realty,2393.0,3.16,188.6,2.76,0.28,6.483,Ext=2.76x ATR | 1M=6.5%
+Stage2,JYOTICNC,Capital Goods,1200.5,3.69,64.3,3.08,0.22,5.986,Ext=3.08x ATR | 1M=6.0%
+Stage2,BOSCHLTD,Automobile and Auto Components,2800.0,3.89,555.3,1.36,0.23,4.089,Ext=1.36x ATR | 1M=4.1%
+Stage2,PWL,Consumer Services,141.55,3.53,111.9,1.21,0.08,2.099,Ext=1.21x ATR | 1M=2.1%
+Stage2,SYRMA,Capital Goods,1644.0,4.0,207.8,1.08,0.42,1.733,Ext=1.08x ATR | 1M=1.7%
+Stage2,MEESHO,Consumer Services,268.05,3.77,298.1,1.81,0.08,1.688,Ext=1.81x ATR | 1M=1.7%
+Stage2,WELCORP,Capital Goods,2357.3,3.38,106.6,0.47,0.07,1.617,Ext=0.47x ATR | 1M=1.6%
+Stage2,GABRIEL,Automobile and Auto Components,1517.4,3.79,48.9,0.9,0.17,1.227,Ext=0.90x ATR | 1M=1.2%
+Stage2,AZAD,Capital Goods,2576.6,3.41,142.3,0.18,0.12,0.562,Ext=0.18x ATR | 1M=0.6%
+Stage2,UNOMINDA,Automobile and Auto Components,1399.7,3.01,125.1,2.14,0.16,0.539,Ext=2.14x ATR | 1M=0.5%
+Stage2,PTCIL,Capital Goods,25395.0,4.3,98.3,0.46,0.1,-0.059,Ext=0.46x ATR | 1M=-0.1%
+Stage2,BEML,Capital Goods,2368.0,3.74,175.7,2.22,0.08,-0.854,Ext=2.22x ATR | 1M=-0.9%
+Stage2,MTARTECH,Capital Goods,6977.5,3.14,156.5,1.71,0.05,-0.993,Ext=1.71x ATR | 1M=-1.0%
+Stage2,ANGELONE,Financial Services,381.1,3.65,298.7,2.1,0.12,-1.026,Ext=2.10x ATR | 1M=-1.0%
+Stage2,KALYANKJIL,Consumer Durables,693.1,3.95,639.0,1.87,0.73,-1.541,Ext=1.87x ATR | 1M=-1.5%
+Stage2,EIHOTEL,Consumer Services,342.8,3.48,20.9,1.03,0.08,-1.819,Ext=1.03x ATR | 1M=-1.8%
+Stage2,ACE,Capital Goods,1314.8,3.11,43.4,2.12,0.2,-3.096,Ext=2.12x ATR | 1M=-3.1%
+Stage2,ABDL,Fast Moving Consumer Goods,845.0,3.91,34.7,1.95,0.07,-3.119,Ext=1.95x ATR | 1M=-3.1%
+Stage2,IGIL,Services,446.75,3.93,53.4,0.61,0.04,-5.139,Ext=0.61x ATR | 1M=-5.1%
+Stage2,LODHA,Realty,1203.9,3.55,173.3,0.73,0.16,-5.272,Ext=0.73x ATR | 1M=-5.3%
+Stage2,ACMESOLAR,Power,409.85,3.02,32.4,0.14,0.2,-5.434,Ext=0.14x ATR | 1M=-5.4%
+Stage2,MCX,Financial Services,3861.0,3.1,756.7,1.37,0.16,-5.845,Ext=1.37x ATR | 1M=-5.8%
+Stage2,AFFLE,Information Technology,1547.7,3.6,57.6,0.14,0.09,-6.046,Ext=0.14x ATR | 1M=-6.0%
+Stage2,WELSPUNLIV,Textiles,264.2,3.71,98.7,0.28,0.07,-6.643,Ext=0.28x ATR | 1M=-6.6%
+Stage2,BAJAJHLDNG,Financial Services,11516.0,3.52,60.9,0.29,0.06,-8.297,Ext=0.29x ATR | 1M=-8.3%
+MA_Contraction,TATACAP,Financial Services,339.5,1.92,39.3,0.43,0.04,-2.148,6-MA spread=2.1%
+MA_Contraction,EMBASSY,Realty,424.61,1.29,20.8,0.44,0.83,-2.418,6-MA spread=2.4%
+MA_Contraction,GRASIM,Construction Materials,3121.0,2.18,191.5,0.56,0.22,-2.891,6-MA spread=2.9%
+MA_Contraction,AFFLE,Information Technology,1547.7,3.6,57.6,0.14,0.09,-3.348,6-MA spread=3.3%
+MA_Contraction,APOLLOTYRE,Automobile and Auto Components,420.6,2.68,45.6,0.06,0.11,-3.539,6-MA spread=3.5%
+MA_Contraction,MRF,Automobile and Auto Components,134390.0,1.38,36.7,4.09,0.25,-3.618,6-MA spread=3.6%
+MA_Contraction,BIRET,Realty,319.44,1.04,15.4,0.94,1.05,-3.727,6-MA spread=3.7%
+MA_Contraction,JSWSTEEL,Metals & Mining,1311.8,1.9,159.0,0.14,0.15,-3.959,6-MA spread=4.0%
+MA_Contraction,DEEPAKNTR,Chemicals,1569.7,2.67,23.9,0.21,0.06,-4.278,6-MA spread=4.3%
+MA_Contraction,SIEMENS,Capital Goods,3722.4,2.44,133.8,1.17,0.1,-4.479,6-MA spread=4.5%
+MA_Contraction,PIDILITIND,Chemicals,1570.4,2.11,112.7,0.39,0.06,-4.669,6-MA spread=4.7%
+MA_Contraction,ICICIGI,Financial Services,1709.8,2.13,91.0,1.36,0.08,-4.677,6-MA spread=4.7%
+MA_Contraction,TITAN,Consumer Durables,4716.0,2.33,449.8,0.4,0.16,-4.777,6-MA spread=4.8%
+MA_Contraction,EMAMILTD,Fast Moving Consumer Goods,424.4,2.97,57.0,1.63,0.3,-4.845,6-MA spread=4.8%
+MA_Contraction,IOC,Oil Gas & Consumable Fuels,146.27,1.8,152.0,1.55,0.16,-4.891,6-MA spread=4.9%
+MA_Contraction,BAJAJ-AUTO,Automobile and Auto Components,10565.0,2.13,357.6,0.37,0.52,-5.037,6-MA spread=5.0%
+MA_Contraction,DELHIVERY,Services,461.05,2.15,108.4,1.89,0.03,-5.644,6-MA spread=5.6%
+MA_Contraction,HDFCLIFE,Financial Services,573.75,2.3,117.2,0.14,0.12,-5.757,6-MA spread=5.8%
+MA_Contraction,CLEANMAX,Power,1293.8,2.66,19.9,0.8,0.05,-5.763,6-MA spread=5.8%
+MA_Contraction,AUBANK,Financial Services,951.3,2.3,219.7,0.0,0.79,-5.918,6-MA spread=5.9%
+MA_Contraction,HDFCAMC,Financial Services,2654.6,2.33,155.1,1.04,0.05,-6.056,6-MA spread=6.1%
+MA_Contraction,POWERGRID,Power,268.8,1.87,216.7,1.16,0.19,-6.265,6-MA spread=6.3%
+MA_Contraction,FRACTAL,Information Technology,847.8,3.21,39.1,1.5,0.04,-6.327,6-MA spread=6.3%
+MA_Contraction,COROMANDEL,Chemicals,1943.0,3.44,57.4,0.09,0.12,-6.454,6-MA spread=6.5%
+MA_Contraction,ICICIAMC,Financial Services,2946.2,1.67,58.4,0.93,0.07,-6.58,6-MA spread=6.6%
+MA_Contraction,HINDPETRO,Oil Gas & Consumable Fuels,393.9,1.93,142.2,1.89,0.07,-6.602,6-MA spread=6.6%
+MA_Contraction,SBIN,Financial Services,1074.9,1.98,1017.7,0.11,0.06,-6.915,6-MA spread=6.9%
+MA_Contraction,HINDALCO,Metals & Mining,919.0,1.92,445.3,0.17,0.49,-6.949,6-MA spread=6.9%
+MA_Contraction,ABB,Capital Goods,7459.0,2.18,158.9,2.28,0.13,-6.997,6-MA spread=7.0%
+MA_Contraction,LT,Construction,4153.0,1.64,662.6,0.96,0.06,-7.218,6-MA spread=7.2%
+MA_Contraction,EXIDEIND,Automobile and Auto Components,398.55,2.85,55.3,1.78,0.06,-7.357,6-MA spread=7.4%
+MA_Contraction,ABREL,Realty,1201.3,3.13,17.0,0.3,0.06,-7.362,6-MA spread=7.4%
+MA_Contraction,NESTLEIND,Fast Moving Consumer Goods,1279.1,1.78,115.6,0.22,0.05,-7.651,6-MA spread=7.7%
+MA_Contraction,TIMKEN,Capital Goods,3177.4,2.42,18.6,1.87,0.08,-7.679,6-MA spread=7.7%
+MA_Contraction,INDUSINDBK,Financial Services,1000.0,2.82,279.2,2.29,0.11,-7.738,6-MA spread=7.7%
+MA_Contraction,ITC,Fast Moving Consumer Goods,294.25,1.91,392.1,0.68,0.07,-7.833,6-MA spread=7.8%
+MA_Contraction,ENRIN,Capital Goods,3260.2,2.83,139.9,1.61,0.09,-8.1,6-MA spread=8.1%
+MA_Contraction,ABCAPITAL,Financial Services,404.1,2.29,83.1,0.64,0.27,-8.148,6-MA spread=8.1%
+MA_Contraction,BHARATFORG,Automobile and Auto Components,1807.0,2.73,316.4,0.08,0.09,-8.453,6-MA spread=8.5%
+MA_Contraction,HINDUNILVR,Fast Moving Consumer Goods,2106.1,1.94,333.0,1.24,0.04,-8.469,6-MA spread=8.5%
+MA_Contraction,KFINTECH,Financial Services,983.4,2.95,81.2,1.46,0.16,-8.779,6-MA spread=8.8%
+MA_Contraction,GODREJIND,Diversified,1032.9,2.99,15.3,0.08,0.03,-8.847,6-MA spread=8.8%
+MA_Contraction,BAJAJHLDNG,Financial Services,11516.0,3.52,60.9,0.29,0.06,-9.107,6-MA spread=9.1%
+MA_Contraction,BAJFINANCE,Financial Services,1093.0,2.55,632.5,1.36,0.13,-9.108,6-MA spread=9.1%
+MA_Contraction,M&M,Automobile and Auto Components,3401.7,2.08,526.7,1.57,0.09,-9.121,6-MA spread=9.1%
+MA_Contraction,AXISBANK,Financial Services,1391.1,1.85,726.5,1.54,0.07,-9.782,6-MA spread=9.8%
+MA_Contraction,ECLERX,Services,1635.3,3.58,19.6,0.4,0.09,-10.147,6-MA spread=10.1%
+MA_Contraction,SOLARINDS,Chemicals,20160.0,2.63,184.1,1.44,0.31,-10.195,6-MA spread=10.2%
+MA_Contraction,JUBLINGREA,Chemicals,615.3,3.85,137.9,0.9,0.08,-10.428,6-MA spread=10.4%
+MA_Contraction,MTARTECH,Capital Goods,6977.5,3.14,156.5,1.71,0.05,-11.335,6-MA spread=11.3%
+MA_Contraction,MFSL,Financial Services,1407.5,2.84,80.2,1.36,0.51,-11.807,6-MA spread=11.8%
+MA_Contraction,RBLBANK,Financial Services,406.2,2.92,198.5,1.56,0.1,-11.889,6-MA spread=11.9%
+MA_Contraction,EICHERMOT,Automobile and Auto Components,8452.5,1.85,277.7,3.73,0.13,-11.941,6-MA spread=11.9%
+VCP_Tight,PTCIL,Capital Goods,25395.0,4.3,98.3,0.46,0.1,12.891,R84 5/20=0.71
+VCP_Tight,BLS,Consumer Services,275.7,5.68,227.2,2.27,0.13,12.239,R84 5/20=0.78
+VCP_Tight,POLICYBZR,Financial Services,1252.1,3.52,303.4,3.3,0.08,11.99,R84 5/20=0.80
+VCP_Tight,JYOTICNC,Capital Goods,1200.5,3.69,64.3,3.08,0.22,11.907,R84 R90 5/20=0.81
+VCP_Tight,AEGISLOG,Oil Gas & Consumable Fuels,1624.2,4.1,119.7,4.79,0.12,10.542,R84 R90 5/20=0.95
+VCP_Tight,RKFORGE,Automobile and Auto Components,911.6,3.53,75.8,4.15,0.19,10.273,R84 R90 5/20=0.97
+VCP_Tight,SHRIPISTON,Automobile and Auto Components,4683.1,3.61,51.6,1.61,0.18,9.921,R84 5/20=1.01
+VCP_Tight,ENDURANCE,Automobile and Auto Components,3028.8,3.56,87.9,3.59,0.15,9.833,R84 5/20=1.02
+VCP_Tight,CPPLUS,Capital Goods,4564.9,4.19,108.1,2.08,0.42,9.062,R84 5/20=1.09
+VCP_Tight,AETHER,Chemicals,2086.0,3.83,76.8,4.25,0.27,8.322,R84 R90 5/20=1.17
+VCP_Tight,ECLERX,Services,1635.3,3.58,19.6,0.4,0.09,5.311,R84 5/20=1.47
+VCP_Tight,FORCEMOT,Automobile and Auto Components,26495.0,3.61,332.4,5.88,0.12,4.196,5/20=0.58
+VCP_Tight,BANKINDIA,Financial Services,157.95,3.56,230.0,0.46,0.05,3.631,5/20=0.64
+VCP_Tight,ABDL,Fast Moving Consumer Goods,845.0,3.91,34.7,1.95,0.07,3.489,5/20=0.65
+VCP_Tight,DMART,Consumer Services,3495.1,2.17,107.7,0.85,0.12,3.435,5/20=0.66
+VCP_Tight,RBLBANK,Financial Services,406.2,2.92,198.5,1.56,0.1,3.423,5/20=0.66
+VCP_Tight,HINDPETRO,Oil Gas & Consumable Fuels,393.9,1.93,142.2,1.89,0.07,3.255,5/20=0.67
+VCP_Tight,EIHOTEL,Consumer Services,342.8,3.48,20.9,1.03,0.08,3.193,5/20=0.68
+VCP_Tight,BANKBARODA,Financial Services,287.25,2.87,292.1,1.72,0.08,3.082,5/20=0.69
+VCP_Tight,SWIGGY,Consumer Services,196.23,5.99,1314.7,0.29,0.27,3.065,5/20=0.69
+HighADR_5+,BBOX,Information Technology,993.3,6.46,304.1,1.09,0.21,25.13,ADR=6.5% | 1M=13.0% | 3M=24.2%
+IPO_Base,CLEANMAX,Power,1293.8,2.66,19.9,0.8,0.05,-15.768,205 bars | OffHigh=-15.8%
+IPO_Base,FRACTAL,Information Technology,847.8,3.21,39.1,1.5,0.04,-24.168,214 bars | OffHigh=-24.2%
+MegaCap,HDFCBANK,Financial Services,836.9,1.8,1880.4,1.7,0.1,1880.375,TO=₹1880 Cr | RVOL-exempt
+MegaCap,ICICIBANK,Financial Services,1633.0,1.66,1591.8,2.2,0.09,1591.767,TO=₹1592 Cr | RVOL-exempt
+MegaCap,BSE,Financial Services,4092.4,2.98,1438.9,1.59,0.27,1438.89,TO=₹1439 Cr | RVOL-exempt
+MegaCap,SWIGGY,Consumer Services,196.23,5.99,1314.7,0.29,0.27,1314.682,TO=₹1315 Cr | RVOL-exempt
+MegaCap,SBIN,Financial Services,1074.9,1.98,1017.7,0.11,0.06,1017.67,TO=₹1018 Cr | RVOL-exempt
+MegaCap,ETERNAL,Consumer Services,409.85,2.23,887.1,4.55,0.11,887.127,TO=₹887 Cr | RVOL-exempt
+MegaCap,MCX,Financial Services,3861.0,3.1,756.7,1.37,0.16,756.665,TO=₹757 Cr | RVOL-exempt
+MegaCap,AXISBANK,Financial Services,1391.1,1.85,726.5,1.54,0.07,726.52,TO=₹727 Cr | RVOL-exempt
+MegaCap,KOTAKBANK,Financial Services,512.25,2.12,667.9,1.72,0.15,667.911,TO=₹668 Cr | RVOL-exempt
+MegaCap,LT,Construction,4153.0,1.64,662.6,0.96,0.06,662.618,TO=₹663 Cr | RVOL-exempt
+MegaCap,DATAPATTNS,Capital Goods,4965.6,4.18,650.9,2.9,0.22,650.918,TO=₹651 Cr | RVOL-exempt
+MegaCap,KALYANKJIL,Consumer Durables,693.1,3.95,639.0,1.87,0.73,639.001,TO=₹639 Cr | RVOL-exempt
+MegaCap,BAJFINANCE,Financial Services,1093.0,2.55,632.5,1.36,0.13,632.482,TO=₹632 Cr | RVOL-exempt
+MegaCap,GROWW,Financial Services,245.51,3.25,556.5,3.13,0.17,556.528,TO=₹557 Cr | RVOL-exempt
+MegaCap,BOSCHLTD,Automobile and Auto Components,2800.0,3.89,555.3,1.36,0.23,555.333,TO=₹555 Cr | RVOL-exempt
+MegaCap,HAL,Capital Goods,5343.0,2.42,528.2,1.17,0.27,528.154,TO=₹528 Cr | RVOL-exempt
+MegaCap,M&M,Automobile and Auto Components,3401.7,2.08,526.7,1.57,0.09,526.67,TO=₹527 Cr | RVOL-exempt
+GapUp_Cont,HINDCOPPER,Metals & Mining,381.9,2.41,169.9,-1.98,5.48,45.57,Gap=+8.3% | RVOL50=5.48x
+GapUp_Cont,POLYCAB,Capital Goods,7462.0,2.43,296.3,-0.48,3.61,21.123,Gap=+5.8% | RVOL50=3.61x
+Reversal,SCHNEIDER,Capital Goods,1053.9,3.53,16.0,-0.8,0.35,1.066,ShakeoutReclaim
+Reversal,BSE,Financial Services,4092.4,2.98,1438.9,1.59,0.27,1.06,Bullish Harami
+Reversal,PATANJALI,Fast Moving Consumer Goods,234.7,6.91,506.6,-5.2,1.62,1.041,Bullish Harami
+Reversal,SAIL,Metals & Mining,146.74,2.65,386.0,-3.64,0.44,1.031,Bullish Harami
+Reversal,BAJAJ-AUTO,Automobile and Auto Components,10565.0,2.13,357.6,0.37,0.52,1.008,ShakeoutReclaim
+Reversal,ENGINERSIN,Construction,344.05,4.08,152.8,3.55,0.19,1.004,Bullish Engulfing
+Reversal,BIRET,Realty,319.44,1.04,15.4,0.94,1.05,0.99,Long Lower Shadow
+Reversal,CDSL,Financial Services,1321.8,2.68,198.0,-1.23,0.24,0.971,ShakeoutReclaim
+Reversal,TVSMOTOR,Automobile and Auto Components,4319.8,2.34,307.0,-0.25,0.2,0.967,"ShakeoutReclaim Doji, Hammer"
+Reversal,ACE,Capital Goods,1314.8,3.11,43.4,2.12,0.2,0.964,Hammer
+Reversal,ABCAPITAL,Financial Services,404.1,2.29,83.1,0.64,0.27,0.964,ShakeoutReclaim
+Reversal,EICHERMOT,Automobile and Auto Components,8452.5,1.85,277.7,3.73,0.13,0.961,ShakeoutReclaim Hammer
+Reversal,APARINDS,Capital Goods,14550.0,4.17,285.7,-0.62,0.32,0.95,Bullish Harami
+Reversal,AEGISLOG,Oil Gas & Consumable Fuels,1624.2,4.1,119.7,4.79,0.12,0.95,Long Lower Shadow
+Reversal,BHEL,Capital Goods,443.1,2.87,348.9,1.14,0.37,0.949,Bullish Harami
+Reversal,TATASTEEL,Metals & Mining,157.09,1.79,323.5,-4.12,0.16,0.934,Bullish Harami
+Reversal,VISL,Metals & Mining,19.78,3.46,21.8,-5.55,0.72,0.929,ShakeoutReclaim
+Reversal,NMDC,Metals & Mining,63.71,1.74,66.3,-3.25,0.2,0.929,Bullish Harami
+Reversal,ANGELONE,Financial Services,381.1,3.65,298.7,2.1,0.12,0.925,ShakeoutReclaim
+Reversal,TATATECH,Information Technology,646.5,2.61,35.2,-1.8,0.11,0.912,Bullish Harami
+Reversal,GILLETTE,Fast Moving Consumer Goods,7003.5,2.16,15.8,-1.97,0.49,0.911,Bullish Harami
+Reversal,MRF,Automobile and Auto Components,134390.0,1.38,36.7,4.09,0.25,0.907,ShakeoutReclaim
+Reversal,CHOICEIN,Financial Services,366.35,2.71,59.6,-0.54,0.06,0.901,Bullish Engulfing
+Reversal,BHARATFORG,Automobile and Auto Components,1807.0,2.73,316.4,0.08,0.09,0.896,Bullish Harami
+Reversal,SHRIRAMFIN,Financial Services,833.65,2.58,771.8,-3.35,0.11,0.895,Bullish Harami
+Reversal,AMBER,Consumer Durables,6038.0,3.01,112.6,-2.44,0.22,0.888,"Doji, Long Lower Shadow"
+Reversal,M&M,Automobile and Auto Components,3401.7,2.08,526.7,1.57,0.09,0.884,"Doji, Hammer"
+Reversal,SAGILITY,Information Technology,39.97,2.87,88.9,-3.55,0.06,0.88,Bullish Harami
+Reversal,JIOFIN,Financial Services,198.3,2.0,219.8,-3.99,0.25,0.879,Bullish Harami
+Reversal,HDFCAMC,Financial Services,2654.6,2.33,155.1,1.04,0.05,0.877,ShakeoutReclaim Hammer
+Reversal,RELIANCE,Oil Gas & Consumable Fuels,1223.2,1.8,1810.0,-3.26,0.06,0.87,Bullish Engulfing
+Reversal,INDHOTEL,Consumer Services,917.05,2.72,308.8,1.61,0.15,0.868,ShakeoutReclaim
+Reversal,AZAD,Capital Goods,2576.6,3.41,142.3,0.18,0.12,0.866,ShakeoutReclaim
+Reversal,KARURVYSYA,Financial Services,303.15,4.28,181.7,-3.47,0.17,0.866,Bullish Harami
+Reversal,POONAWALLA,Financial Services,528.15,2.71,72.5,2.48,0.1,0.86,"Doji, Long Lower Shadow"
+Reversal,BBOX,Information Technology,993.3,6.46,304.1,1.09,0.21,0.853,ShakeoutReclaim
+Reversal,MARICO,Fast Moving Consumer Goods,935.9,1.95,144.9,1.81,0.14,0.848,ShakeoutReclaim
+Reversal,CONCOR,Services,391.65,2.15,60.8,-3.1,0.09,0.844,Bullish Harami
+Reversal,RAILTEL,Telecommunication,210.96,3.9,25.1,-2.83,0.57,0.842,Bullish Harami
+Reversal,IGIL,Services,446.75,3.93,53.4,0.61,0.04,0.832,Bullish Harami
+Reversal,JSWSTEEL,Metals & Mining,1311.8,1.9,159.0,0.14,0.15,0.83,Bullish Harami
+Reversal,APTUS,Financial Services,161.0,3.14,41.5,-3.74,0.06,0.826,Bullish Harami
+Reversal,BELRISE,Automobile and Auto Components,277.91,3.95,439.9,3.14,0.16,0.823,ShakeoutReclaim
+Reversal,TARIL,Capital Goods,260.4,2.78,21.8,-4.33,0.21,0.823,Bullish Harami
+Reversal,PAGEIND,Textiles,28970.0,2.04,67.0,-5.41,0.16,0.821,Hammer
+Reversal,CUB,Financial Services,190.62,4.54,167.6,-3.04,0.11,0.815,"Doji, Long Lower Shadow"
+Reversal,HEROMOTOCO,Automobile and Auto Components,5250.5,2.35,324.6,-0.87,0.11,0.815,ShakeoutReclaim Hammer
+Reversal,BDL,Capital Goods,1059.5,2.76,122.7,-0.6,0.24,0.811,"Doji, Long Lower Shadow"
+Reversal,LICI,Financial Services,390.9,1.66,172.7,-1.51,0.05,0.809,Bullish Harami
+Reversal,BOSCHLTD,Automobile and Auto Components,2800.0,3.89,555.3,1.36,0.23,0.806,Long Lower Shadow
+Reversal,TRENT,Consumer Services,3318.6,2.54,432.0,1.95,0.1,0.805,"ShakeoutReclaim Doji, Long Lower Shadow"
+Reversal,CAMS,Financial Services,699.05,2.95,102.2,-0.67,0.25,0.804,Bullish Harami
+Reversal,SUZLON,Capital Goods,30.38,3.18,185.5,-4.58,0.28,0.798,Hammer
+Reversal,FINCABLES,Capital Goods,978.9,4.04,66.1,-4.0,0.7,0.793,Bullish Harami
+Reversal,MTARTECH,Capital Goods,6977.5,3.14,156.5,1.71,0.05,0.786,Long Lower Shadow
+Reversal,LTF,Financial Services,258.3,3.0,109.1,-0.84,0.21,0.783,Bullish Harami
+Reversal,360ONE,Financial Services,1286.1,2.84,103.6,3.03,0.14,0.781,Bullish Harami
+Reversal,MFSL,Financial Services,1407.5,2.84,80.2,1.36,0.51,0.781,ShakeoutReclaim
+Reversal,PETRONET,Oil Gas & Consumable Fuels,335.1,2.38,92.8,1.29,0.34,0.778,Hammer
+Reversal,MPHASIS,Information Technology,2245.9,3.2,267.6,-2.89,0.07,0.758,"Doji, Long Lower Shadow"
+Reversal,IRCON,Construction,100.4,3.11,28.1,-1.45,0.34,0.757,Hammer
+Reversal,TORNTPOWER,Power,1219.3,2.32,21.3,1.01,0.29,0.755,"Doji, Long Lower Shadow"
+Reversal,INDUSINDBK,Financial Services,1000.0,2.82,279.2,2.29,0.11,0.754,"Doji, Long Lower Shadow"
+Reversal,IRCTC,Consumer Services,430.0,1.61,31.0,-2.09,0.2,0.749,Long Lower Shadow
+Reversal,CROMPTON,Consumer Durables,211.31,4.19,220.8,0.36,0.17,0.745,"ShakeoutReclaim Doji, Long Lower Shadow"
+Reversal,KEC,Construction,295.2,3.81,99.5,-1.55,0.05,0.744,ShakeoutReclaim
+Reversal,ATHERENERG,Automobile and Auto Components,2090.4,3.58,327.2,2.31,0.28,0.739,Hammer
+Reversal,AVANTIFEED,Fast Moving Consumer Goods,725.8,4.57,229.4,-0.02,0.06,0.728,Bullish Harami
+Reversal,VMM,Consumer Services,84.15,3.98,172.1,-1.47,0.16,0.718,Hammer
+Reversal,INDIGO,Services,5351.0,2.02,473.6,-0.02,0.09,0.718,Bullish Harami
+Reversal,FIRSTCRY,Consumer Services,159.96,4.09,41.8,-0.83,0.04,0.712,ShakeoutReclaim
+Reversal,OLECTRA,Automobile and Auto Components,956.9,3.96,196.8,-0.84,0.12,0.697,"Doji, Long Lower Shadow"
+Reversal,CHENNPETRO,Oil Gas & Consumable Fuels,1152.8,3.39,73.2,-4.38,0.07,0.697,"Doji, Long Lower Shadow"
+Reversal,RBLBANK,Financial Services,406.2,2.92,198.5,1.56,0.1,0.691,Hammer
+Reversal,LLOYDSME,Metals & Mining,1468.6,3.52,92.4,-3.33,0.31,0.691,Bullish Harami
+Reversal,VEDPOWER,Power,33.06,4.08,57.3,-0.23,0.17,0.686,Bullish Engulfing
+Reversal,DLF,Realty,773.8,2.17,170.2,0.91,0.08,0.678,ShakeoutReclaim
+Reversal,DELHIVERY,Services,461.05,2.15,108.4,1.89,0.03,0.669,"Doji, Long Lower Shadow"
+Reversal,ASHOKLEY,Capital Goods,131.85,2.32,284.1,-5.81,0.66,0.665,Bullish Harami
+Reversal,GODREJIND,Diversified,1032.9,2.99,15.3,0.08,0.03,0.65,"Bullish Harami, Doji"
+Reversal,VOGL,Oil Gas & Consumable Fuels,23.27,4.4,44.1,-4.06,0.19,0.647,Bullish Harami
+Reversal,ICICIBANK,Financial Services,1633.0,1.66,1591.8,2.2,0.09,0.618,Bullish Harami
+Reversal,NETWEB,Information Technology,3989.3,3.27,245.9,-1.91,0.16,0.611,Bullish Harami
+Reversal,ADANIGREEN,Power,1051.5,3.05,258.6,-5.7,0.16,0.599,Bullish Harami
+Reversal,KOTAKBANK,Financial Services,512.25,2.12,667.9,1.72,0.15,0.572,Bullish Harami
+Reversal,INFY,Information Technology,1090.5,2.31,1057.6,-2.18,0.07,0.554,Bullish Harami
+Reversal,NTPC,Power,313.4,1.86,270.6,-0.79,0.1,0.544,"Bullish Harami, Doji"
+Reversal,VBL,Fast Moving Consumer Goods,412.5,2.63,161.9,-0.97,0.09,0.537,Bullish Harami
+Reversal,HDFCBANK,Financial Services,836.9,1.8,1880.4,1.7,0.1,0.537,"Bullish Harami, Doji"
+Reversal,TATACONSUM,Fast Moving Consumer Goods,1072.0,2.49,128.5,-0.77,0.13,0.532,Bullish Harami
+Reversal,HEGAM,Capital Goods,330.25,5.7,151.5,1.73,0.1,0.528,"Bullish Harami, Doji"
+Reversal,MRPL,Oil Gas & Consumable Fuels,143.23,2.54,38.6,-5.15,0.06,0.518,Bullish Harami
+Reversal,KAYNES,Capital Goods,2347.3,3.8,339.5,-6.02,0.5,0.516,Bullish Harami
+Reversal,IDBI,Financial Services,71.12,1.74,23.0,-4.64,0.19,0.498,Bullish Harami
+Reversal,NLCINDIA,Power,209.03,2.66,37.1,-3.03,0.16,0.471,Bullish Harami
+Reversal,GPIL,Capital Goods,197.72,3.15,16.6,-1.68,0.09,0.468,Bullish Harami
+Reversal,CLEAN,Chemicals,606.75,3.33,26.5,-3.19,0.09,0.467,Bullish Harami
+Reversal,MANAPPURAM,Financial Services,236.55,4.04,175.0,-4.11,0.39,0.429,Inverted Hammer
+Reversal,ATGL,Oil Gas & Consumable Fuels,447.7,2.57,30.2,-5.67,1.13,0.428,"Doji, Inverted Hammer"
+Reversal,DABUR,Fast Moving Consumer Goods,366.45,2.29,56.8,-2.37,0.06,0.396,"Bullish Harami, Doji"
+Reversal,REDINGTON,Services,308.7,3.75,92.0,-2.03,0.11,0.394,"Bullish Harami, Doji"
+Reversal,GESHIP,Services,1539.0,4.05,76.7,-0.38,0.1,0.37,Bullish Harami
+Reversal,UPL,Chemicals,466.55,2.79,100.8,-5.01,0.07,0.353,Bullish Harami
+Reversal,SBIN,Financial Services,1074.9,1.98,1017.7,0.11,0.06,0.327,"Bullish Harami, Doji"
+Reversal,AFCONS,Construction,170.62,3.55,40.4,-6.36,0.2,0.324,Inverted Hammer
+Reversal,TATACHEM,Chemicals,622.45,3.28,82.8,-1.11,0.03,0.293,"Bullish Harami, Doji"
+Reversal,SCI,Services,211.09,4.23,186.1,-3.18,0.11,0.27,Inverted Hammer
+Reversal,ITC,Fast Moving Consumer Goods,294.25,1.91,392.1,0.68,0.07,0.178,"Bullish Harami, Doji"
+Reversal,IGL,Oil Gas & Consumable Fuels,140.13,2.56,15.6,-1.35,0.07,0.159,Bullish Harami
+Reversal,LICHSGFIN,Financial Services,545.65,3.17,134.2,-0.9,0.06,0.106,"Bullish Harami, Doji, Inverted Hammer"
+Reversal,GAIL,Oil Gas & Consumable Fuels,178.68,2.41,206.7,-1.12,0.09,0.082,Inverted Hammer
+Resilience_VARS,AEGISLOG,Oil Gas & Consumable Fuels,1624.2,4.1,119.7,4.79,0.12,9.585,VARS=9.58 | Day=+0.3%
+Resilience_VARS,CRAFTSMAN,Automobile and Auto Components,13865.0,3.49,54.8,4.08,0.3,6.813,VARS=6.81 | Day=+1.6%
+Resilience_VARS,ENGINERSIN,Construction,344.05,4.08,152.8,3.55,0.19,5.929,VARS=5.93 | Day=+2.2%
+Resilience_VARS,BELRISE,Automobile and Auto Components,277.91,3.95,439.9,3.14,0.16,5.671,VARS=5.67 | Day=+0.7%
+Resilience_VARS,EICHERMOT,Automobile and Auto Components,8452.5,1.85,277.7,3.73,0.13,5.43,VARS=5.43 | Day=+0.6%
+Resilience_VARS,360ONE,Financial Services,1286.1,2.84,103.6,3.03,0.14,4.644,VARS=4.64 | Day=+1.7%
+Resilience_VARS,BAJAJ-AUTO,Automobile and Auto Components,10565.0,2.13,357.6,0.37,0.52,4.328,VARS=4.33 | Day=+1.6%
+Resilience_VARS,TORNTPOWER,Power,1219.3,2.32,21.3,1.01,0.29,4.148,VARS=4.15 | Day=+0.6%
+Resilience_VARS,MRF,Automobile and Auto Components,134390.0,1.38,36.7,4.09,0.25,3.604,VARS=3.60 | Day=+0.6%
+Resilience_VARS,JUBLINGREA,Chemicals,615.3,3.85,137.9,0.9,0.08,3.455,VARS=3.45 | Day=+0.8%
+Resilience_VARS,WELCORP,Capital Goods,2357.3,3.38,106.6,0.47,0.07,3.263,VARS=3.26 | Day=+0.2%
+Resilience_VARS,HINDALCO,Metals & Mining,919.0,1.92,445.3,0.17,0.49,3.246,VARS=3.25 | Day=+5.0%
+Resilience_VARS,SOLARINDS,Chemicals,20160.0,2.63,184.1,1.44,0.31,2.921,VARS=2.92 | Day=+1.4%
+Resilience_VARS,INDHOTEL,Consumer Services,917.05,2.72,308.8,1.61,0.15,2.765,VARS=2.76 | Day=+1.1%
+Resilience_VARS,TRENT,Consumer Services,3318.6,2.54,432.0,1.95,0.1,2.725,VARS=2.72 | Day=+0.3%
+Resilience_VARS,ITCHOTELS,Consumer Services,200.17,2.57,98.8,3.13,0.07,2.623,VARS=2.62 | Day=+0.2%
+Resilience_VARS,JSWSTEEL,Metals & Mining,1311.8,1.9,159.0,0.14,0.15,1.91,VARS=1.91 | Day=+1.9%
+Resilience_VARS,ICICIGI,Financial Services,1709.8,2.13,91.0,1.36,0.08,1.81,VARS=1.81 | Day=+0.3%
+Resilience_VARS,DMART,Consumer Services,3495.1,2.17,107.7,0.85,0.12,1.233,VARS=1.23 | Day=+2.5%
+MeanRev_Pullback,ICICIBANK,Financial Services,1633.0,1.66,1591.8,2.2,0.09,1.981,DistTo10/20MA=-0.02xATR
+MeanRev_Pullback,AEGISVOPAK,Oil Gas & Consumable Fuels,311.1,3.63,31.1,2.62,0.16,1.977,DistTo10/20MA=-0.02xATR
+MeanRev_Pullback,FLUOROCHEM,Chemicals,5450.0,3.45,93.3,2.88,0.33,1.958,DistTo10/20MA=0.04xATR
+MeanRev_Pullback,STARHEALTH,Financial Services,619.5,3.29,34.7,2.2,0.05,1.944,DistTo10/20MA=0.06xATR
+MeanRev_Pullback,BHEL,Capital Goods,443.1,2.87,348.9,1.14,0.37,1.943,DistTo10/20MA=0.06xATR
+MeanRev_Pullback,MEESHO,Consumer Services,268.05,3.77,298.1,1.81,0.08,1.93,DistTo10/20MA=0.07xATR
+MeanRev_Pullback,ABCAPITAL,Financial Services,404.1,2.29,83.1,0.64,0.27,1.929,DistTo10/20MA=-0.07xATR
+MeanRev_Pullback,KFINTECH,Financial Services,983.4,2.95,81.2,1.46,0.16,1.915,DistTo10/20MA=-0.08xATR
+MeanRev_Pullback,JSWSTEEL,Metals & Mining,1311.8,1.9,159.0,0.14,0.15,1.914,DistTo10/20MA=0.09xATR
+MeanRev_Pullback,GRASIM,Construction Materials,3121.0,2.18,191.5,0.56,0.22,1.913,DistTo10/20MA=0.09xATR
+MeanRev_Pullback,ATHERENERG,Automobile and Auto Components,2090.4,3.58,327.2,2.31,0.28,1.912,DistTo10/20MA=0.09xATR
+MeanRev_Pullback,ABB,Capital Goods,7459.0,2.18,158.9,2.28,0.13,1.911,DistTo10/20MA=-0.09xATR
+MeanRev_Pullback,COFORGE,Information Technology,2242.5,2.92,435.4,1.95,0.05,1.884,DistTo10/20MA=-0.12xATR
+MeanRev_Pullback,SYRMA,Capital Goods,1644.0,4.0,207.8,1.08,0.42,1.873,DistTo10/20MA=-0.13xATR
+MeanRev_Pullback,URBANCO,Consumer Services,197.22,4.44,184.7,2.73,0.1,1.867,DistTo10/20MA=0.13xATR
+MeanRev_Pullback,PNB,Financial Services,142.71,2.81,316.2,0.72,0.06,1.829,DistTo10/20MA=-0.17xATR
+MeanRev_Pullback,LENSKART,Consumer Services,722.6,2.38,313.7,0.84,0.2,1.825,DistTo10/20MA=0.18xATR
+MeanRev_Pullback,TITAN,Consumer Durables,4716.0,2.33,449.8,0.4,0.16,1.777,DistTo10/20MA=-0.22xATR
+MeanRev_Pullback,PWL,Consumer Services,141.55,3.53,111.9,1.21,0.08,1.768,DistTo10/20MA=-0.23xATR
+MeanRev_Pullback,KOTAKBANK,Financial Services,512.25,2.12,667.9,1.72,0.15,1.764,DistTo10/20MA=-0.24xATR
+MeanRev_Pullback,BAJFINANCE,Financial Services,1093.0,2.55,632.5,1.36,0.13,1.749,DistTo10/20MA=0.25xATR
+MeanRev_Pullback,ITCHOTELS,Consumer Services,200.17,2.57,98.8,3.13,0.07,1.745,DistTo10/20MA=0.25xATR
+MeanRev_Pullback,PTCIL,Capital Goods,25395.0,4.3,98.3,0.46,0.1,1.729,DistTo10/20MA=-0.27xATR
+MeanRev_Pullback,BAJAJHLDNG,Financial Services,11516.0,3.52,60.9,0.29,0.06,1.718,DistTo10/20MA=-0.28xATR
+MeanRev_Pullback,ANANDRATHI,Financial Services,2474.5,1.69,68.3,2.01,0.18,1.718,DistTo10/20MA=0.28xATR
+MeanRev_Pullback,BEML,Capital Goods,2368.0,3.74,175.7,2.22,0.08,1.713,DistTo10/20MA=-0.29xATR
+MeanRev_Pullback,BSE,Financial Services,4092.4,2.98,1438.9,1.59,0.27,1.691,DistTo10/20MA=-0.31xATR
+MeanRev_Pullback,CYIENT,Information Technology,1411.7,4.2,145.8,2.56,0.05,1.683,DistTo10/20MA=-0.32xATR
+MeanRev_Pullback,ANGELONE,Financial Services,381.1,3.65,298.7,2.1,0.12,1.68,DistTo10/20MA=-0.32xATR
+MeanRev_Pullback,AXISBANK,Financial Services,1391.1,1.85,726.5,1.54,0.07,1.668,DistTo10/20MA=-0.33xATR
+MeanRev_Pullback,ACE,Capital Goods,1314.8,3.11,43.4,2.12,0.2,1.662,DistTo10/20MA=-0.34xATR
+MeanRev_Pullback,BOSCHLTD,Automobile and Auto Components,2800.0,3.89,555.3,1.36,0.23,1.654,DistTo10/20MA=-0.35xATR
+MeanRev_Pullback,RBLBANK,Financial Services,406.2,2.92,198.5,1.56,0.1,1.633,DistTo10/20MA=-0.37xATR
+MeanRev_Pullback,PETRONET,Oil Gas & Consumable Fuels,335.1,2.38,92.8,1.29,0.34,1.632,DistTo10/20MA=-0.37xATR
+MeanRev_Pullback,NYKAA,Consumer Services,378.5,2.64,186.7,1.96,0.08,1.624,DistTo10/20MA=0.38xATR
+MeanRev_Pullback,KALYANKJIL,Consumer Durables,693.1,3.95,639.0,1.87,0.73,1.617,DistTo10/20MA=-0.38xATR
+MeanRev_Pullback,ACMESOLAR,Power,409.85,3.02,32.4,0.14,0.2,1.601,DistTo10/20MA=0.40xATR
+MeanRev_Pullback,AFFLE,Information Technology,1547.7,3.6,57.6,0.14,0.09,1.598,DistTo10/20MA=0.40xATR
+MeanRev_Pullback,DATAPATTNS,Capital Goods,4965.6,4.18,650.9,2.9,0.22,1.568,DistTo10/20MA=0.43xATR
+MeanRev_Pullback,LODHA,Realty,1203.9,3.55,173.3,0.73,0.16,1.553,DistTo10/20MA=-0.45xATR
+MeanRev_Pullback,HONASA,Fast Moving Consumer Goods,563.95,3.66,129.1,2.37,0.16,1.534,DistTo10/20MA=0.47xATR
+MeanRev_Pullback,UNOMINDA,Automobile and Auto Components,1399.7,3.01,125.1,2.14,0.16,1.501,DistTo10/20MA=0.50xATR
+MeanRev_Pullback,ABDL,Fast Moving Consumer Goods,845.0,3.91,34.7,1.95,0.07,1.418,DistTo10/20MA=0.58xATR
+MeanRev_Pullback,POONAWALLA,Financial Services,528.15,2.71,72.5,2.48,0.1,1.405,DistTo10/20MA=0.59xATR
+MeanRev_Pullback,SOLARINDS,Chemicals,20160.0,2.63,184.1,1.44,0.31,1.346,DistTo10/20MA=0.65xATR
+MeanRev_Pullback,WELCORP,Capital Goods,2357.3,3.38,106.6,0.47,0.07,1.326,DistTo10/20MA=0.67xATR
+MeanRev_Pullback,JYOTICNC,Capital Goods,1200.5,3.69,64.3,3.08,0.22,1.298,DistTo10/20MA=0.70xATR
+MeanRev_Pullback,INDUSINDBK,Financial Services,1000.0,2.82,279.2,2.29,0.11,1.29,DistTo10/20MA=0.71xATR
+MeanRev_Pullback,INDHOTEL,Consumer Services,917.05,2.72,308.8,1.61,0.15,1.269,DistTo10/20MA=0.73xATR
+MeanRev_Pullback,360ONE,Financial Services,1286.1,2.84,103.6,3.03,0.14,1.224,DistTo10/20MA=0.78xATR
+MeanRev_Pullback,GABRIEL,Automobile and Auto Components,1517.4,3.79,48.9,0.9,0.17,1.162,DistTo10/20MA=0.84xATR
+MeanRev_Pullback,MINDACORP,Automobile and Auto Components,795.95,3.7,64.2,2.59,0.23,1.16,DistTo10/20MA=0.84xATR
+MeanRev_Pullback,GROWW,Financial Services,245.51,3.25,556.5,3.13,0.17,1.146,DistTo10/20MA=0.85xATR
+MeanRev_Pullback,SANSERA,Automobile and Auto Components,5457.0,3.42,143.3,3.65,0.34,1.116,DistTo10/20MA=0.88xATR
+MeanRev_Pullback,BAJAJ-AUTO,Automobile and Auto Components,10565.0,2.13,357.6,0.37,0.52,1.113,DistTo10/20MA=0.89xATR
+MeanRev_Pullback,PRIVISCL,Chemicals,4053.7,2.48,55.6,4.1,0.14,1.096,DistTo10/20MA=0.90xATR
+MeanRev_Pullback,EICHERMOT,Automobile and Auto Components,8452.5,1.85,277.7,3.73,0.13,1.082,DistTo10/20MA=0.92xATR
+MeanRev_Pullback,CPPLUS,Capital Goods,4564.9,4.19,108.1,2.08,0.42,1.08,DistTo10/20MA=0.92xATR
+MeanRev_Pullback,MOTILALOFS,Financial Services,1323.6,3.18,169.6,3.66,0.17,1.067,DistTo10/20MA=0.93xATR
+MeanRev_Pullback,TRENT,Consumer Services,3318.6,2.54,432.0,1.95,0.1,1.047,DistTo10/20MA=0.95xATR
+MeanRev_Pullback,SONACOMS,Automobile and Auto Components,1013.0,2.59,187.4,3.4,0.09,1.023,DistTo10/20MA=0.98xATR
+MeanRev_Pullback,ETERNAL,Consumer Services,409.85,2.23,887.1,4.55,0.11,1.005,DistTo10/20MA=1.00xATR
+Focus_IntradayRev,EICHERMOT,Automobile and Auto Components,8452.5,1.85,277.7,3.73,0.13,104.343,ClosePos=93% | UndercutPriorLow
+Focus_IntradayRev,MRF,Automobile and Auto Components,134390.0,1.38,36.7,4.09,0.25,94.279,ClosePos=84% | UndercutPriorLow
+Focus_IntradayRev,BAJAJ-AUTO,Automobile and Auto Components,10565.0,2.13,357.6,0.37,0.52,91.614,ClosePos=88% | UndercutPriorLow
+Focus_IntradayRev,ACE,Capital Goods,1314.8,3.11,43.4,2.12,0.2,91.473,ClosePos=91% | UndercutPriorLow
+Focus_IntradayRev,ABCAPITAL,Financial Services,404.1,2.29,83.1,0.64,0.27,89.623,ClosePos=90% | UndercutPriorLow
+Focus_IntradayRev,ANGELONE,Financial Services,381.1,3.65,298.7,2.1,0.12,89.529,ClosePos=90% | UndercutPriorLow
+Focus_IntradayRev,BELRISE,Automobile and Auto Components,277.91,3.95,439.9,3.14,0.16,89.407,ClosePos=78% | UndercutPriorLow
+Focus_IntradayRev,MOTILALOFS,Financial Services,1323.6,3.18,169.6,3.66,0.17,87.584,ClosePos=78% | UndercutPriorLow
+Focus_IntradayRev,HDFCAMC,Financial Services,2654.6,2.33,155.1,1.04,0.05,87.576,ClosePos=87% | UndercutPriorLow
+Focus_IntradayRev,RKFORGE,Automobile and Auto Components,911.6,3.53,75.8,4.15,0.19,87.08,ClosePos=75% | UndercutPriorLow
+Focus_IntradayRev,BAJFINANCE,Financial Services,1093.0,2.55,632.5,1.36,0.13,85.693,ClosePos=85% | UndercutPriorLow
+Focus_IntradayRev,AZAD,Capital Goods,2576.6,3.41,142.3,0.18,0.12,83.976,ClosePos=84% | UndercutPriorLow
+Focus_IntradayRev,INDHOTEL,Consumer Services,917.05,2.72,308.8,1.61,0.15,82.964,ClosePos=83% | UndercutPriorLow
+Focus_IntradayRev,MARICO,Fast Moving Consumer Goods,935.9,1.95,144.9,1.81,0.14,82.452,ClosePos=81% | UndercutPriorLow
+Focus_IntradayRev,AFFLE,Information Technology,1547.7,3.6,57.6,0.14,0.09,82.391,ClosePos=82% | UndercutPriorLow
+Focus_IntradayRev,BBOX,Information Technology,993.3,6.46,304.1,1.09,0.21,81.274,ClosePos=80% | UndercutPriorLow
+Focus_IntradayRev,EIHOTEL,Consumer Services,342.8,3.48,20.9,1.03,0.08,71.545,ClosePos=72% | UndercutPriorLow
