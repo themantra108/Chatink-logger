@@ -192,12 +192,125 @@ function build_config_export_rows(cfg::TrackerConfig; as_of_ist::AbstractString 
 end
 
 """
-    build_evening_sheet_updates(res, conf, metrics, cfg; run_ist, rule_coverage_label)
+    ensure_sheet_tab!(token, sheet_id, tab_name; rows = 120, cols = 10) -> Bool
+
+Ensure a non-protected tab exists via Google Sheets API v4 `spreadsheets:batchUpdate` (`addSheet`).
+Returns `true` if newly created, `false` if it already existed.
+"""
+function ensure_sheet_tab!(
+    token::AbstractString,
+    sheet_id::AbstractString,
+    tab_name::AbstractString;
+    rows::Int = 120,
+    cols::Int = 10,
+    timeout::Int = 25,
+)::Bool
+    _assert_sheet_write_safe(tab_name)
+    meta_url = "$(SHEETS_API_BASE)/$(sheet_id)?fields=sheets.properties.title"
+    resp = HTTP.get(
+        meta_url,
+        ["Authorization" => "Bearer $(token)"];
+        request_timeout = timeout,
+        connect_timeout = timeout,
+        status_exception = true,
+    )
+    meta = JSON.parse(String(resp.body))
+    existing = Set{String}()
+    for sh in get(meta, "sheets", Any[])
+        props = get(sh, "properties", Dict())
+        haskey(props, "title") && push!(existing, String(props["title"]))
+    end
+    tab_name in existing && return false
+
+    payload = JSON.json(Dict(
+        "requests" => [Dict(
+            "addSheet" => Dict(
+                "properties" => Dict(
+                    "title" => tab_name,
+                    "gridProperties" => Dict("rowCount" => rows, "columnCount" => cols),
+                ),
+            ),
+        )],
+    ))
+    add_url = "$(SHEETS_API_BASE)/$(sheet_id):batchUpdate"
+    r2 = HTTP.post(
+        add_url,
+        [
+            "Authorization" => "Bearer $(token)",
+            "Content-Type" => "application/json",
+        ],
+        payload;
+        request_timeout = timeout,
+        connect_timeout = timeout,
+        status_exception = false,
+    )
+    if r2.status >= 300
+        error("Google Sheets addSheet HTTP $(r2.status) for '$(tab_name)': $(first(String(r2.body), 400))")
+    end
+    return true
+end
+
+"""
+    format_queue_row(r::QueueRow) -> Vector{Any}
+
+Exact 15-column layout matching `TODAY!A31:O31`:
+`Symbol | Verdict | Qty | S1 | S2 | S3 (LoD) | T1 +2R | Kite Order Text | PVol | LoD% | LTP | Max Entry | Trigger (M30 ORH) | GTT Limit Cap | Updated (IST)`
+"""
+function format_queue_row(r::QueueRow)::Vector{Any}
+    rd(x, d = 2) = x === nothing ? "" : (isfinite(x) ? round(x; digits = d) : "")
+    return Any[
+        r.symbol,
+        r.verdict,
+        r.qty === nothing ? "" : r.qty,
+        rd(r.s1),
+        rd(r.s2),
+        rd(r.lod),
+        rd(r.t1),
+        r.kite_order,
+        rd(r.pvol, 2),
+        rd(r.lod_pct_atr, 3),
+        rd(r.ltp),
+        rd(r.max_entry),
+        rd(r.trigger),
+        rd(r.gtt_cap),
+        r.run_ist,
+    ]
+end
+
+"""
+    build_watchlist_bucket_rows(conf; run_ist) -> Vector{Vector{Any}}
+
+Rows for the dedicated non-overlapping `Watchlist_Buckets` tab (`Focus <=5`,
+`EPISODIC PIVOT`, `STALKING`, and `TOP 5 THEME`). Never collides with `TODAY!A32:O46`
+or user-owned `Focus & Watchlist!A1:O37`.
+"""
+function build_watchlist_bucket_rows(conf::ConfluenceReport; run_ist::AbstractString = format_ist(now_ist()))::Vector{Vector{Any}}
+    rows = Vector{Any}[
+        Any["Bucket", "Symbol / Theme", "Industry", "Hits", "ThemeRank", "Score / RS_STS", "Anti-Chase / Breadth", "Updated (IST)"],
+    ]
+    for (lbl, lst) in (
+        ("FOCUS (<=5)", conf.focus),
+        ("EPISODIC PIVOT", conf.episodic_pivots[1:min(15, end)]),
+        ("STALKING", conf.stalking[1:min(40, end)]),
+    )
+        for c in lst
+            push!(rows, Any[lbl, c.symbol, c.industry, c.screen_hit_count, c.theme_rs_rank, c.confluence_score, c.anti_chase.label, run_ist])
+        end
+    end
+    for t in conf.top_themes
+        push!(rows, Any["TOP 5 THEME", "#$(t.rank) $(t.industry)", "$(t.stocks) stk", "", t.rank, _cell(t.rs_sts_pct), @sprintf("%.0f%% >50D | %.0f%% >20D", t.pct_gt_50dma, t.pct_gt_20dma), run_ist])
+    end
+    return rows
+end
+
+"""
+    build_evening_sheet_updates(res, conf, metrics, cfg; run_ist, rule_coverage_label, provider_statuses, include_bucket_tab)
 
 Build atomic `values:batchUpdate` payload covering:
 `Scan Candidates`, `Market Diary`, `EOD_Cache`, `CSV Data`, `Config_Export`,
-`Compute_Status`, `Dashboard & Sizing`, `TODAY`, and `Jeff Sun Guide` (Col H status only).
-Never touches `Trade Journal` or `AI Messages`.
+`Compute_Status`, `Dashboard & Sizing`, `TODAY!A30:D30` & `TODAY!A48:G52` (Top 5 Themes only —
+NEVER overwrites 9:45 Queue `TODAY!A32:O46`!), `Watchlist_Buckets` (non-overlapping),
+and `Jeff Sun Guide!E1`. Never touches `Trade Journal`, `AI Messages`, or `Focus & Watchlist`.
 """
 function build_evening_sheet_updates(
     res::EveningResult,
@@ -206,6 +319,8 @@ function build_evening_sheet_updates(
     cfg::TrackerConfig;
     run_ist::AbstractString = format_ist(now_ist()),
     rule_coverage_label::AbstractString = "50/50 (100%)",
+    provider_statuses::Vector{ProviderStatus} = ProviderStatus[],
+    include_bucket_tab::Bool = false,
 )::Vector{Pair{String, Vector{Vector{Any}}}}
     updates = Pair{String, Vector{Vector{Any}}}[]
 
@@ -248,10 +363,12 @@ function build_evening_sheet_updates(
     cfg_rows = build_config_export_rows(cfg; as_of_ist = run_ist)
     push!(updates, "'Config_Export'!A2:F$(1 + length(cfg_rows))" => cfg_rows)
 
-    # 3. Compute_Status
+    # 3. Compute_Status (includes provider telemetry summary)
     status_str = isempty(res.failed) ? "OK" : "PARTIAL"
+    prov_summary = isempty(provider_statuses) ? "" :
+                   " | " * join(["$(p.provider):$(p.status)" for p in provider_statuses], " ")
     push!(updates, "'Compute_Status'!A3:F3" => Vector{Any}[
-        Any["evening", run_ist, status_str, "Coverage $(res.valid_n)/$(res.universe_n) | cand $(length(res.candidates)) | Focus $(length(conf.focus)) | Stalk $(length(conf.stalking)) | EP $(length(conf.episodic_pivots))", "EOD Yahoo Finance daily bars (Julia concurrent)", cfg.version],
+        Any["evening", run_ist, status_str, "Coverage $(res.valid_n)/$(res.universe_n) | cand $(length(res.candidates)) | Focus $(length(conf.focus)) | Stalk $(length(conf.stalking)) | EP $(length(conf.episodic_pivots))$(prov_summary)", "EOD Yahoo + Bhavcopy/Screener.in/Chartink", cfg.version],
     ])
 
     # 4. EOD_Cache
@@ -282,22 +399,37 @@ function build_evening_sheet_updates(
         Any["$(round(Int, cfg.rules.lod_cap_atr * 100))% (Strict=$(round(Int, cfg.rules.lod_cap_atr_strict * 100))%)"],
     ])
 
-    # 7. TODAY header + 4-bucket summary feed (A30:D30 + A32:G48)
+    # 7. TODAY non-overlapping status + compact Top 5 Themes strip ONLY (A48:G52)!
+    #    NEVER write to TODAY!A32:O46 here — that belongs exclusively to the 9:45 Queue!
     push!(updates, "'TODAY'!A30:D30" => Vector{Any}[
         Any["Status", "Evening EOD written $(run_ist)", "Last update (IST)", run_ist],
     ])
-    bucket_rows = Vector{Any}[Any["Bucket", "Symbol", "Theme", "Hits", "ThemeRank", "Score", "Anti-Chase"]]
-    for (lbl, lst) in (("FOCUS (<=5)", conf.focus), ("EPISODIC PIVOT", conf.episodic_pivots[1:min(5, end)]), ("STALKING", conf.stalking[1:min(5, end)]))
-        for c in lst
-            length(bucket_rows) >= 21 && break
-            push!(bucket_rows, Any[lbl, c.symbol, c.industry, c.screen_hit_count, c.theme_rs_rank, c.confluence_score, c.anti_chase.label])
+    theme_strip = Vector{Any}[]
+    for i in 1:5
+        if i <= length(conf.top_themes)
+            t = conf.top_themes[i]
+            push!(theme_strip, Any[
+                "TOP #$(t.rank)", t.industry, "$(t.stocks) stk",
+                @sprintf("%.0f%% >50D", t.pct_gt_50dma),
+                @sprintf("%.0f%% >20D", t.pct_gt_20dma),
+                _cell(t.rs_sts_pct),
+                _cell(t.med_1m_ret === nothing ? nothing : round(t.med_1m_ret; digits = 1)),
+            ])
+        else
+            push!(theme_strip, Any["", "", "", "", "", "", ""])
         end
     end
-    for t in conf.top_themes
-        length(bucket_rows) >= 21 && break
-        push!(bucket_rows, Any["TOP 5 THEME", "#$(t.rank) $(t.industry)", "$(t.stocks) stk", "", t.rank, _cell(t.rs_sts_pct), @sprintf("%.0f%% >50D", t.pct_gt_50dma)])
+    push!(updates, "'TODAY'!A48:G52" => theme_strip)
+
+    # Dedicated Watchlist_Buckets tab (opt-in after ensure_sheet_tab!)
+    if include_bucket_tab
+        b_rows = build_watchlist_bucket_rows(conf; run_ist = run_ist)
+        # Pad trailing clear rows to avoid stale entries from previous days
+        while length(b_rows) < 70
+            push!(b_rows, Any["", "", "", "", "", "", "", ""])
+        end
+        push!(updates, "'Watchlist_Buckets'!A1:H$(length(b_rows))" => b_rows)
     end
-    push!(updates, "'TODAY'!A32:G$(31 + length(bucket_rows))" => bucket_rows)
 
     # 8. Jeff Sun Guide rule-coverage status inside existing A:G grid (Col E1 header — never touches A:D or F:G!)
     push!(updates, "'Jeff Sun Guide'!E1:E1" => Vector{Any}[
@@ -308,9 +440,10 @@ function build_evening_sheet_updates(
 end
 
 """
-    build_live_sheet_updates(payload, cfg; window, closing_cues)
+    build_live_sheet_updates(payload, cfg; window, closing_cues, queue_rows)
 
-Build atomic `values:batchUpdate` payload for `live.yml` (`Live Auto-Scanner`, `Compute_Status`, `TODAY`).
+Build atomic `values:batchUpdate` payload for `live.yml` (`Live Auto-Scanner`, `Compute_Status`,
+and `TODAY`). Always writes a full padded 15x15 block to `TODAY!A32:O46` (zero stale trailing cols).
 Supports both **09:45 IST** entry checks and **15:05 IST** closing-window exit cues.
 Never touches `Trade Journal` or `AI Messages`.
 """
@@ -319,6 +452,7 @@ function build_live_sheet_updates(
     cfg::TrackerConfig;
     window::AbstractString = "INTRADAY",
     closing_cues::Vector{ClosingWindowCue} = ClosingWindowCue[],
+    queue_rows::Vector{QueueRow} = QueueRow[],
 )::Vector{Pair{String, Vector{Vector{Any}}}}
     updates = Pair{String, Vector{Vector{Any}}}[]
     n_focus = count(q -> q.tier == "FOCUS READY", payload.scanner)
@@ -348,7 +482,7 @@ function build_live_sheet_updates(
     !isempty(live_rows) && push!(updates, "'Live Auto-Scanner'!A3:N$(2 + length(live_rows))" => live_rows)
 
     push!(updates, "'Compute_Status'!A5:F5" => Vector{Any}[
-        Any["live", payload.run_ist, payload.status, "$(window) | $(length(payload.scanner)) syms | fail $(length(payload.failed)) | cues $(length(closing_cues))", payload.delay_label, cfg.version],
+        Any["live", payload.run_ist, payload.status, "$(window) | $(length(payload.scanner)) syms | q=$(length(queue_rows)) | fail $(length(payload.failed)) | cues $(length(closing_cues))", payload.delay_label, cfg.version],
     ])
     push!(updates, "'TODAY'!A30:D30" => Vector{Any}[
         Any["Status", "Live [$(window)] $(payload.status) — $(payload.run_ist)", "Last update (IST)", payload.run_ist],
@@ -356,6 +490,17 @@ function build_live_sheet_updates(
     if payload.nifty_ext !== nothing
         push!(updates, "'TODAY'!E4:E4" => Vector{Any}[Any[round(payload.nifty_ext; digits = 3)]])
     end
+
+    # Clean 15-column 9:45 Queue written to TODAY!A32:O46 (padded to ALL 15 rows -> zero stale cells in H:O!)
+    q_grid = Vector{Any}[]
+    for r in queue_rows[1:min(15, length(queue_rows))]
+        push!(q_grid, format_queue_row(r))
+    end
+    while length(q_grid) < 15
+        push!(q_grid, Any["" for _ in 1:15])
+    end
+    push!(updates, "'TODAY'!A32:O46" => q_grid)
+
     if !isempty(closing_cues)
         cue_rows = Vector{Any}[Any["Symbol", "Days", "15:05 IST Exit Cue", "Reason", "LTP", "10-DMA", "20-DMA"]]
         for c in closing_cues

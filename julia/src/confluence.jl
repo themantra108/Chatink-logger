@@ -253,6 +253,7 @@ function build_confluence_report(
     ref_day = today !== nothing ? today : as_of
 
     for m in metrics
+        is_health_pharma_excluded(m.symbol, m.industry, cfg.evening.exclude_industries) && continue
         hits = get(hit_map, m.symbol, String[])
         isempty(hits) && continue
         hit_count = length(hits)

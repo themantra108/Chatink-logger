@@ -11,6 +11,7 @@ using Base64
 using Dates
 using HTTP
 using JSON
+using PrecompileTools
 using Printf
 using Random
 using SHA
@@ -23,15 +24,18 @@ include("indicators.jl")
 include("screens.jl")
 include("queue.jl")
 include("journal.jl")
+include("domain_types.jl")
 include("evening.jl")
 include("guide_extras.jl")
 include("live.jl")
 include("backtest.jl")
 include("yahoo.jl")
+include("ohlcv_cache.jl")
 include("screeners.jl")
 include("confluence.jl")
 include("exports.jl")
 include("universe_sync.jl")
+include("providers.jl")
 include("tools.jl")
 include("sheets_sync.jl")
 include("guide_watch.jl")
@@ -57,6 +61,17 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        build_queue_row, build_queue,
        JournalEntry, ExitCue, TradeSummary,
        cue_for_entry, asset_type, summarize_closed_trades, industry_guard_warnings,
+       AbstractMarketRegime, AggressiveRegime, SelectiveRegime, DefensiveRegime,
+       regime_name, parse_regime, regime_risk_pct, lod_cap_atr,
+       AbstractAssetClass, CashEquity, LiquidETF, MegaCapEquity,
+       asset_class_name, parse_asset_class, asset_dispatch_rule, max_ext_cap, requires_rvol,
+       AbstractDataProvider, NSEMasterSource, BSEMasterSource,
+       ChartinkSource, ScreenerInSource, YahooSource,
+       provider_name, ProviderStatus, fetch_data,
+       AbstractScreener, ScreenerSpec, GuideRuleMeta,
+       REGISTERED_SCREENERS, REGISTERED_GUIDE_RULES,
+       @screener, @guide_rule,
+       SCR_STAGE2_CORE, SCR_HIGH_ADR, SCR_MEGACAP_CORE, SCR_IPO_CORE,
        IndustryRank, CandidateRow, EveningResult, analyse_evening,
        StrongestMoverRow, StrongestMoversReport, screen_strongest_movers,
        SizingTableRow, build_sizing_table,
@@ -68,6 +83,8 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        compare_proposed_rules, write_backtest_reports,
        normalize_yahoo_symbol, fetch_yahoo_chart, chart_to_daily, chart_to_intraday,
        fetch_daily, fetch_intraday, fetch_m30, fetch_daily_batch,
+       DEFAULT_OHLCV_CACHE_PATH, merge_ohlcv, load_ohlcv_cache, save_ohlcv_cache,
+       fetch_daily_incremental,
        FORBIDDEN_HEADER_TOKENS, SCAN_CANDIDATE_HEADERS, MARKET_DIARY_HEADERS,
        COMPUTE_STATUS_HEADERS, CONFLUENCE_HEADERS, WATCHLIST_BUCKET_HEADERS,
        THEME_HEADERS, LIVE_QUOTE_HEADERS, EOD_CACHE_HEADERS,
@@ -81,6 +98,10 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        is_recent_ipo, diff_india_universe, stage1_bhavcopy_filter,
        save_india_universe, load_india_universe, to_universe_entries,
        fetch_nse_equity_l, fetch_latest_bhavcopy, sync_india_universe,
+       DEFAULT_FUNDAMENTALS_CACHE_PATH, FUNDAMENTALS_HEADERS, FundamentalsRecord,
+       HEALTH_EXCL_TOKENS, HEALTH_SYMBOL_TOKENS, is_health_pharma_excluded,
+       parse_screener_html, load_fundamentals_cache, save_fundamentals_cache,
+       enrich_fundamentals_batch, verify_bhavcopy_vs_yahoo,
        ScreenerHit, ScreenerSuiteReport,
        screen_stage2_trend, screen_ma_contraction, screen_vcp_tightness,
        screen_pocket_pivots, screen_high_adr_momentum, screen_ipo_base,
@@ -100,12 +121,28 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        ExpectancySummary, expectancy_summary,
        MonteCarloResult, equity_curve_mc,
        FORBIDDEN_WRITE_TABS, sign_rs256_jwt, fetch_sheets_access_token,
-       sheets_read_values, sheets_batch_update_values,
+       sheets_read_values, sheets_batch_update_values, ensure_sheet_tab!,
+       format_queue_row, build_watchlist_bucket_rows,
        build_config_export_rows, build_evening_sheet_updates,
        build_live_sheet_updates, append_market_diary_if_new, sync_to_google_sheets,
        GUIDE_URL, FEED_URL, GuideSnapshot, GuideDiff,
        parse_guide_html, parse_rss_feed, diff_guide_snapshots,
        load_watch_state, save_watch_state, write_watch_report_md,
        fetch_public_text, check_guide_updates
+
+@setup_workload begin
+    cfg_path = DEFAULT_CONFIG_PATH
+    if isfile(cfg_path)
+        @compile_workload begin
+            _cfg = load_config(cfg_path)
+            _ds = [Date(2026, 1, 1) + Day(i) for i in 1:60]
+            _cl = [100.0 + 0.5 * i for i in 1:60]
+            _s = OHLCVSeries(_ds, _cl .- 0.2, _cl .+ 1.5, _cl .- 1.5, _cl, fill(200_000.0, 60))
+            _m = compute_metrics("PRECOMP", "Capital Goods", _s)
+            _ = is_health_pharma_excluded("JUBLPHARMA", "Unclassified", _cfg.evening.exclude_industries)
+            _ = asset_dispatch_rule(CashEquity(), parse_regime(_cfg.rules.active_regime), _cfg)
+        end
+    end
+end
 
 end # module JeffSunNSE

@@ -2,7 +2,7 @@
 
 julia_version = "1.13.6"
 manifest_format = "2.1"
-project_hash = "3912a3d315d36f6bdcdde80e15b925857a224fba"
+project_hash = "64033ef2953daadce13dfa07b994cce271691545"
 
 [[deps.ArgTools]]
 uuid = "0dad84c5-d112-42e6-8d28-ef12dabb789f"
@@ -71,7 +71,7 @@ version = "1.15.0"
     Serialization = "9e88b42a-f829-5b0c-bbe9-9e923198166b"
 
 [[deps.JeffSunNSE]]
-deps = ["Base64", "Dates", "HTTP", "JSON", "Printf", "Random", "SHA", "Statistics", "YAML"]
+deps = ["Base64", "Dates", "HTTP", "JSON", "PrecompileTools", "Printf", "Random", "SHA", "Statistics", "YAML"]
 path = "."
 uuid = "b7a9f2d4-3c81-4e6a-9d52-1f0c8e7a4b12"
 version = "4.1.0"

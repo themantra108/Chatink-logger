@@ -60,7 +60,14 @@ function _cmd_info(cfg::TrackerConfig)
     println("  Max entries/d:  $(cfg.rules.max_new_entries_per_session) | RVOL gate: $(cfg.rules.min_rvol)x ($(cfg.rules.rvol_lookback)D lookback, 50% PVol haircut)")
     println("  Stock ext cap:  $(eq.max_ext_50ma_atr)x ATR | Nifty pause: >$(cfg.rules.nifty_extension_pause_atr)x ATR | Gap caution: >$(round(cfg.rules.nifty_gap_caution * 100; digits = 1))%")
     println("  Excl. sectors:  $(excl)")
-    println("  Universe:       $(length(uni)) symbols loaded from config/nifty500.csv")
+    if isfile(DEFAULT_INDIA_UNIVERSE_PATH)
+        ir = load_india_universe(DEFAULT_INDIA_UNIVERSE_PATH)
+        n_nse = count(r -> r.active_flag && r.exchange == "NSE", ir)
+        n_bse = count(r -> r.active_flag && r.exchange == "BSE", ir)
+        println("  Universe:       $(n_nse + n_bse) active (NSE=$(n_nse) .NS, BSE-only=$(n_bse) .BO) from config/india_universe.csv")
+    else
+        println("  Universe:       $(length(uni)) symbols loaded from config/nifty500.csv")
+    end
     println("  Threads:        $(Threads.nthreads())")
     println("  Holidays (2027): $(length(cfg.holidays)) listed")
 end
@@ -254,8 +261,15 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     max_ext_override = isempty(max_ext_raw) ? nothing : parse(Float64, max_ext_raw)
     sync_sheets = "--sync-sheets" in args
     dry_run_sheets = "--dry-run-sheets" in args
+    use_cache = !("--no-cache" in args)
+    cache_path = _parse_flag(args, "--cache", joinpath(out_dir, "ohlcv_cache.csv"))
+    fund_cache_path = _parse_flag(args, "--fundamentals-cache", DEFAULT_FUNDAMENTALS_CACHE_PATH)
+    run_enrich = !("--no-enrich" in args)
+    run_chartink = "--chartink" in args
+    provider_statuses = ProviderStatus[]
 
     total_master = 0
+    india_rows = IndiaUniverseRow[]
     subset = if all_india && isfile(DEFAULT_INDIA_UNIVERSE_PATH)
         india_rows = load_india_universe(DEFAULT_INDIA_UNIVERSE_PATH)
         total_master = count(r -> r.active_flag, india_rows)
@@ -274,7 +288,7 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     if limit > 0 && limit < length(subset)
         subset = subset[1:limit]
     end
-    println("Fetching $(length(subset)) daily histories concurrently (max_concurrency=$(conc), master=$(total_master))...")
+    println("Fetching $(length(subset)) daily histories concurrently (max_concurrency=$(conc), master=$(total_master), cache=$(use_cache))...")
     benches = Dict{String, OHLCVSeries}()
     for key in (cfg.benchmarks.nifty, cfg.benchmarks.equal_weight, cfg.benchmarks.niftybees)
         try
@@ -283,10 +297,67 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
             @warn "Benchmark fetch failed" key err
         end
     end
-    batch = fetch_daily_batch(subset; range_str = cfg.evening.yahoo_range, max_concurrency = conc)
-    metrics = batch.metrics
-    failed = batch.failed
+
+    t_fetch = time_ns()
+    local metrics, failed
+    if use_cache
+        ohlcv_cache = load_ohlcv_cache(cache_path)
+        inc_res = fetch_daily_incremental(subset, ohlcv_cache; full_range = cfg.evening.yahoo_range, max_concurrency = conc)
+        metrics = inc_res.metrics
+        failed = inc_res.failed
+        save_ohlcv_cache(cache_path, ohlcv_cache)
+        fetch_ms = round(Int, (time_ns() - t_fetch) / 1e6)
+        println("OHLCV cache: warm_inc=$(inc_res.incremental_n) cold_full=$(inc_res.full_n) split_resets=$(inc_res.split_resets) ($(round(fetch_ms / 1000; digits=1))s)")
+        push!(provider_statuses, ProviderStatus("YahooFinance", isempty(failed) ? "OK" : "PARTIAL", fetch_ms, length(metrics), "inc=$(inc_res.incremental_n) full=$(inc_res.full_n) fail=$(length(failed))"))
+    else
+        batch = fetch_daily_batch(subset; range_str = cfg.evening.yahoo_range, max_concurrency = conc)
+        metrics = batch.metrics
+        failed = batch.failed
+        fetch_ms = round(Int, (time_ns() - t_fetch) / 1e6)
+        push!(provider_statuses, ProviderStatus("YahooFinance", isempty(failed) ? "OK" : "PARTIAL", fetch_ms, length(metrics), "full=$(length(metrics)) fail=$(length(failed))"))
+    end
     nifty = get(benches, cfg.benchmarks.nifty, nothing)
+
+    # Cross-verify Yahoo Finance closes against official NSE/BSE UDiFF Bhavcopy closes
+    if !isempty(india_rows) && !isempty(metrics)
+        ver = verify_bhavcopy_vs_yahoo(india_rows, metrics)
+        push!(provider_statuses, ver.status)
+        println("Bhavcopy vs Yahoo verify: $(ver.status) — $(ver.status.note)")
+    end
+
+    # Fail-soft Chartink server-side shortlist cross-check (optional via --chartink)
+    if run_chartink
+        clause = "( {cash} ( latest close > latest sma( close , 50 ) and latest sma( close , 50 ) > latest sma( close , 200 ) and latest volume > 100000 ) )"
+        ck = fetch_data(ChartinkSource(), clause)
+        push!(provider_statuses, ck.status)
+        println("Chartink cross-check: $(ck.status.status) — $(ck.status.note) ($(ck.status.items) hits)")
+    end
+
+    # Fail-soft Screener.in fundamentals & industry backfill for unclassified / top liquidity leaders
+    if run_enrich && !isempty(metrics)
+        unclass = [m.symbol for m in metrics if isempty(strip(m.industry)) || lowercase(strip(m.industry)) == "unclassified"]
+        top_liq = [m.symbol for m in sort(metrics; by = x -> -(x.avg_to_cr === nothing ? 0.0 : x.avg_to_cr))[1:min(25, end)]]
+        enrich_targets = unique(vcat(unclass[1:min(20, end)], top_liq))
+        enr = enrich_fundamentals_batch(enrich_targets; cache_path = fund_cache_path, max_fetch = 15, sleep_sec = 0.2)
+        push!(provider_statuses, enr.status)
+        println("Screener.in enrichment: $(enr.status.status) — $(enr.status.note)")
+        # Backfill exact industries into in-memory metrics (triggers accurate Pharma/Healthcare exclusion!)
+        updated_n = 0
+        for i in eachindex(metrics)
+            m = metrics[i]
+            base_sym = uppercase(replace(strip(m.symbol), r"\.(NS|BO)$" => ""))
+            rec = get(enr.records, base_sym, nothing)
+            if rec !== nothing && !isempty(rec.industry) && (isempty(strip(m.industry)) || lowercase(strip(m.industry)) == "unclassified")
+                metrics[i] = StockMetrics(
+                    m.symbol, rec.industry, m.date, m.close, m.adr20_pct, m.atr14, m.sma10, m.sma20, m.sma50, m.sma200,
+                    m.ext_50ma_atr, m.avg_to_cr, m.rvol20, m.ret_1m_pct, m.ret_3m_pct, m.off_52w_high_pct,
+                    m.above_20dma, m.above_50dma, m.above_200dma, m.stage2, m.is_52w_nh, m.is_52w_nl, m.history,
+                )
+                updated_n += 1
+            end
+        end
+        updated_n > 0 && println("Backfilled $(updated_n) previously Unclassified industry label(s) from Screener.in cache")
+    end
 
     res = analyse_evening(
         metrics, benches, cfg;
@@ -310,7 +381,18 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     println(res.notes)
 
     if sync_sheets || dry_run_sheets
-        updates = build_evening_sheet_updates(res, conf, metrics, cfg)
+        use_bucket_tab = dry_run_sheets
+        if sync_sheets && !dry_run_sheets && !isempty(strip(get(ENV, "GCP_SERVICE_ACCOUNT", ""))) && !isempty(strip(get(ENV, "TRACKER_SHEET_ID", "")))
+            try
+                tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
+                created = ensure_sheet_tab!(tok, strip(ENV["TRACKER_SHEET_ID"]), "Watchlist_Buckets"; rows = 100, cols = 8)
+                created && println("Created dedicated tab: Watchlist_Buckets")
+                use_bucket_tab = true
+            catch err
+                @warn "Could not ensure Watchlist_Buckets tab; syncing core tabs only" err
+            end
+        end
+        updates = build_evening_sheet_updates(res, conf, metrics, cfg; provider_statuses = provider_statuses, include_bucket_tab = use_bucket_tab)
         sr = sync_to_google_sheets(updates; dry_run = dry_run_sheets)
         println("Google Sheets sync: $(sr.status) — $(sr.message)")
         if sr.status == "SYNCED"
@@ -347,13 +429,31 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
             q.pvol === nothing ? "—" : @sprintf("%.2fx", q.pvol),
             q.m30.ok ? @sprintf("₹%.2f", q.m30.orh) : "proxy")
     end
+
+    # Build clean 15-col 9:45 Queue rows (TODAY!A32:O46) from FOCUS READY / top scanner items
+    today_d = Date(now_dt)
+    one_r = cfg.rules.capital_inr * regime_risk_pct(parse_regime(cfg.rules.active_regime), cfg)
+    max_pos = cfg.rules.capital_inr * cfg.rules.max_single_pos_pct
+    ctx = QueueContext(
+        today = today_d, now_ist = now_dt, holidays = cfg.holidays,
+        one_r = one_r, max_pos_inr = max_pos, nifty_ext = payload.nifty_ext,
+        run_ist = payload.run_ist,
+    )
+    focus_items = FocusItem[]
+    for q in payload.scanner
+        if q.tier == "FOCUS READY" && length(focus_items) < 5 && !occursin("ETF", q.category)
+            push!(focus_items, FocusItem(q.symbol; earnings_checked = today_d))
+        end
+    end
+    queue_rows = isempty(payload.scanner) ? QueueRow[] : build_queue(focus_items, payload.scanner, cfg, ctx)
+
     if !isempty(payload.scanner)
         csv_p = write_live_quotes_csv(joinpath(out_dir, "live_quotes.csv"), payload; window = window)
-        write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "live", payload.status, "$(window) | $(length(payload.scanner)) syms")
-        println("Saved CSV: $(csv_p)")
+        write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "live", payload.status, "$(window) | $(length(payload.scanner)) syms | q=$(length(queue_rows))")
+        println("Saved CSV: $(csv_p) (Queue rows=$(length(queue_rows)))")
     end
     if (sync_sheets || dry_run_sheets) && payload.status != "SKIPPED"
-        updates = build_live_sheet_updates(payload, cfg; window = window)
+        updates = build_live_sheet_updates(payload, cfg; window = window, queue_rows = queue_rows)
         sr = sync_to_google_sheets(updates; dry_run = dry_run_sheets)
         println("Google Sheets sync: $(sr.status) — $(sr.message)")
     end
@@ -628,6 +728,8 @@ function main(args::Vector{String})
         _cmd_demo(cfg)
     elseif cmd == "check-rules"
         include(joinpath(REPO_ROOT, "julia", "tools", "guide_coverage.jl"))
+    elseif cmd == "audit"
+        include(joinpath(REPO_ROOT, "julia", "tools", "generate_audit.jl"))
     elseif cmd == "watch-guide"
         _cmd_watch_guide(rest)
     elseif cmd == "screens"
@@ -662,7 +764,7 @@ function main(args::Vector{String})
         _cmd_backtest(cfg, rest)
     else
         println(stderr, "Unknown command: $(cmd)")
-        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | confluence | sheets-dry-run | universe-sync | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Commands: info | demo | check-rules | audit | watch-guide | screens | confluence | sheets-dry-run | universe-sync | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
         println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end
