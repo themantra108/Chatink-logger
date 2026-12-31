@@ -297,3 +297,46 @@ rules:
     status: not-applicable-India
     code: none
     tests: []
+  - id: JS-LIN-01
+    rule: Quantify recent price linearity (log-price R^2 and Kaufman efficiency ratio) to enforce Rule 16 before Focus promotion.
+    source: Substack Ch. 6 Hard Rule 16; docs/GUIDE_TOOLS_AND_COMMENTARY.md
+    status: implemented
+    code: julia/src/indicators.jl
+    tests: [test_price_linearity_score]
+  - id: JS-REENTRY-01
+    rule: Size re-entries after a stop-out while capping combined attempt loss within -1.0R.
+    source: Substack Ch. 6 (@pedma7); jeff_sun_guide.csv R186
+    status: implemented
+    code: julia/src/tools.jl
+    tests: [test_reentry_sizing_plan]
+  - id: JS-MR-01
+    rule: Mean-reversion pullback watchlist screen for Stage 2 names pulling back within 1x ATR of rising 10/20-DMA.
+    source: Substack Ch. 3 screeners; docs/GUIDE_TOOLS_AND_COMMENTARY.md
+    status: implemented
+    code: julia/src/screeners.jl
+    tests: [test_mean_reversion_and_intraday_reversal_screens]
+  - id: JS-IREV-01
+    rule: Focus Intraday Reversal screen for names undercutting prior low and closing in upper 30% of the daily range above 50-DMA.
+    source: Substack Ch. 16 FAQ (Sep 2026); jeff_sun_guide.csv R370/R372
+    status: implemented
+    code: julia/src/screeners.jl
+    tests: [test_mean_reversion_and_intraday_reversal_screens]
+  - id: JS-DAY0-01
+    rule: Optional 50% Day-0 EOD cut when closing without overnight cushion.
+    source: Substack Ch. 16 FAQ (Jun 2026); jeff_sun_guide.csv R190/R367
+    status: implemented
+    code: julia/src/tools.jl
+    tests: [test_day0_no_cushion_cue]
+  - id: JS-DATES-01
+    rule: Track recurring NSE & global market structure dates (last-Tuesday monthly F&O expiry, Mar/Sep Nifty recon, MSCI May/Nov, FTSE/quarter-end, Russell June).
+    source: Substack Ch. 16 Key Annual Market Dates; SEBI circular Sep 2025
+    status: implemented
+    code: julia/src/calendar.jl
+    tests: [test_annual_market_events]
+  - id: JS-EXTDN-01
+    rule: Classify extreme downside index extension (-4x/-6x ATR below 50-DMA) as oversold/capitulation watch without blocking RS watchlist building.
+    source: Substack Ch. 5; jeff_sun_guide.csv R413
+    status: implemented
+    code: julia/src/guide_extras.jl
+    tests: [test_index_extension_classification]
+

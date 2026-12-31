@@ -152,6 +152,7 @@ function position_management_cue(
     cfg::TrackerConfig;
     prior_day_breached_10dma::Bool = false,
     consolidating::Bool = false,
+    has_overnight_cushion::Union{Bool, Nothing} = nothing,
 )::EnhancedPositionCue
     days = trading_days_held(entry.entry_date, today, holidays)
     risk = entry.entry_price - entry.stop_price
@@ -173,7 +174,11 @@ function position_management_cue(
     elseif days <= 2 && r_now !== nothing && r_now >= 4.0
         ("TRIM + CONSOLIDATE TO BE (>4R)", "Strong early move (>=+4R) — shave 1/3 and move stop to breakeven")
     elseif days <= 0
-        ("DAY-0: HOLD 3-STOP LADDER", "Do not move to BE yet; honor S1/S2/S3 (cut 50% if LoD breaks)")
+        if has_overnight_cushion === false || (has_overnight_cushion === nothing && r_now !== nothing && r_now < 0.25)
+            ("DAY-0: OPTIONAL 50% EOD CUT (NO CUSHION)", "Weak/flat Day-0 close without cushion (R190/Ch.16 FAQ) — consider cutting 50% into close to shrink overnight gap risk")
+        else
+            ("DAY-0: HOLD 3-STOP LADDER", "Do not move to BE yet; honor S1/S2/S3 (cut 50% if LoD breaks)")
+        end
     elseif days <= 2
         if r_now !== nothing && r_now >= 2.0
             ("T+1/T+2: TRIM 1/3 AT +2R", "Shave 1/3 into strength; adjust remaining stops")
@@ -360,3 +365,61 @@ function equity_curve_mc(;
         round(median(streaks); digits = 1),
     )
 end
+
+# ---------------------------------------------------------------------------
+# 7. Re-Entry Sizing Calculator (Ch. 6 / R186 — cap combined loss <= -1.0R)
+# ---------------------------------------------------------------------------
+
+struct ReentryPlan
+    prior_loss_r::Float64
+    remaining_risk_r::Float64
+    remaining_risk_inr::Float64
+    entry_price::Float64
+    stop_price::Float64
+    risk_per_share::Float64
+    qty::Int
+    notional_inr::Float64
+    status::String  # "ALLOW", "NO_BUDGET", or "INVALID"
+    note::String
+end
+
+"""
+    reentry_sizing_plan(entry, stop, cfg; prior_loss_r = 0.67, max_total_loss_r = 1.0, capital = ..., risk_pct = ...)
+
+Size a re-entry on the same ticker after a prior stop-out (e.g., 2/3 or full 3-stop
+exit) while keeping the combined session/attempt loss capped at `-max_total_loss_r`
+(Jeff Sun Ch. 6 / R186, `@pedma7` methodology).
+"""
+function reentry_sizing_plan(
+    entry::Real,
+    stop::Real,
+    cfg::TrackerConfig;
+    prior_loss_r::Real = 0.67,
+    max_total_loss_r::Real = 1.0,
+    capital::Real = cfg.rules.capital_inr,
+    risk_pct::Real = cfg.rules.risk_pct[cfg.rules.active_regime],
+)::ReentryPlan
+    e = Float64(entry)
+    s = Float64(stop)
+    rps = e - s
+    if e <= 0.0 || s <= 0.0 || rps <= 0.0
+        return ReentryPlan(Float64(prior_loss_r), 0.0, 0.0, e, s, rps, 0, 0.0, "INVALID", "Entry must exceed stop price and both must be positive.")
+    end
+    rem_r = Float64(max_total_loss_r) - abs(Float64(prior_loss_r))
+    if rem_r <= 0.0
+        return ReentryPlan(abs(Float64(prior_loss_r)), 0.0, 0.0, e, s, rps, 0, 0.0, "NO_BUDGET", "Prior loss already exhausted -$(max_total_loss_r)R budget — stand aside.")
+    end
+    one_r_inr = Float64(capital) * Float64(risk_pct)
+    rem_inr = one_r_inr * rem_r
+    cap_inr = Float64(capital) * cfg.rules.max_single_pos_pct
+    qty_risk = floor(Int, rem_inr / rps)
+    qty_cap = floor(Int, cap_inr / e)
+    qty = max(0, min(qty_risk, qty_cap))
+    notional = qty * e
+    status = qty > 0 ? "ALLOW" : "NO_BUDGET"
+    note = qty > 0 ?
+        "Re-entry allowed with $(round(rem_r; digits=2))R remaining budget (combined loss capped at -$(round(Float64(max_total_loss_r); digits=2))R)." :
+        "Remaining risk ₹$(round(rem_inr; digits=2)) too small for 1 share (risk/sh ₹$(round(rps; digits=2)))."
+    return ReentryPlan(abs(Float64(prior_loss_r)), round(rem_r; digits = 4), round(rem_inr; digits = 2), e, s, round(rps; digits = 2), qty, round(notional; digits = 2), status, note)
+end
+

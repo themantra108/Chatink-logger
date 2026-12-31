@@ -14,6 +14,8 @@ https://jfsrev.substack.com/p/my-trading-tools-process-routine:
 9.  Gap-Up Continuation (5%+ gap)  (`screen_gap_up_continuation`)
 10. Intraday / Shakeout Reversal   (`screen_reversal_setups`)
 11. Down-Day Resilience & VARS     (`screen_resilience_rs`)
+12. Mean-Reversion Pullback        (`screen_mean_reversion_pullback`, Ch. 3 watchlist screen)
+13. Focus Intraday Reversal        (`screen_focus_intraday_reversal`, Ch. 16 FAQ Sept 2026)
 
 Note: Fundamental filters (EPS/Sales YoY, Float, Institutional Transactions) are omitted from
 automated Yahoo chart screens because chart JSON does not supply those fields; verify on
@@ -48,6 +50,8 @@ struct ScreenerSuiteReport
     gap_up_continuation::Vector{ScreenerHit}
     reversal_setups::Vector{ScreenerHit}
     resilience_rs::Vector{ScreenerHit}
+    mean_reversion_pullback::Vector{ScreenerHit}
+    focus_intraday_reversal::Vector{ScreenerHit}
 end
 
 function _is_etf_symbol(symbol::AbstractString, industry::AbstractString = "")::Bool
@@ -335,10 +339,57 @@ function screen_resilience_rs(
     return sort!(hits; by = h -> -h.score)
 end
 
+"""12. Mean-Reversion Pullback (Ch. 3 watchlist screen: Stage 2 pulling back <=1.0x ATR to rising 10/20-DMA)."""
+function screen_mean_reversion_pullback(
+    metrics::AbstractVector{StockMetrics},
+    cfg::TrackerConfig;
+    exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
+    max_dist_atr::Float64 = 1.0,
+)::Vector{ScreenerHit}
+    hits = ScreenerHit[]
+    for m in metrics
+        _eligible_equity(m, cfg; exclude_industries = exclude_industries) || continue
+        (m.stage2 && m.above_50dma && m.atr14 !== nothing && m.atr14 > 0.0) || continue
+        ma_ref = (m.sma20 !== nothing && m.sma10 !== nothing) ? min(m.sma10, m.sma20) : (m.sma20 !== nothing ? m.sma20 : m.sma10)
+        ma_ref === nothing && continue
+        dist_atr = (m.close - ma_ref) / m.atr14
+        (-0.5 <= dist_atr <= max_dist_atr) || continue
+        # Pullback tightness bonus: prefer low recent extension from 50-DMA
+        score = max(0.0, 2.0 - abs(dist_atr))
+        push!(hits, _hit("MeanRev_Pullback", m, score, @sprintf("DistTo10/20MA=%.2fxATR", dist_atr)))
+    end
+    return sort!(hits; by = h -> -h.score)
+end
+
+"""13. Focus Intraday Reversal (Ch. 16 FAQ Sept 2026: undercut prior low & reclaim upper 30% of daily bar)."""
+function screen_focus_intraday_reversal(
+    metrics::AbstractVector{StockMetrics},
+    cfg::TrackerConfig;
+    exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
+)::Vector{ScreenerHit}
+    hits = ScreenerHit[]
+    for m in metrics
+        _eligible_equity(m, cfg; exclude_industries = exclude_industries) || continue
+        m.above_50dma || continue
+        s = m.history
+        n = length(s)
+        n >= 3 || continue
+        rng = s.high[n] - s.low[n]
+        rng > 0.0 || continue
+        undercut = s.low[n] < s.low[n - 1]
+        close_pos = (s.close[n] - s.low[n]) / rng
+        (undercut && close_pos >= 0.70 && s.close[n] > s.open[n]) || continue
+        lin = price_linearity_score(s)
+        score = close_pos * 100.0 + (lin.score === nothing ? 0.0 : lin.score * 20.0)
+        push!(hits, _hit("Focus_IntradayRev", m, score, @sprintf("ClosePos=%.0f%% | UndercutPriorLow", close_pos * 100.0)))
+    end
+    return sort!(hits; by = h -> -h.score)
+end
+
 """
     screen_all(metrics, nifty, cfg; exclude_industries = cfg.evening.exclude_industries) -> ScreenerSuiteReport
 
-Run all 11 Jeff Sun screeners over a single fetched universe pass.
+Run all 13 Jeff Sun screeners over a single fetched universe pass.
 """
 function screen_all(
     metrics::AbstractVector{StockMetrics},
@@ -362,6 +413,8 @@ function screen_all(
         screen_gap_up_continuation(metrics, cfg; exclude_industries = exclude_industries),
         screen_reversal_setups(metrics, cfg; exclude_industries = exclude_industries),
         screen_resilience_rs(metrics, nifty, cfg; exclude_industries = exclude_industries),
+        screen_mean_reversion_pullback(metrics, cfg; exclude_industries = exclude_industries),
+        screen_focus_intraday_reversal(metrics, cfg; exclude_industries = exclude_industries),
     )
 end
 
@@ -373,6 +426,7 @@ function write_screener_suite_csv(path::AbstractString, report::ScreenerSuiteRep
         report.pocket_pivots, report.high_adr_momentum, report.ipo_base,
         report.liquid_etfs, report.megacap_liquid, report.gap_up_continuation,
         report.reversal_setups, report.resilience_rs,
+        report.mean_reversion_pullback, report.focus_intraday_reversal,
     )
     rows = Vector{Any}[]
     for g in groups, h in g

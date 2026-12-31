@@ -419,7 +419,7 @@ end
         @test check_two_week_drawdown_guard(-500.0, 500.0).status == "STOP_TRADING_TODAY"
         @test check_two_week_drawdown_guard(-450.0, 0.0; one_r = 192.5).status == "STOP_TRADING_TODAY"
 
-        # Index extension read (Jeff's 6x original caution vs legacy 4x pause, plus downside extremes)
+        # JS-EXTDN-01 (test_index_extension_classification): Index extension read (Jeff's 6x original caution vs legacy 4x pause, plus downside extremes)
         legacy_cfg = load_config(LEGACY_CONFIG_PATH)
         @test classify_index_extension(1.5, CFG).zone == "NORMAL"
         @test classify_index_extension(4.5, CFG).zone == "NORMAL"
@@ -567,12 +567,18 @@ end
         <meta property="article:modified_time" content="2026-09-24T14:45:30.328Z" />
         <a href="https://x.com/jfsrev/status/100001">post1</a>
         <a href="https://twitter.com/jfsrev/status/100002">post2</a>
+        <a href="https://x.com/denis__hamel/status/300001">study1</a>
+        <img src="https://substackcdn.com/image/fetch/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11111111-1111-1111-1111-111111111111_800x600.png" />
         """
         html_v2 = """
         <meta property="article:modified_time" content="2027-01-05T10:00:00.000Z" />
         <a href="https://x.com/jfsrev/status/100001">post1</a>
         <a href="https://x.com/jfsrev/status/100002">post2</a>
         <a href="https://x.com/jfsrev/status/200003">post3</a>
+        <a href="https://x.com/denis__hamel/status/300001">study1</a>
+        <a href="https://x.com/pedma7/status/300002">study2</a>
+        <img src="https://substackcdn.com/image/fetch/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11111111-1111-1111-1111-111111111111_800x600.png" />
+        <img src="https://substackcdn.com/image/fetch/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F22222222-2222-2222-2222-222222222222_1200x900.jpeg" />
         """
         rss_v1 = "<rss><channel><item><link>https://jfsrev.substack.com/p/a</link></item></channel></rss>"
         rss_v2 = "<rss><channel><item><link>https://jfsrev.substack.com/p/a</link></item><item><link><![CDATA[https://jfsrev.substack.com/p/b]]></link></item></channel></rss>"
@@ -580,6 +586,8 @@ end
         p1 = parse_guide_html(html_v1)
         @test p1.modified_time == "2026-09-24T14:45:30.328Z"
         @test p1.x_status_ids == ["100001", "100002"]
+        @test p1.curated_x_links == ["https://x.com/denis__hamel/status/300001"]
+        @test p1.guide_images == ["11111111-1111-1111-1111-111111111111_800x600.png"]
         @test parse_rss_feed(rss_v2) == ["https://jfsrev.substack.com/p/a", "https://jfsrev.substack.com/p/b"]
 
         mktempdir() do dir
@@ -593,8 +601,155 @@ end
             @test r2.diff.has_changes == true
             @test r2.diff.modified_changed == true
             @test r2.diff.new_x_ids == ["200003"]
+            @test r2.diff.new_curated_x_links == ["https://x.com/pedma7/status/300002"]
+            @test r2.diff.new_guide_images == ["22222222-2222-2222-2222-222222222222_1200x900.jpeg"]
             @test r2.diff.new_rss_links == ["https://jfsrev.substack.com/p/b"]
             @test occursin("CHANGES DETECTED", read(rp, String))
+        end
+    end
+
+    @testset "Substack Detailed Audit Additions" begin
+        # JS-LIN-01: Rule 16 objective price linearity score
+        s_lin = make_stage2_series(40; start_px = 100.0, step_pct = 0.004, spread_pct = 0.015, vol = 1_000_000.0)
+        lin = price_linearity_score(s_lin; window = 20)
+        @test lin.r2 !== nothing && lin.r2 > 0.9
+        @test lin.is_linear == true
+
+        chop_vals = [100.0 + (iseven(i) ? 6.0 : -6.0) for i in 1:40]
+        s_chop = make_series(chop_vals; spread_pct = 0.04, vol = 1_000_000.0)
+        @test price_linearity_score(s_chop; window = 20).is_linear == false
+
+        # JS-REENTRY-01: Re-entry sizing caps combined loss within -1.0R
+        rp_ok = reentry_sizing_plan(102.0, 100.0, CFG; prior_loss_r = 0.67, max_total_loss_r = 1.0)
+        @test rp_ok.status == "ALLOW"
+        @test rp_ok.remaining_risk_r ≈ 0.33 atol = 1e-3
+        @test rp_ok.qty * rp_ok.risk_per_share <= rp_ok.remaining_risk_inr + 1e-6
+
+        rp_no = reentry_sizing_plan(102.0, 100.0, CFG; prior_loss_r = 1.0, max_total_loss_r = 1.0)
+        @test rp_no.status == "NO_BUDGET"
+        @test rp_no.qty == 0
+
+        # JS-DAY0-01: Optional Day-0 50% EOD cut when no overnight cushion
+        e_d0 = JournalEntry(entry_date = BASE_DAY, symbol = "DAY0", entry_price = 100.0, stop_price = 96.0, qty = 30)
+        q_flat = base_quote(symbol = "DAY0", ltp = 100.5, sma10 = 98.0, prev_close = 99.0, sma50 = 95.0, atr14 = 5.0)
+        @test occursin("NO CUSHION", position_management_cue(e_d0, q_flat, BASE_DAY, CFG.holidays, CFG).action)
+        q_cush = base_quote(symbol = "DAY0", ltp = 104.0, sma10 = 98.0, prev_close = 99.0, sma50 = 95.0, atr14 = 5.0)
+        @test startswith(position_management_cue(e_d0, q_cush, BASE_DAY, CFG.holidays, CFG).action, "DAY-0: HOLD")
+
+        # JS-MR-01 & JS-IREV-01: Mean-reversion pullback & Focus Intraday Reversal screens
+        mr_s = make_stage2_series(260; start_px = 100.0, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0)
+        mr_cl = copy(mr_s.close); mr_op = copy(mr_s.open); mr_hi = copy(mr_s.high); mr_lo = copy(mr_s.low)
+        # Pull last bar slightly back toward 10/20-DMA while staying above 50-DMA
+        mr_cl[end] = (sum(mr_cl[(end - 19):end]) / 20.0) * 1.005
+        mr_op[end] = mr_cl[end] * 0.99
+        mr_lo[end] = mr_lo[end - 1] * 0.985
+        mr_hi[end] = mr_cl[end] * 1.005
+        m_mr = compute_metrics("MR1", "Capital Goods", OHLCVSeries(mr_s.dates, mr_op, mr_hi, mr_lo, mr_cl, mr_s.volume))
+        @test any(h -> h.symbol == "MR1", screen_mean_reversion_pullback([m_mr], CFG))
+        @test any(h -> h.symbol == "MR1", screen_focus_intraday_reversal([m_mr], CFG))
+
+        # JS-DATES-01: Annual NSE & global market structure dates (last-Tuesday NSE expiry)
+        evs_2026 = annual_market_events(2026; holidays = CFG.holidays)
+        @test !isempty(evs_2026)
+        @test any(e -> e.date == Date(2026, 12, 29) && e.name == "NSE Monthly F&O Expiry", evs_2026)
+        @test any(e -> e.scope == "GLOBAL" && occursin("MSCI", e.name), evs_2026)
+        @test any(e -> e.scope == "NSE" && occursin("Nifty Semi-Annual", e.name), evs_2026)
+        up = upcoming_market_events(Date(2026, 12, 20); within_days = 15, holidays = CFG.holidays)
+        @test any(e -> e.date == Date(2026, 12, 29), up)
+    end
+
+    @testset "Confluence, 4-Bucket Watchlists, 15:05 Window & Sheets Sync" begin
+        # Anti-chase flags: 4+ up days, 20-DMA rejection, earnings <= 5d
+        up_closes = [100.0 + i for i in 1:30]
+        s_up = make_series(up_closes; spread_pct = 0.01, vol = 1_000_000.0)
+        ac_up = compute_anti_chase_flags(s_up; today = s_up.dates[end], earnings_date = s_up.dates[end] + Day(3))
+        @test ac_up.up_days_4plus == true
+        @test ac_up.earnings_within_5d == true
+        @test ac_up.has_any_flag == true
+        @test occursin("4+UP", ac_up.label) && occursin("EARN<=5D", ac_up.label)
+
+        # 20-DMA rejection candle: high above SMA20, close below SMA20 in lower half
+        rej_base = fill(100.0, 25)
+        s_rej_tmp = make_series(rej_base; spread_pct = 0.01, vol = 1_000_000.0)
+        r_hi = copy(s_rej_tmp.high); r_lo = copy(s_rej_tmp.low); r_cl = copy(s_rej_tmp.close); r_op = copy(s_rej_tmp.open)
+        r_hi[end] = 102.0; r_lo[end] = 96.0; r_op[end] = 101.0; r_cl[end] = 97.0
+        s_rej = OHLCVSeries(s_rej_tmp.dates, r_op, r_hi, r_lo, r_cl, s_rej_tmp.volume)
+        @test detect_dma20_rejection(s_rej) == true
+
+        # Confluence report & 4-bucket feeds (Focus strictly <= 5)
+        nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        metrics = [
+            compute_metrics("SYM$(i)", i <= 4 ? "Capital Goods" : "IT", make_stage2_series(260; start_px = 150.0 + 10i, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0))
+            for i in 1:8
+        ]
+        suite = screen_all(metrics, nifty, CFG)
+        conf = build_confluence_report(metrics, nifty, suite, CFG)
+        @test !isempty(conf.ranked_candidates)
+        @test length(conf.focus) <= 5
+        @test length(conf.top_themes) >= 2
+        @test conf.ranked_candidates[1].screen_hit_count >= conf.ranked_candidates[end].screen_hit_count
+
+        # Safe CSV exporters for confluence, buckets, themes, and EOD cache
+        mktempdir() do dir
+            @test isfile(write_confluence_csv(joinpath(dir, "conf.csv"), conf))
+            @test isfile(write_watchlist_buckets_csv(joinpath(dir, "bkt.csv"), conf))
+            @test isfile(write_themes_csv(joinpath(dir, "thm.csv"), conf))
+            @test isfile(write_eod_cache_csv(joinpath(dir, "eod.csv"), metrics))
+        end
+
+        # Dual live windows (09:45 entry & 15:05 exit)
+        @test classify_live_window(DateTime(2026, 12, 30, 9, 10)) == "PRE_OPEN"
+        @test classify_live_window(DateTime(2026, 12, 30, 9, 30)) == "OPENING_RANGE"
+        @test classify_live_window(DateTime(2026, 12, 30, 9, 45)) == "09:45_ENTRY"
+        @test classify_live_window(DateTime(2026, 12, 30, 12, 0)) == "INTRADAY"
+        @test classify_live_window(DateTime(2026, 12, 30, 15, 5)) == "15:05_EXIT"
+        @test classify_live_window(DateTime(2026, 12, 30, 16, 0)) == "AFTER_HOURS"
+
+        e_d0 = JournalEntry(entry_date = BASE_DAY, symbol = "BELOW", entry_price = 100.0, stop_price = 96.0, qty = 20)
+        q_d0 = base_quote(symbol = "BELOW", ltp = 98.5, sma10 = 97.0, prev_close = 99.0, sma50 = 95.0, atr14 = 5.0)
+        @test occursin("CUT 50%", evaluate_1505_exit_window(e_d0, q_d0, BASE_DAY, CFG.holidays, CFG; sma20 = 94.0).action)
+
+        d3 = prev_trading_day(prev_trading_day(prev_trading_day(BASE_DAY, CFG.holidays), CFG.holidays), CFG.holidays)
+        e_d3 = JournalEntry(entry_date = d3, symbol = "DAY3", entry_price = 100.0, stop_price = 96.0, qty = 20)
+        q_d3 = base_quote(symbol = "DAY3", ltp = 101.0, sma10 = 99.0, prev_close = 100.5, sma50 = 95.0, atr14 = 5.0)
+        @test occursin("T+3", evaluate_1505_exit_window(e_d3, q_d3, BASE_DAY, CFG.holidays, CFG; sma20 = 96.0).action)
+
+        q_b20 = base_quote(symbol = "DAY3", ltp = 95.0, sma10 = 99.0, prev_close = 100.0, sma50 = 94.0, atr14 = 5.0)
+        @test occursin("20-DMA BREACH", evaluate_1505_exit_window(e_d3, q_b20, BASE_DAY, CFG.holidays, CFG; sma20 = 97.0).action)
+
+        # Concurrent batch fetcher (offline stub)
+        entries = [UniverseEntry("SYM1", "Capital Goods"), UniverseEntry("BAD", "IT")]
+        b_res = fetch_daily_batch(entries; max_concurrency = 2, fetcher = (sym, _) -> sym == "BAD" ? error("boom") : metrics[1].history)
+        @test length(b_res.metrics) == 1 && b_res.metrics[1].symbol == "SYM1"
+        @test length(b_res.failed) == 1 && b_res.failed[1][1] == "BAD"
+
+        # Google Sheets payload builders & hard write-protection guard
+        cfg_rows = build_config_export_rows(CFG)
+        @test cfg_rows[1][1] == "key"
+        @test any(r -> r[1] == "eq_sel_max_ext_atr" && r[2] == 4.0, cfg_rows)
+        @test any(r -> r[1] == "nifty_extension_pause_atr" && r[2] == 6.0, cfg_rows)
+
+        ev = analyse_evening(metrics, Dict(CFG.benchmarks.nifty => nifty), CFG)
+        ev_updates = build_evening_sheet_updates(ev, conf, metrics, CFG)
+        @test sync_to_google_sheets(ev_updates; dry_run = true).status == "DRY_RUN"
+        @test sync_to_google_sheets(ev_updates; sa_json = "", sheet_id = "").status == "SKIPPED"
+        @test_throws ArgumentError sync_to_google_sheets(["'Trade Journal'!A1:B2" => Vector{Any}[Any["x"]]]; dry_run = true)
+        @test_throws ArgumentError sync_to_google_sheets(["'AI Messages'!A1:B2" => Vector{Any}[Any["x"]]]; dry_run = true)
+
+        # Live sheet payload builder
+        lp = LivePayload("live", CFG.version, "OK", "ok", "2026-12-30 15:05 IST", "DELAYED", 1.2, 0.002, false, 1, [q_d0], Tuple{String, String}[])
+        live_updates = build_live_sheet_updates(lp, CFG; window = "15:05_EXIT", closing_cues = [evaluate_1505_exit_window(e_d0, q_d0, BASE_DAY, CFG.holidays, CFG; sma20 = 94.0)])
+        @test sync_to_google_sheets(live_updates; dry_run = true).status == "DRY_RUN"
+
+        # Real RS256 JWT signing with ephemeral RSA key via openssl
+        mktempdir() do dir
+            kp = joinpath(dir, "test_key.pem")
+            run(pipeline(`openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out $(kp)`, stderr = devnull))
+            pem = read(kp, String)
+            jwt = sign_rs256_jwt(Dict("client_email" => "test@example.iam.gserviceaccount.com", "private_key" => pem); now_epoch = 1_700_000_000)
+            parts = split(jwt, '.')
+            @test length(parts) == 3
+            @test all(!isempty, parts)
         end
     end
 end

@@ -222,15 +222,26 @@ function _cmd_routine(cfg::TrackerConfig)
     end
 end
 
+function _load_earnings_map(path::AbstractString)::Dict{String, Date}
+    out = Dict{String, Date}()
+    (isempty(strip(path)) || !isfile(path)) && return out
+    return out
+end
+
 function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     out_dir = _parse_flag(args, "--out-dir", joinpath(REPO_ROOT, "julia", "out"))
     limit = parse(Int, _parse_flag(args, "--limit", "500"))
+    conc = parse(Int, _parse_flag(args, "--concurrency", "8"))
     excl = _parse_csv_list(_parse_flag(args, "--exclude", ""))
+    excl_final = isempty(excl) ? cfg.evening.exclude_industries : excl
     max_ext_raw = _parse_flag(args, "--max-ext", "")
     max_ext_override = isempty(max_ext_raw) ? nothing : parse(Float64, max_ext_raw)
+    sync_sheets = "--sync-sheets" in args
+    dry_run_sheets = "--dry-run-sheets" in args
+
     uni = load_universe()
     subset = uni[1:min(limit, length(uni))]
-    println("Fetching $(length(subset)) NSE daily histories from Yahoo Finance...")
+    println("Fetching $(length(subset)) NSE daily histories concurrently (max_concurrency=$(conc))...")
     benches = Dict{String, OHLCVSeries}()
     for key in (cfg.benchmarks.nifty, cfg.benchmarks.equal_weight, cfg.benchmarks.niftybees)
         try
@@ -239,38 +250,62 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
             @warn "Benchmark fetch failed" key err
         end
     end
-    metrics = StockMetrics[]
-    failed = Tuple{String, String}[]
-    for entry in subset
-        try
-            push!(metrics, compute_metrics(entry.symbol, entry.industry, fetch_daily(entry.symbol, cfg.evening.yahoo_range)))
-        catch err
-            push!(failed, (entry.symbol, first(sprint(showerror, err), 80)))
-        end
-    end
+    batch = fetch_daily_batch(subset; range_str = cfg.evening.yahoo_range, max_concurrency = conc)
+    metrics = batch.metrics
+    failed = batch.failed
+    nifty = get(benches, cfg.benchmarks.nifty, nothing)
+
     res = analyse_evening(
         metrics, benches, cfg;
         failed = failed, universe_n = length(subset),
-        exclude_industries = excl, max_ext_override = max_ext_override,
+        exclude_industries = excl_final, max_ext_override = max_ext_override,
     )
+    suite = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
+    conf = build_confluence_report(metrics, nifty, suite, cfg; earnings_map = Dict{String, Date}())
+
     p_cand = write_scan_candidates_csv(joinpath(out_dir, "scan_candidates.csv"), res)
     p_diary = write_market_diary_csv(joinpath(out_dir, "market_diary.csv"), res)
+    p_suite = write_screener_suite_csv(joinpath(out_dir, "screener_suite.csv"), suite)
+    p_conf = write_confluence_csv(joinpath(out_dir, "confluence_candidates.csv"), conf)
+    p_bkt = write_watchlist_buckets_csv(joinpath(out_dir, "watchlist_buckets.csv"), conf)
+    p_thm = write_themes_csv(joinpath(out_dir, "themes_rs.csv"), conf)
+    p_eod = write_eod_cache_csv(joinpath(out_dir, "eod_cache.csv"), metrics)
     write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "evening", isempty(failed) ? "OK" : "PARTIAL", res.notes)
-    println("Saved: $(p_cand), $(p_diary)")
+
+    println("Saved CSVs: $(p_cand), $(p_diary), $(p_suite), $(p_conf), $(p_bkt), $(p_thm), $(p_eod)")
+    println("Buckets: Focus=$(length(conf.focus))/5 | Stalking=$(length(conf.stalking)) | EP=$(length(conf.episodic_pivots)) | TopThemes=$(length(conf.top_themes))")
     println(res.notes)
+
+    if sync_sheets || dry_run_sheets
+        updates = build_evening_sheet_updates(res, conf, metrics, cfg)
+        sr = sync_to_google_sheets(updates; dry_run = dry_run_sheets)
+        println("Google Sheets sync: $(sr.status) — $(sr.message)")
+        if sr.status == "SYNCED"
+            tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
+            appended = append_market_diary_if_new(tok, strip(ENV["TRACKER_SHEET_ID"]), res)
+            println("Market Diary row appended: $(appended)")
+        end
+    end
 end
 
 function _cmd_live(cfg::TrackerConfig, args::Vector{String})
     force = "--force" in args
+    out_dir = _parse_flag(args, "--out-dir", joinpath(REPO_ROOT, "julia", "out"))
+    sync_sheets = "--sync-sheets" in args
+    dry_run_sheets = "--dry-run-sheets" in args
+    now_dt = now_ist()
+    window = classify_live_window(now_dt)
+
     payload = build_live_payload(
         cfg,
         cfg.scanner_symbols;
         daily_fetcher = sym -> fetch_daily(sym, "15mo"),
         intraday_fetcher = sym -> fetch_intraday(sym),
         m30_fetcher = sym -> fetch_m30(sym),
+        current_ist = now_dt,
         force = force,
     )
-    println("Status: $(payload.status) — $(payload.reason) ($(payload.run_ist))")
+    println("Window: $(window) | Status: $(payload.status) — $(payload.reason) ($(payload.run_ist))")
     println(payload.delay_label)
     for q in payload.scanner
         @printf("  %-12s %-12s LTP=%s PVol=%s M30=%s\n",
@@ -278,6 +313,16 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
             q.ltp === nothing ? "—" : @sprintf("₹%.2f", q.ltp),
             q.pvol === nothing ? "—" : @sprintf("%.2fx", q.pvol),
             q.m30.ok ? @sprintf("₹%.2f", q.m30.orh) : "proxy")
+    end
+    if !isempty(payload.scanner)
+        csv_p = write_live_quotes_csv(joinpath(out_dir, "live_quotes.csv"), payload; window = window)
+        write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "live", payload.status, "$(window) | $(length(payload.scanner)) syms")
+        println("Saved CSV: $(csv_p)")
+    end
+    if (sync_sheets || dry_run_sheets) && payload.status != "SKIPPED"
+        updates = build_live_sheet_updates(payload, cfg; window = window)
+        sr = sync_to_google_sheets(updates; dry_run = dry_run_sheets)
+        println("Google Sheets sync: $(sr.status) — $(sr.message)")
     end
 end
 
@@ -330,7 +375,7 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
         limit = parse(Int, _parse_flag(args, "--limit", "100"))
         uni = load_universe()
         subset = uni[1:min(limit, length(uni))]
-        println("Scanning $(length(subset)) NSE stocks + benchmarks across 11 Jeff Sun screeners...")
+        println("Scanning $(length(subset)) NSE stocks + benchmarks across 13 Jeff Sun screeners...")
         nifty = try
             fetch_daily(cfg.benchmarks.nifty, cfg.evening.yahoo_range)
         catch
@@ -346,7 +391,7 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
     end
 
     rep = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
-    println("=== Jeff Sun 11-Screener Suite ($(rep.scanned_n) symbols | excl: $(isempty(rep.excluded_industries) ? "none" : join(rep.excluded_industries, ", "))) ===")
+    println("=== Jeff Sun 13-Screener Suite ($(rep.scanned_n) symbols | excl: $(isempty(rep.excluded_industries) ? "none" : join(rep.excluded_industries, ", "))) ===")
     _print_hits("1. Stage 2 Trend", rep.stage2_trend)
     _print_hits("2. MA Contraction (6-MA)", rep.ma_contraction)
     _print_hits("3. VCP / Daily Tightness", rep.vcp_tightness)
@@ -358,6 +403,8 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
     _print_hits("9. Gap-Up Continuation (5%+)", rep.gap_up_continuation)
     _print_hits("10. Reversal / Shakeout", rep.reversal_setups)
     _print_hits("11. Resilience & VARS", rep.resilience_rs)
+    _print_hits("12. Mean-Reversion Pullback", rep.mean_reversion_pullback)
+    _print_hits("13. Focus Intraday Reversal", rep.focus_intraday_reversal)
 
     if !offline
         csv_p = write_screener_suite_csv(joinpath(out_dir, "screener_suite.csv"), rep)
@@ -382,6 +429,38 @@ function _cmd_lod(cfg::TrackerConfig, args::Vector{String})
     @printf("  3-Stop Ladder: S1=₹%.2f | S2=₹%.2f | S3(LoD)=₹%.2f\n", p.s1, p.s2, p.s3_lod)
     @printf("  Targets:       T1(+2R)=₹%.2f | EarlyBE(+4R)=₹%.2f | GTT Cap=₹%.2f\n", p.t1_2r, p.t_4r, p.gtt_cap)
     println("  Kite Order:    $(p.kite_order)")
+end
+
+function _cmd_reentry(cfg::TrackerConfig, args::Vector{String})
+    if length(args) < 2
+        println(stderr, "Usage: julia --project=julia julia/bin/nse_tracker.jl reentry <ENTRY> <STOP> [--prior-loss-r 0.67] [--max-loss-r 1.0]")
+        exit(2)
+    end
+    entry = parse(Float64, args[1])
+    stop = parse(Float64, args[2])
+    prior_loss = parse(Float64, _parse_flag(args, "--prior-loss-r", "0.67"))
+    max_loss = parse(Float64, _parse_flag(args, "--max-loss-r", "1.0"))
+    p = reentry_sizing_plan(entry, stop, cfg; prior_loss_r = prior_loss, max_total_loss_r = max_loss)
+    println("=== Jeff Sun Re-Entry Sizing Plan (Ch. 6 / R186) ===")
+    @printf("  Status:          %s\n", p.status)
+    @printf("  Prior loss:      -%.2fR | Remaining budget: %.2fR (₹%.2f)\n", p.prior_loss_r, p.remaining_risk_r, p.remaining_risk_inr)
+    @printf("  Entry / Stop:    ₹%.2f / ₹%.2f (risk/sh ₹%.2f)\n", p.entry_price, p.stop_price, p.risk_per_share)
+    @printf("  Max CNC Size:    %d sh (₹%.2f notional)\n", p.qty, p.notional_inr)
+    println("  Note:            $(p.note)")
+end
+
+function _cmd_events(cfg::TrackerConfig, args::Vector{String})
+    days = parse(Int, _parse_flag(args, "--days", "45"))
+    today_dt = Date(now_ist())
+    evs = upcoming_market_events(today_dt; within_days = days, holidays = cfg.holidays)
+    println("=== Upcoming NSE & Global Market Structure Dates ($(today_dt) + $(days)d) ===")
+    if isempty(evs)
+        println("  (no recurring events in window)")
+    else
+        for e in evs
+            @printf("  %s  [%-6s]  %-36s  %s\n", e.date, e.scope, e.name, e.note)
+        end
+    end
 end
 
 function _cmd_scale_out(args::Vector{String})
@@ -427,7 +506,7 @@ function _cmd_watch_guide(args::Vector{String})
     s = res.snapshot
     println("=== Weekly Jeff Sun Guide & X-Post Watch ===")
     println("  Modified:    $(s.modified_time)")
-    println("  X links:     $(length(s.x_status_ids)) | RSS posts: $(length(s.rss_links))")
+    println("  @jfsrev X:   $(length(s.x_status_ids)) | Curated X: $(length(s.curated_x_links)) | Images: $(length(s.guide_images)) | RSS: $(length(s.rss_links))")
     println("  Has changes: $(d.has_changes) ($(d.note))")
     println("  Report:      $(report_path)")
     gh_out = get(ENV, "GITHUB_OUTPUT", "")
@@ -435,9 +514,65 @@ function _cmd_watch_guide(args::Vector{String})
         open(gh_out, "a") do io
             println(io, "has_changes=$(d.has_changes ? "true" : "false")")
             println(io, "new_x_count=$(length(d.new_x_ids))")
+            println(io, "new_curated_x_count=$(length(d.new_curated_x_links))")
+            println(io, "new_image_count=$(length(d.new_guide_images))")
             println(io, "new_rss_count=$(length(d.new_rss_links))")
         end
     end
+end
+
+function _cmd_confluence(cfg::TrackerConfig, args::Vector{String})
+    offline = "--demo" in args
+    if offline
+        nifty = _synthetic_series("^NSEI", 280; start_px = 22_000.0, drift = 0.0005, vol_base = 0.0, seed = 9)
+        metrics = [
+            compute_metrics("ENGINERSIN", "Capital Goods", _synthetic_series("ENGINERSIN", 280; start_px = 180.0, drift = 0.0020, vol_base = 1_500_000.0, seed = 1)),
+            compute_metrics("DATAPATTNS", "Capital Goods", _synthetic_series("DATAPATTNS", 280; start_px = 2_100.0, drift = 0.0018, vol_base = 220_000.0, seed = 2)),
+            compute_metrics("HDFCBANK", "Financial Services", _synthetic_series("HDFCBANK", 280; start_px = 1_650.0, drift = 0.0012, vol_base = 6_000_000.0, seed = 3)),
+            compute_metrics("NIFTYBEES", "ETF", _synthetic_series("NIFTYBEES", 280; start_px = 250.0, drift = 0.0006, vol_base = 500_000.0, seed = 5)),
+            compute_metrics("IPOFRESH", "Consumer Services", _synthetic_series("IPOFRESH", 120; start_px = 300.0, drift = 0.0022, vol_base = 1_000_000.0, seed = 7)),
+        ]
+    else
+        limit = parse(Int, _parse_flag(args, "--limit", "100"))
+        uni = load_universe()
+        subset = uni[1:min(limit, length(uni))]
+        nifty = try
+            fetch_daily(cfg.benchmarks.nifty, cfg.evening.yahoo_range)
+        catch
+            nothing
+        end
+        metrics = fetch_daily_batch(subset; range_str = cfg.evening.yahoo_range, max_concurrency = 8).metrics
+    end
+    suite = screen_all(metrics, nifty, cfg)
+    conf = build_confluence_report(metrics, nifty, suite, cfg)
+    println("=== Jeff Sun Confluence & 4-Bucket Watchlist Feeds ($(conf.scanned_n) scanned) ===")
+    println("  Focus (<=5): $(length(conf.focus)) | Stalking: $(length(conf.stalking)) | Episodic Pivots: $(length(conf.episodic_pivots)) | Top Themes: $(length(conf.top_themes))")
+    println("\n[Top 5 Themes — RS_STS%]")
+    for t in conf.top_themes
+        @printf("  #%d %-22s stk=%-3d >50D=%5.1f%% RS_STS=%s\n", t.rank, first(t.industry, 22), t.stocks, t.pct_gt_50dma, t.rs_sts_pct === nothing ? "—" : @sprintf("%.2f", t.rs_sts_pct))
+    end
+    println("\n[Confluence-Ranked Candidates]")
+    for c in conf.ranked_candidates[1:min(10, end)]
+        @printf("  #%d %-12s %-14s Hits=%d Theme=#%d Score=%6.1f AntiChase=%s\n",
+            c.rank, c.symbol, c.bucket, c.screen_hit_count, c.theme_rs_rank, c.confluence_score, c.anti_chase.label)
+    end
+end
+
+function _cmd_sheets_dry_run(cfg::TrackerConfig)
+    nifty = _synthetic_series("^NSEI", 280; start_px = 22_000.0, drift = 0.0005, vol_base = 0.0, seed = 9)
+    metrics = [
+        compute_metrics("ENGINERSIN", "Capital Goods", _synthetic_series("ENGINERSIN", 280; start_px = 180.0, drift = 0.0020, vol_base = 1_500_000.0, seed = 1)),
+        compute_metrics("DATAPATTNS", "Capital Goods", _synthetic_series("DATAPATTNS", 280; start_px = 2_100.0, drift = 0.0018, vol_base = 220_000.0, seed = 2)),
+    ]
+    ev = analyse_evening(metrics, Dict(cfg.benchmarks.nifty => nifty), cfg)
+    suite = screen_all(metrics, nifty, cfg)
+    conf = build_confluence_report(metrics, nifty, suite, cfg)
+    updates = build_evening_sheet_updates(ev, conf, metrics, cfg)
+    sr = sync_to_google_sheets(updates; dry_run = true)
+    println("=== Pure-Julia Google Sheets Sync Dry Run ===")
+    println("  Status: $(sr.status) — $(sr.message)")
+    println("  Target tabs: $(join(unique([first(split(r.first, '!')) for r in updates]), ", "))")
+    println("  Protected tabs (never written): Trade Journal, AI Messages")
 end
 
 function main(args::Vector{String})
@@ -464,8 +599,16 @@ function main(args::Vector{String})
         _cmd_watch_guide(rest)
     elseif cmd == "screens"
         _cmd_screens(cfg, rest)
+    elseif cmd == "confluence"
+        _cmd_confluence(cfg, rest)
+    elseif cmd == "sheets-dry-run"
+        _cmd_sheets_dry_run(cfg)
     elseif cmd == "lod"
         _cmd_lod(cfg, rest)
+    elseif cmd == "reentry"
+        _cmd_reentry(cfg, rest)
+    elseif cmd == "events"
+        _cmd_events(cfg, rest)
     elseif cmd == "scale-out"
         _cmd_scale_out(rest)
     elseif cmd == "risk-math"
@@ -484,7 +627,7 @@ function main(args::Vector{String})
         _cmd_backtest(cfg, rest)
     else
         println(stderr, "Unknown command: $(cmd)")
-        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | lod | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | confluence | sheets-dry-run | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
         println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end

@@ -29,14 +29,18 @@ jobs:
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
       - name: Unit and rule tests
         run: julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
-      - name: Jeff guide rule coverage (43/43)
+      - name: Jeff guide rule coverage (50/50)
         run: julia --project=julia julia/tools/guide_coverage.jl
       - name: Offline CLI smoke checks
         run: |
           julia --project=julia -t auto julia/bin/nse_tracker.jl demo
           julia --project=julia julia/bin/nse_tracker.jl screens --demo
+          julia --project=julia julia/bin/nse_tracker.jl confluence --demo
+          julia --project=julia julia/bin/nse_tracker.jl sheets-dry-run
           julia --project=julia julia/bin/nse_tracker.jl sizing-table
           julia --project=julia julia/bin/nse_tracker.jl lod ENGINERSIN 201.0 198.5 7.5
+          julia --project=julia julia/bin/nse_tracker.jl reentry 201.0 198.5 --prior-loss-r 0.67
+          julia --project=julia julia/bin/nse_tracker.jl events --days 45
           julia --project=julia julia/bin/nse_tracker.jl scale-out 192.0 7.5
           julia --project=julia julia/bin/nse_tracker.jl risk-math
 
