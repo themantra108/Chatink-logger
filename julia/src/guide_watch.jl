@@ -196,9 +196,9 @@ function write_watch_report_md(path::AbstractString, diff::GuideDiff, snap::Guid
     println(buf, "> Note: Direct unauthenticated scraping of `x.com/jfsrev` is login/bot-gated; this watcher tracks public Substack RSS posts, newly linked `@jfsrev` and curated third-party `x.com/.../status/...` URLs, and embedded Substack media filenames inside the public guide without bypassing access controls.")
     println(buf)
     println(buf, "### Review checklist")
-    println(buf, "- [ ] Review new rules/posts against `docs/JEFF_SUN_GUIDE.md` & `docs/GUIDE_IMAGES_AND_COMMENTARY.md`")
+    println(buf, "- [ ] Review new rules/posts against `docs/guide/JEFF_SUN_GUIDE.md` & `docs/guide/GUIDE_IMAGES_AND_COMMENTARY.md`")
     println(buf, "- [ ] Decide whether any rule or threshold should be proposed (never auto-applied)")
-    println(buf, "- [ ] Update `docs/guide_watch_state.json` via PR once reviewed")
+    println(buf, "- [ ] Update `docs/guide/guide_watch_state.json` via PR once reviewed")
     write(path, takestring!(buf))
     return String(path)
 end
@@ -214,7 +214,7 @@ end
 Fetch public guide HTML + Substack RSS feed, compare with `state_path`, and write a Markdown report.
 """
 function check_guide_updates(;
-    state_path::AbstractString = joinpath(REPO_ROOT, "docs", "guide_watch_state.json"),
+    state_path::AbstractString = joinpath(REPO_ROOT, "docs", "guide", "guide_watch_state.json"),
     report_path::AbstractString = joinpath(REPO_ROOT, "julia", "out", "guide_watch_report.md"),
     html_fetcher::Function = () -> fetch_public_text(GUIDE_URL),
     rss_fetcher::Function = () -> fetch_public_text(FEED_URL),

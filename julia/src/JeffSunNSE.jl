@@ -2,8 +2,8 @@
     JeffSunNSE
 
 Modern Julia 1.13+ implementation of the Jeff Sun long-only NSE cash (CNC)
-swing trading system (`v4.1.2`), preserving all guide thresholds from
-`config/jeff_original_guide.json` and 50/50 implemented rules in `docs/jeff_guide_rules.yaml`.
+swing trading system (`v5.0.1`), preserving all guide thresholds from
+`config/jeff_original_guide.json` and 51/51 implemented rules in `docs/guide/jeff_guide_rules.yaml`.
 """
 module JeffSunNSE
 
@@ -107,7 +107,7 @@ export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNot
        save_india_universe, load_india_universe, to_universe_entries,
        fetch_nse_equity_l, fetch_latest_bhavcopy, sync_india_universe,
        DEFAULT_FUNDAMENTALS_CACHE_PATH, FundamentalsRecord,
-       is_health_pharma_excluded,
+       is_health_pharma_excluded, load_industry_map,
        parse_screener_html, load_fundamentals_cache, save_fundamentals_cache,
        enrich_fundamentals_batch, verify_bhavcopy_vs_yahoo,
        ScreenerHit, ScreenerSuiteReport,
@@ -130,10 +130,11 @@ export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNot
        MonteCarloResult, equity_curve_mc,
        DEFAULT_SHEET_SCHEMA_PATH, SheetSchema, load_sheet_schema,
        sign_rs256_jwt, fetch_sheets_access_token,
-       sheets_read_values, sheets_batch_update_values, ensure_sheet_tab!,
+       sheets_read_values, sheets_batch_update_values, sheets_apply_batch_requests, ensure_sheet_tab!,
        format_queue_row, format_section_c_rows, build_watchlist_bucket_rows,
        build_config_export_rows, build_evening_sheet_updates,
-       build_live_sheet_updates, append_market_diary_if_new, sync_to_google_sheets,
+       build_live_sheet_updates, build_market_diary_row_update, append_market_diary_if_new,
+       build_focus_industry_backfill_updates, backfill_focus_industries!, sync_to_google_sheets,
        GuideSnapshot, GuideDiff,
        parse_guide_html, parse_rss_feed, diff_guide_snapshots,
        load_watch_state, save_watch_state, write_watch_report_md,

@@ -262,6 +262,40 @@ function save_fundamentals_cache(path::AbstractString, cache::AbstractDict{Strin
 end
 
 """
+    load_industry_map(; india_universe_path, nifty500_path, fundamentals_cache_path) -> Dict{String, String}
+
+Build a clean uppercase-symbol → NSE/Screener.in industry map by layering
+`nifty500.csv` < `india_universe.csv` < `fundamentals_cache.csv`, stripping `.NS`/`.BO`
+suffixes and skipping blank or `"Unclassified"` placeholders.
+"""
+function load_industry_map(;
+    india_universe_path::AbstractString = DEFAULT_INDIA_UNIVERSE_PATH,
+    nifty500_path::AbstractString = DEFAULT_UNIVERSE_PATH,
+    fundamentals_cache_path::AbstractString = DEFAULT_FUNDAMENTALS_CACHE_PATH,
+)::Dict{String, String}
+    out = Dict{String, String}()
+    valid_ind(s) = !isempty(strip(s)) && !(lowercase(strip(s)) in ("unclassified", "unknown", "other"))
+    clean_sym(s) = uppercase(replace(strip(s), r"\.(NS|BO)$" => ""))
+
+    if isfile(nifty500_path)
+        for u in load_universe(nifty500_path)
+            valid_ind(u.industry) && (out[clean_sym(u.symbol)] = strip(u.industry))
+        end
+    end
+    if isfile(india_universe_path)
+        for r in load_india_universe(india_universe_path)
+            valid_ind(r.industry) && (out[clean_sym(r.symbol)] = strip(r.industry))
+        end
+    end
+    if isfile(fundamentals_cache_path)
+        for (sym, rec) in load_fundamentals_cache(fundamentals_cache_path)
+            valid_ind(rec.industry) && (out[clean_sym(sym)] = strip(rec.industry))
+        end
+    end
+    return out
+end
+
+"""
     enrich_fundamentals_batch(symbols; cache_path, max_fetch, stale_days, sleep_sec, fetcher)
 
 Fail-soft Screener.in enrichment for top candidates / unclassified symbols.

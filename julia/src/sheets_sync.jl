@@ -293,16 +293,27 @@ end
 
 _strip_exchange_suffix(sym::AbstractString)::String = uppercase(replace(strip(sym), r"\.(NS|BO)$" => ""))
 
+function _resolve_cat(sym::AbstractString, cat::AbstractString, industry_map::AbstractDict{String, String})::String
+    c = strip(cat)
+    if isempty(c) || lowercase(c) in ("unclassified", "unknown", "equity")
+        mapped = get(industry_map, sym, "")
+        return isempty(strip(mapped)) ? c : strip(mapped)
+    end
+    return c
+end
+
 """
-    format_section_c_rows(scanner; symbol_order = String[], total_rows = 26) -> Vector{Vector{Any}}
+    format_section_c_rows(scanner; symbol_order = String[], total_rows = 26, industry_map = Dict()) -> Vector{Vector{Any}}
 
 Build ONE atomic, ticker-ordered 14-column matrix for `Scan Candidates!A71:N96`
 padded with blank rows to `total_rows`, preventing ticker/metric misalignment forever.
+Populates Col B (`Cat` / Industry) from `q.category` or `industry_map` fallback.
 """
 function format_section_c_rows(
     scanner::AbstractVector{LiveQuote};
     symbol_order::AbstractVector{<:AbstractString} = String[],
     total_rows::Int = 26,
+    industry_map::AbstractDict{String, String} = Dict{String, String}(),
 )::Vector{Vector{Any}}
     by_sym = Dict{String, LiveQuote}(_strip_exchange_suffix(q.symbol) => q for q in scanner)
     ordered = LiveQuote[]
@@ -325,8 +336,9 @@ function format_section_c_rows(
 
     rows = Vector{Any}[]
     for q in ordered[1:min(total_rows, length(ordered))]
+        sym = _strip_exchange_suffix(q.symbol)
         push!(rows, Any[
-            _strip_exchange_suffix(q.symbol), q.category, q.tier, q.stage2 ? "YES" : "NO",
+            sym, _resolve_cat(sym, q.category, industry_map), q.tier, q.stage2 ? "YES" : "NO",
             _cell(isnothing(q.ext_50) ? nothing : round(q.ext_50; digits = 3)),
             _cell(isnothing(q.adr20_pct) ? nothing : round(q.adr20_pct / 100.0; digits = 4)),
             _cell(isnothing(q.ret_1m_pct) ? nothing : round(q.ret_1m_pct / 100.0; digits = 4)),
@@ -382,6 +394,12 @@ function build_watchlist_bucket_rows(
     return rows
 end
 
+_prefix_range(prefix::AbstractString, n_rows::Int)::String = begin
+    m = match(r"(\d+):[A-Z]+$", prefix)
+    start_row = m === nothing ? 1 : parse(Int, m.captures[1])
+    return "$(prefix)$(start_row + n_rows - 1)"
+end
+
 """
     build_evening_sheet_updates(res, conf, metrics, cfg; ...)
 
@@ -422,7 +440,7 @@ function build_evening_sheet_updates(
             c.ticket_note, "Julia EOD $(res.as_of)",
         ])
     end
-    !isempty(cand_rows) && push!(updates, "$(rg["scan_candidates_prefix"])$(5 + length(cand_rows))" => cand_rows)
+    !isempty(cand_rows) && push!(updates, _prefix_range(String(rg["scan_candidates_prefix"]), length(cand_rows)) => cand_rows)
 
     theme_rows = Vector{Any}[]
     for t in conf.all_themes[1:min(60, length(conf.all_themes))]
@@ -440,11 +458,11 @@ function build_evening_sheet_updates(
     push!(updates, String(rg["scan_themes"]) => theme_rows)
 
     flag_rows = [Any[c.screens.r84, c.screens.r90, c.screens.r95, c.screens.r85] for c in res.candidates]
-    !isempty(flag_rows) && push!(updates, "$(rg["scan_flags_prefix"])$(5 + length(flag_rows))" => flag_rows)
+    !isempty(flag_rows) && push!(updates, _prefix_range(String(rg["scan_flags_prefix"]), length(flag_rows)) => flag_rows)
 
     # 2. Config_Export / Settings
     cfg_rows = build_config_export_rows(cfg; as_of_ist = run_ist)
-    push!(updates, "$(rg["config_export_prefix"])$(1 + length(cfg_rows))" => cfg_rows)
+    push!(updates, _prefix_range(String(rg["config_export_prefix"]), length(cfg_rows)) => cfg_rows)
 
     # 3. Compute_Status (includes provider telemetry summary)
     status_str = isempty(res.failed) ? "OK" : "PARTIAL"
@@ -454,26 +472,35 @@ function build_evening_sheet_updates(
         Any["evening", run_ist, status_str, "Coverage $(res.valid_n)/$(res.universe_n) | cand $(length(res.candidates)) | Focus $(length(conf.focus)) | Stalk $(length(conf.stalking)) | EP $(length(conf.episodic_pivots))$(prov_summary)", "EOD Yahoo + Bhavcopy/Screener.in/Chartink", cfg.version],
     ])
 
-    # 4. EOD_Cache
-    push!(updates, String(rg["eod_cache_meta"]) => Vector{Any}[
-        Any["Updated (IST)", run_ist, "Data As-Of", string(res.as_of), "Coverage", "$(res.valid_n)/$(res.universe_n)"],
-    ])
-    eod_rows = Vector{Any}[Any["Symbol", "Industry", "Date", "Close", "ADR20%", "ATR14", "Ext50MA", "AvgTO_Cr", "Stage2"]]
-    for m in metrics[1:min(500, length(metrics))]
-        push!(eod_rows, Any[
-            _strip_exchange_suffix(m.symbol), m.industry, string(m.date), round(m.close; digits = 2),
-            _cell(isnothing(m.adr20_pct) ? nothing : round(m.adr20_pct; digits = 2)),
-            _cell(isnothing(m.atr14) ? nothing : round(m.atr14; digits = 2)),
-            _cell(isnothing(m.ext_50ma_atr) ? nothing : round(m.ext_50ma_atr; digits = 2)),
-            _cell(isnothing(m.avg_to_cr) ? nothing : round(m.avg_to_cr; digits = 1)),
-            m.stage2 ? "YES" : "NO",
+    # 4. EOD_Cache (skipped cleanly on v5 when eod_cache_prefix is empty; full cache lives on data branch)
+    if !isempty(String(get(rg, "eod_cache_meta", "")))
+        push!(updates, String(rg["eod_cache_meta"]) => Vector{Any}[
+            Any["Updated (IST)", run_ist, "Data As-Of", string(res.as_of), "Coverage", "$(res.valid_n)/$(res.universe_n)"],
         ])
     end
-    push!(updates, "$(rg["eod_cache_prefix"])$(3 + length(eod_rows))" => eod_rows)
+    eod_pfx = String(get(rg, "eod_cache_prefix", ""))
+    if !isempty(eod_pfx)
+        eod_rows = Vector{Any}[Any["Symbol", "Industry", "Date", "Close", "ADR20%", "ATR14", "Ext50MA", "AvgTO_Cr", "Stage2"]]
+        for m in metrics[1:min(500, length(metrics))]
+            push!(eod_rows, Any[
+                _strip_exchange_suffix(m.symbol), m.industry, string(m.date), round(m.close; digits = 2),
+                _cell(isnothing(m.adr20_pct) ? nothing : round(m.adr20_pct; digits = 2)),
+                _cell(isnothing(m.atr14) ? nothing : round(m.atr14; digits = 2)),
+                _cell(isnothing(m.ext_50ma_atr) ? nothing : round(m.ext_50ma_atr; digits = 2)),
+                _cell(isnothing(m.avg_to_cr) ? nothing : round(m.avg_to_cr; digits = 1)),
+                m.stage2 ? "YES" : "NO",
+            ])
+        end
+        push!(updates, "$(eod_pfx)$(3 + length(eod_rows))" => eod_rows)
+    end
 
-    # 5. CSV Data mirror
-    push!(updates, String(rg["csv_data_status"]) => Vector{Any}[Any["evening", run_ist, status_str, res.notes]])
-    push!(updates, String(rg["csv_data_diary"]) => Vector{Any}[Any[string(res.as_of), _cell(res.nifty_close), res.regime, res.pct20, res.nh_52w, res.nl_52w]])
+    # 5. CSV Data mirror (skipped cleanly on v5 when retired)
+    if !isempty(String(get(rg, "csv_data_status", "")))
+        push!(updates, String(rg["csv_data_status"]) => Vector{Any}[Any["evening", run_ist, status_str, res.notes]])
+    end
+    if !isempty(String(get(rg, "csv_data_diary", "")))
+        push!(updates, String(rg["csv_data_diary"]) => Vector{Any}[Any[string(res.as_of), _cell(res.nifty_close), res.regime, res.pct20, res.nh_52w, res.nl_52w]])
+    end
 
     # 6. Dashboard & Sizing snapshot strip
     push!(updates, String(rg["dashboard_snapshot"]) => Vector{Any}[
@@ -540,6 +567,7 @@ function build_live_sheet_updates(
     closing_cues::Vector{ClosingWindowCue} = ClosingWindowCue[],
     queue_rows::Vector{QueueRow} = QueueRow[],
     symbol_order::AbstractVector{<:AbstractString} = cfg.scanner_symbols,
+    industry_map::AbstractDict{String, String} = Dict{String, String}(),
     schema::SheetSchema = load_sheet_schema("v4"),
 )::Vector{Pair{String, Vector{Vector{Any}}}}
     rg = schema.ranges
@@ -554,8 +582,9 @@ function build_live_sheet_updates(
     ])
     live_rows = Vector{Any}[]
     for q in payload.scanner[1:min(36, length(payload.scanner))]
+        sym = _strip_exchange_suffix(q.symbol)
         push!(live_rows, Any[
-            _strip_exchange_suffix(q.symbol), q.category, q.tier, q.stage2 ? "YES" : "NO",
+            sym, _resolve_cat(sym, q.category, industry_map), q.tier, q.stage2 ? "YES" : "NO",
             _cell(isnothing(q.ext_50) ? nothing : round(q.ext_50; digits = 3)),
             _cell(isnothing(q.adr20_pct) ? nothing : round(q.adr20_pct / 100.0; digits = 4)),
             _cell(isnothing(q.ret_1m_pct) ? nothing : round(q.ret_1m_pct / 100.0; digits = 4)),
@@ -570,8 +599,13 @@ function build_live_sheet_updates(
     end
     !isempty(live_rows) && push!(updates, "$(rg["live_scanner_prefix"])$(2 + length(live_rows))" => live_rows)
 
-    # Atomic whole-range write for Scan Candidates Section C (A71:N96) — ticker + metrics always aligned!
-    sec_c_rows = format_section_c_rows(payload.scanner; symbol_order = symbol_order, total_rows = Int(rg["section_c_rows"]))
+    # Atomic whole-range write for Scan Candidates Section C (A71:N96) — ticker + Cat + metrics always aligned!
+    sec_c_rows = format_section_c_rows(
+        payload.scanner;
+        symbol_order = symbol_order,
+        total_rows = Int(rg["section_c_rows"]),
+        industry_map = industry_map,
+    )
     push!(updates, String(rg["section_c"]) => sec_c_rows)
 
     push!(updates, String(rg["compute_status_live"]) => Vector{Any}[
@@ -615,12 +649,76 @@ function build_live_sheet_updates(
     return updates
 end
 
+"""Check whether a Google Sheets `Market Diary!A` cell (ISO string, formatted date, or serial) matches `target`."""
+function _market_diary_date_matches(cell_val, target::Date)::Bool
+    cell_val === nothing && return false
+    if cell_val isa Real
+        return Int(round(Float64(cell_val))) == Dates.value(target - Date(1899, 12, 30))
+    end
+    s = strip(string(cell_val))
+    isempty(s) && return false
+    target_iso = string(target)
+    occursin(target_iso, s) && return true
+    parsed = _parse_iso_date(s)
+    parsed !== nothing && return parsed == target
+    try
+        ser = parse(Float64, s)
+        return Int(round(ser)) == Dates.value(target - Date(1899, 12, 30))
+    catch
+    end
+    for fmt in (dateformat"d-u-Y", dateformat"dd-u-Y", dateformat"d-u-y", dateformat"dd-u-y", dateformat"d u Y")
+        try
+            return Date(s, fmt) == target
+        catch
+        end
+    end
+    return false
+end
+
+"""
+    build_market_diary_row_update(existing, res; breadth_source) -> NamedTuple
+
+Pure planner for `Market Diary!A:K`: uses `value_input_option = "USER_ENTERED"` so Column A
+becomes a real Sheets date serial (required by `TODAY!B24`'s `MAX(FILTER(...))` formula).
+"""
+function build_market_diary_row_update(
+    existing::AbstractVector{<:AbstractVector},
+    res::EveningResult;
+    breadth_source::AbstractString = "All-India NSE+BSE Bhavcopy + Yahoo (n=$(res.valid_n)/$(res.universe_n))",
+)
+    target_iso = string(res.as_of)
+    streak_cell = _cell(res.nifty_streak)
+    for (idx, row) in enumerate(existing)
+        if !isempty(row) && _market_diary_date_matches(row[1], res.as_of)
+            rnum = 2 + idx
+            # Re-write Col A with USER_ENTERED alongside I:K so any legacy string date converts to a real serial!
+            updates = Pair{String, Vector{Vector{Any}}}[
+                "'Market Diary'!A$(rnum):A$(rnum)" => Vector{Any}[Any[target_iso]],
+                "'Market Diary'!I$(rnum):K$(rnum)" => Vector{Any}[Any[breadth_source, res.notes, streak_cell]],
+            ]
+            return (appended = false, row = rnum, value_input_option = "USER_ENTERED", updates = updates)
+        end
+    end
+    next_row = 3 + length(existing)
+    row_vals = Any[
+        target_iso, _cell(res.nifty_close), res.regime, round(res.pct20 / 100.0; digits = 4),
+        res.nh_52w, res.nl_52w, res.nh_52w - res.nl_52w, _cell(res.ew_ratio),
+        breadth_source, res.notes, streak_cell,
+    ]
+    return (
+        appended = true,
+        row = next_row,
+        value_input_option = "USER_ENTERED",
+        updates = Pair{String, Vector{Vector{Any}}}["'Market Diary'!A$(next_row):K$(next_row)" => Vector{Any}[row_vals]],
+    )
+end
+
 """
     append_market_diary_if_new(token, sheet_id, res; breadth_source = ...) -> Bool
 
-Append a new row to `Market Diary!A:K` (including Col I actual coverage source and
-Col K `Nifty Up-Day Streak`). If `string(res.as_of)` already exists, updates Col I & K
-in place so streak and coverage stay accurate without duplicating the row!
+Append a new row to `Market Diary!A:K` with `valueInputOption=USER_ENTERED` so Column A stores
+a true Google Sheets date serial (ensuring `TODAY!B24` resolves the latest session date).
+If `res.as_of` already exists, refreshes Col A (serial conversion) + Col I:K in place.
 """
 function append_market_diary_if_new(
     token::AbstractString,
@@ -630,29 +728,87 @@ function append_market_diary_if_new(
     schema::SheetSchema = load_sheet_schema("v4"),
 )::Bool
     existing = sheets_read_values(token, sheet_id, String(schema.ranges["market_diary_read"]))
-    target = string(res.as_of)
-    streak_cell = _cell(res.nifty_streak)
-    for (idx, row) in enumerate(existing)
-        if !isempty(row) && occursin(target, string(row[1]))
-            rnum = 2 + idx
-            sheets_batch_update_values(token, sheet_id, [
-                "'Market Diary'!I$(rnum):K$(rnum)" => Vector{Any}[Any[breadth_source, res.notes, streak_cell]],
-            ])
-            return false
-        end
-    end
-    next_row = 3 + length(existing)
-    row_vals = Any[
-        target, _cell(res.nifty_close), res.regime, round(res.pct20 / 100.0; digits = 4),
-        res.nh_52w, res.nl_52w, res.nh_52w - res.nl_52w, _cell(res.ew_ratio),
-        breadth_source, res.notes, streak_cell,
-    ]
-    sheets_batch_update_values(token, sheet_id, ["'Market Diary'!A$(next_row):K$(next_row)" => Vector{Any}[row_vals]])
-    return true
+    plan = build_market_diary_row_update(existing, res; breadth_source = breadth_source)
+    sheets_batch_update_values(token, sheet_id, plan.updates; value_input_option = plan.value_input_option)
+    return plan.appended
 end
 
 """
-    sync_to_google_sheets(updates; sa_json, sheet_id, dry_run = false) -> NamedTuple
+    build_focus_industry_backfill_updates(focus_rows, industry_map; sheet_name = "Focus & Watchlist", start_row = 3)
+
+Strictly targets ONLY blank `M{row}` (`Industry (NSE)`) cells on `Focus & Watchlist` when
+`industry_map` contains a verified non-`Unclassified` industry for ticker `A{row}`.
+Never overwrites existing manual industries or any other column on `Focus & Watchlist`.
+"""
+function build_focus_industry_backfill_updates(
+    focus_rows::AbstractVector{<:AbstractVector},
+    industry_map::AbstractDict{String, String};
+    sheet_name::AbstractString = "Focus & Watchlist",
+    start_row::Int = 3,
+)::Vector{Pair{String, Vector{Vector{Any}}}}
+    updates = Pair{String, Vector{Vector{Any}}}[]
+    for (idx, row) in enumerate(focus_rows)
+        isempty(row) && continue
+        raw_sym = strip(string(row[1]))
+        (isempty(raw_sym) || startswith(lowercase(raw_sym), "total")) && continue
+        existing_ind = length(row) >= 13 ? strip(string(row[13])) : ""
+        (!isempty(existing_ind) && lowercase(existing_ind) != "unclassified") && continue
+        sym = _strip_exchange_suffix(raw_sym)
+        mapped = get(industry_map, sym, "")
+        (isempty(strip(mapped)) || lowercase(strip(mapped)) == "unclassified") && continue
+        rnum = start_row + idx - 1
+        push!(updates, "'$(sheet_name)'!M$(rnum):M$(rnum)" => Vector{Any}[Any[strip(mapped)]])
+    end
+    return updates
+end
+
+"""Read `Focus & Watchlist!A3:M7` and backfill ONLY blank `Industry (NSE)` cells in Column M."""
+function backfill_focus_industries!(
+    token::AbstractString,
+    sheet_id::AbstractString,
+    industry_map::AbstractDict{String, String};
+    sheet_name::AbstractString = "Focus & Watchlist",
+    row_range::AbstractString = "A3:M7",
+    start_row::Int = 3,
+)::Int
+    isempty(industry_map) && return 0
+    rows = sheets_read_values(token, sheet_id, "'$(sheet_name)'!$(row_range)")
+    updates = build_focus_industry_backfill_updates(rows, industry_map; sheet_name = sheet_name, start_row = start_row)
+    isempty(updates) && return 0
+    sheets_batch_update_values(token, sheet_id, updates; value_input_option = "USER_ENTERED")
+    return length(updates)
+end
+
+"""Execute structural Google Sheets API v4 `spreadsheets:batchUpdate` requests (tabs, ordering, formatting)."""
+function sheets_apply_batch_requests(
+    token::AbstractString,
+    sheet_id::AbstractString,
+    requests::AbstractVector;
+    timeout::Int = 45,
+)
+    isempty(requests) && return Dict("replies" => Any[])
+    url = "$(SHEETS_API_BASE)/$(sheet_id):batchUpdate"
+    payload = JSON.json(Dict("requests" => requests))
+    resp = HTTP.post(
+        url,
+        [
+            "Authorization" => "Bearer $(token)",
+            "Content-Type" => "application/json",
+        ],
+        payload;
+        request_timeout = timeout,
+        connect_timeout = timeout,
+        status_exception = false,
+    )
+    body_str = String(resp.body)
+    if resp.status >= 300
+        throw(SheetsAPIError("spreadsheets:batchUpdate", resp.status, body_str))
+    end
+    return JSON.parse(body_str)
+end
+
+"""
+    sync_to_google_sheets(updates; sa_json, sheet_id, dry_run = false, value_input_option = "RAW") -> NamedTuple
 
 Safely execute a `values:batchUpdate` call using `GCP_SERVICE_ACCOUNT` + `TRACKER_SHEET_ID`.
 Returns `(ok, status, updated_cells, message)` and never crashes CI when credentials are absent.
@@ -662,6 +818,7 @@ function sync_to_google_sheets(
     sa_json::AbstractString = get(ENV, "GCP_SERVICE_ACCOUNT", ""),
     sheet_id::AbstractString = get(ENV, "TRACKER_SHEET_ID", ""),
     dry_run::Bool = false,
+    value_input_option::AbstractString = "RAW",
 )
     # Always enforce privacy guard even in dry-run!
     for (rng, _) in updates
@@ -677,7 +834,7 @@ function sync_to_google_sheets(
         return (ok = true, status = "SKIPPED", updated_cells = 0, message = "Missing env: $(join(missing, ", "))")
     end
     token = fetch_sheets_access_token(sa_json)
-    resp = sheets_batch_update_values(token, strip(sheet_id), updates)
+    resp = sheets_batch_update_values(token, strip(sheet_id), updates; value_input_option = value_input_option)
     n_cells = Int(get(resp, "totalUpdatedCells", 0))
     return (ok = true, status = "SYNCED", updated_cells = n_cells, message = "Updated $(n_cells) cell(s) across $(length(updates)) range(s).")
 end

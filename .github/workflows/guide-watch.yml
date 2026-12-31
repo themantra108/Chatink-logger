@@ -32,7 +32,7 @@ jobs:
         id: check
         run: |
           julia --project=julia julia/bin/nse_tracker.jl watch-guide \
-            --state docs/guide_watch_state.json \
+            --state docs/guide/guide_watch_state.json \
             --report julia/out/guide_watch_report.md \
             --update-state
       - name: Upload watch report artifact
@@ -55,12 +55,12 @@ jobs:
           set -euo pipefail
           DATE_TAG="$(date -u +%Y-%m-%d)"
           BRANCH="guide-watch/${DATE_TAG}"
-          mkdir -p docs
-          cp julia/out/guide_watch_report.md docs/guide_watch_latest.md
+          mkdir -p docs/guide
+          cp julia/out/guide_watch_report.md docs/guide/guide_watch_latest.md
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add docs/guide_watch_state.json docs/guide_watch_latest.md
+          git add docs/guide/guide_watch_state.json docs/guide/guide_watch_latest.md
           git commit -m "chore(guide-watch): capture Substack/X additions (${DATE_TAG})"
           git push --force-with-lease origin "$BRANCH"
           gh label create "guide-watch" --color "5319e7" --description "Weekly Jeff Sun guide / X post additions" --force

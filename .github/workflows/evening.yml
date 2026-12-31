@@ -18,6 +18,10 @@ on:
         type: boolean
         required: false
         default: true
+      schema:
+        description: "Google Sheet schema version (v5 consolidated 10-tab or v4 legacy)"
+        required: false
+        default: "v5"
 
 permissions:
   contents: write
@@ -54,7 +58,8 @@ jobs:
         run: |
           MODE="${{ github.event.inputs.mode || 'all-india' }}"
           LIMIT="${{ github.event.inputs.limit || '0' }}"
-          FLAGS="--out-dir julia/out --concurrency 12 --sync-sheets"
+          SCHEMA="${{ github.event.inputs.schema || 'v5' }}"
+          FLAGS="--out-dir julia/out --concurrency 12 --sync-sheets --schema $SCHEMA"
           if [ "$MODE" = "all-india" ]; then
             julia --project=julia julia/bin/nse_tracker.jl universe-sync --out config/india_universe.csv --ipo-out julia/out/ipo_stalk.csv || echo "WARN: universe-sync failed; falling back to existing master"
             FLAGS="$FLAGS --all-india"
