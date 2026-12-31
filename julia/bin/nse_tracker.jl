@@ -322,7 +322,7 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     if !isempty(india_rows) && !isempty(metrics)
         ver = verify_bhavcopy_vs_yahoo(india_rows, metrics)
         push!(provider_statuses, ver.status)
-        println("Bhavcopy vs Yahoo verify: $(ver.status) — $(ver.status.note)")
+        println("Bhavcopy vs Yahoo verify: $(ver.status.status) — $(ver.status.note)")
     end
 
     # Fail-soft Chartink server-side shortlist cross-check (optional via --chartink)
@@ -348,11 +348,7 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
             base_sym = uppercase(replace(strip(m.symbol), r"\.(NS|BO)$" => ""))
             rec = get(enr.records, base_sym, nothing)
             if rec !== nothing && !isempty(rec.industry) && (isempty(strip(m.industry)) || lowercase(strip(m.industry)) == "unclassified")
-                metrics[i] = StockMetrics(
-                    m.symbol, rec.industry, m.date, m.close, m.adr20_pct, m.atr14, m.sma10, m.sma20, m.sma50, m.sma200,
-                    m.ext_50ma_atr, m.avg_to_cr, m.rvol20, m.ret_1m_pct, m.ret_3m_pct, m.off_52w_high_pct,
-                    m.above_20dma, m.above_50dma, m.above_200dma, m.stage2, m.is_52w_nh, m.is_52w_nl, m.history,
-                )
+                metrics[i] = compute_metrics(m.symbol, rec.industry, m.history)
                 updated_n += 1
             end
         end
