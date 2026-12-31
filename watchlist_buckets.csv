@@ -1,201 +1,209 @@
 Bucket,BucketRank,Symbol,Theme,Close,ScreenHitCount,ThemeRSRank,ConfluenceScore,AntiChase,Detail
-FOCUS,1,SETL.NS,Unclassified,504.7,4,19,142.04,OK,Hits=Stage2+HighADR+Reversal+MeanRevPB | Theme=#19
-FOCUS,2,GOKEX.NS,Unclassified,914.75,4,19,140.94,OK,Hits=Stage2+VCP+Reversal+MeanRevPB | Theme=#19
-FOCUS,3,AJAXENGG.NS,Unclassified,748.95,3,19,117.83,OK,Hits=Stage2+VCP+ResilienceRS | Theme=#19
-FOCUS,4,SJS.NS,Unclassified,2179.8,3,19,114.95,OK,Hits=Stage2+MACoil+MeanRevPB | Theme=#19
-FOCUS,5,HLEGLAS.NS,Unclassified,491.0,3,19,114.92,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#19
-STALKING,1,BALRAMCHIN.NS,Fast Moving Consumer Goods,662.75,5,16,159.29,OK,Hits=Stage2+MACoil+VCP+ResilienceRS+MeanRevPB | Theme=#16
-STALKING,2,AMAGI.NS,Unclassified,591.95,5,19,158.4,OK,Hits=Stage2+MACoil+VCP+IPO+ResilienceRS | Theme=#19
-STALKING,3,AEQUS.NS,Aerospace & Defense,235.73,4,4,142.92,OK,Hits=Stage2+MACoil+VCP+MeanRevPB | Theme=#4
-STALKING,4,BSE.NS,Financial Services,4102.2,4,10,140.24,OK,Hits=Stage2+MegaCap+Reversal+MeanRevPB | Theme=#10
-STALKING,5,SHADOWFAX.NS,Unclassified,328.3,4,19,134.64,OK,Hits=Stage2+VCP+IPO+MeanRevPB | Theme=#19
-STALKING,6,RPEL.NS,Unclassified,1980.6,4,19,132.14,OK,Hits=Stage2+HighADR+ResilienceRS+MeanRevPB | Theme=#19
-STALKING,7,GROWW.NS,Financial Services,245.46,3,10,119.26,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#10
-STALKING,8,PWL.NS,Consumer Services,142.89,3,5,118.61,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#5
-STALKING,9,GABRIEL.NS,Automobile and Auto Components,1513.6,3,6,117.83,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#6
-STALKING,10,BOSCHLTD.NS,Automobile and Auto Components,2785.0,3,6,117.3,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#6
-STALKING,11,360ONE.NS,Financial Services,1278.7,3,10,117.12,OK,Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#10
-STALKING,12,THELEELA.NS,Unclassified,769.95,3,19,114.75,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#19
-STALKING,13,QUADFUTURE.NS,Unclassified,453.3,3,19,114.53,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#19
-STALKING,14,DATAPATTNS.NS,Capital Goods,4923.0,3,20,114.38,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#20
-STALKING,15,ASTRAMICRO.NS,Unclassified,1834.9,3,19,113.36,OK,Hits=Stage2+ResilienceRS+MeanRevPB | Theme=#19
-STALKING,16,CORONA.NS,Unclassified,2605.6,3,19,112.9,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#19
-STALKING,17,SPAL.NS,Unclassified,212.45,3,19,112.71,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#19
-STALKING,18,QUICKHEAL.NS,Unclassified,217.46,3,19,112.52,OK,Hits=Stage2+VCP+HighADR | Theme=#19
-STALKING,19,ENGINERSIN.NS,Construction,341.05,3,22,112.48,OK,Hits=Stage2+Reversal+ResilienceRS | Theme=#22
-STALKING,20,KWIL.NS,Unclassified,42.74,3,19,112.15,OK,Hits=VCP+IPO+ResilienceRS | Theme=#19
-STALKING,21,TEXRAIL.NS,Unclassified,114.15,4,19,111.87,OK,Hits=Stage2+MACoil+ResilienceRS+MeanRevPB | Theme=#19
-STALKING,22,SOLARINDS.NS,Chemicals,19990.0,3,14,110.71,OK,Hits=MACoil+ResilienceRS+MeanRevPB | Theme=#14
-STALKING,23,ROTO.NS,Unclassified,71.52,3,19,110.35,OK,Hits=Stage2+VCP+HighADR | Theme=#19
-STALKING,24,SAMBHV.NS,Unclassified,182.06,3,19,110.26,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#19
-STALKING,25,KSHINTL.NS,Unclassified,1113.2,3,19,110.01,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#19
-STALKING,26,PROTEAN.NS,Unclassified,685.25,3,19,109.78,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#19
-STALKING,27,JYOTICNC.NS,Capital Goods,1193.1,3,20,109.51,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#20
-STALKING,28,BBOX.NS,Information Technology,989.65,3,18,108.76,OK,Hits=Stage2+HighADR+Reversal | Theme=#18
-STALKING,29,KALYANKJIL.NS,Consumer Durables,693.85,3,25,105.72,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#25
-STALKING,30,MINDACORP.NS,Automobile and Auto Components,793.0,2,6,99.89,OK,Hits=Stage2+MeanRevPB | Theme=#6
-STALKING,31,TIMETECHNO.NS,Unclassified,199.39,3,19,99.48,OK,Hits=Stage2+MACoil+MeanRevPB | Theme=#19
-STALKING,32,ETERNAL.NS,Consumer Services,409.35,2,5,99.41,OK,Hits=MegaCap+MeanRevPB | Theme=#5
-STALKING,33,URBANCO.NS,Consumer Services,197.91,2,5,96.89,OK,Hits=Stage2+MeanRevPB | Theme=#5
-STALKING,34,INDUSINDBK.NS,Financial Services,993.8,2,10,96.25,OK,Hits=MACoil+MeanRevPB | Theme=#10
-STALKING,35,SANSERA.NS,Automobile and Auto Components,5302.3,2,6,95.05,OK,Hits=Stage2+MeanRevPB | Theme=#6
-STALKING,36,MEESHO.NS,Consumer Services,267.6,2,5,92.92,OK,Hits=Stage2+MeanRevPB | Theme=#5
-STALKING,37,BLUESTONE.NS,Unclassified,769.0,2,19,92.28,OK,Hits=Stage2+Reversal | Theme=#19
-STALKING,38,BLSE.NS,Unclassified,181.38,2,19,91.7,OK,Hits=Stage2+VCP | Theme=#19
-STALKING,39,EIHOTEL.NS,Consumer Services,342.2,2,5,91.52,OK,Hits=Stage2+VCP | Theme=#5
-STALKING,40,BHARATFORG.NS,Automobile and Auto Components,1804.8,2,6,91.43,OK,Hits=MACoil+Reversal | Theme=#6
-STALKING,41,CENTUM.NS,Unclassified,5007.7,2,19,90.99,OK,Hits=Stage2+VCP | Theme=#19
-STALKING,42,INOXINDIA.NS,Capital Goods,2587.0,2,20,90.67,OK,Hits=Stage2+MeanRevPB | Theme=#20
-STALKING,43,PGIL.NS,Unclassified,1658.2,2,19,90.16,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,44,SHAILY.NS,Unclassified,3683.5,2,19,90.02,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,45,SEDEMAC.NS,Unclassified,3719.3,2,19,90.0,OK,Hits=VCP+IPO | Theme=#19
-STALKING,46,SOLARA.NS,Unclassified,712.55,2,19,89.97,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,47,RBLBANK.NS,Financial Services,404.4,2,10,89.77,OK,Hits=MACoil+VCP | Theme=#10
-STALKING,48,APLLTD.NS,Unclassified,1117.5,2,19,89.47,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,49,GALAPREC.NS,Unclassified,1298.8,3,19,89.22,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,50,BAJFINANCE.NS,Financial Services,1084.6,3,10,88.98,20DMA-REJ,Hits=MACoil+MegaCap+MeanRevPB | Theme=#10 | WARN:20DMA-REJ
-STALKING,51,HONASA.NS,Fast Moving Consumer Goods,565.75,2,16,88.95,OK,Hits=Stage2+MeanRevPB | Theme=#16
-STALKING,52,ANGELONE.NS,Financial Services,379.05,2,10,88.57,OK,Hits=Stage2+MeanRevPB | Theme=#10
-STALKING,53,INDGN.NS,Unclassified,705.4,2,19,88.38,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,54,FINEORG.NS,Unclassified,6768.5,2,19,88.28,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,55,CLEANMAX.NS,Power,1285.6,2,11,87.95,OK,Hits=MACoil+IPO | Theme=#11
-STALKING,56,AARTIPHARM.NS,Unclassified,1143.9,3,19,87.42,20DMA-REJ,Hits=Stage2+VCP+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,57,AVALON.NS,Unclassified,2128.5,3,19,87.28,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,58,JUBLINGREA.NS,Chemicals,614.35,2,14,87.07,OK,Hits=MACoil+ResilienceRS | Theme=#14
-STALKING,59,KOTAKBANK.NS,Financial Services,511.8,3,10,86.28,20DMA-REJ,Hits=MegaCap+Reversal+MeanRevPB | Theme=#10 | WARN:20DMA-REJ
-STALKING,60,ICICIBANK.NS,Financial Services,1625.1,3,10,86.23,20DMA-REJ,Hits=MegaCap+Reversal+MeanRevPB | Theme=#10 | WARN:20DMA-REJ
-STALKING,61,ARFIN.NS,Unclassified,114.33,2,19,86.08,OK,Hits=Stage2+Reversal | Theme=#19
-STALKING,62,NRBBEARING.NS,Unclassified,509.0,2,19,86.05,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,63,GREAVESCOT.NS,Unclassified,351.05,3,19,85.26,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,64,VENUSPIPES.NS,Unclassified,1804.4,2,19,84.98,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,65,M&M.NS,Automobile and Auto Components,3387.0,2,6,84.88,OK,Hits=MACoil+MegaCap | Theme=#6
-STALKING,66,GHCL.NS,Unclassified,437.05,2,19,84.79,OK,Hits=MACoil+VCP | Theme=#19
-STALKING,67,SYNCOMF.NS,Unclassified,29.04,3,19,84.37,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,68,INDOCO.NS,Unclassified,254.8,2,19,84.32,OK,Hits=Stage2+MACoil | Theme=#19
-STALKING,69,AXISBANK.NS,Financial Services,1385.6,2,10,84.14,OK,Hits=MACoil+MegaCap | Theme=#10
-STALKING,70,TALBROAUTO.NS,Unclassified,434.4,2,19,83.95,OK,Hits=Stage2+MeanRevPB | Theme=#19
-STALKING,71,DMART.NS,Consumer Services,3501.2,2,5,83.77,OK,Hits=VCP+ResilienceRS | Theme=#5
-STALKING,72,CPPLUS.NS,Capital Goods,4465.0,2,20,83.22,OK,Hits=Stage2+MeanRevPB | Theme=#20
-STALKING,73,MTARTECH.NS,Capital Goods,6960.5,2,20,82.99,OK,Hits=Stage2+MACoil | Theme=#20
-STALKING,74,FRACTAL.NS,Information Technology,845.55,2,18,82.86,OK,Hits=MACoil+IPO | Theme=#18
-STALKING,75,PARAS.NS,Unclassified,1445.8,2,19,82.79,OK,Hits=Stage2+HighADR | Theme=#19
-STALKING,76,KMEW.NS,Unclassified,699.2,2,19,82.7,OK,Hits=Stage2+Reversal | Theme=#19
-STALKING,77,GMMPFAUDLR.NS,Unclassified,1441.4,2,19,82.62,OK,Hits=Stage2+HighADR | Theme=#19
-STALKING,78,KITEX.NS,Unclassified,163.52,2,19,82.14,OK,Hits=VCP+Reversal | Theme=#19
-STALKING,79,KRISHNADEF.NS,Unclassified,1375.7,2,19,82.14,OK,Hits=Stage2+HighADR | Theme=#19
-STALKING,80,GRASIM.NS,Construction Materials,3125.3,2,21,82.05,OK,Hits=MACoil+MeanRevPB | Theme=#21
-STALKING,81,IGIL.NS,Services,449.0,2,13,80.19,OK,Hits=Stage2+Reversal | Theme=#13
-STALKING,82,IDEAFORGE.NS,Unclassified,797.15,2,19,79.13,OK,Hits=Stage2+HighADR | Theme=#19
-STALKING,83,SHRIPISTON.NS,Automobile and Auto Components,4697.8,2,6,78.9,4+UP(5d),Hits=Stage2+ResilienceRS | Theme=#6 | WARN:4+UP(5d)
-STALKING,84,MRF.NS,Automobile and Auto Components,133655.0,2,6,78.64,4+UP(6d),Hits=MACoil+ResilienceRS | Theme=#6 | WARN:4+UP(6d)
-STALKING,85,MCX.NS,Financial Services,3866.9,2,10,77.83,OK,Hits=Stage2+MegaCap | Theme=#10
-STALKING,86,FORCEMOT.NS,Automobile and Auto Components,26280.0,1,6,77.14,OK,Hits=VCP | Theme=#6
-STALKING,87,ENDURANCE.NS,Automobile and Auto Components,3028.0,1,6,75.24,OK,Hits=VCP | Theme=#6
-STALKING,88,ARIS.NS,Unclassified,180.23,2,19,75.2,OK,Hits=Stage2+HighADR | Theme=#19
-STALKING,89,RKFORGE.NS,Automobile and Auto Components,907.35,1,6,74.96,OK,Hits=VCP | Theme=#6
-STALKING,90,BELRISE.NS,Automobile and Auto Components,272.61,1,6,74.32,OK,Hits=Stage2 | Theme=#6
-STALKING,91,AEGISLOG.NS,Oil Gas & Consumable Fuels,1604.6,1,9,73.89,OK,Hits=VCP | Theme=#9
-STALKING,92,ATHERENERG.NS,Automobile and Auto Components,2052.4,2,6,72.5,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#6 | WARN:20DMA-REJ
-STALKING,93,NYKAA.NS,Consumer Services,378.45,1,5,72.09,OK,Hits=MeanRevPB | Theme=#5
-STALKING,94,HINDPETRO.NS,Oil Gas & Consumable Fuels,392.15,1,9,71.65,OK,Hits=MACoil | Theme=#9
-STALKING,95,SONACOMS.NS,Automobile and Auto Components,1002.9,1,6,71.41,OK,Hits=MeanRevPB | Theme=#6
-STALKING,96,ITC.NS,Fast Moving Consumer Goods,294.75,2,16,71.04,OK,Hits=MACoil+Reversal | Theme=#16
-STALKING,97,SWIGGY.NS,Consumer Services,196.01,2,5,70.64,20DMA-REJ,Hits=VCP+MegaCap | Theme=#5 | WARN:20DMA-REJ
-STALKING,98,PRIVISCL.NS,Chemicals,4027.0,1,14,70.29,OK,Hits=MeanRevPB | Theme=#14
-STALKING,99,ICICIAMC.NS,Financial Services,2944.1,1,10,70.17,OK,Hits=MACoil | Theme=#10
-STALKING,100,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,306.6,2,9,69.65,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#9 | WARN:20DMA-REJ
-STALKING,101,POONAWALLA.NS,Financial Services,521.5,1,10,68.94,OK,Hits=MeanRevPB | Theme=#10
-STALKING,102,PDSL.NS,Unclassified,429.35,2,19,68.88,OK,Hits=Stage2+VCP | Theme=#19
-STALKING,103,AETHER.NS,Chemicals,2090.0,1,14,68.75,OK,Hits=VCP | Theme=#14
-STALKING,104,ANANDRATHI.NS,Financial Services,2472.3,1,10,68.04,OK,Hits=MeanRevPB | Theme=#10
-STALKING,105,YATRA.NS,Unclassified,101.95,1,19,67.93,OK,Hits=VCP | Theme=#19
-STALKING,106,POWERGRID.NS,Power,269.55,1,11,67.81,OK,Hits=MACoil | Theme=#11
-STALKING,107,LENSKART.NS,Consumer Services,720.55,1,5,67.57,OK,Hits=MeanRevPB | Theme=#5
-STALKING,108,ITCHOTELS.NS,Consumer Services,199.7,1,5,67.14,OK,Hits=MeanRevPB | Theme=#5
-STALKING,109,HARSHA.NS,Unclassified,507.4,1,19,66.58,OK,Hits=Stage2 | Theme=#19
-STALKING,110,UNOMINDA.NS,Automobile and Auto Components,1391.4,2,6,66.43,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#6 | WARN:20DMA-REJ
-STALKING,111,IOC.NS,Oil Gas & Consumable Fuels,145.48,1,9,65.74,OK,Hits=MACoil | Theme=#9
-STALKING,112,ALIVUS.NS,Unclassified,1523.3,1,19,65.27,OK,Hits=Stage2 | Theme=#19
-STALKING,113,ECLERX.NS,Services,1630.1,1,13,65.05,OK,Hits=MACoil | Theme=#13
-STALKING,114,KFINTECH.NS,Financial Services,977.55,2,10,64.63,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#10 | WARN:20DMA-REJ
-STALKING,115,FLUOROCHEM.NS,Chemicals,5395.0,2,14,64.56,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#14 | WARN:20DMA-REJ
-STALKING,116,HDFCAMC.NS,Financial Services,2644.2,1,10,64.2,OK,Hits=MACoil | Theme=#10
-STALKING,117,BLACKBUCK.NS,Unclassified,536.15,1,19,63.64,OK,Hits=MACoil | Theme=#19
-STALKING,118,RELIGARE.NS,Unclassified,230.5,1,19,63.19,OK,Hits=MACoil | Theme=#19
-STALKING,119,JSWHL.NS,Unclassified,12541.0,1,19,62.29,OK,Hits=MACoil | Theme=#19
-STALKING,120,TIMKEN.NS,Capital Goods,3153.4,1,20,62.23,OK,Hits=MACoil | Theme=#20
-STALKING,121,ARVIND.NS,Unclassified,525.35,2,19,61.98,20DMA-REJ,Hits=Stage2+MACoil | Theme=#19 | WARN:20DMA-REJ
-STALKING,122,CYIENT.NS,Information Technology,1413.9,2,18,61.01,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
-STALKING,123,DEEPAKNTR.NS,Chemicals,1569.9,1,14,60.71,OK,Hits=MACoil | Theme=#14
-STALKING,124,BBL.NS,Unclassified,2777.9,1,19,60.38,OK,Hits=MACoil | Theme=#19
-STALKING,125,SUDARSCHEM.NS,Unclassified,1115.7,2,19,59.81,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,126,DIACABS.NS,Unclassified,372.5,1,19,59.8,OK,Hits=Stage2 | Theme=#19
-STALKING,127,HPL.NS,Unclassified,262.19,1,19,59.01,OK,Hits=VCP | Theme=#19
-STALKING,128,ABB.NS,Capital Goods,7418.5,2,20,58.8,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#20 | WARN:20DMA-REJ
-STALKING,129,UNIMECH.NS,Unclassified,1917.2,2,19,58.64,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,130,HDFCLIFE.NS,Financial Services,576.0,1,10,58.12,OK,Hits=MACoil | Theme=#10
-STALKING,131,ICICIGI.NS,Financial Services,1704.9,1,10,58.11,OK,Hits=MACoil | Theme=#10
-STALKING,132,SYRMA.NS,Capital Goods,1625.4,2,20,57.65,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#20 | WARN:20DMA-REJ
-STALKING,133,HINDUNILVR.NS,Fast Moving Consumer Goods,2118.9,1,16,57.61,OK,Hits=MACoil | Theme=#16
-STALKING,134,AARTIDRUGS.NS,Unclassified,499.9,1,19,57.29,OK,Hits=Stage2 | Theme=#19
-STALKING,135,ICIL.NS,Unclassified,658.0,1,19,57.14,OK,Hits=Stage2 | Theme=#19
-STALKING,136,INDIGOPNTS.NS,Unclassified,1066.0,1,19,57.14,OK,Hits=MACoil | Theme=#19
-STALKING,137,QPOWER.NS,Unclassified,1635.7,1,19,57.14,OK,Hits=Stage2 | Theme=#19
-STALKING,138,VEEGALAND.NS,Unclassified,142.17,1,19,57.14,OK,Hits=VCP | Theme=#19
-STALKING,139,LT.NS,Construction,4143.0,2,22,57.11,20DMA-REJ,Hits=MACoil+MegaCap | Theme=#22 | WARN:20DMA-REJ
-STALKING,140,PHOENIXLTD.NS,Realty,2373.0,1,26,56.99,OK,Hits=Stage2 | Theme=#26
-STALKING,141,DYNAMATECH.NS,Unclassified,14501.0,2,19,56.71,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,142,BHEL.NS,Capital Goods,436.95,2,20,56.26,20DMA-REJ,Hits=Reversal+MeanRevPB | Theme=#20 | WARN:20DMA-REJ
-STALKING,143,BANKINDIA.NS,Financial Services,157.19,1,10,56.25,OK,Hits=VCP | Theme=#10
-STALKING,144,TITAN.NS,Consumer Durables,4705.3,2,25,54.88,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#25 | WARN:20DMA-REJ
-STALKING,145,KPRMILL.NS,Textiles,1216.2,1,24,54.69,OK,Hits=MeanRevPB | Theme=#24
-STALKING,146,ENRIN.NS,Capital Goods,3225.2,1,20,53.99,OK,Hits=MACoil | Theme=#20
-STALKING,147,ABDL.NS,Fast Moving Consumer Goods,826.4,2,16,51.5,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#16 | WARN:20DMA-REJ
-STALKING,148,PNB.NS,Financial Services,141.3,1,10,51.31,OK,Hits=MeanRevPB | Theme=#10
-STALKING,149,EXIDEIND.NS,Automobile and Auto Components,389.5,1,6,47.13,20DMA-REJ,Hits=MACoil | Theme=#6 | WARN:20DMA-REJ
-STALKING,150,WELSPUNLIV.NS,Textiles,265.2,1,24,45.52,OK,Hits=Stage2 | Theme=#24
-STALKING,151,LODHA.NS,Realty,1197.5,1,26,42.48,OK,Hits=Stage2 | Theme=#26
-STALKING,152,TATACAP.NS,Financial Services,338.25,1,10,38.35,20DMA-REJ,Hits=MACoil | Theme=#10 | WARN:20DMA-REJ
-STALKING,153,MFSL.NS,Financial Services,1396.2,1,10,37.49,20DMA-REJ,Hits=MACoil | Theme=#10 | WARN:20DMA-REJ
-STALKING,154,ABREL.NS,Realty,1191.2,1,26,35.71,OK,Hits=MACoil | Theme=#26
-STALKING,155,COFORGE.NS,Information Technology,2237.0,1,18,35.6,20DMA-REJ,Hits=MeanRevPB | Theme=#18 | WARN:20DMA-REJ
-STALKING,156,SIEMENS.NS,Capital Goods,3696.5,1,20,33.14,20DMA-REJ,Hits=MACoil | Theme=#20 | WARN:20DMA-REJ
-STALKING,157,SHARDAMOTR.NS,Unclassified,1093.7,1,19,32.94,20DMA-REJ,Hits=Stage2 | Theme=#19 | WARN:20DMA-REJ
-STALKING,158,PIDILITIND.NS,Chemicals,1571.5,1,14,32.39,20DMA-REJ,Hits=MACoil | Theme=#14 | WARN:20DMA-REJ
-STALKING,159,NESTLEIND.NS,Fast Moving Consumer Goods,1285.3,1,16,31.96,20DMA-REJ,Hits=MACoil | Theme=#16 | WARN:20DMA-REJ
-STALKING,160,AUBANK.NS,Financial Services,952.1,1,10,31.92,20DMA-REJ,Hits=MACoil | Theme=#10 | WARN:20DMA-REJ
-STALKING,161,PTCIL.NS,Capital Goods,25035.0,1,20,31.43,20DMA-REJ,Hits=Stage2 | Theme=#20 | WARN:20DMA-REJ
-STALKING,162,BEML.NS,Capital Goods,2324.1,1,20,28.89,20DMA-REJ,Hits=Stage2 | Theme=#20 | WARN:20DMA-REJ
-EPISODIC_PIVOT,1,CHEMPLASTS.NS,Unclassified,336.2,7,19,213.78,OK,Hits=Stage2+VCP+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,2,NELCAST.NS,Unclassified,201.33,6,19,189.89,OK,Hits=Stage2+VCP+PocketPivot+HighADR+Reversal+MeanRevPB | Theme=#19
-EPISODIC_PIVOT,3,BECTORFOOD.NS,Unclassified,220.25,6,19,182.14,OK,Hits=Stage2+MACoil+VCP+Reversal+MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,4,EICHERMOT.NS,Automobile and Auto Components,8425.0,5,6,174.87,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#6
-EPISODIC_PIVOT,5,BAJAJ-AUTO.NS,Automobile and Auto Components,10583.0,5,6,169.4,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#6
-EPISODIC_PIVOT,6,PARAGMILK.NS,Unclassified,353.4,5,19,157.14,OK,Hits=Stage2+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,7,ARROWGREEN.NS,Packaging,700.3,4,2,149.37,OK,Hits=Stage2+PocketPivot+HighADR+MeanRevPB | Theme=#2
-EPISODIC_PIVOT,8,MOTILALOFS.NS,Financial Services,1332.0,4,10,146.34,OK,Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#10
-EPISODIC_PIVOT,9,KDDL.NS,Unclassified,4463.0,5,19,143.9,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,10,INDHOTEL.NS,Consumer Services,914.45,4,5,142.14,OK,Hits=Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#5
-EPISODIC_PIVOT,11,AKUMS.NS,Unclassified,901.1,4,19,140.15,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,12,AFFLE.NS,Information Technology,1545.3,4,18,124.81,OK,Hits=Stage2+MACoil+MeanRevPB+IntradayRev | Theme=#18
-EPISODIC_PIVOT,13,STARHEALTH.NS,Financial Services,623.45,3,10,121.56,OK,Hits=Stage2+MeanRevPB+IntradayRev | Theme=#10
-EPISODIC_PIVOT,14,APOLLOTYRE.NS,Automobile and Auto Components,425.5,3,6,117.54,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#6
-EPISODIC_PIVOT,15,TRENT.NS,Consumer Services,3338.3,3,5,117.14,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#5
-EPISODIC_PIVOT,16,VSSL.NS,Unclassified,410.3,3,19,115.56,OK,Hits=Stage2+MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,17,DELHIVERY.NS,Services,461.7,3,13,111.43,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#13
-EPISODIC_PIVOT,18,MARICO.NS,Fast Moving Consumer Goods,938.3,3,16,110.24,OK,Hits=Reversal+MeanRevPB+IntradayRev | Theme=#16
-EPISODIC_PIVOT,19,EMAMILTD.NS,Fast Moving Consumer Goods,430.0,3,16,109.84,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#16
-EPISODIC_PIVOT,20,SHALPAINTS.NS,Unclassified,110.58,3,19,107.14,OK,Hits=Stage2+HighADR+IntradayRev | Theme=#19
-EPISODIC_PIVOT,21,ACE.NS,Capital Goods,1312.4,3,20,102.23,OK,Hits=Stage2+MeanRevPB+IntradayRev | Theme=#20
-EPISODIC_PIVOT,22,ABCAPITAL.NS,Financial Services,402.5,3,10,94.74,OK,Hits=MACoil+MeanRevPB+IntradayRev | Theme=#10
-EPISODIC_PIVOT,23,ARMEE.NS,Unclassified,328.85,2,19,90.46,OK,Hits=IPO+IntradayRev | Theme=#19
-EPISODIC_PIVOT,24,HMAAGRO.NS,Unclassified,33.66,3,19,88.02,OK,Hits=Stage2+HighADR+IntradayRev | Theme=#19
-EPISODIC_PIVOT,25,INOXGREEN.NS,Unclassified,116.53,2,19,87.01,OK,Hits=Reversal+IntradayRev | Theme=#19
-EPISODIC_PIVOT,26,KRISHANA.NS,Unclassified,252.66,2,19,85.52,OK,Hits=MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,27,KIRLPNU.NS,Unclassified,714.65,1,19,66.18,OK,Hits=IntradayRev | Theme=#19
-EPISODIC_PIVOT,28,POLYCAB.NS,Capital Goods,7315.0,1,20,49.44,OK,Hits=GapUpEP | Theme=#20
+FOCUS,1,SETL.NS,Unclassified,505.0,4,18,142.76,OK,Hits=Stage2+HighADR+Reversal+MeanRevPB | Theme=#18
+FOCUS,2,HLEGLAS.NS,Unclassified,494.8,4,18,140.76,OK,Hits=Stage2+HighADR+Reversal+MeanRevPB | Theme=#18
+FOCUS,3,AJAXENGG.NS,Unclassified,746.1,3,18,118.51,OK,Hits=Stage2+VCP+ResilienceRS | Theme=#18
+FOCUS,4,SJS.NS,Unclassified,2189.2,3,18,115.95,OK,Hits=Stage2+MACoil+MeanRevPB | Theme=#18
+FOCUS,5,THELEELA.NS,Unclassified,770.0,3,18,115.47,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#18
+STALKING,1,BALRAMCHIN.NS,Fast Moving Consumer Goods,663.1,5,16,159.29,OK,Hits=Stage2+MACoil+VCP+ResilienceRS+MeanRevPB | Theme=#16
+STALKING,2,AEQUS.NS,Aerospace & Defense,236.25,4,4,142.89,OK,Hits=Stage2+MACoil+VCP+MeanRevPB | Theme=#4
+STALKING,3,BSE.NS,Financial Services,4118.7,4,9,141.1,OK,Hits=Stage2+MegaCap+Reversal+MeanRevPB | Theme=#9
+STALKING,4,ASTRAMICRO.NS,Unclassified,1838.8,4,18,139.15,OK,Hits=Stage2+VCP+ResilienceRS+MeanRevPB | Theme=#18
+STALKING,5,SHADOWFAX.NS,Unclassified,328.15,4,18,135.34,OK,Hits=Stage2+VCP+IPO+MeanRevPB | Theme=#18
+STALKING,6,AMAGI.NS,Unclassified,595.1,4,18,134.27,OK,Hits=Stage2+VCP+IPO+ResilienceRS | Theme=#18
+STALKING,7,GROWW.NS,Financial Services,245.05,3,9,119.9,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#9
+STALKING,8,PWL.NS,Consumer Services,142.75,3,5,118.57,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#5
+STALKING,9,360ONE.NS,Financial Services,1284.8,3,9,118.05,OK,Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#9
+STALKING,10,INDHOTEL.NS,Consumer Services,914.05,3,5,117.14,OK,Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#5
+STALKING,11,BOSCHLTD.NS,Automobile and Auto Components,2795.0,3,7,116.66,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#7
+STALKING,12,RBLBANK.NS,Financial Services,405.4,3,9,115.61,OK,Hits=MACoil+VCP+MeanRevPB | Theme=#9
+STALKING,13,GALAPREC.NS,Unclassified,1314.2,3,18,115.2,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#18
+STALKING,14,INOXINDIA.NS,Capital Goods,2589.3,3,21,114.98,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#21
+STALKING,15,BAJFINANCE.NS,Financial Services,1086.8,3,9,114.79,OK,Hits=MACoil+MegaCap+MeanRevPB | Theme=#9
+STALKING,16,DATAPATTNS.NS,Capital Goods,4941.2,3,21,113.8,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#21
+STALKING,17,CORONA.NS,Unclassified,2608.3,3,18,113.65,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#18
+STALKING,18,QUICKHEAL.NS,Unclassified,217.46,3,18,113.24,OK,Hits=Stage2+VCP+HighADR | Theme=#18
+STALKING,19,TEXRAIL.NS,Unclassified,114.7,4,18,113.08,OK,Hits=Stage2+MACoil+ResilienceRS+MeanRevPB | Theme=#18
+STALKING,20,ARVIND.NS,Unclassified,528.4,3,18,112.97,OK,Hits=Stage2+MACoil+MeanRevPB | Theme=#18
+STALKING,21,KWIL.NS,Unclassified,42.77,3,18,112.88,OK,Hits=VCP+IPO+ResilienceRS | Theme=#18
+STALKING,22,NRBBEARING.NS,Unclassified,512.0,3,18,112.03,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#18
+STALKING,23,ARFIN.NS,Unclassified,114.47,3,18,111.83,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#18
+STALKING,24,ENGINERSIN.NS,Construction,340.15,3,23,111.71,OK,Hits=Stage2+VCP+ResilienceRS | Theme=#23
+STALKING,25,KOTAKBANK.NS,Financial Services,512.2,3,9,111.66,OK,Hits=MegaCap+Reversal+MeanRevPB | Theme=#9
+STALKING,26,ROTO.NS,Unclassified,71.74,3,18,111.16,OK,Hits=Stage2+VCP+HighADR | Theme=#18
+STALKING,27,SAMBHV.NS,Unclassified,182.24,3,18,111.04,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#18
+STALKING,28,GREAVESCOT.NS,Unclassified,351.95,3,18,111.02,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#18
+STALKING,29,AXISBANK.NS,Financial Services,1391.2,3,9,111.0,OK,Hits=MACoil+MegaCap+MeanRevPB | Theme=#9
+STALKING,30,KSHINTL.NS,Unclassified,1104.7,3,18,110.49,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#18
+STALKING,31,SOLARINDS.NS,Chemicals,19990.0,3,15,110.0,OK,Hits=MACoil+ResilienceRS+MeanRevPB | Theme=#15
+STALKING,32,M&M.NS,Automobile and Auto Components,3400.0,3,7,109.95,OK,Hits=MACoil+MegaCap+Reversal | Theme=#7
+STALKING,33,JYOTICNC.NS,Capital Goods,1196.4,3,21,108.93,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#21
+STALKING,34,KALYANKJIL.NS,Consumer Durables,694.2,3,25,105.74,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#25
+STALKING,35,TIMETECHNO.NS,Unclassified,200.0,3,18,100.12,OK,Hits=Stage2+MACoil+MeanRevPB | Theme=#18
+STALKING,36,MINDACORP.NS,Automobile and Auto Components,795.8,2,7,99.32,OK,Hits=Stage2+MeanRevPB | Theme=#7
+STALKING,37,INDUSINDBK.NS,Financial Services,996.05,2,9,97.08,OK,Hits=MACoil+MeanRevPB | Theme=#9
+STALKING,38,STARHEALTH.NS,Financial Services,620.55,2,9,96.98,OK,Hits=Stage2+MeanRevPB | Theme=#9
+STALKING,39,URBANCO.NS,Consumer Services,197.57,2,5,96.81,OK,Hits=Stage2+MeanRevPB | Theme=#5
+STALKING,40,SANSERA.NS,Automobile and Auto Components,5310.0,2,7,94.43,OK,Hits=Stage2+MeanRevPB | Theme=#7
+STALKING,41,ANANDRATHI.NS,Financial Services,2477.7,2,9,93.99,OK,Hits=Reversal+MeanRevPB | Theme=#9
+STALKING,42,BLSE.NS,Unclassified,181.86,2,18,92.46,OK,Hits=Stage2+VCP | Theme=#18
+STALKING,43,GABRIEL.NS,Automobile and Auto Components,1517.6,2,7,92.21,OK,Hits=Stage2+MeanRevPB | Theme=#7
+STALKING,44,CENTUM.NS,Unclassified,4996.0,2,18,91.65,OK,Hits=Stage2+VCP | Theme=#18
+STALKING,45,VSSL.NS,Unclassified,409.45,2,18,91.19,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,46,PGIL.NS,Unclassified,1654.6,2,18,90.8,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,47,SHAILY.NS,Unclassified,3689.9,2,18,90.8,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,48,SEDEMAC.NS,Unclassified,3722.5,2,18,90.74,OK,Hits=VCP+IPO | Theme=#18
+STALKING,49,SOLARA.NS,Unclassified,712.05,2,18,90.67,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,50,APLLTD.NS,Unclassified,1118.0,2,18,90.2,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,51,ECLERX.NS,Services,1635.0,2,13,90.17,OK,Hits=MACoil+VCP | Theme=#13
+STALKING,52,FINEORG.NS,Unclassified,6789.5,2,18,89.08,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,53,INDGN.NS,Unclassified,704.15,2,18,88.97,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,54,HONASA.NS,Fast Moving Consumer Goods,565.25,2,16,88.91,OK,Hits=Stage2+MeanRevPB | Theme=#16
+STALKING,55,AARTIPHARM.NS,Unclassified,1158.3,3,18,88.62,20DMA-REJ,Hits=Stage2+VCP+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,56,SPAL.NS,Unclassified,213.1,3,18,88.5,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,57,AVALON.NS,Unclassified,2124.5,3,18,87.93,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,58,CLEANMAX.NS,Power,1286.8,2,11,87.79,OK,Hits=MACoil+IPO | Theme=#11
+STALKING,59,ICICIGI.NS,Financial Services,1719.0,2,9,86.44,OK,Hits=MACoil+ResilienceRS | Theme=#9
+STALKING,60,DELHIVERY.NS,Services,461.55,2,13,86.43,OK,Hits=MACoil+Reversal | Theme=#13
+STALKING,61,JUBLINGREA.NS,Chemicals,616.0,2,15,86.41,OK,Hits=MACoil+ResilienceRS | Theme=#15
+STALKING,62,ICICIBANK.NS,Financial Services,1625.2,3,9,86.34,20DMA-REJ,Hits=MegaCap+Reversal+MeanRevPB | Theme=#9 | WARN:20DMA-REJ
+STALKING,63,SUDARSCHEM.NS,Unclassified,1119.3,2,18,85.73,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,64,VENUSPIPES.NS,Unclassified,1802.0,2,18,85.64,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,65,GHCL.NS,Unclassified,436.4,2,18,85.44,OK,Hits=MACoil+VCP | Theme=#18
+STALKING,66,PROTEAN.NS,Unclassified,684.5,3,18,85.4,20DMA-REJ,Hits=Stage2+VCP+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,67,SYNCOMF.NS,Unclassified,29.06,3,18,85.1,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,68,INDOCO.NS,Unclassified,254.07,2,18,84.95,OK,Hits=Stage2+MACoil | Theme=#18
+STALKING,69,TALBROAUTO.NS,Unclassified,432.85,2,18,84.57,OK,Hits=Stage2+MeanRevPB | Theme=#18
+STALKING,70,HDFCLIFE.NS,Financial Services,577.55,2,9,84.03,OK,Hits=MACoil+Reversal | Theme=#9
+STALKING,71,PARAS.NS,Unclassified,1452.3,2,18,83.61,OK,Hits=Stage2+HighADR | Theme=#18
+STALKING,72,KMEW.NS,Unclassified,700.95,2,18,83.39,OK,Hits=Stage2+Reversal | Theme=#18
+STALKING,73,GMMPFAUDLR.NS,Unclassified,1442.3,2,18,83.33,OK,Hits=Stage2+HighADR | Theme=#18
+STALKING,74,KRISHNADEF.NS,Unclassified,1383.5,2,18,82.86,OK,Hits=Stage2+HighADR | Theme=#18
+STALKING,75,SENORES.NS,Unclassified,1177.9,2,18,82.86,OK,Hits=MACoil+ResilienceRS | Theme=#18
+STALKING,76,GRASIM.NS,Construction Materials,3124.3,2,19,82.82,OK,Hits=MACoil+MeanRevPB | Theme=#19
+STALKING,77,CPPLUS.NS,Capital Goods,4486.5,2,21,82.66,OK,Hits=Stage2+MeanRevPB | Theme=#21
+STALKING,78,MTARTECH.NS,Capital Goods,6971.0,2,21,82.28,OK,Hits=Stage2+MACoil | Theme=#21
+STALKING,79,FRACTAL.NS,Information Technology,848.0,2,20,81.43,OK,Hits=MACoil+IPO | Theme=#20
+STALKING,80,IGIL.NS,Services,450.25,2,13,80.09,OK,Hits=Stage2+Reversal | Theme=#13
+STALKING,81,MCX.NS,Financial Services,3875.8,2,9,78.43,OK,Hits=Stage2+MegaCap | Theme=#9
+STALKING,82,SHRIPISTON.NS,Automobile and Auto Components,4704.0,2,7,78.22,4+UP(5d),Hits=Stage2+ResilienceRS | Theme=#7 | WARN:4+UP(5d)
+STALKING,83,ACMESOLAR.NS,Power,409.3,2,11,77.25,OK,Hits=Stage2+MeanRevPB | Theme=#11
+STALKING,84,FORCEMOT.NS,Automobile and Auto Components,26280.0,1,7,76.42,OK,Hits=VCP | Theme=#7
+STALKING,85,BLS.NS,Consumer Services,277.86,1,5,76.07,OK,Hits=VCP | Theme=#5
+STALKING,86,ARIS.NS,Unclassified,181.21,2,18,75.73,OK,Hits=Stage2+HighADR | Theme=#18
+STALKING,87,ENDURANCE.NS,Automobile and Auto Components,3035.4,1,7,74.6,OK,Hits=VCP | Theme=#7
+STALKING,88,BELRISE.NS,Automobile and Auto Components,273.75,1,7,73.73,OK,Hits=Stage2 | Theme=#7
+STALKING,89,AEGISLOG.NS,Oil Gas & Consumable Fuels,1610.0,1,10,73.27,OK,Hits=VCP | Theme=#10
+STALKING,90,NYKAA.NS,Consumer Services,378.85,1,5,72.16,OK,Hits=MeanRevPB | Theme=#5
+STALKING,91,ATHERENERG.NS,Automobile and Auto Components,2062.3,2,7,72.06,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#7 | WARN:20DMA-REJ
+STALKING,92,SONACOMS.NS,Automobile and Auto Components,1007.7,1,7,70.96,OK,Hits=MeanRevPB | Theme=#7
+STALKING,93,ICICIAMC.NS,Financial Services,2945.3,1,9,70.92,OK,Hits=MACoil | Theme=#9
+STALKING,94,HINDPETRO.NS,Oil Gas & Consumable Fuels,392.1,1,10,70.92,OK,Hits=MACoil | Theme=#10
+STALKING,95,SWIGGY.NS,Consumer Services,198.19,2,5,70.9,20DMA-REJ,Hits=VCP+MegaCap | Theme=#5 | WARN:20DMA-REJ
+STALKING,96,ITC.NS,Fast Moving Consumer Goods,295.0,2,16,70.7,OK,Hits=MACoil+Reversal | Theme=#16
+STALKING,97,POONAWALLA.NS,Financial Services,522.55,1,9,69.77,OK,Hits=MeanRevPB | Theme=#9
+STALKING,98,PRIVISCL.NS,Chemicals,4026.3,1,15,69.57,OK,Hits=MeanRevPB | Theme=#15
+STALKING,99,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,308.1,2,10,69.46,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#10 | WARN:20DMA-REJ
+STALKING,100,YATRA.NS,Unclassified,102.0,1,18,68.68,OK,Hits=VCP | Theme=#18
+STALKING,101,AETHER.NS,Chemicals,2104.3,1,15,68.23,OK,Hits=VCP | Theme=#15
+STALKING,102,MEESHO.NS,Consumer Services,267.3,2,5,67.88,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#5 | WARN:20DMA-REJ
+STALKING,103,LODHA.NS,Realty,1202.9,2,26,67.76,OK,Hits=Stage2+MeanRevPB | Theme=#26
+STALKING,104,HARSHA.NS,Unclassified,507.0,1,18,67.27,OK,Hits=Stage2 | Theme=#18
+STALKING,105,POWERGRID.NS,Power,268.75,1,11,65.96,OK,Hits=MACoil | Theme=#11
+STALKING,106,ALIVUS.NS,Unclassified,1520.8,1,18,65.93,OK,Hits=Stage2 | Theme=#18
+STALKING,107,UNOMINDA.NS,Automobile and Auto Components,1393.7,2,7,65.71,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#7 | WARN:20DMA-REJ
+STALKING,108,KFINTECH.NS,Financial Services,980.25,2,9,65.48,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#9 | WARN:20DMA-REJ
+STALKING,109,BLACKBUCK.NS,Unclassified,536.15,1,18,64.36,OK,Hits=MACoil | Theme=#18
+STALKING,110,FLUOROCHEM.NS,Chemicals,5395.1,2,15,63.84,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#15 | WARN:20DMA-REJ
+STALKING,111,JSWHL.NS,Unclassified,12522.0,1,18,62.98,OK,Hits=MACoil | Theme=#18
+STALKING,112,TIMKEN.NS,Capital Goods,3196.7,1,21,62.19,OK,Hits=MACoil | Theme=#21
+STALKING,113,SHILPAMED.NS,Unclassified,923.4,2,18,61.38,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,114,BBL.NS,Unclassified,2786.5,1,18,61.17,OK,Hits=MACoil | Theme=#18
+STALKING,115,DIACABS.NS,Unclassified,374.5,1,18,60.68,OK,Hits=Stage2 | Theme=#18
+STALKING,116,DEEPAKNTR.NS,Chemicals,1570.0,1,15,60.0,OK,Hits=MACoil | Theme=#15
+STALKING,117,HPL.NS,Unclassified,262.57,1,18,59.74,OK,Hits=VCP | Theme=#18
+STALKING,118,CYIENT.NS,Information Technology,1409.3,2,20,59.47,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#20 | WARN:20DMA-REJ
+STALKING,119,UNIMECH.NS,Unclassified,1916.3,2,18,59.34,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,120,ABB.NS,Capital Goods,7443.5,2,21,58.23,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#21 | WARN:20DMA-REJ
+STALKING,121,AARTIDRUGS.NS,Unclassified,501.85,1,18,58.1,OK,Hits=Stage2 | Theme=#18
+STALKING,122,AUBANK.NS,Financial Services,954.8,1,9,57.91,OK,Hits=MACoil | Theme=#9
+STALKING,123,INDIGOPNTS.NS,Unclassified,1068.15,1,18,57.86,OK,Hits=MACoil | Theme=#18
+STALKING,124,QPOWER.NS,Unclassified,1639.0,1,18,57.86,OK,Hits=Stage2 | Theme=#18
+STALKING,125,VEEGALAND.NS,Unclassified,142.2,1,18,57.86,OK,Hits=VCP | Theme=#18
+STALKING,126,DMART.NS,Consumer Services,3497.6,2,5,57.78,20DMA-REJ,Hits=VCP+ResilienceRS | Theme=#5 | WARN:20DMA-REJ
+STALKING,127,PIDILITIND.NS,Chemicals,1576.0,2,15,57.12,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#15 | WARN:20DMA-REJ
+STALKING,128,NESTLEIND.NS,Fast Moving Consumer Goods,1287.6,1,16,57.1,OK,Hits=MACoil | Theme=#16
+STALKING,129,PHOENIXLTD.NS,Realty,2378.9,1,26,57.09,OK,Hits=Stage2 | Theme=#26
+STALKING,130,BANKINDIA.NS,Financial Services,157.73,1,9,57.04,OK,Hits=VCP | Theme=#9
+STALKING,131,SYRMA.NS,Capital Goods,1620.9,2,21,56.82,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#21 | WARN:20DMA-REJ
+STALKING,132,DYNAMATECH.NS,Unclassified,14480.0,2,18,56.46,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#18 | WARN:20DMA-REJ
+STALKING,133,LT.NS,Construction,4144.8,2,23,56.44,20DMA-REJ,Hits=MACoil+MegaCap | Theme=#23 | WARN:20DMA-REJ
+STALKING,134,HINDUNILVR.NS,Fast Moving Consumer Goods,2115.0,1,16,56.27,OK,Hits=MACoil | Theme=#16
+STALKING,135,BHEL.NS,Capital Goods,437.1,2,21,55.0,20DMA-REJ,Hits=Reversal+MeanRevPB | Theme=#21 | WARN:20DMA-REJ
+STALKING,136,TITAN.NS,Consumer Durables,4702.1,2,25,54.87,20DMA-REJ,Hits=MACoil+MeanRevPB | Theme=#25 | WARN:20DMA-REJ
+STALKING,137,KPRMILL.NS,Textiles,1217.0,1,24,54.74,OK,Hits=MeanRevPB | Theme=#24
+STALKING,138,ENRIN.NS,Capital Goods,3239.0,1,21,53.85,OK,Hits=MACoil | Theme=#21
+STALKING,139,PNB.NS,Financial Services,141.8,1,9,52.29,OK,Hits=MeanRevPB | Theme=#9
+STALKING,140,ABDL.NS,Fast Moving Consumer Goods,827.55,2,16,51.14,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#16 | WARN:20DMA-REJ
+STALKING,141,NHPC.NS,Power,76.57,2,11,49.15,20DMA-REJ,Hits=MACoil+ResilienceRS | Theme=#11 | WARN:20DMA-REJ
+STALKING,142,WELSPUNLIV.NS,Textiles,265.9,1,24,45.31,OK,Hits=Stage2 | Theme=#24
+STALKING,143,ITCHOTELS.NS,Consumer Services,199.47,1,5,42.14,20DMA-REJ,Hits=MeanRevPB | Theme=#5 | WARN:20DMA-REJ
+STALKING,144,LENSKART.NS,Consumer Services,719.0,1,5,41.22,20DMA-REJ,Hits=MeanRevPB | Theme=#5 | WARN:20DMA-REJ
+STALKING,145,IOC.NS,Oil Gas & Consumable Fuels,145.32,1,10,39.95,20DMA-REJ,Hits=MACoil | Theme=#10 | WARN:20DMA-REJ
+STALKING,146,MFSL.NS,Financial Services,1400.0,1,9,38.39,20DMA-REJ,Hits=MACoil | Theme=#9 | WARN:20DMA-REJ
+STALKING,147,TATACAP.NS,Financial Services,338.0,1,9,38.15,20DMA-REJ,Hits=MACoil | Theme=#9 | WARN:20DMA-REJ
+STALKING,148,COROMANDEL.NS,Chemicals,1947.9,1,15,36.23,20DMA-REJ,Hits=MACoil | Theme=#15 | WARN:20DMA-REJ
+STALKING,149,ABREL.NS,Realty,1191.3,1,26,35.1,OK,Hits=MACoil | Theme=#26
+STALKING,150,COFORGE.NS,Information Technology,2235.0,1,20,34.13,20DMA-REJ,Hits=MeanRevPB | Theme=#20 | WARN:20DMA-REJ
+STALKING,151,SHARDAMOTR.NS,Unclassified,1097.5,1,18,33.64,20DMA-REJ,Hits=Stage2 | Theme=#18 | WARN:20DMA-REJ
+STALKING,152,SIEMENS.NS,Capital Goods,3708.4,1,21,32.52,20DMA-REJ,Hits=MACoil | Theme=#21 | WARN:20DMA-REJ
+STALKING,153,PTCIL.NS,Capital Goods,25050.0,1,21,30.71,20DMA-REJ,Hits=Stage2 | Theme=#21 | WARN:20DMA-REJ
+STALKING,154,BEML.NS,Capital Goods,2312.9,1,21,26.62,20DMA-REJ,Hits=Stage2 | Theme=#21 | WARN:20DMA-REJ
+EPISODIC_PIVOT,1,NELCAST.NS,Unclassified,203.4,7,18,215.74,OK,Hits=Stage2+VCP+PocketPivot+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,2,CHEMPLASTS.NS,Unclassified,337.45,7,18,214.55,OK,Hits=Stage2+VCP+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,3,RPEL.NS,Unclassified,1996.0,6,18,182.86,OK,Hits=Stage2+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,4,BECTORFOOD.NS,Unclassified,220.5,6,18,182.86,OK,Hits=Stage2+MACoil+VCP+Reversal+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,5,EICHERMOT.NS,Automobile and Auto Components,8441.0,5,7,174.3,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#7
+EPISODIC_PIVOT,6,BAJAJ-AUTO.NS,Automobile and Auto Components,10593.0,5,7,168.74,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#7
+EPISODIC_PIVOT,7,GOKEX.NS,Unclassified,922.7,5,18,167.0,OK,Hits=Stage2+VCP+Reversal+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,8,PARAGMILK.NS,Unclassified,355.95,5,18,157.86,OK,Hits=Stage2+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,9,ARROWGREEN.NS,Packaging,696.95,4,2,149.26,OK,Hits=Stage2+PocketPivot+HighADR+MeanRevPB | Theme=#2
+EPISODIC_PIVOT,10,KDDL.NS,Unclassified,4470.8,5,18,144.4,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,11,AKUMS.NS,Unclassified,904.1,4,18,141.0,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,12,QUADFUTURE.NS,Unclassified,457.5,4,18,140.5,OK,Hits=Stage2+HighADR+MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,13,ANGELONE.NS,Financial Services,383.65,4,9,139.29,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#9
+EPISODIC_PIVOT,14,CEMPRO.NS,Construction,1310.5,4,23,133.52,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#23
+EPISODIC_PIVOT,15,SHALPAINTS.NS,Unclassified,115.9,4,18,132.86,OK,Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#18
+EPISODIC_PIVOT,16,BBOX.NS,Information Technology,994.65,4,20,132.4,OK,Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#20
+EPISODIC_PIVOT,17,IDEAFORGE.NS,Unclassified,807.9,4,18,130.84,OK,Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#18
+EPISODIC_PIVOT,18,MRF.NS,Automobile and Auto Components,134320.0,4,7,128.12,4+UP(6d),Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#7 | WARN:4+UP(6d)
+EPISODIC_PIVOT,19,BAJAJHLDNG.NS,Financial Services,11584.0,4,9,123.57,OK,Hits=Stage2+MACoil+MeanRevPB+IntradayRev | Theme=#9
+EPISODIC_PIVOT,20,AFFLE.NS,Information Technology,1550.7,4,20,123.33,OK,Hits=Stage2+MACoil+MeanRevPB+IntradayRev | Theme=#20
+EPISODIC_PIVOT,21,EXIDEIND.NS,Automobile and Auto Components,398.4,3,7,122.77,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#7
+EPISODIC_PIVOT,22,MOTILALOFS.NS,Financial Services,1341.9,3,9,122.26,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#9
+EPISODIC_PIVOT,23,BLUESTONE.NS,Unclassified,772.1,3,18,118.11,OK,Hits=Stage2+Reversal+IntradayRev | Theme=#18
+EPISODIC_PIVOT,24,TRENT.NS,Consumer Services,3349.9,3,5,117.14,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#5
+EPISODIC_PIVOT,25,APOLLOTYRE.NS,Automobile and Auto Components,428.2,3,7,117.03,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#7
+EPISODIC_PIVOT,26,EIHOTEL.NS,Consumer Services,343.5,3,5,116.65,OK,Hits=Stage2+VCP+IntradayRev | Theme=#5
+EPISODIC_PIVOT,27,HDFCAMC.NS,Financial Services,2667.9,3,9,115.32,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#9
+EPISODIC_PIVOT,28,MARICO.NS,Fast Moving Consumer Goods,938.65,3,16,110.26,OK,Hits=Reversal+MeanRevPB+IntradayRev | Theme=#16
+EPISODIC_PIVOT,29,EMAMILTD.NS,Fast Moving Consumer Goods,430.55,3,16,109.88,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#16
+EPISODIC_PIVOT,30,ICIL.NS,Unclassified,664.4,3,18,107.88,OK,Hits=Stage2+Reversal+IntradayRev | Theme=#18
+EPISODIC_PIVOT,31,KITEX.NS,Unclassified,164.98,3,18,107.86,OK,Hits=VCP+Reversal+IntradayRev | Theme=#18
+EPISODIC_PIVOT,32,ACE.NS,Capital Goods,1313.3,3,21,101.04,OK,Hits=Stage2+MeanRevPB+IntradayRev | Theme=#21
+EPISODIC_PIVOT,33,RKFORGE.NS,Automobile and Auto Components,911.65,2,7,99.44,OK,Hits=VCP+IntradayRev | Theme=#7
+EPISODIC_PIVOT,34,ABCAPITAL.NS,Financial Services,402.8,3,9,95.09,OK,Hits=MACoil+MeanRevPB+IntradayRev | Theme=#9
+EPISODIC_PIVOT,35,PDSL.NS,Unclassified,431.3,3,18,94.57,OK,Hits=Stage2+VCP+IntradayRev | Theme=#18
+EPISODIC_PIVOT,36,ARMEE.NS,Unclassified,329.0,2,18,91.19,OK,Hits=IPO+IntradayRev | Theme=#18
+EPISODIC_PIVOT,37,MPIMANIPAL.NS,Financial Technology (Fintech),309.6,2,8,90.0,OK,Hits=PocketPivot+ResilienceRS | Theme=#8
+EPISODIC_PIVOT,38,RELIGARE.NS,Unclassified,232.34,2,18,89.29,OK,Hits=MACoil+IntradayRev | Theme=#18
+EPISODIC_PIVOT,39,HMAAGRO.NS,Unclassified,33.87,3,18,88.54,OK,Hits=Stage2+HighADR+IntradayRev | Theme=#18
+EPISODIC_PIVOT,40,INOXGREEN.NS,Unclassified,117.13,2,18,87.89,OK,Hits=Reversal+IntradayRev | Theme=#18
+EPISODIC_PIVOT,41,ABSLAMC.NS,Financial Services,905.1,2,9,87.6,OK,Hits=Reversal+IntradayRev | Theme=#9
+EPISODIC_PIVOT,42,KRISHANA.NS,Unclassified,253.49,2,18,86.45,OK,Hits=MeanRevPB+IntradayRev | Theme=#18
+EPISODIC_PIVOT,43,KIRLPNU.NS,Unclassified,720.9,1,18,67.2,OK,Hits=IntradayRev | Theme=#18
+EPISODIC_PIVOT,44,POLYCAB.NS,Capital Goods,7360.0,1,21,49.83,OK,Hits=GapUpEP | Theme=#21
 TOP_5_THEME,1,Pharmaceuticals,Pharmaceuticals,,1,1,0.92,OK,100.0% >50D | 100.0% >20D
-TOP_5_THEME,2,Packaging,Packaging,,1,2,0.84,OK,100.0% >50D | 100.0% >20D
-TOP_5_THEME,3,Healthcare,Healthcare,,44,3,0.728,OK,81.8% >50D | 47.7% >20D
+TOP_5_THEME,2,Packaging,Packaging,,1,2,0.76,OK,100.0% >50D | 100.0% >20D
+TOP_5_THEME,3,Healthcare,Healthcare,,44,3,0.734,OK,81.8% >50D | 52.3% >20D
 TOP_5_THEME,4,Aerospace & Defense,Aerospace & Defense,,3,4,0.7,OK,33.3% >50D | 33.3% >20D
-TOP_5_THEME,5,Consumer Services,Consumer Services,,23,5,0.666,OK,60.9% >50D | 47.8% >20D
+TOP_5_THEME,5,Consumer Services,Consumer Services,,23,5,0.666,OK,60.9% >50D | 34.8% >20D

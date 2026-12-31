@@ -1,20 +1,32 @@
 symbol,sector,industry,market_cap_cr,stock_pe,roce_pct,roe_pct,sales_yoy_pct,eps_yoy_pct,promoter_pct,free_float_pct,source,fetched_at
 ADANIENT,Metals & Minerals Trading,Trading - Minerals,301274.00,93.70,5.80,4.48,75.10,-60.30,71.97,28.03,screener.in,2026-12-31
+ADANIPOWER,Power,Integrated Power Utilities,354838.00,19.40,17.20,21.10,44.50,134.60,74.96,25.04,screener.in,2026-12-31
 AEQUS,Aerospace & Defense,Aerospace & Defense,15828.00,20.80,1.69,-9.96,45.00,-136.40,59.09,40.91,screener.in,2026-12-31
 ANJALILAB,Consumer Durables,"Gems, Jewellery And Watches",13892.00,69.10,44.80,48.00,,,84.89,15.11,screener.in,2026-12-31
 ARROWGREEN,Industrial Products,Packaging,1054.00,14.40,29.60,21.70,39.30,59.70,65.65,34.35,screener.in,2026-12-31
 ASHOKA,Construction,Civil Construction,2898.00,4.64,26.40,15.10,-18.70,-252.20,54.47,45.53,screener.in,2026-12-31
+AXISBANK,Banks,Private Sector Bank,433319.00,14.50,6.24,13.10,,38.80,7.86,92.14,screener.in,2026-12-31
 AXISCADES,Aerospace & Defense,Aerospace & Defense,7775.00,1892.00,15.40,11.50,30.70,103.70,44.82,55.18,screener.in,2026-12-31
 BAJAJHCARE,Pharmaceuticals & Biotechnology,Pharmaceuticals,1639.00,28.20,11.50,8.26,18.90,19.00,58.58,41.42,screener.in,2026-12-31
+BAJFINANCE,Finance,Non Banking Financial Company (NBFC),688591.00,31.50,10.90,18.20,,28.30,54.67,45.33,screener.in,2026-12-31
 BHARTIARTL,Telecom - Services,Telecom - Cellular & Fixed line services,1211597.00,36.30,17.60,20.30,16.70,19.60,50.07,49.93,screener.in,2026-12-31
 BSE,Capital Markets,Exchange and Data Platform,167640.00,54.40,60.00,46.00,34.20,44.30,,,screener.in,2026-12-31
 CARLINDIA,Beverages,Breweries & Distilleries,28602.00,51.40,32.30,24.00,,,85.00,15.00,screener.in,2026-12-31
+CUPID,Personal Products,Personal Care,31734.00,187.00,33.90,27.60,123.80,133.30,47.69,52.31,screener.in,2026-12-31
+DATAPATTNS,Aerospace & Defense,Aerospace & Defense,27594.00,114.00,21.90,15.90,-56.70,-55.40,42.41,57.59,screener.in,2026-12-31
+DIVISLAB,Pharmaceuticals & Biotechnology,Pharmaceuticals,340331.00,99.60,22.00,16.50,35.40,63.60,51.87,48.13,screener.in,2026-12-31
+DIXON,Consumer Durables,Consumer Electronics,70435.00,45.40,29.20,25.20,46.70,-49.30,28.50,71.50,screener.in,2026-12-31
 ETERNAL,Retailing,E-Retail/ E-Commerce,394603.00,800.00,2.48,0.94,77.60,85.70,,,screener.in,2026-12-31
 GENESYS,IT - Services,IT Enabled Services,1042.00,35.60,8.32,5.72,14.30,-51.00,32.72,67.28,screener.in,2026-12-31
 HDFCBANK,Banks,Private Sector Bank,1294587.00,16.20,7.02,13.60,,5.30,0.00,100.00,screener.in,2026-12-31
 ICICIBANK,Banks,Private Sector Bank,1169041.00,19.80,7.18,15.90,,21.70,,,screener.in,2026-12-31
 INFY,IT - Software,Computers - Software & Consulting,441837.00,14.00,40.00,31.90,10.70,8.70,13.90,86.10,screener.in,2026-12-31
 JPL,Telecom - Services,Telecom - Cellular & Fixed line services,1252014.00,40.10,12.10,9.41,,,64.48,35.52,screener.in,2026-12-31
+KALYANKJIL,Consumer Durables,"Gems, Jewellery And Watches",71661.00,45.60,21.20,24.80,31.40,64.30,62.85,37.15,screener.in,2026-12-31
+KOTAKBANK,Banks,Private Sector Bank,509997.00,24.10,6.98,11.40,,26.30,25.86,74.14,screener.in,2026-12-31
+LAURUSLABS,Pharmaceuticals & Biotechnology,Pharmaceuticals,141508.00,106.00,17.80,18.30,33.50,126.30,27.47,72.53,screener.in,2026-12-31
+LT,Construction,Civil Construction,569478.00,30.10,14.60,15.90,15.80,32.50,,,screener.in,2026-12-31
+MCX,Capital Markets,Exchange and Data Platform,98656.00,54.80,71.40,56.30,113.90,130.40,,,screener.in,2026-12-31
 MONEYVIEW,Financial Technology (Fintech),Financial Technology (Fintech),7261.00,13.80,18.30,19.00,,,19.31,80.69,screener.in,2026-12-31
 MPIMANIPAL,Financial Technology (Fintech),Financial Technology (Fintech),7122.00,27.80,43.30,45.60,51.40,128.10,53.92,46.08,screener.in,2026-12-31
 PAISALO,Finance,Non Banking Financial Company (NBFC),6862.00,25.80,12.40,14.40,,26.30,44.35,55.65,screener.in,2026-12-31
@@ -24,6 +36,7 @@ RELIANCE,Petroleum Products,Refineries & Marketing,1653743.00,20.20,10.30,8.91,2
 SBC,Textiles & Apparels,Garments & Apparels,3177.00,83.10,18.40,37.20,92.90,41.20,50.96,49.04,screener.in,2026-12-31
 SBIN,Banks,Public Sector Bank,989354.00,11.60,6.13,15.40,,20.00,55.45,44.55,screener.in,2026-12-31
 SDE,Aerospace & Defense,Aerospace & Defense,21081.00,0.00,2.00,2.00,,,52.11,47.89,screener.in,2026-12-31
+SHRIRAMFIN,Finance,Non Banking Financial Company (NBFC),197419.00,15.50,11.50,16.40,,27.30,20.30,79.70,screener.in,2026-12-31
 SUPREET,Chemicals & Petrochemicals,Specialty Chemicals,1386.00,23.50,19.40,22.20,,,52.32,47.68,screener.in,2026-12-31
 SWIGGY,Retailing,E-Retail/ E-Commerce,54199.00,61.50,-24.10,-29.10,36.10,23.70,,,screener.in,2026-12-31
 TCS,IT - Software,Computers - Software & Consulting,906693.00,16.60,63.00,51.80,11.20,15.00,71.77,28.23,screener.in,2026-12-31
