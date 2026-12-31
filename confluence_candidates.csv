@@ -7,223 +7,223 @@ Rank,Symbol,Industry,Bucket,ScreenHitCount,ThemeRSRank,ConfluenceScore,ScreenHit
 6,NRBBEARING.NS,Auto Components & Equipments,EPISODIC_PIVOT,6,1,199.19,Stage2|VCP|Reversal|ResilienceRS|MeanRevPB|IntradayRev,525.65,4.42,22.33,2.39,18.5,0.68,11.3,4.14,0.2792,false,OK
 7,ICIL.NS,Other Textile Products,EPISODIC_PIVOT,6,7,192.12,Stage2|VCP|Reversal|ResilienceRS|MeanRevPB|IntradayRev,685.95,4.66,32.94,3.08,30.7,0.29,5.36,2.66,0.0,false,OK
 8,CHEMPLASTS.NS,Specialty Chemicals,STALKING,6,8,197.43,Stage2|VCP|PocketPivot|HighADR|ResilienceRS|MeanRevPB,343.7,7.18,19.78,3.99,71.2,0.53,33.91,7.51,0.3865,true,OK
-9,PARAGMILK.NS,Dairy Products,EPISODIC_PIVOT,6,16,187.79,Stage2|HighADR|Reversal|ResilienceRS|MeanRevPB|IntradayRev,362.85,5.99,20.77,1.83,121.0,0.76,9.18,3.22,0.0,false,OK
-10,URBANCO.NS,Consumer Services,EPISODIC_PIVOT,6,22,160.81,Stage2|VCP|Reversal|ResilienceRS|MeanRevPB|IntradayRev,204.36,4.57,8.64,3.43,189.5,0.54,14.18,4.83,0.3935,false,CHASE(P+8d)
+9,PARAGMILK.NS,Dairy Products,EPISODIC_PIVOT,6,15,188.27,Stage2|HighADR|Reversal|ResilienceRS|MeanRevPB|IntradayRev,362.85,5.99,20.77,1.83,121.0,0.76,9.18,3.22,0.0,false,OK
+10,URBANCO.NS,Consumer Services,EPISODIC_PIVOT,6,23,160.33,Stage2|VCP|Reversal|ResilienceRS|MeanRevPB|IntradayRev,204.36,4.57,8.64,3.43,189.5,0.54,14.18,4.83,0.3935,false,CHASE(P+8d)
 11,STARHEALTH.NS,Financial Services,EPISODIC_PIVOT,6,25,161.06,Stage2|VCP|Reversal|ResilienceRS|MeanRevPB|IntradayRev,639.85,3.68,20.51,2.95,36.7,0.98,13.98,5.67,0.5067,false,CHASE(P+3d)
 12,AXISBANK.NS,Financial Services,EPISODIC_PIVOT,6,25,156.73,MACoil|MegaCap|Reversal|ResilienceRS|MeanRevPB|IntradayRev,1401.7,1.86,24.74,1.95,744.3,0.45,1.64,1.66,0.0,false,4+UP(4d)
-13,SPAL.NS,Unclassified,EPISODIC_PIVOT,6,32,155.72,Stage2|VCP|HighADR|Reversal|MeanRevPB|IntradayRev,225.45,7.54,17.49,1.8,37.6,0.62,19.67,4.25,0.3752,false,CHASE(P+9d)
-14,AMAGI.NS,IT Enabled Services,STALKING,5,12,147.99,Stage2|MACoil|VCP|IPO|ResilienceRS,599.3,3.92,22.64,1.61,32.5,1.98,4.6,2.63,0.2188,false,4+UP(4d)
-15,SUDARSCHEM.NS,Dyes And Pigments,EPISODIC_PIVOT,5,13,167.03,Stage2|MACoil|Reversal|MeanRevPB|IntradayRev,1134.4,3.69,40.39,0.68,21.9,0.43,6.51,3.2,0.1866,false,OK
-16,TIMETECHNO.NS,Plastic Products - Industrial,STALKING,5,17,150.25,Stage2|MACoil|Reversal|ResilienceRS|MeanRevPB,202.47,3.93,8.2,1.54,60.5,0.64,-1.86,0.99,0.0,false,OK
-17,ROTO.NS,"Compressors, Pumps & Diesel Engines",EPISODIC_PIVOT,5,20,163.15,Stage2|HighADR|Reversal|MeanRevPB|IntradayRev,74.44,5.72,4.57,1.02,40.1,0.3,10.29,3.32,0.152,false,OK
-18,EICHERMOT.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,21,168.27,MACoil|Reversal|ResilienceRS|MeanRevPB|IntradayRev,8485.5,1.82,162.04,3.57,274.4,0.78,7.4,4.7,0.526,false,OK
-19,M&M.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,21,162.84,MACoil|MegaCap|Reversal|ResilienceRS|IntradayRev,3480.3,2.23,77.31,2.36,549.2,0.67,3.96,2.77,0.1635,false,OK
-20,MRF.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,21,147.91,MACoil|PocketPivot|Reversal|ResilienceRS|IntradayRev,135025.0,1.4,1855.71,4.34,38.9,1.09,3.82,3.15,0.502,true,4+UP(6d)
-21,EXIDEIND.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,21,138.5,MACoil|PocketPivot|Reversal|ResilienceRS|IntradayRev,408.55,3.1,12.11,2.39,58.9,0.82,7.14,3.66,0.5407,true,CHASE(P+4d)
-22,MEESHO.NS,Consumer Services,STALKING,5,22,162.06,Stage2|VCP|PocketPivot|ResilienceRS|MeanRevPB,277.95,4.0,10.2,2.62,310.6,0.56,7.7,3.49,0.144,true,OK
-23,RBLBANK.NS,Financial Services,EPISODIC_PIVOT,5,25,159.3,Stage2|MACoil|Reversal|MeanRevPB|IntradayRev,408.4,3.03,11.03,1.72,205.9,0.46,5.91,3.36,0.056,false,OK
-24,ANGELONE.NS,Financial Services,EPISODIC_PIVOT,5,25,156.64,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,388.8,3.76,14.35,2.54,306.3,0.52,3.23,2.27,0.0,false,OK
-25,ICICIGI.NS,Financial Services,EPISODIC_PIVOT,5,25,155.18,MACoil|PocketPivot|Reversal|ResilienceRS|IntradayRev,1733.3,2.15,35.68,1.9,102.3,2.24,2.42,2.09,0.0,true,OK
-26,ABCAPITAL.NS,Financial Services,EPISODIC_PIVOT,5,25,143.99,MACoil|Reversal|ResilienceRS|MeanRevPB|IntradayRev,408.2,2.43,9.42,0.96,88.3,0.8,-0.79,0.69,0.0,false,OK
-27,BECTORFOOD.NS,Unclassified,EPISODIC_PIVOT,5,32,155.1,Stage2|MACoil|Reversal|MeanRevPB|IntradayRev,221.79,4.06,7.95,0.91,21.9,0.68,4.05,2.51,0.0,false,OK
-28,QPOWER.NS,Unclassified,EPISODIC_PIVOT,5,32,155.1,Stage2|VCP|Reversal|MeanRevPB|IntradayRev,1692.1,4.57,75.41,1.77,38.9,0.76,6.27,2.91,0.0,false,OK
-29,KRISHNADEF.NS,Unclassified,EPISODIC_PIVOT,5,32,153.24,Stage2|HighADR|Reversal|MeanRevPB|IntradayRev,1445.0,5.61,72.39,1.56,21.3,0.84,3.56,2.27,0.0,false,OK
-30,KDDL.NS,Unclassified,EPISODIC_PIVOT,5,32,140.76,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,4544.2,4.1,164.58,1.59,18.9,0.44,-2.46,0.71,0.0,false,OK
-31,BLUESTONE.NS,Unclassified,EPISODIC_PIVOT,5,32,136.0,Stage2|VCP|Reversal|ResilienceRS|IntradayRev,779.25,3.88,29.44,2.04,30.5,0.36,18.45,6.29,0.7272,false,CHASE(P+4d)
-32,PARAS.NS,Unclassified,EPISODIC_PIVOT,5,32,126.34,Stage2|HighADR|Reversal|MeanRevPB|IntradayRev,1481.7,5.46,76.76,1.42,419.3,0.43,5.83,2.7,0.083,false,CHASE(P+6d)
-33,PRESTIGE.NS,Realty,EPISODIC_PIVOT,5,34,129.9,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,1670.0,3.13,52.14,0.42,112.9,0.52,-5.67,-0.53,0.0,false,OK
-34,ABB.NS,Capital Goods,EPISODIC_PIVOT,5,36,157.64,MACoil|Reversal|ResilienceRS|MeanRevPB|IntradayRev,7599.0,2.19,170.57,3.06,161.9,0.39,5.78,3.58,0.2977,false,OK
-35,ACE.NS,Capital Goods,EPISODIC_PIVOT,5,36,120.14,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,1359.0,3.29,47.83,2.88,44.8,0.69,2.42,2.05,0.0359,false,CHASE(P+8d)
-36,BBOX.NS,Information Technology,STALKING,5,38,152.21,Stage2|VCP|HighADR|Reversal|MeanRevPB,1023.4,6.58,61.31,1.51,306.6,0.85,11.68,3.58,0.0,false,OK
-37,KPRMILL.NS,Textiles,EPISODIC_PIVOT,5,39,153.57,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,1243.4,3.19,35.57,1.77,44.1,0.59,5.13,3.01,0.1226,false,OK
-38,LUMAXTECH.NS,Auto Components & Equipments,EPISODIC_PIVOT,4,1,105.55,PocketPivot|Reversal|ResilienceRS|IntradayRev,2879.9,4.58,122.37,4.69,54.5,1.45,20.81,6.37,0.7032,true,4+UP(6d) | CHASE(P+5d)
-39,BBL.NS,Heavy Electrical Equipment,STALKING,4,2,119.44,Stage2|MACoil|Reversal|ResilienceRS,2839.6,4.51,128.52,2.44,29.9,0.81,12.45,4.26,0.3282,false,CHASE(P+4d)
-40,THELEELA.NS,Hotels & Resorts,STALKING,4,3,121.43,Stage2|VCP|ResilienceRS|MeanRevPB,779.5,3.85,30.11,2.8,40.4,0.66,11.6,4.43,0.493,false,CHASE(P+9d)
-41,HARSHA.NS,Other Industrial Products,EPISODIC_PIVOT,4,4,123.63,Stage2|Reversal|ResilienceRS|IntradayRev,528.65,4.51,25.28,3.22,82.4,0.64,23.38,6.43,0.6714,false,CHASE(P+6d)
-42,FINEORG.NS,Specialty Chemicals,EPISODIC_PIVOT,4,8,118.52,Stage2|Reversal|ResilienceRS|IntradayRev,6966.0,4.55,328.86,3.43,35.2,0.64,22.69,6.34,0.4589,false,CHASE(P+4d)
-43,ARMEE.NS,IT Enabled Services,STALKING,4,12,117.34,VCP|PocketPivot|IPO|Reversal,338.7,4.78,16.8,2.22,18.9,1.11,19.9,5.57,0.5087,true,CHASE(P+9d)
-44,AEQUS.NS,Aerospace & Defense,STALKING,4,15,138.31,Stage2|MACoil|VCP|MeanRevPB,237.04,3.83,9.39,0.71,51.6,0.26,7.59,3.36,0.0025,false,OK
-45,ARROWGREEN.NS,Packaging,EPISODIC_PIVOT,4,18,140.65,Stage2|PocketPivot|HighADR|MeanRevPB,694.85,6.31,45.64,0.09,74.5,3.46,13.67,3.75,0.2548,true,OK
-46,RPEL.NS,Electrodes & Refractories,STALKING,4,19,133.97,Stage2|HighADR|ResilienceRS|MeanRevPB,2024.1,5.27,119.74,1.01,39.4,0.5,3.41,2.2,0.0,false,OK
-47,GREAVESCOT.NS,"Compressors, Pumps & Diesel Engines",STALKING,4,20,107.8,Stage2|VCP|HighADR|MeanRevPB,361.95,5.68,21.06,3.63,113.8,0.19,4.01,2.31,0.2302,false,CHASE(P+9d)
-48,BAJAJ-AUTO.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,21,139.37,MACoil|Reversal|ResilienceRS|IntradayRev,10840.0,2.24,241.07,1.46,377.8,1.47,8.17,4.67,0.2654,false,OK
-49,UNOMINDA.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,21,135.38,Stage2|Reversal|ResilienceRS|IntradayRev,1420.0,3.05,42.27,2.44,136.1,0.63,5.56,3.12,0.0,false,OK
-50,GABRIEL.NS,Automobile and Auto Components,STALKING,4,21,117.47,Stage2|PocketPivot|Reversal|ResilienceRS,1545.4,3.85,54.09,1.39,50.5,0.57,5.35,2.89,0.1391,true,4+UP(4d)
-51,FORCEMOT.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,21,117.05,VCP|Reversal|ResilienceRS|IntradayRev,27200.0,3.71,888.21,6.42,341.8,0.74,28.18,9.95,0.7778,false,CHASE(P+6d)
-52,MINDACORP.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,21,114.94,Stage2|VCP|Reversal|IntradayRev,816.2,3.69,30.72,3.1,66.1,0.48,15.35,5.49,0.637,false,CHASE(P+8d)
-53,BELRISE.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,21,113.92,Stage2|Reversal|ResilienceRS|IntradayRev,280.18,4.01,13.17,3.26,447.4,0.69,16.54,5.05,0.5692,false,CHASE(P+7d)
-54,BOSCHLTD.NS,Automobile and Auto Components,STALKING,4,21,106.76,Stage2|VCP|MegaCap|MeanRevPB,2855.0,3.97,146.34,1.7,566.4,0.85,8.39,3.2,0.0914,false,CHASE(P+8d)
-55,ETERNAL.NS,Consumer Services,EPISODIC_PIVOT,4,22,123.04,MegaCap|Reversal|ResilienceRS|IntradayRev,417.0,2.27,8.59,5.23,909.9,0.54,13.87,7.65,0.5422,false,4+UP(4d)
-56,GALAPREC.NS,Industrial Products,STALKING,4,23,112.28,Stage2|HighADR|Reversal|MeanRevPB,1344.9,6.8,96.61,1.5,66.9,0.72,22.57,4.84,0.5235,false,CHASE(P+3d)
-57,HINDPETRO.NS,Oil Gas & Consumable Fuels,EPISODIC_PIVOT,4,24,122.26,MACoil|Reversal|ResilienceRS|IntradayRev,396.0,1.96,8.24,2.11,145.2,0.4,5.4,3.52,0.5546,false,4+UP(5d)
-58,MOTILALOFS.NS,Financial Services,EPISODIC_PIVOT,4,25,141.6,PocketPivot|Reversal|ResilienceRS|IntradayRev,1352.0,3.29,40.94,4.17,175.5,0.77,12.63,5.44,0.5427,true,OK
-59,HDFCAMC.NS,Financial Services,EPISODIC_PIVOT,4,25,134.81,MACoil|Reversal|ResilienceRS|IntradayRev,2686.3,2.38,66.7,1.48,158.5,0.39,3.97,2.7,0.0902,false,OK
-60,TATACAP.NS,Financial Services,EPISODIC_PIVOT,4,25,133.06,MACoil|Reversal|ResilienceRS|IntradayRev,343.85,1.98,6.91,1.03,40.1,0.28,2.82,2.29,0.0841,false,OK
-61,ABSLAMC.NS,Financial Services,EPISODIC_PIVOT,4,25,128.92,PocketPivot|Reversal|ResilienceRS|IntradayRev,918.45,3.09,27.94,0.74,32.0,1.2,2.01,1.93,0.0013,true,OK
-62,CHOLAFIN.NS,Financial Services,EPISODIC_PIVOT,4,25,116.99,MACoil|Reversal|MeanRevPB|IntradayRev,1732.0,2.52,42.84,0.01,229.5,0.47,-1.62,0.44,0.0,false,OK
-63,SBIN.NS,Financial Services,EPISODIC_PIVOT,4,25,112.35,MACoil|MegaCap|Reversal|IntradayRev,1083.0,2.01,23.41,0.45,1047.1,0.47,-2.39,-0.14,0.0,false,OK
-64,BSE.NS,Financial Services,STALKING,4,25,105.55,Stage2|MegaCap|Reversal|MeanRevPB,4149.9,3.05,142.64,1.94,1480.6,0.81,3.97,2.51,0.1389,false,CHASE(P+8d)
-65,BAJFINANCE.NS,Financial Services,EPISODIC_PIVOT,4,25,104.83,MACoil|MegaCap|MeanRevPB|IntradayRev,1104.1,2.59,27.59,1.76,656.1,0.66,3.92,2.67,0.0914,false,CHASE(P+1d)
-66,TEXRAIL.NS,Railway Wagons,STALKING,4,27,107.68,Stage2|MACoil|ResilienceRS|MeanRevPB,115.45,3.42,3.77,0.93,15.8,0.54,-6.28,-0.6,0.0,false,OK
-67,DEEPAKNTR.NS,Chemicals,EPISODIC_PIVOT,4,30,131.06,MACoil|Reversal|ResilienceRS|IntradayRev,1597.5,2.74,43.26,0.86,24.7,0.5,6.35,3.52,0.0,false,OK
-68,PIDILITIND.NS,Chemicals,EPISODIC_PIVOT,4,30,124.52,MACoil|Reversal|MeanRevPB|IntradayRev,1589.1,2.12,30.95,0.98,114.0,0.26,1.57,1.66,0.0149,false,OK
-69,DEEPAKFERT.NS,Chemicals,EPISODIC_PIVOT,4,30,102.03,MACoil|Reversal|ResilienceRS|IntradayRev,1368.8,2.98,43.24,0.68,23.4,0.59,-7.65,-1.13,0.0,false,OK
-70,GOKEX.NS,Unclassified,EPISODIC_PIVOT,4,32,138.75,VCP|Reversal|ResilienceRS|IntradayRev,940.1,4.08,37.02,4.22,126.9,0.47,22.44,7.13,0.577,false,OK
-71,NELCAST.NS,Unclassified,EPISODIC_PIVOT,4,32,136.09,Stage2|PocketPivot|HighADR|ResilienceRS,214.36,7.88,14.7,3.43,70.4,6.61,50.97,9.11,0.3996,true,OK
-72,KWIL.NS,Unclassified,EPISODIC_PIVOT,4,32,135.53,IPO|Reversal|ResilienceRS|IntradayRev,43.51,4.02,1.84,1.94,40.0,0.79,7.58,3.27,0.3621,false,OK
-73,AEROFLEX.NS,Unclassified,EPISODIC_PIVOT,4,32,129.84,Stage2|Reversal|MeanRevPB|IntradayRev,499.4,4.53,26.27,0.22,100.0,0.29,3.99,2.34,0.0685,false,OK
-74,KMEW.NS,Unclassified,EPISODIC_PIVOT,4,32,129.23,Stage2|Reversal|MeanRevPB|IntradayRev,720.35,4.37,31.99,0.88,28.8,0.52,3.55,2.3,0.049,false,OK
-75,PROTEAN.NS,Unclassified,EPISODIC_PIVOT,4,32,125.69,Stage2|Reversal|MeanRevPB|IntradayRev,690.7,4.69,36.2,0.48,39.7,0.31,0.33,1.64,0.1645,false,OK
-76,ROLEXRINGS.NS,Unclassified,EPISODIC_PIVOT,4,32,124.01,Stage2|Reversal|MeanRevPB|IntradayRev,189.97,4.56,8.4,0.01,44.2,0.81,1.07,1.74,0.0,false,OK
-77,IDEAFORGE.NS,Unclassified,EPISODIC_PIVOT,4,32,123.3,Stage2|HighADR|Reversal|IntradayRev,820.5,5.86,49.41,1.0,52.6,0.35,0.1,1.65,0.0,false,OK
-78,PDSL.NS,Unclassified,EPISODIC_PIVOT,4,32,120.18,Stage2|Reversal|MeanRevPB|IntradayRev,443.85,4.59,20.08,1.4,20.9,0.17,-1.13,1.26,0.0,false,OK
-79,AJAXENGG.NS,Unclassified,EPISODIC_PIVOT,4,32,111.16,Stage2|VCP|PocketPivot|ResilienceRS,756.2,4.81,38.44,3.82,17.3,1.8,27.77,7.03,0.7378,true,CHASE(P+5d)
-80,ALIVUS.NS,Unclassified,EPISODIC_PIVOT,4,32,109.74,Stage2|Reversal|ResilienceRS|IntradayRev,1565.0,3.27,52.77,2.63,28.5,0.4,11.95,4.89,0.6432,false,CHASE(P+7d)
-81,SYMBIOTEC.NS,Unclassified,EPISODIC_PIVOT,4,32,108.8,IPO|Reversal|ResilienceRS|IntradayRev,1746.4,4.51,84.04,2.67,79.5,0.34,13.49,4.34,0.5801,false,CHASE(P+4d)
-82,NSE.BO,Unclassified,EPISODIC_PIVOT,4,32,108.17,IPO|MegaCap|Reversal|IntradayRev,2547.55,2.71,81.41,4.37,1329.1,0.54,11.01,4.75,0.5383,false,CHASE(P+9d)
-83,SOLARA.NS,Unclassified,EPISODIC_PIVOT,4,32,107.91,Stage2|Reversal|MeanRevPB|IntradayRev,737.2,4.54,35.8,1.95,27.6,0.49,17.86,5.22,0.5209,false,CHASE(P+9d)
-84,AKUMS.NS,Unclassified,EPISODIC_PIVOT,4,32,106.37,Stage2|Reversal|MeanRevPB|IntradayRev,906.9,3.82,35.83,2.92,41.9,0.75,18.73,6.18,0.418,false,CHASE(P+9d)
-85,JSWHL.NS,Unclassified,EPISODIC_PIVOT,4,32,105.38,MACoil|Reversal|ResilienceRS|IntradayRev,12662.0,5.33,812.86,1.67,76.8,0.55,13.67,3.79,0.3522,false,CHASE(P+7d)
-86,SHILPAMED.NS,Unclassified,EPISODIC_PIVOT,4,32,104.3,Stage2|Reversal|MeanRevPB|IntradayRev,940.2,4.77,46.19,0.43,69.4,0.45,6.95,2.96,0.2802,false,CHASE(P+9d)
-87,WAKEFIT.NS,Unclassified,EPISODIC_PIVOT,4,32,103.15,MACoil|VCP|PocketPivot|Reversal,145.06,6.02,9.97,0.66,66.7,7.5,8.04,2.85,0.2035,true,CHASE(P+9d)
-88,SHALPAINTS.NS,Unclassified,EPISODIC_PIVOT,4,32,96.62,Stage2|HighADR|Reversal|IntradayRev,115.27,6.37,11.95,0.72,218.9,2.12,2.85,2.07,0.0,false,CHASE(P+7d)
-89,SCPL.NS,Unclassified,EPISODIC_PIVOT,4,32,91.11,PocketPivot|Reversal|ResilienceRS|IntradayRev,1029.9,5.61,53.24,6.23,15.0,5.67,41.62,9.62,0.7343,true,4+UP(6d) | CHASE(P+8d)
-90,DELHIVERY.NS,Services,EPISODIC_PIVOT,4,33,128.39,MACoil|Reversal|ResilienceRS|IntradayRev,464.0,2.16,10.11,2.17,110.1,0.27,2.99,2.35,0.0,false,OK
-91,LODHA.NS,Realty,STALKING,4,34,127.58,Stage2|VCP|PocketPivot|ResilienceRS,1280.0,3.84,46.33,2.27,184.0,1.21,2.97,2.21,0.053,true,OK
-92,DLF.NS,Realty,EPISODIC_PIVOT,4,34,117.26,Reversal|ResilienceRS|MeanRevPB|IntradayRev,788.15,2.25,16.58,1.71,173.1,0.36,0.17,1.02,0.0,false,OK
-93,BALRAMCHIN.NS,Fast Moving Consumer Goods,STALKING,4,35,123.47,Stage2|MACoil|PocketPivot|ResilienceRS,688.4,3.57,20.81,1.55,74.0,1.3,1.78,1.85,0.0,true,OK
-94,HONASA.NS,Fast Moving Consumer Goods,STALKING,4,35,104.34,Stage2|VCP|Reversal|ResilienceRS,582.0,3.67,21.39,3.18,132.1,0.7,13.31,5.02,0.3792,false,CHASE(P+8d)
-95,EMAMILTD.NS,Fast Moving Consumer Goods,EPISODIC_PIVOT,4,35,99.71,MACoil|Reversal|ResilienceRS|IntradayRev,436.8,3.08,13.35,2.46,59.4,1.44,4.96,2.89,0.0706,false,CHASE(P+2d)
-96,SIEMENS.NS,Capital Goods,EPISODIC_PIVOT,4,36,131.84,MACoil|Reversal|ResilienceRS|IntradayRev,3781.3,2.45,103.04,1.7,130.8,0.36,4.21,2.73,0.2443,false,OK
-97,MTARTECH.NS,Capital Goods,STALKING,4,36,131.24,Stage2|MACoil|Reversal|MeanRevPB,7188.0,3.3,241.11,2.48,159.3,0.31,4.25,2.6,0.2046,false,OK
-98,PTCIL.NS,Capital Goods,STALKING,4,36,119.92,Stage2|VCP|Reversal|MeanRevPB,25670.0,4.58,961.43,0.76,105.2,0.5,0.23,1.47,0.0,false,OK
-99,ZENTEC.NS,Capital Goods,EPISODIC_PIVOT,4,36,115.63,Stage2|MACoil|Reversal|IntradayRev,1827.8,4.09,72.54,0.63,167.8,0.46,-2.02,0.93,0.0,false,OK
-100,JYOTICNC.NS,Capital Goods,STALKING,4,36,112.35,Stage2|VCP|PocketPivot|ResilienceRS,1229.8,3.77,41.82,3.67,69.3,1.32,10.83,4.53,0.2783,true,4+UP(4d)
-101,TECHM.NS,Information Technology,EPISODIC_PIVOT,4,38,101.22,MegaCap|Reversal|MeanRevPB|IntradayRev,918.0,2.86,24.91,0.21,510.8,0.52,1.56,1.75,0.0,false,4+UP(4d)
-102,WELSPUNLIV.NS,Textiles,EPISODIC_PIVOT,4,39,115.31,Stage2|Reversal|MeanRevPB|IntradayRev,271.65,3.73,11.64,0.91,100.3,0.23,-1.76,1.07,0.0,false,OK
-103,LT.NS,Construction,STALKING,4,41,129.25,MACoil|MegaCap|Reversal|MeanRevPB,4200.0,1.65,74.94,1.57,675.9,0.39,3.89,2.92,0.2322,false,OK
-104,SAMBHV.NS,Iron & Steel Products,STALKING,3,11,117.54,Stage2|Reversal|MeanRevPB,183.0,3.41,6.14,1.69,24.4,0.42,6.14,3.17,0.1566,false,OK
-105,EMUDHRA.NS,IT Enabled Services,STALKING,3,12,123.13,VCP|Reversal|ResilienceRS,619.45,5.97,42.14,4.16,35.1,0.54,76.18,12.88,0.5609,false,OK
-106,RKFORGE.NS,Automobile and Auto Components,FOCUS,3,21,118.12,Stage2|VCP|ResilienceRS,915.15,3.65,34.42,3.91,78.0,0.63,15.33,5.49,0.5155,false,OK
-107,APOLLOTYRE.NS,Automobile and Auto Components,EPISODIC_PIVOT,3,21,108.87,MACoil|Reversal|IntradayRev,429.85,2.78,13.01,0.76,46.6,0.63,2.63,2.13,0.0955,false,OK
-108,SHRIPISTON.NS,Automobile and Auto Components,STALKING,3,21,98.82,Stage2|Reversal|ResilienceRS,4750.5,3.7,188.32,1.98,55.1,0.68,11.18,4.26,0.5622,false,4+UP(6d)
-109,ATHERENERG.NS,Automobile and Auto Components,STALKING,3,21,87.69,Stage2|Reversal|MeanRevPB,2097.7,3.58,78.25,2.41,336.5,0.64,9.55,3.96,0.4867,false,CHASE(P+9d)
-110,SCHAEFFLER.NS,Automobile and Auto Components,EPISODIC_PIVOT,3,21,85.96,MACoil|Reversal|IntradayRev,3656.8,2.24,84.59,0.22,25.5,0.36,-3.67,-0.55,0.0,false,OK
-111,ENDURANCE.NS,Automobile and Auto Components,EPISODIC_PIVOT,3,21,70.2,Reversal|ResilienceRS|IntradayRev,3148.6,3.71,127.11,4.19,93.1,0.88,22.97,7.14,0.6546,false,4+UP(4d) | CHASE(P+2d)
-112,TRENT.NS,Consumer Services,EPISODIC_PIVOT,3,22,109.9,Reversal|ResilienceRS|IntradayRev,3378.0,2.61,86.37,2.54,447.3,0.86,3.85,2.63,0.0,false,OK
-113,INDHOTEL.NS,Consumer Services,EPISODIC_PIVOT,3,22,108.22,Reversal|ResilienceRS|IntradayRev,925.3,2.75,26.09,1.9,323.6,0.81,3.05,2.29,0.0,false,OK
-114,ITCHOTELS.NS,Consumer Services,STALKING,3,22,86.0,Reversal|ResilienceRS|MeanRevPB,201.05,2.59,4.84,3.29,100.6,0.31,2.26,2.01,0.0,false,4+UP(4d)
-115,PETRONET.NS,Oil Gas & Consumable Fuels,EPISODIC_PIVOT,3,24,108.94,Reversal|MeanRevPB|IntradayRev,336.95,2.39,8.76,1.48,96.1,0.98,3.62,2.53,0.0,false,OK
-116,360ONE.NS,Financial Services,STALKING,3,25,112.23,Reversal|ResilienceRS|MeanRevPB,1285.0,2.86,36.34,2.97,106.4,0.62,7.32,3.8,0.2513,false,OK
-117,KOTAKBANK.NS,Financial Services,STALKING,3,25,105.96,MegaCap|ResilienceRS|MeanRevPB,521.7,2.18,11.17,2.49,704.0,0.93,2.64,2.19,0.0,false,OK
-118,MCX.NS,Financial Services,STALKING,3,25,99.33,Stage2|MegaCap|MeanRevPB,3908.5,3.05,123.03,1.65,787.2,0.49,0.21,1.36,0.0,false,OK
-119,HDFCLIFE.NS,Financial Services,EPISODIC_PIVOT,3,25,98.72,MACoil|Reversal|IntradayRev,581.85,2.31,13.39,0.74,121.6,0.7,0.5,1.24,0.0202,false,OK
-120,BANKINDIA.NS,Financial Services,EPISODIC_PIVOT,3,25,97.8,VCP|Reversal|IntradayRev,160.2,3.63,5.77,0.83,231.6,0.21,-0.77,1.17,0.0,false,OK
-121,PNB.NS,Financial Services,EPISODIC_PIVOT,3,25,92.63,Reversal|MeanRevPB|IntradayRev,143.55,2.86,4.24,0.9,324.5,0.44,-2.14,0.52,0.0,false,OK
-122,GROWW.NS,Financial Services,STALKING,3,25,84.73,Stage2|MegaCap|Reversal,249.0,3.25,7.56,3.58,571.3,0.53,12.59,5.41,0.4176,false,CHASE(P+8d)
-123,POLICYBZR.NS,Financial Services,EPISODIC_PIVOT,3,25,84.35,VCP|Reversal|IntradayRev,1266.5,3.6,42.34,3.52,310.9,0.44,8.68,3.93,0.3928,false,CHASE(P+1d)
-124,ANANDRATHI.NS,Financial Services,EPISODIC_PIVOT,3,25,83.16,Reversal|MeanRevPB|IntradayRev,2490.0,1.87,54.73,1.92,91.7,1.01,4.22,2.9,0.3135,false,CHASE(P+9d)
-125,ICICIBANK.NS,Financial Services,STALKING,3,25,73.33,MegaCap|Reversal|MeanRevPB,1623.8,1.67,28.28,1.88,1669.7,0.76,0.9,1.23,0.0,false,20DMA-REJ
-126,FLUOROCHEM.NS,Chemicals,STALKING,3,30,109.43,Stage2|VCP|MeanRevPB,5527.1,3.79,194.14,2.91,141.7,1.06,17.65,6.39,0.2248,false,OK
-127,HSCL.NS,Chemicals,EPISODIC_PIVOT,3,30,106.06,Reversal|ResilienceRS|IntradayRev,566.95,4.24,21.13,0.49,220.8,0.84,6.17,3.06,0.0,false,OK
-128,PRIVISCL.NS,Chemicals,EPISODIC_PIVOT,3,30,85.95,Reversal|ResilienceRS|IntradayRev,4109.7,2.63,107.96,4.19,58.5,0.9,13.86,6.43,0.6594,false,CHASE(P+7d)
-129,JUBLINGREA.NS,Chemicals,STALKING,3,30,77.77,MACoil|Reversal|ResilienceRS,625.05,3.9,29.44,1.21,138.5,0.23,6.96,3.01,0.1141,false,CHASE(P+4d)
-130,MANIPALHOS.NS,Unclassified,CANDIDATE,3,32,109.7,IPO|Reversal|ResilienceRS,807.9,3.41,26.76,3.42,56.2,0.35,17.67,6.66,0.3071,false,OK
-131,DIACABS.NS,Unclassified,EPISODIC_PIVOT,3,32,107.26,Stage2|Reversal|IntradayRev,386.2,4.91,18.97,0.7,78.2,0.87,14.16,4.43,0.1444,false,OK
-132,KITEX.NS,Unclassified,EPISODIC_PIVOT,3,32,105.1,Reversal|ResilienceRS|IntradayRev,175.16,6.83,10.11,2.83,145.4,0.3,9.16,3.2,0.0,false,OK
-133,DBL.NS,Unclassified,EPISODIC_PIVOT,3,32,100.42,PocketPivot|Reversal|ResilienceRS,392.5,3.54,14.57,0.63,37.4,29.43,1.91,1.92,0.0,true,OK
-134,BANCOINDIA.NS,Unclassified,EPISODIC_PIVOT,3,32,94.64,Stage2|Reversal|IntradayRev,673.7,4.28,32.34,0.12,105.3,0.2,-1.66,1.19,0.0,false,OK
-135,KALAMANDIR.NS,Unclassified,EPISODIC_PIVOT,3,32,92.02,MACoil|Reversal|IntradayRev,86.78,5.71,5.41,0.05,40.0,0.41,-4.87,0.87,0.0,false,OK
-136,CHALET.NS,Unclassified,EPISODIC_PIVOT,3,32,84.88,Reversal|ResilienceRS|IntradayRev,954.35,2.61,23.33,4.06,17.3,1.06,11.12,5.63,0.6525,false,CHASE(P+8d)
-137,SETL.NS,Unclassified,STALKING,3,32,84.44,Stage2|HighADR|MeanRevPB,502.95,5.66,31.95,2.85,41.0,0.71,34.0,7.01,0.6229,false,CHASE(P+9d)
-138,SHAILY.NS,Unclassified,STALKING,3,32,84.13,Stage2|Reversal|MeanRevPB,3785.7,3.97,153.11,3.02,60.2,0.38,12.38,4.51,0.6021,false,CHASE(P+8d)
-139,KIRLPNU.NS,Unclassified,EPISODIC_PIVOT,3,32,84.06,VCP|Reversal|IntradayRev,740.6,4.98,35.76,2.74,18.5,0.3,18.08,5.29,0.5973,false,CHASE(P+9d)
-140,HLEGLAS.NS,Unclassified,STALKING,3,32,83.36,Stage2|VCP|HighADR,507.7,5.27,32.31,2.31,16.3,0.58,25.8,5.71,0.5511,false,CHASE(P+9d)
-141,APLLTD.NS,Unclassified,STALKING,3,32,83.24,Stage2|Reversal|MeanRevPB,1142.5,3.64,44.18,3.21,62.3,0.55,13.73,4.98,0.543,false,CHASE(P+9d)
-142,ASTRAMICRO.NS,Unclassified,STALKING,3,32,82.39,Stage2|VCP|ResilienceRS,1870.7,4.2,77.31,2.37,109.1,0.55,8.42,3.5,0.4863,false,CHASE(P+4d)
-143,VEEGALAND.NS,Unclassified,EPISODIC_PIVOT,3,32,82.16,VCP|Reversal|IntradayRev,143.49,4.62,5.59,0.2,18.5,0.06,-7.0,-0.37,0.0,false,OK
-144,RELIGARE.NS,Unclassified,STALKING,3,32,82.05,MACoil|Reversal|ResilienceRS,231.63,2.95,6.64,1.21,18.5,0.36,5.2,3.04,0.4638,false,CHASE(P+3d)
-145,QUICKHEAL.NS,Unclassified,STALKING,3,32,79.09,Stage2|VCP|HighADR,217.46,8.73,19.67,1.76,357.1,0.13,55.54,7.9,0.2663,false,CHASE(P+9d)
-146,SHADOWFAX.NS,Unclassified,STALKING,3,32,78.26,Stage2|VCP|IPO,333.95,3.63,12.37,2.4,76.7,0.51,8.9,3.8,0.2108,false,CHASE(P+9d)
-147,ARFIN.NS,Unclassified,STALKING,3,32,77.78,Stage2|VCP|MeanRevPB,117.85,4.84,5.45,2.73,32.9,0.97,23.7,6.64,0.1786,false,CHASE(P+8d)
-148,TALBROAUTO.NS,Unclassified,STALKING,3,32,77.76,Stage2|VCP|MeanRevPB,439.55,4.7,21.97,1.89,39.2,0.2,7.4,3.04,0.1776,false,CHASE(P+6d)
-149,UNIMECH.NS,Unclassified,STALKING,3,32,76.42,Stage2|Reversal|MeanRevPB,1935.9,4.63,92.37,1.18,36.4,0.42,6.66,2.93,0.0881,false,CHASE(P+8d)
-150,BLACKBUCK.NS,Unclassified,EPISODIC_PIVOT,3,32,63.4,MACoil|PocketPivot|ResilienceRS,563.3,3.49,18.81,1.51,24.0,1.99,11.31,4.72,0.5538,true,4+UP(4d) | CHASE(P+1d)
-151,SYNCOMF.NS,Unclassified,STALKING,3,32,52.2,Stage2|HighADR|MeanRevPB,28.89,7.64,2.06,1.98,140.7,0.64,6.81,2.65,0.1402,false,20DMA-REJ | CHASE(P+9d)
-152,ECLERX.NS,Services,STALKING,3,33,78.75,MACoil|VCP|ResilienceRS,1652.4,3.61,60.91,0.68,20.1,0.34,9.4,3.95,0.2756,false,CHASE(P+5d)
-153,ABDL.NS,Fast Moving Consumer Goods,STALKING,3,35,94.19,Stage2|Reversal|MeanRevPB,850.25,4.0,30.96,2.05,36.1,0.63,-0.26,1.32,0.0,false,OK
-154,DOMS.NS,Fast Moving Consumer Goods,EPISODIC_PIVOT,3,35,59.98,MACoil|Reversal|IntradayRev,2152.2,4.42,108.46,0.1,16.6,5.13,-3.88,0.79,0.0,false,CHASE(P+8d)
-155,SYRMA.NS,Capital Goods,STALKING,3,36,105.1,Stage2|Reversal|MeanRevPB,1651.5,4.0,69.24,1.18,219.8,1.41,4.45,2.53,0.1283,false,OK
-156,ENRIN.NS,Capital Goods,EPISODIC_PIVOT,3,36,101.63,MACoil|Reversal|IntradayRev,3318.0,2.86,88.06,2.23,143.0,0.4,3.05,2.31,0.0,false,OK
-157,BEML.NS,Capital Goods,STALKING,3,36,98.68,Stage2|Reversal|MeanRevPB,2382.0,3.85,84.06,2.29,179.3,0.45,1.98,1.93,0.0033,false,OK
-158,WELCORP.NS,Capital Goods,STALKING,3,36,97.66,Stage2|Reversal|MeanRevPB,2345.0,3.44,84.54,0.37,110.2,0.37,1.54,1.81,0.0,false,OK
-159,BEL.NS,Capital Goods,EPISODIC_PIVOT,3,36,88.1,MACoil|Reversal|IntradayRev,406.3,2.18,9.22,0.52,493.3,0.73,-0.91,0.62,0.0,false,OK
-160,INOXINDIA.NS,Capital Goods,STALKING,3,36,83.25,Stage2|VCP|Reversal,2658.8,4.49,120.49,3.78,128.5,0.39,18.44,5.58,0.6721,false,CHASE(P+9d)
-161,DATAPATTNS.NS,Capital Goods,STALKING,3,36,82.21,Stage2|MegaCap|MeanRevPB,5075.0,4.26,197.92,3.41,662.0,0.67,17.07,5.81,0.6023,false,CHASE(P+7d)
-162,TIMKEN.NS,Capital Goods,STALKING,3,36,80.97,MACoil|Reversal|ResilienceRS,3196.9,2.64,84.3,1.97,20.0,0.78,5.09,3.08,0.5201,false,CHASE(P+2d)
-163,CPPLUS.NS,Capital Goods,STALKING,3,36,75.75,Stage2|VCP|MeanRevPB,4579.5,4.2,179.47,2.15,115.2,1.65,9.43,3.84,0.1715,false,CHASE(P+1d)
-164,ZENSARTECH.NS,Information Technology,EPISODIC_PIVOT,3,38,102.21,Reversal|ResilienceRS|IntradayRev,557.45,3.22,17.19,0.7,37.3,0.21,5.22,2.97,0.0,false,OK
-165,HCLTECH.NS,Information Technology,STALKING,3,38,98.46,Stage2|ResilienceRS|MeanRevPB,1434.5,3.0,38.91,0.16,460.0,0.65,2.32,2.03,0.0,false,OK
-166,TCS.NS,Information Technology,STALKING,3,38,85.31,MACoil|MegaCap|ResilienceRS,2518.9,2.56,62.9,0.07,806.1,0.56,-1.79,0.39,0.0,false,OK
-167,CYIENT.NS,Information Technology,STALKING,3,38,75.79,Stage2|VCP|MeanRevPB,1433.9,4.24,59.75,2.89,147.8,0.3,17.92,5.77,0.2383,false,CHASE(P+6d)
-168,CEMPRO.NS,Construction,STALKING,3,41,105.88,Stage2|VCP|MeanRevPB,1355.6,4.24,57.17,0.87,35.1,1.23,5.18,2.7,0.3408,false,OK
-169,ENGINERSIN.NS,Construction,STALKING,3,41,78.12,Stage2|VCP|ResilienceRS,338.8,4.08,12.69,3.14,157.4,0.79,12.07,4.63,0.49,false,CHASE(P+7d)
-170,KALYANKJIL.NS,Consumer Durables,STALKING,3,43,66.09,Stage2|MegaCap|MeanRevPB,694.75,3.95,27.02,1.93,658.3,1.19,0.95,1.67,0.1937,false,CHASE(P+8d)
-171,BHARATFORG.NS,Automobile and Auto Components,STALKING,2,21,83.11,MACoil|Reversal,1829.4,2.78,46.48,0.55,321.2,0.43,2.78,2.22,0.0,false,OK
-172,MOTHERSON.NS,Automobile and Auto Components,STALKING,2,21,78.25,Reversal|MeanRevPB,164.46,2.94,4.36,0.17,337.7,0.36,1.19,1.61,0.0,false,OK
-173,SONACOMS.NS,Automobile and Auto Components,EPISODIC_PIVOT,2,21,61.74,ResilienceRS|IntradayRev,1034.0,2.67,27.07,4.11,195.6,0.71,11.96,5.72,0.4235,false,CHASE(P+1d)
-174,SANSERA.NS,Automobile and Auto Components,STALKING,2,21,60.89,Stage2|Reversal,5486.9,3.5,183.11,3.7,149.3,1.25,12.74,5.15,0.3669,false,CHASE(P+1d)
-175,TENNIND.NS,Automobile and Auto Components,CANDIDATE,2,21,60.77,Reversal|ResilienceRS,522.6,4.37,22.63,2.76,167.0,0.54,17.22,5.46,0.359,false,CHASE(P+3d)
-176,SWIGGY.NS,Consumer Services,CANDIDATE,2,22,89.1,MegaCap|Reversal,202.0,6.02,11.54,0.78,1346.3,1.02,7.26,2.88,0.2796,false,OK
-177,PWL.NS,Consumer Services,STALKING,2,22,86.11,Stage2|MeanRevPB,141.86,3.57,4.99,1.25,114.0,0.41,4.58,2.67,0.0802,false,OK
-178,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,STALKING,2,24,90.02,Stage2|MeanRevPB,311.75,3.69,11.44,2.58,30.7,0.64,5.77,2.97,0.4051,false,OK
-179,IOC.NS,Oil Gas & Consumable Fuels,STALKING,2,24,86.22,MACoil|ResilienceRS,147.3,1.82,2.58,1.91,157.1,0.74,4.84,3.48,0.152,false,OK
-180,ICICIAMC.NS,Financial Services,STALKING,2,25,88.05,MACoil|Reversal,2967.5,1.68,49.78,1.34,60.1,0.48,2.52,2.17,0.4821,false,OK
-181,KFINTECH.NS,Financial Services,STALKING,2,25,85.46,MACoil|MeanRevPB,995.0,2.96,29.57,1.83,83.6,0.59,4.45,2.75,0.1331,false,OK
-182,BAJAJFINSV.NS,Financial Services,STALKING,2,25,76.39,MACoil|Reversal,1822.7,2.2,39.11,0.32,174.1,0.58,1.36,1.59,0.0129,false,OK
-183,AUBANK.NS,Financial Services,EPISODIC_PIVOT,2,25,73.93,MACoil|IntradayRev,965.5,2.32,22.49,0.62,231.3,1.72,0.62,1.31,0.0,false,OK
-184,HDFCBANK.NS,Financial Services,CANDIDATE,2,25,69.62,MegaCap|Reversal,847.9,1.84,15.9,2.33,1937.4,0.5,-0.07,0.77,0.0,false,OK
-185,INDUSINDBK.NS,Financial Services,STALKING,2,25,61.87,MACoil|MeanRevPB,1008.3,2.84,29.36,2.57,287.6,0.62,7.17,3.7,0.5603,false,CHASE(P+8d)
-186,BANKBARODA.NS,Financial Services,EPISODIC_PIVOT,2,25,54.64,Reversal|IntradayRev,289.55,2.88,8.69,1.97,296.7,0.35,6.6,3.45,0.0786,false,CHASE(P+8d)
-187,IDFCFIRSTB.NS,Financial Services,STALKING,2,25,54.23,MACoil|MeanRevPB,80.8,2.81,2.07,0.08,204.3,1.01,-5.83,-1.15,0.0,false,OK
-188,PGIL.NS,Garments & Apparels,STALKING,2,26,60.92,Stage2|MeanRevPB,1666.1,4.06,76.76,2.75,30.1,0.95,11.71,4.06,0.5291,false,CHASE(P+8d)
-189,MPIMANIPAL.NS,Financial Technology (Fintech),EPISODIC_PIVOT,2,28,82.02,PocketPivot|ResilienceRS,321.25,5.82,18.54,0.73,85.9,16.99,6.28,2.71,0.0,true,OK
-190,VEDPOWER.NS,Power,CANDIDATE,2,29,69.59,Reversal|ResilienceRS,33.39,4.1,1.38,0.01,58.9,0.5,-1.88,1.01,0.0,false,OK
-191,NHPC.NS,Power,STALKING,2,29,64.87,MACoil|Reversal,77.5,1.85,1.55,0.54,56.1,0.55,-0.93,0.42,0.0,false,OK
-192,ACMESOLAR.NS,Power,STALKING,2,29,64.23,Stage2|MeanRevPB,409.35,3.06,13.2,0.1,33.0,0.5,-3.3,0.29,0.0266,false,OK
-193,TORNTPOWER.NS,Power,EPISODIC_PIVOT,2,29,63.61,PocketPivot|ResilienceRS,1254.5,2.46,31.28,2.04,24.1,2.26,8.41,4.48,0.1378,true,4+UP(5d)
-194,SJVN.NS,Power,EPISODIC_PIVOT,2,29,55.5,Reversal|IntradayRev,57.52,4.45,3.41,0.69,201.5,0.14,6.27,2.69,0.2644,false,CHASE(P+6d)
-195,CLEANMAX.NS,Power,STALKING,2,29,45.45,MACoil|IPO,1290.4,2.66,35.76,0.71,20.2,0.3,1.48,1.73,0.0042,false,CHASE(P+6d)
-196,SOLARINDS.NS,Chemicals,STALKING,2,30,76.89,MACoil|MeanRevPB,20250.0,2.71,525.36,1.54,200.5,0.84,2.18,1.98,0.0,false,OK
-197,AETHER.NS,Chemicals,STALKING,2,30,59.36,VCP|Reversal,2109.7,3.83,76.02,4.56,78.4,0.64,17.35,6.2,0.5536,false,CHASE(P+8d)
-198,IVALUE.NS,Unclassified,CANDIDATE,2,32,88.18,PocketPivot|ResilienceRS,336.94,9.36,26.25,3.36,217.6,1.31,48.88,7.99,0.5392,true,OK
-199,MOIL.NS,Unclassified,CANDIDATE,2,32,85.91,PocketPivot|Reversal,234.35,2.89,5.68,1.84,15.4,0.9,8.75,4.69,0.3874,true,OK
-200,MBAPL.NS,Unclassified,CANDIDATE,2,32,81.79,Reversal|ResilienceRS,204.7,2.39,4.83,3.27,16.1,2.3,6.7,3.9,0.1132,false,OK
-201,EXICOM.NS,Unclassified,EPISODIC_PIVOT,2,32,80.1,Reversal|IntradayRev,134.63,6.03,7.29,0.0,31.7,0.39,8.55,3.17,0.0,false,OK
-202,SHIPROCKET.NS,Unclassified,CANDIDATE,2,32,80.1,IPO|Reversal,117.95,4.43,4.14,-0.31,60.0,0.7,7.49,3.5,0.0,false,OK
-203,STAR.NS,Unclassified,STALKING,2,32,80.1,MACoil|ResilienceRS,992.15,2.76,26.52,0.03,25.0,0.52,5.23,3.12,0.0,false,OK
-204,EDELALTS.NS,Unclassified,CANDIDATE,2,32,79.31,IPO|Reversal,1931.7,4.05,61.4,,15.7,,3.51,2.4,0.0,false,OK
-205,GMMPFAUDLR.NS,Unclassified,STALKING,2,32,78.44,Stage2|HighADR,1441.2,5.15,77.39,1.09,48.0,0.56,3.46,2.23,0.032,false,OK
-206,DYNAMATECH.NS,Unclassified,STALKING,2,32,77.86,Stage2|MeanRevPB,14716.0,3.11,457.36,2.31,16.9,0.71,2.44,2.07,0.0803,false,OK
-207,ROSSTECH.NS,Unclassified,STALKING,2,32,76.91,Stage2|HighADR,1535.8,5.84,91.59,0.06,30.7,0.46,2.81,2.1,0.0,false,OK
-208,NITCO.NS,Unclassified,EPISODIC_PIVOT,2,32,72.96,PocketPivot|ResilienceRS,77.13,4.86,3.51,0.21,26.7,7.83,0.43,1.61,0.0,true,OK
-209,ARIS.NS,Unclassified,STALKING,2,32,65.98,Stage2|HighADR,180.79,6.9,13.97,0.51,36.9,0.26,-7.58,0.73,0.0,false,OK
-210,TIMEX.NS,Unclassified,EPISODIC_PIVOT,2,32,63.13,Reversal|IntradayRev,719.65,5.05,39.23,0.12,26.6,0.54,-6.62,0.38,0.0,false,OK
-211,BLSE.NS,Unclassified,STALKING,2,32,59.8,Stage2|VCP,182.98,4.82,9.38,2.82,29.3,1.54,23.4,6.13,0.6469,false,CHASE(P+9d)
-212,SJS.NS,Unclassified,STALKING,2,32,59.4,MACoil|Reversal,2229.3,2.96,67.46,1.83,16.2,0.4,8.33,4.02,0.6201,false,CHASE(P+5d)
-213,MKJEWELS.NS,Unclassified,CANDIDATE,2,32,59.05,IPO|Reversal,206.83,5.75,11.04,,63.2,,39.4,8.97,0.5966,false,CHASE(P+4d)
-214,SEDEMAC.NS,Unclassified,STALKING,2,32,58.98,VCP|IPO,3754.7,4.03,146.24,3.04,49.0,0.72,10.08,4.02,0.592,false,CHASE(P+9d)
-215,CENTUM.NS,Unclassified,STALKING,2,32,58.89,Stage2|Reversal,5095.5,4.97,229.73,3.03,110.5,0.46,24.74,7.0,0.5865,false,CHASE(P+8d)
-216,INDOMIM.NS,Unclassified,CANDIDATE,2,32,56.88,IPO|Reversal,1504.5,3.82,58.92,2.9,116.9,0.46,10.65,4.15,0.452,false,CHASE(P+9d)
-217,HTEL.NS,Unclassified,EPISODIC_PIVOT,2,32,55.7,Reversal|IntradayRev,76.82,5.82,5.19,0.34,19.9,0.32,7.46,2.78,0.3737,false,CHASE(P+8d)
-218,RENTOMOJO.NS,Unclassified,CANDIDATE,2,32,55.51,IPO|Reversal,658.65,4.68,31.74,2.16,61.9,0.64,9.61,3.54,0.3609,false,CHASE(P+2d)
-219,AARTIPHARM.NS,Unclassified,STALKING,2,32,54.98,Stage2|MeanRevPB,1168.7,4.55,49.33,2.72,61.2,0.4,14.79,4.98,0.3256,false,CHASE(P+8d)
-220,MILKYMIST.NS,Unclassified,CANDIDATE,2,32,54.92,IPO|ResilienceRS,324.15,4.25,12.65,0.84,40.3,1.25,-8.1,-0.65,0.0,false,OK
-221,VENUSPIPES.NS,Unclassified,STALKING,2,32,53.56,Stage2|MeanRevPB,1798.6,3.31,60.59,0.55,17.2,0.32,5.86,3.08,0.2308,false,CHASE(P+7d)
-222,MIIL.NS,Unclassified,EPISODIC_PIVOT,2,32,53.5,Reversal|IntradayRev,736.45,4.88,38.87,0.75,18.6,1.01,9.89,3.45,0.2272,false,CHASE(P+9d)
-223,AVALON.NS,Unclassified,STALKING,2,32,28.29,Stage2|HighADR,2098.0,5.09,108.51,0.57,60.9,0.68,9.38,3.39,0.2131,false,20DMA-REJ | CHASE(P+7d)
-224,IGIL.NS,Services,STALKING,2,33,69.91,Stage2|MeanRevPB,457.85,4.05,17.66,1.2,54.2,0.21,-0.53,1.29,0.0,false,OK
-225,INDIGO.NS,Services,STALKING,2,33,61.43,Reversal|MeanRevPB,5385.0,2.04,138.71,0.12,488.2,0.52,-2.34,0.23,0.0,false,OK
+13,SPAL.NS,Unclassified,EPISODIC_PIVOT,6,33,155.24,Stage2|VCP|HighADR|Reversal|MeanRevPB|IntradayRev,225.45,7.54,17.49,1.8,37.6,0.62,19.67,4.25,0.3752,false,CHASE(P+9d)
+14,BBL.NS,Heavy Electrical Equipment,STALKING,5,2,144.44,Stage2|MACoil|Reversal|ResilienceRS|HighADR_InsideDay,2839.6,4.51,128.52,2.44,29.9,0.81,12.45,4.26,0.3282,false,CHASE(P+4d)
+15,AMAGI.NS,IT Enabled Services,STALKING,5,12,147.99,Stage2|MACoil|VCP|IPO|ResilienceRS,599.3,3.92,22.64,1.61,32.5,1.98,4.6,2.63,0.2188,false,4+UP(4d)
+16,SUDARSCHEM.NS,Dyes And Pigments,EPISODIC_PIVOT,5,13,167.03,Stage2|MACoil|Reversal|MeanRevPB|IntradayRev,1134.4,3.69,40.39,0.68,21.9,0.43,6.51,3.2,0.1866,false,OK
+17,TIMETECHNO.NS,Plastic Products - Industrial,STALKING,5,16,150.73,Stage2|MACoil|Reversal|ResilienceRS|MeanRevPB,202.47,3.93,8.2,1.54,60.5,0.64,-1.86,0.99,0.0,false,OK
+18,HLEGLAS.NS,Industrial Products,STALKING,5,17,140.57,Stage2|VCP|HighADR|HighADR_InsideDay|PEG_Delayed,507.7,5.27,32.31,2.31,16.3,0.58,25.8,5.71,0.5511,false,CHASE(P+9d)
+19,ARROWGREEN.NS,Packaging,EPISODIC_PIVOT,5,18,165.65,Stage2|PocketPivot|HighADR|MeanRevPB|HighADR_InsideDay,694.85,6.31,45.64,0.09,74.5,3.46,13.67,3.75,0.2548,true,OK
+20,RPEL.NS,Electrodes & Refractories,STALKING,5,19,158.97,Stage2|HighADR|ResilienceRS|MeanRevPB|HighADR_InsideDay,2024.1,5.27,119.74,1.01,39.4,0.5,3.41,2.2,0.0,false,OK
+21,ROTO.NS,"Compressors, Pumps & Diesel Engines",EPISODIC_PIVOT,5,20,163.15,Stage2|HighADR|Reversal|MeanRevPB|IntradayRev,74.44,5.72,4.57,1.02,40.1,0.3,10.29,3.32,0.152,false,OK
+22,EICHERMOT.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,22,167.79,MACoil|Reversal|ResilienceRS|MeanRevPB|IntradayRev,8485.5,1.82,162.04,3.57,274.4,0.78,7.4,4.7,0.526,false,OK
+23,M&M.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,22,162.36,MACoil|MegaCap|Reversal|ResilienceRS|IntradayRev,3480.3,2.23,77.31,2.36,549.2,0.67,3.96,2.77,0.1635,false,OK
+24,MRF.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,22,147.43,MACoil|PocketPivot|Reversal|ResilienceRS|IntradayRev,135025.0,1.4,1855.71,4.34,38.9,1.09,3.82,3.15,0.502,true,4+UP(6d)
+25,BELRISE.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,22,138.44,Stage2|Reversal|ResilienceRS|IntradayRev|PEG_Delayed,280.18,4.01,13.17,3.26,447.4,0.69,16.54,5.05,0.5692,false,CHASE(P+7d)
+26,EXIDEIND.NS,Automobile and Auto Components,EPISODIC_PIVOT,5,22,138.01,MACoil|PocketPivot|Reversal|ResilienceRS|IntradayRev,408.55,3.1,12.11,2.39,58.9,0.82,7.14,3.66,0.5407,true,CHASE(P+4d)
+27,MEESHO.NS,Consumer Services,STALKING,5,23,161.58,Stage2|VCP|PocketPivot|ResilienceRS|MeanRevPB,277.95,4.0,10.2,2.62,310.6,0.56,7.7,3.49,0.144,true,OK
+28,RBLBANK.NS,Financial Services,EPISODIC_PIVOT,5,25,159.3,Stage2|MACoil|Reversal|MeanRevPB|IntradayRev,408.4,3.03,11.03,1.72,205.9,0.46,5.91,3.36,0.056,false,OK
+29,ANGELONE.NS,Financial Services,EPISODIC_PIVOT,5,25,156.64,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,388.8,3.76,14.35,2.54,306.3,0.52,3.23,2.27,0.0,false,OK
+30,ICICIGI.NS,Financial Services,EPISODIC_PIVOT,5,25,155.18,MACoil|PocketPivot|Reversal|ResilienceRS|IntradayRev,1733.3,2.15,35.68,1.9,102.3,2.24,2.42,2.09,0.0,true,OK
+31,ABCAPITAL.NS,Financial Services,EPISODIC_PIVOT,5,25,143.99,MACoil|Reversal|ResilienceRS|MeanRevPB|IntradayRev,408.2,2.43,9.42,0.96,88.3,0.8,-0.79,0.69,0.0,false,OK
+32,BECTORFOOD.NS,Unclassified,EPISODIC_PIVOT,5,33,154.62,Stage2|MACoil|Reversal|MeanRevPB|IntradayRev,221.79,4.06,7.95,0.91,21.9,0.68,4.05,2.51,0.0,false,OK
+33,QPOWER.NS,Unclassified,EPISODIC_PIVOT,5,33,154.62,Stage2|VCP|Reversal|MeanRevPB|IntradayRev,1692.1,4.57,75.41,1.77,38.9,0.76,6.27,2.91,0.0,false,OK
+34,KRISHNADEF.NS,Unclassified,EPISODIC_PIVOT,5,33,152.76,Stage2|HighADR|Reversal|MeanRevPB|IntradayRev,1445.0,5.61,72.39,1.56,21.3,0.84,3.56,2.27,0.0,false,OK
+35,KDDL.NS,Unclassified,EPISODIC_PIVOT,5,33,140.28,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,4544.2,4.1,164.58,1.59,18.9,0.44,-2.46,0.71,0.0,false,OK
+36,BLUESTONE.NS,Unclassified,EPISODIC_PIVOT,5,33,135.52,Stage2|VCP|Reversal|ResilienceRS|IntradayRev,779.25,3.88,29.44,2.04,30.5,0.36,18.45,6.29,0.7272,false,CHASE(P+4d)
+37,PARAS.NS,Unclassified,EPISODIC_PIVOT,5,33,125.86,Stage2|HighADR|Reversal|MeanRevPB|IntradayRev,1481.7,5.46,76.76,1.42,419.3,0.43,5.83,2.7,0.083,false,CHASE(P+6d)
+38,PRESTIGE.NS,Realty,EPISODIC_PIVOT,5,34,129.9,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,1670.0,3.13,52.14,0.42,112.9,0.52,-5.67,-0.53,0.0,false,OK
+39,ABB.NS,Capital Goods,EPISODIC_PIVOT,5,36,157.64,MACoil|Reversal|ResilienceRS|MeanRevPB|IntradayRev,7599.0,2.19,170.57,3.06,161.9,0.39,5.78,3.58,0.2977,false,OK
+40,PTCIL.NS,Capital Goods,STALKING,5,36,144.92,Stage2|VCP|Reversal|MeanRevPB|HighADR_InsideDay,25670.0,4.58,961.43,0.76,105.2,0.5,0.23,1.47,0.0,false,OK
+41,ACE.NS,Capital Goods,EPISODIC_PIVOT,5,36,120.14,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,1359.0,3.29,47.83,2.88,44.8,0.69,2.42,2.05,0.0359,false,CHASE(P+8d)
+42,BBOX.NS,Information Technology,STALKING,5,38,152.21,Stage2|VCP|HighADR|Reversal|MeanRevPB,1023.4,6.58,61.31,1.51,306.6,0.85,11.68,3.58,0.0,false,OK
+43,KPRMILL.NS,Textiles,EPISODIC_PIVOT,5,39,153.57,Stage2|Reversal|ResilienceRS|MeanRevPB|IntradayRev,1243.4,3.19,35.57,1.77,44.1,0.59,5.13,3.01,0.1226,false,OK
+44,LUMAXTECH.NS,Auto Components & Equipments,EPISODIC_PIVOT,4,1,105.55,PocketPivot|Reversal|ResilienceRS|IntradayRev,2879.9,4.58,122.37,4.69,54.5,1.45,20.81,6.37,0.7032,true,4+UP(6d) | CHASE(P+5d)
+45,THELEELA.NS,Hotels & Resorts,STALKING,4,3,121.43,Stage2|VCP|ResilienceRS|MeanRevPB,779.5,3.85,30.11,2.8,40.4,0.66,11.6,4.43,0.493,false,CHASE(P+9d)
+46,HARSHA.NS,Other Industrial Products,EPISODIC_PIVOT,4,4,123.63,Stage2|Reversal|ResilienceRS|IntradayRev,528.65,4.51,25.28,3.22,82.4,0.64,23.38,6.43,0.6714,false,CHASE(P+6d)
+47,FINEORG.NS,Specialty Chemicals,EPISODIC_PIVOT,4,8,118.52,Stage2|Reversal|ResilienceRS|IntradayRev,6966.0,4.55,328.86,3.43,35.2,0.64,22.69,6.34,0.4589,false,CHASE(P+4d)
+48,ARMEE.NS,IT Enabled Services,STALKING,4,12,117.34,VCP|PocketPivot|IPO|Reversal,338.7,4.78,16.8,2.22,18.9,1.11,19.9,5.57,0.5087,true,CHASE(P+9d)
+49,GALAPREC.NS,Industrial Products,STALKING,4,17,115.16,Stage2|HighADR|Reversal|MeanRevPB,1344.9,6.8,96.61,1.5,66.9,0.72,22.57,4.84,0.5235,false,CHASE(P+3d)
+50,GREAVESCOT.NS,"Compressors, Pumps & Diesel Engines",STALKING,4,20,107.8,Stage2|VCP|HighADR|MeanRevPB,361.95,5.68,21.06,3.63,113.8,0.19,4.01,2.31,0.2302,false,CHASE(P+9d)
+51,AEQUS.NS,Aerospace & Defense,STALKING,4,21,135.42,Stage2|MACoil|VCP|MeanRevPB,237.04,3.83,9.39,0.71,51.6,0.26,7.59,3.36,0.0025,false,OK
+52,ASTRAMICRO.NS,Aerospace & Defense,STALKING,4,21,112.68,Stage2|VCP|ResilienceRS|HighADR_InsideDay,1870.7,4.2,77.31,2.37,109.1,0.55,8.42,3.5,0.4863,false,CHASE(P+4d)
+53,BAJAJ-AUTO.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,22,138.88,MACoil|Reversal|ResilienceRS|IntradayRev,10840.0,2.24,241.07,1.46,377.8,1.47,8.17,4.67,0.2654,false,OK
+54,UNOMINDA.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,22,134.9,Stage2|Reversal|ResilienceRS|IntradayRev,1420.0,3.05,42.27,2.44,136.1,0.63,5.56,3.12,0.0,false,OK
+55,GABRIEL.NS,Automobile and Auto Components,STALKING,4,22,116.99,Stage2|PocketPivot|Reversal|ResilienceRS,1545.4,3.85,54.09,1.39,50.5,0.57,5.35,2.89,0.1391,true,4+UP(4d)
+56,FORCEMOT.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,22,116.57,VCP|Reversal|ResilienceRS|IntradayRev,27200.0,3.71,888.21,6.42,341.8,0.74,28.18,9.95,0.7778,false,CHASE(P+6d)
+57,MINDACORP.NS,Automobile and Auto Components,EPISODIC_PIVOT,4,22,114.46,Stage2|VCP|Reversal|IntradayRev,816.2,3.69,30.72,3.1,66.1,0.48,15.35,5.49,0.637,false,CHASE(P+8d)
+58,BOSCHLTD.NS,Automobile and Auto Components,STALKING,4,22,106.27,Stage2|VCP|MegaCap|MeanRevPB,2855.0,3.97,146.34,1.7,566.4,0.85,8.39,3.2,0.0914,false,CHASE(P+8d)
+59,ETERNAL.NS,Consumer Services,EPISODIC_PIVOT,4,23,122.56,MegaCap|Reversal|ResilienceRS|IntradayRev,417.0,2.27,8.59,5.23,909.9,0.54,13.87,7.65,0.5422,false,4+UP(4d)
+60,HINDPETRO.NS,Oil Gas & Consumable Fuels,EPISODIC_PIVOT,4,24,122.26,MACoil|Reversal|ResilienceRS|IntradayRev,396.0,1.96,8.24,2.11,145.2,0.4,5.4,3.52,0.5546,false,4+UP(5d)
+61,MOTILALOFS.NS,Financial Services,EPISODIC_PIVOT,4,25,141.6,PocketPivot|Reversal|ResilienceRS|IntradayRev,1352.0,3.29,40.94,4.17,175.5,0.77,12.63,5.44,0.5427,true,OK
+62,HDFCAMC.NS,Financial Services,EPISODIC_PIVOT,4,25,134.81,MACoil|Reversal|ResilienceRS|IntradayRev,2686.3,2.38,66.7,1.48,158.5,0.39,3.97,2.7,0.0902,false,OK
+63,TATACAP.NS,Financial Services,EPISODIC_PIVOT,4,25,133.06,MACoil|Reversal|ResilienceRS|IntradayRev,343.85,1.98,6.91,1.03,40.1,0.28,2.82,2.29,0.0841,false,OK
+64,ABSLAMC.NS,Financial Services,EPISODIC_PIVOT,4,25,128.92,PocketPivot|Reversal|ResilienceRS|IntradayRev,918.45,3.09,27.94,0.74,32.0,1.2,2.01,1.93,0.0013,true,OK
+65,CHOLAFIN.NS,Financial Services,EPISODIC_PIVOT,4,25,116.99,MACoil|Reversal|MeanRevPB|IntradayRev,1732.0,2.52,42.84,0.01,229.5,0.47,-1.62,0.44,0.0,false,OK
+66,SBIN.NS,Financial Services,EPISODIC_PIVOT,4,25,112.35,MACoil|MegaCap|Reversal|IntradayRev,1083.0,2.01,23.41,0.45,1047.1,0.47,-2.39,-0.14,0.0,false,OK
+67,BSE.NS,Financial Services,STALKING,4,25,105.55,Stage2|MegaCap|Reversal|MeanRevPB,4149.9,3.05,142.64,1.94,1480.6,0.81,3.97,2.51,0.1389,false,CHASE(P+8d)
+68,BAJFINANCE.NS,Financial Services,EPISODIC_PIVOT,4,25,104.83,MACoil|MegaCap|MeanRevPB|IntradayRev,1104.1,2.59,27.59,1.76,656.1,0.66,3.92,2.67,0.0914,false,CHASE(P+1d)
+69,TEXRAIL.NS,Railway Wagons,STALKING,4,27,107.68,Stage2|MACoil|ResilienceRS|MeanRevPB,115.45,3.42,3.77,0.93,15.8,0.54,-6.28,-0.6,0.0,false,OK
+70,DEEPAKNTR.NS,Chemicals,EPISODIC_PIVOT,4,30,131.06,MACoil|Reversal|ResilienceRS|IntradayRev,1597.5,2.74,43.26,0.86,24.7,0.5,6.35,3.52,0.0,false,OK
+71,PIDILITIND.NS,Chemicals,EPISODIC_PIVOT,4,30,124.52,MACoil|Reversal|MeanRevPB|IntradayRev,1589.1,2.12,30.95,0.98,114.0,0.26,1.57,1.66,0.0149,false,OK
+72,DEEPAKFERT.NS,Chemicals,EPISODIC_PIVOT,4,30,102.03,MACoil|Reversal|ResilienceRS|IntradayRev,1368.8,2.98,43.24,0.68,23.4,0.59,-7.65,-1.13,0.0,false,OK
+73,DELHIVERY.NS,Services,EPISODIC_PIVOT,4,32,128.87,MACoil|Reversal|ResilienceRS|IntradayRev,464.0,2.16,10.11,2.17,110.1,0.27,2.99,2.35,0.0,false,OK
+74,GOKEX.NS,Unclassified,EPISODIC_PIVOT,4,33,138.27,VCP|Reversal|ResilienceRS|IntradayRev,940.1,4.08,37.02,4.22,126.9,0.47,22.44,7.13,0.577,false,OK
+75,NELCAST.NS,Unclassified,EPISODIC_PIVOT,4,33,135.61,Stage2|PocketPivot|HighADR|ResilienceRS,214.36,7.88,14.7,3.43,70.4,6.61,50.97,9.11,0.3996,true,OK
+76,KWIL.NS,Unclassified,EPISODIC_PIVOT,4,33,135.05,IPO|Reversal|ResilienceRS|IntradayRev,43.51,4.02,1.84,1.94,40.0,0.79,7.58,3.27,0.3621,false,OK
+77,AEROFLEX.NS,Unclassified,EPISODIC_PIVOT,4,33,129.36,Stage2|Reversal|MeanRevPB|IntradayRev,499.4,4.53,26.27,0.22,100.0,0.29,3.99,2.34,0.0685,false,OK
+78,KMEW.NS,Unclassified,EPISODIC_PIVOT,4,33,128.74,Stage2|Reversal|MeanRevPB|IntradayRev,720.35,4.37,31.99,0.88,28.8,0.52,3.55,2.3,0.049,false,OK
+79,PROTEAN.NS,Unclassified,EPISODIC_PIVOT,4,33,125.21,Stage2|Reversal|MeanRevPB|IntradayRev,690.7,4.69,36.2,0.48,39.7,0.31,0.33,1.64,0.1645,false,OK
+80,ROLEXRINGS.NS,Unclassified,EPISODIC_PIVOT,4,33,123.53,Stage2|Reversal|MeanRevPB|IntradayRev,189.97,4.56,8.4,0.01,44.2,0.81,1.07,1.74,0.0,false,OK
+81,IDEAFORGE.NS,Unclassified,EPISODIC_PIVOT,4,33,122.82,Stage2|HighADR|Reversal|IntradayRev,820.5,5.86,49.41,1.0,52.6,0.35,0.1,1.65,0.0,false,OK
+82,PDSL.NS,Unclassified,EPISODIC_PIVOT,4,33,119.69,Stage2|Reversal|MeanRevPB|IntradayRev,443.85,4.59,20.08,1.4,20.9,0.17,-1.13,1.26,0.0,false,OK
+83,AJAXENGG.NS,Unclassified,EPISODIC_PIVOT,4,33,110.68,Stage2|VCP|PocketPivot|ResilienceRS,756.2,4.81,38.44,3.82,17.3,1.8,27.77,7.03,0.7378,true,CHASE(P+5d)
+84,ALIVUS.NS,Unclassified,EPISODIC_PIVOT,4,33,109.26,Stage2|Reversal|ResilienceRS|IntradayRev,1565.0,3.27,52.77,2.63,28.5,0.4,11.95,4.89,0.6432,false,CHASE(P+7d)
+85,SYMBIOTEC.NS,Unclassified,EPISODIC_PIVOT,4,33,108.32,IPO|Reversal|ResilienceRS|IntradayRev,1746.4,4.51,84.04,2.67,79.5,0.34,13.49,4.34,0.5801,false,CHASE(P+4d)
+86,NSE.BO,Unclassified,EPISODIC_PIVOT,4,33,107.69,IPO|MegaCap|Reversal|IntradayRev,2547.55,2.71,81.41,4.37,1329.1,0.54,11.01,4.75,0.5383,false,CHASE(P+9d)
+87,SOLARA.NS,Unclassified,EPISODIC_PIVOT,4,33,107.43,Stage2|Reversal|MeanRevPB|IntradayRev,737.2,4.54,35.8,1.95,27.6,0.49,17.86,5.22,0.5209,false,CHASE(P+9d)
+88,AKUMS.NS,Unclassified,EPISODIC_PIVOT,4,33,105.89,Stage2|Reversal|MeanRevPB|IntradayRev,906.9,3.82,35.83,2.92,41.9,0.75,18.73,6.18,0.418,false,CHASE(P+9d)
+89,JSWHL.NS,Unclassified,EPISODIC_PIVOT,4,33,104.9,MACoil|Reversal|ResilienceRS|IntradayRev,12662.0,5.33,812.86,1.67,76.8,0.55,13.67,3.79,0.3522,false,CHASE(P+7d)
+90,SHILPAMED.NS,Unclassified,EPISODIC_PIVOT,4,33,103.82,Stage2|Reversal|MeanRevPB|IntradayRev,940.2,4.77,46.19,0.43,69.4,0.45,6.95,2.96,0.2802,false,CHASE(P+9d)
+91,WAKEFIT.NS,Unclassified,EPISODIC_PIVOT,4,33,102.67,MACoil|VCP|PocketPivot|Reversal,145.06,6.02,9.97,0.66,66.7,7.5,8.04,2.85,0.2035,true,CHASE(P+9d)
+92,SHALPAINTS.NS,Unclassified,EPISODIC_PIVOT,4,33,96.14,Stage2|HighADR|Reversal|IntradayRev,115.27,6.37,11.95,0.72,218.9,2.12,2.85,2.07,0.0,false,CHASE(P+7d)
+93,SCPL.NS,Unclassified,EPISODIC_PIVOT,4,33,90.63,PocketPivot|Reversal|ResilienceRS|IntradayRev,1029.9,5.61,53.24,6.23,15.0,5.67,41.62,9.62,0.7343,true,4+UP(6d) | CHASE(P+8d)
+94,LODHA.NS,Realty,STALKING,4,34,127.58,Stage2|VCP|PocketPivot|ResilienceRS,1280.0,3.84,46.33,2.27,184.0,1.21,2.97,2.21,0.053,true,OK
+95,DLF.NS,Realty,EPISODIC_PIVOT,4,34,117.26,Reversal|ResilienceRS|MeanRevPB|IntradayRev,788.15,2.25,16.58,1.71,173.1,0.36,0.17,1.02,0.0,false,OK
+96,BALRAMCHIN.NS,Fast Moving Consumer Goods,STALKING,4,35,123.47,Stage2|MACoil|PocketPivot|ResilienceRS,688.4,3.57,20.81,1.55,74.0,1.3,1.78,1.85,0.0,true,OK
+97,HONASA.NS,Fast Moving Consumer Goods,STALKING,4,35,104.34,Stage2|VCP|Reversal|ResilienceRS,582.0,3.67,21.39,3.18,132.1,0.7,13.31,5.02,0.3792,false,CHASE(P+8d)
+98,EMAMILTD.NS,Fast Moving Consumer Goods,EPISODIC_PIVOT,4,35,99.71,MACoil|Reversal|ResilienceRS|IntradayRev,436.8,3.08,13.35,2.46,59.4,1.44,4.96,2.89,0.0706,false,CHASE(P+2d)
+99,SIEMENS.NS,Capital Goods,EPISODIC_PIVOT,4,36,131.84,MACoil|Reversal|ResilienceRS|IntradayRev,3781.3,2.45,103.04,1.7,130.8,0.36,4.21,2.73,0.2443,false,OK
+100,MTARTECH.NS,Capital Goods,STALKING,4,36,131.24,Stage2|MACoil|Reversal|MeanRevPB,7188.0,3.3,241.11,2.48,159.3,0.31,4.25,2.6,0.2046,false,OK
+101,SYRMA.NS,Capital Goods,STALKING,4,36,130.1,Stage2|Reversal|MeanRevPB|HighADR_InsideDay,1651.5,4.0,69.24,1.18,219.8,1.41,4.45,2.53,0.1283,false,OK
+102,ZENTEC.NS,Capital Goods,EPISODIC_PIVOT,4,36,115.63,Stage2|MACoil|Reversal|IntradayRev,1827.8,4.09,72.54,0.63,167.8,0.46,-2.02,0.93,0.0,false,OK
+103,JYOTICNC.NS,Capital Goods,STALKING,4,36,112.35,Stage2|VCP|PocketPivot|ResilienceRS,1229.8,3.77,41.82,3.67,69.3,1.32,10.83,4.53,0.2783,true,4+UP(4d)
+104,DATAPATTNS.NS,Capital Goods,STALKING,4,36,107.21,Stage2|MegaCap|MeanRevPB|HighADR_InsideDay,5075.0,4.26,197.92,3.41,662.0,0.67,17.07,5.81,0.6023,false,CHASE(P+7d)
+105,CPPLUS.NS,Capital Goods,STALKING,4,36,100.75,Stage2|VCP|MeanRevPB|HighADR_InsideDay,4579.5,4.2,179.47,2.15,115.2,1.65,9.43,3.84,0.1715,false,CHASE(P+1d)
+106,TECHM.NS,Information Technology,EPISODIC_PIVOT,4,38,101.22,MegaCap|Reversal|MeanRevPB|IntradayRev,918.0,2.86,24.91,0.21,510.8,0.52,1.56,1.75,0.0,false,4+UP(4d)
+107,WELSPUNLIV.NS,Textiles,EPISODIC_PIVOT,4,39,115.31,Stage2|Reversal|MeanRevPB|IntradayRev,271.65,3.73,11.64,0.91,100.3,0.23,-1.76,1.07,0.0,false,OK
+108,LT.NS,Construction,STALKING,4,41,129.25,MACoil|MegaCap|Reversal|MeanRevPB,4200.0,1.65,74.94,1.57,675.9,0.39,3.89,2.92,0.2322,false,OK
+109,SAMBHV.NS,Iron & Steel Products,STALKING,3,11,117.54,Stage2|Reversal|MeanRevPB,183.0,3.41,6.14,1.69,24.4,0.42,6.14,3.17,0.1566,false,OK
+110,EMUDHRA.NS,IT Enabled Services,STALKING,3,12,123.13,VCP|Reversal|ResilienceRS,619.45,5.97,42.14,4.16,35.1,0.54,76.18,12.88,0.5609,false,OK
+111,ROSSTECH.NS,Aerospace & Defense,STALKING,3,21,107.19,Stage2|HighADR|HighADR_InsideDay,1535.8,5.84,91.59,0.06,30.7,0.46,2.81,2.1,0.0,false,OK
+112,RKFORGE.NS,Automobile and Auto Components,FOCUS,3,22,117.64,Stage2|VCP|ResilienceRS,915.15,3.65,34.42,3.91,78.0,0.63,15.33,5.49,0.5155,false,OK
+113,APOLLOTYRE.NS,Automobile and Auto Components,EPISODIC_PIVOT,3,22,108.39,MACoil|Reversal|IntradayRev,429.85,2.78,13.01,0.76,46.6,0.63,2.63,2.13,0.0955,false,OK
+114,SHRIPISTON.NS,Automobile and Auto Components,STALKING,3,22,98.34,Stage2|Reversal|ResilienceRS,4750.5,3.7,188.32,1.98,55.1,0.68,11.18,4.26,0.5622,false,4+UP(6d)
+115,ATHERENERG.NS,Automobile and Auto Components,STALKING,3,22,87.2,Stage2|Reversal|MeanRevPB,2097.7,3.58,78.25,2.41,336.5,0.64,9.55,3.96,0.4867,false,CHASE(P+9d)
+116,SCHAEFFLER.NS,Automobile and Auto Components,EPISODIC_PIVOT,3,22,85.48,MACoil|Reversal|IntradayRev,3656.8,2.24,84.59,0.22,25.5,0.36,-3.67,-0.55,0.0,false,OK
+117,ENDURANCE.NS,Automobile and Auto Components,EPISODIC_PIVOT,3,22,69.72,Reversal|ResilienceRS|IntradayRev,3148.6,3.71,127.11,4.19,93.1,0.88,22.97,7.14,0.6546,false,4+UP(4d) | CHASE(P+2d)
+118,TRENT.NS,Consumer Services,EPISODIC_PIVOT,3,23,109.42,Reversal|ResilienceRS|IntradayRev,3378.0,2.61,86.37,2.54,447.3,0.86,3.85,2.63,0.0,false,OK
+119,INDHOTEL.NS,Consumer Services,EPISODIC_PIVOT,3,23,107.74,Reversal|ResilienceRS|IntradayRev,925.3,2.75,26.09,1.9,323.6,0.81,3.05,2.29,0.0,false,OK
+120,ITCHOTELS.NS,Consumer Services,STALKING,3,23,85.52,Reversal|ResilienceRS|MeanRevPB,201.05,2.59,4.84,3.29,100.6,0.31,2.26,2.01,0.0,false,4+UP(4d)
+121,PETRONET.NS,Oil Gas & Consumable Fuels,EPISODIC_PIVOT,3,24,108.94,Reversal|MeanRevPB|IntradayRev,336.95,2.39,8.76,1.48,96.1,0.98,3.62,2.53,0.0,false,OK
+122,360ONE.NS,Financial Services,STALKING,3,25,112.23,Reversal|ResilienceRS|MeanRevPB,1285.0,2.86,36.34,2.97,106.4,0.62,7.32,3.8,0.2513,false,OK
+123,KOTAKBANK.NS,Financial Services,STALKING,3,25,105.96,MegaCap|ResilienceRS|MeanRevPB,521.7,2.18,11.17,2.49,704.0,0.93,2.64,2.19,0.0,false,OK
+124,MCX.NS,Financial Services,STALKING,3,25,99.33,Stage2|MegaCap|MeanRevPB,3908.5,3.05,123.03,1.65,787.2,0.49,0.21,1.36,0.0,false,OK
+125,HDFCLIFE.NS,Financial Services,EPISODIC_PIVOT,3,25,98.72,MACoil|Reversal|IntradayRev,581.85,2.31,13.39,0.74,121.6,0.7,0.5,1.24,0.0202,false,OK
+126,BANKINDIA.NS,Financial Services,EPISODIC_PIVOT,3,25,97.8,VCP|Reversal|IntradayRev,160.2,3.63,5.77,0.83,231.6,0.21,-0.77,1.17,0.0,false,OK
+127,PNB.NS,Financial Services,EPISODIC_PIVOT,3,25,92.63,Reversal|MeanRevPB|IntradayRev,143.55,2.86,4.24,0.9,324.5,0.44,-2.14,0.52,0.0,false,OK
+128,GROWW.NS,Financial Services,STALKING,3,25,84.73,Stage2|MegaCap|Reversal,249.0,3.25,7.56,3.58,571.3,0.53,12.59,5.41,0.4176,false,CHASE(P+8d)
+129,POLICYBZR.NS,Financial Services,EPISODIC_PIVOT,3,25,84.35,VCP|Reversal|IntradayRev,1266.5,3.6,42.34,3.52,310.9,0.44,8.68,3.93,0.3928,false,CHASE(P+1d)
+130,ANANDRATHI.NS,Financial Services,EPISODIC_PIVOT,3,25,83.16,Reversal|MeanRevPB|IntradayRev,2490.0,1.87,54.73,1.92,91.7,1.01,4.22,2.9,0.3135,false,CHASE(P+9d)
+131,ICICIBANK.NS,Financial Services,STALKING,3,25,73.33,MegaCap|Reversal|MeanRevPB,1623.8,1.67,28.28,1.88,1669.7,0.76,0.9,1.23,0.0,false,20DMA-REJ
+132,FLUOROCHEM.NS,Chemicals,STALKING,3,30,109.43,Stage2|VCP|MeanRevPB,5527.1,3.79,194.14,2.91,141.7,1.06,17.65,6.39,0.2248,false,OK
+133,HSCL.NS,Chemicals,EPISODIC_PIVOT,3,30,106.06,Reversal|ResilienceRS|IntradayRev,566.95,4.24,21.13,0.49,220.8,0.84,6.17,3.06,0.0,false,OK
+134,PRIVISCL.NS,Chemicals,EPISODIC_PIVOT,3,30,85.95,Reversal|ResilienceRS|IntradayRev,4109.7,2.63,107.96,4.19,58.5,0.9,13.86,6.43,0.6594,false,CHASE(P+7d)
+135,JUBLINGREA.NS,Chemicals,STALKING,3,30,77.77,MACoil|Reversal|ResilienceRS,625.05,3.9,29.44,1.21,138.5,0.23,6.96,3.01,0.1141,false,CHASE(P+4d)
+136,IGIL.NS,Services,STALKING,3,32,95.39,Stage2|MeanRevPB|HighADR_InsideDay,457.85,4.05,17.66,1.2,54.2,0.21,-0.53,1.29,0.0,false,OK
+137,ECLERX.NS,Services,STALKING,3,32,79.23,MACoil|VCP|ResilienceRS,1652.4,3.61,60.91,0.68,20.1,0.34,9.4,3.95,0.2756,false,CHASE(P+5d)
+138,IVALUE.NS,Unclassified,CANDIDATE,3,33,112.7,PocketPivot|ResilienceRS|PEG_Delayed,336.94,9.36,26.25,3.36,217.6,1.31,48.88,7.99,0.5392,true,OK
+139,MANIPALHOS.NS,Unclassified,CANDIDATE,3,33,109.22,IPO|Reversal|ResilienceRS,807.9,3.41,26.76,3.42,56.2,0.35,17.67,6.66,0.3071,false,OK
+140,DIACABS.NS,Unclassified,EPISODIC_PIVOT,3,33,106.78,Stage2|Reversal|IntradayRev,386.2,4.91,18.97,0.7,78.2,0.87,14.16,4.43,0.1444,false,OK
+141,KITEX.NS,Unclassified,EPISODIC_PIVOT,3,33,104.62,Reversal|ResilienceRS|IntradayRev,175.16,6.83,10.11,2.83,145.4,0.3,9.16,3.2,0.0,false,OK
+142,DBL.NS,Unclassified,EPISODIC_PIVOT,3,33,99.94,PocketPivot|Reversal|ResilienceRS,392.5,3.54,14.57,0.63,37.4,29.43,1.91,1.92,0.0,true,OK
+143,BANCOINDIA.NS,Unclassified,EPISODIC_PIVOT,3,33,94.16,Stage2|Reversal|IntradayRev,673.7,4.28,32.34,0.12,105.3,0.2,-1.66,1.19,0.0,false,OK
+144,KALAMANDIR.NS,Unclassified,EPISODIC_PIVOT,3,33,91.54,MACoil|Reversal|IntradayRev,86.78,5.71,5.41,0.05,40.0,0.41,-4.87,0.87,0.0,false,OK
+145,ARIS.NS,Unclassified,STALKING,3,33,90.49,Stage2|HighADR|HighADR_InsideDay,180.79,6.9,13.97,0.51,36.9,0.26,-7.58,0.73,0.0,false,OK
+146,CHALET.NS,Unclassified,EPISODIC_PIVOT,3,33,84.4,Reversal|ResilienceRS|IntradayRev,954.35,2.61,23.33,4.06,17.3,1.06,11.12,5.63,0.6525,false,CHASE(P+8d)
+147,SETL.NS,Unclassified,STALKING,3,33,83.96,Stage2|HighADR|MeanRevPB,502.95,5.66,31.95,2.85,41.0,0.71,34.0,7.01,0.6229,false,CHASE(P+9d)
+148,SHAILY.NS,Unclassified,STALKING,3,33,83.65,Stage2|Reversal|MeanRevPB,3785.7,3.97,153.11,3.02,60.2,0.38,12.38,4.51,0.6021,false,CHASE(P+8d)
+149,KIRLPNU.NS,Unclassified,EPISODIC_PIVOT,3,33,83.57,VCP|Reversal|IntradayRev,740.6,4.98,35.76,2.74,18.5,0.3,18.08,5.29,0.5973,false,CHASE(P+9d)
+150,APLLTD.NS,Unclassified,STALKING,3,33,82.76,Stage2|Reversal|MeanRevPB,1142.5,3.64,44.18,3.21,62.3,0.55,13.73,4.98,0.543,false,CHASE(P+9d)
+151,VEEGALAND.NS,Unclassified,EPISODIC_PIVOT,3,33,81.68,VCP|Reversal|IntradayRev,143.49,4.62,5.59,0.2,18.5,0.06,-7.0,-0.37,0.0,false,OK
+152,RELIGARE.NS,Unclassified,STALKING,3,33,81.57,MACoil|Reversal|ResilienceRS,231.63,2.95,6.64,1.21,18.5,0.36,5.2,3.04,0.4638,false,CHASE(P+3d)
+153,QUICKHEAL.NS,Unclassified,STALKING,3,33,78.61,Stage2|VCP|HighADR,217.46,8.73,19.67,1.76,357.1,0.13,55.54,7.9,0.2663,false,CHASE(P+9d)
+154,SHADOWFAX.NS,Unclassified,STALKING,3,33,77.78,Stage2|VCP|IPO,333.95,3.63,12.37,2.4,76.7,0.51,8.9,3.8,0.2108,false,CHASE(P+9d)
+155,ARFIN.NS,Unclassified,STALKING,3,33,77.29,Stage2|VCP|MeanRevPB,117.85,4.84,5.45,2.73,32.9,0.97,23.7,6.64,0.1786,false,CHASE(P+8d)
+156,TALBROAUTO.NS,Unclassified,STALKING,3,33,77.28,Stage2|VCP|MeanRevPB,439.55,4.7,21.97,1.89,39.2,0.2,7.4,3.04,0.1776,false,CHASE(P+6d)
+157,UNIMECH.NS,Unclassified,STALKING,3,33,75.94,Stage2|Reversal|MeanRevPB,1935.9,4.63,92.37,1.18,36.4,0.42,6.66,2.93,0.0881,false,CHASE(P+8d)
+158,BLACKBUCK.NS,Unclassified,EPISODIC_PIVOT,3,33,62.92,MACoil|PocketPivot|ResilienceRS,563.3,3.49,18.81,1.51,24.0,1.99,11.31,4.72,0.5538,true,4+UP(4d) | CHASE(P+1d)
+159,SYNCOMF.NS,Unclassified,STALKING,3,33,51.72,Stage2|HighADR|MeanRevPB,28.89,7.64,2.06,1.98,140.7,0.64,6.81,2.65,0.1402,false,20DMA-REJ | CHASE(P+9d)
+160,ABDL.NS,Fast Moving Consumer Goods,STALKING,3,35,94.19,Stage2|Reversal|MeanRevPB,850.25,4.0,30.96,2.05,36.1,0.63,-0.26,1.32,0.0,false,OK
+161,DOMS.NS,Fast Moving Consumer Goods,EPISODIC_PIVOT,3,35,59.98,MACoil|Reversal|IntradayRev,2152.2,4.42,108.46,0.1,16.6,5.13,-3.88,0.79,0.0,false,CHASE(P+8d)
+162,ENRIN.NS,Capital Goods,EPISODIC_PIVOT,3,36,101.63,MACoil|Reversal|IntradayRev,3318.0,2.86,88.06,2.23,143.0,0.4,3.05,2.31,0.0,false,OK
+163,BEML.NS,Capital Goods,STALKING,3,36,98.68,Stage2|Reversal|MeanRevPB,2382.0,3.85,84.06,2.29,179.3,0.45,1.98,1.93,0.0033,false,OK
+164,WELCORP.NS,Capital Goods,STALKING,3,36,97.66,Stage2|Reversal|MeanRevPB,2345.0,3.44,84.54,0.37,110.2,0.37,1.54,1.81,0.0,false,OK
+165,BEL.NS,Capital Goods,EPISODIC_PIVOT,3,36,88.1,MACoil|Reversal|IntradayRev,406.3,2.18,9.22,0.52,493.3,0.73,-0.91,0.62,0.0,false,OK
+166,INOXINDIA.NS,Capital Goods,STALKING,3,36,83.25,Stage2|VCP|Reversal,2658.8,4.49,120.49,3.78,128.5,0.39,18.44,5.58,0.6721,false,CHASE(P+9d)
+167,TIMKEN.NS,Capital Goods,STALKING,3,36,80.97,MACoil|Reversal|ResilienceRS,3196.9,2.64,84.3,1.97,20.0,0.78,5.09,3.08,0.5201,false,CHASE(P+2d)
+168,ZENSARTECH.NS,Information Technology,EPISODIC_PIVOT,3,38,102.21,Reversal|ResilienceRS|IntradayRev,557.45,3.22,17.19,0.7,37.3,0.21,5.22,2.97,0.0,false,OK
+169,HCLTECH.NS,Information Technology,STALKING,3,38,98.46,Stage2|ResilienceRS|MeanRevPB,1434.5,3.0,38.91,0.16,460.0,0.65,2.32,2.03,0.0,false,OK
+170,TCS.NS,Information Technology,STALKING,3,38,85.31,MACoil|MegaCap|ResilienceRS,2518.9,2.56,62.9,0.07,806.1,0.56,-1.79,0.39,0.0,false,OK
+171,CYIENT.NS,Information Technology,STALKING,3,38,75.79,Stage2|VCP|MeanRevPB,1433.9,4.24,59.75,2.89,147.8,0.3,17.92,5.77,0.2383,false,CHASE(P+6d)
+172,CEMPRO.NS,Construction,STALKING,3,41,105.88,Stage2|VCP|MeanRevPB,1355.6,4.24,57.17,0.87,35.1,1.23,5.18,2.7,0.3408,false,OK
+173,ENGINERSIN.NS,Construction,STALKING,3,41,78.12,Stage2|VCP|ResilienceRS,338.8,4.08,12.69,3.14,157.4,0.79,12.07,4.63,0.49,false,CHASE(P+7d)
+174,KALYANKJIL.NS,Consumer Durables,STALKING,3,43,66.09,Stage2|MegaCap|MeanRevPB,694.75,3.95,27.02,1.93,658.3,1.19,0.95,1.67,0.1937,false,CHASE(P+8d)
+175,BHARATFORG.NS,Automobile and Auto Components,STALKING,2,22,82.63,MACoil|Reversal,1829.4,2.78,46.48,0.55,321.2,0.43,2.78,2.22,0.0,false,OK
+176,MOTHERSON.NS,Automobile and Auto Components,STALKING,2,22,77.77,Reversal|MeanRevPB,164.46,2.94,4.36,0.17,337.7,0.36,1.19,1.61,0.0,false,OK
+177,SONACOMS.NS,Automobile and Auto Components,EPISODIC_PIVOT,2,22,61.26,ResilienceRS|IntradayRev,1034.0,2.67,27.07,4.11,195.6,0.71,11.96,5.72,0.4235,false,CHASE(P+1d)
+178,SANSERA.NS,Automobile and Auto Components,STALKING,2,22,60.41,Stage2|Reversal,5486.9,3.5,183.11,3.7,149.3,1.25,12.74,5.15,0.3669,false,CHASE(P+1d)
+179,TENNIND.NS,Automobile and Auto Components,CANDIDATE,2,22,60.29,Reversal|ResilienceRS,522.6,4.37,22.63,2.76,167.0,0.54,17.22,5.46,0.359,false,CHASE(P+3d)
+180,SWIGGY.NS,Consumer Services,CANDIDATE,2,23,88.62,MegaCap|Reversal,202.0,6.02,11.54,0.78,1346.3,1.02,7.26,2.88,0.2796,false,OK
+181,PWL.NS,Consumer Services,STALKING,2,23,85.63,Stage2|MeanRevPB,141.86,3.57,4.99,1.25,114.0,0.41,4.58,2.67,0.0802,false,OK
+182,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,STALKING,2,24,90.02,Stage2|MeanRevPB,311.75,3.69,11.44,2.58,30.7,0.64,5.77,2.97,0.4051,false,OK
+183,IOC.NS,Oil Gas & Consumable Fuels,STALKING,2,24,86.22,MACoil|ResilienceRS,147.3,1.82,2.58,1.91,157.1,0.74,4.84,3.48,0.152,false,OK
+184,ICICIAMC.NS,Financial Services,STALKING,2,25,88.05,MACoil|Reversal,2967.5,1.68,49.78,1.34,60.1,0.48,2.52,2.17,0.4821,false,OK
+185,KFINTECH.NS,Financial Services,STALKING,2,25,85.46,MACoil|MeanRevPB,995.0,2.96,29.57,1.83,83.6,0.59,4.45,2.75,0.1331,false,OK
+186,BAJAJFINSV.NS,Financial Services,STALKING,2,25,76.39,MACoil|Reversal,1822.7,2.2,39.11,0.32,174.1,0.58,1.36,1.59,0.0129,false,OK
+187,AUBANK.NS,Financial Services,EPISODIC_PIVOT,2,25,73.93,MACoil|IntradayRev,965.5,2.32,22.49,0.62,231.3,1.72,0.62,1.31,0.0,false,OK
+188,HDFCBANK.NS,Financial Services,CANDIDATE,2,25,69.62,MegaCap|Reversal,847.9,1.84,15.9,2.33,1937.4,0.5,-0.07,0.77,0.0,false,OK
+189,INDUSINDBK.NS,Financial Services,STALKING,2,25,61.87,MACoil|MeanRevPB,1008.3,2.84,29.36,2.57,287.6,0.62,7.17,3.7,0.5603,false,CHASE(P+8d)
+190,BANKBARODA.NS,Financial Services,EPISODIC_PIVOT,2,25,54.64,Reversal|IntradayRev,289.55,2.88,8.69,1.97,296.7,0.35,6.6,3.45,0.0786,false,CHASE(P+8d)
+191,IDFCFIRSTB.NS,Financial Services,STALKING,2,25,54.23,MACoil|MeanRevPB,80.8,2.81,2.07,0.08,204.3,1.01,-5.83,-1.15,0.0,false,OK
+192,PGIL.NS,Garments & Apparels,STALKING,2,26,60.92,Stage2|MeanRevPB,1666.1,4.06,76.76,2.75,30.1,0.95,11.71,4.06,0.5291,false,CHASE(P+8d)
+193,MPIMANIPAL.NS,Financial Technology (Fintech),EPISODIC_PIVOT,2,28,82.02,PocketPivot|ResilienceRS,321.25,5.82,18.54,0.73,85.9,16.99,6.28,2.71,0.0,true,OK
+194,VEDPOWER.NS,Power,CANDIDATE,2,29,69.59,Reversal|ResilienceRS,33.39,4.1,1.38,0.01,58.9,0.5,-1.88,1.01,0.0,false,OK
+195,NHPC.NS,Power,STALKING,2,29,64.87,MACoil|Reversal,77.5,1.85,1.55,0.54,56.1,0.55,-0.93,0.42,0.0,false,OK
+196,ACMESOLAR.NS,Power,STALKING,2,29,64.23,Stage2|MeanRevPB,409.35,3.06,13.2,0.1,33.0,0.5,-3.3,0.29,0.0266,false,OK
+197,TORNTPOWER.NS,Power,EPISODIC_PIVOT,2,29,63.61,PocketPivot|ResilienceRS,1254.5,2.46,31.28,2.04,24.1,2.26,8.41,4.48,0.1378,true,4+UP(5d)
+198,SJVN.NS,Power,EPISODIC_PIVOT,2,29,55.5,Reversal|IntradayRev,57.52,4.45,3.41,0.69,201.5,0.14,6.27,2.69,0.2644,false,CHASE(P+6d)
+199,CLEANMAX.NS,Power,STALKING,2,29,45.45,MACoil|IPO,1290.4,2.66,35.76,0.71,20.2,0.3,1.48,1.73,0.0042,false,CHASE(P+6d)
+200,SOLARINDS.NS,Chemicals,STALKING,2,30,76.89,MACoil|MeanRevPB,20250.0,2.71,525.36,1.54,200.5,0.84,2.18,1.98,0.0,false,OK
+201,AETHER.NS,Chemicals,STALKING,2,30,59.36,VCP|Reversal,2109.7,3.83,76.02,4.56,78.4,0.64,17.35,6.2,0.5536,false,CHASE(P+8d)
+202,INDIGO.NS,Services,STALKING,2,32,61.91,Reversal|MeanRevPB,5385.0,2.04,138.71,0.12,488.2,0.52,-2.34,0.23,0.0,false,OK
+203,MOIL.NS,Unclassified,CANDIDATE,2,33,85.43,PocketPivot|Reversal,234.35,2.89,5.68,1.84,15.4,0.9,8.75,4.69,0.3874,true,OK
+204,MBAPL.NS,Unclassified,CANDIDATE,2,33,81.31,Reversal|ResilienceRS,204.7,2.39,4.83,3.27,16.1,2.3,6.7,3.9,0.1132,false,OK
+205,EXICOM.NS,Unclassified,EPISODIC_PIVOT,2,33,79.62,Reversal|IntradayRev,134.63,6.03,7.29,0.0,31.7,0.39,8.55,3.17,0.0,false,OK
+206,SHIPROCKET.NS,Unclassified,CANDIDATE,2,33,79.62,IPO|Reversal,117.95,4.43,4.14,-0.31,60.0,0.7,7.49,3.5,0.0,false,OK
+207,STAR.NS,Unclassified,STALKING,2,33,79.62,MACoil|ResilienceRS,992.15,2.76,26.52,0.03,25.0,0.52,5.23,3.12,0.0,false,OK
+208,EDELALTS.NS,Unclassified,CANDIDATE,2,33,78.83,IPO|Reversal,1931.7,4.05,61.4,,15.7,,3.51,2.4,0.0,false,OK
+209,GMMPFAUDLR.NS,Unclassified,STALKING,2,33,77.96,Stage2|HighADR,1441.2,5.15,77.39,1.09,48.0,0.56,3.46,2.23,0.032,false,OK
+210,DYNAMATECH.NS,Unclassified,STALKING,2,33,77.37,Stage2|MeanRevPB,14716.0,3.11,457.36,2.31,16.9,0.71,2.44,2.07,0.0803,false,OK
+211,NITCO.NS,Unclassified,EPISODIC_PIVOT,2,33,72.48,PocketPivot|ResilienceRS,77.13,4.86,3.51,0.21,26.7,7.83,0.43,1.61,0.0,true,OK
+212,TIMEX.NS,Unclassified,EPISODIC_PIVOT,2,33,62.65,Reversal|IntradayRev,719.65,5.05,39.23,0.12,26.6,0.54,-6.62,0.38,0.0,false,OK
+213,BLSE.NS,Unclassified,STALKING,2,33,59.32,Stage2|VCP,182.98,4.82,9.38,2.82,29.3,1.54,23.4,6.13,0.6469,false,CHASE(P+9d)
+214,SJS.NS,Unclassified,STALKING,2,33,58.92,MACoil|Reversal,2229.3,2.96,67.46,1.83,16.2,0.4,8.33,4.02,0.6201,false,CHASE(P+5d)
+215,MKJEWELS.NS,Unclassified,CANDIDATE,2,33,58.56,IPO|Reversal,206.83,5.75,11.04,,63.2,,39.4,8.97,0.5966,false,CHASE(P+4d)
+216,SEDEMAC.NS,Unclassified,STALKING,2,33,58.5,VCP|IPO,3754.7,4.03,146.24,3.04,49.0,0.72,10.08,4.02,0.592,false,CHASE(P+9d)
+217,CENTUM.NS,Unclassified,STALKING,2,33,58.41,Stage2|Reversal,5095.5,4.97,229.73,3.03,110.5,0.46,24.74,7.0,0.5865,false,CHASE(P+8d)
+218,INDOMIM.NS,Unclassified,CANDIDATE,2,33,56.4,IPO|Reversal,1504.5,3.82,58.92,2.9,116.9,0.46,10.65,4.15,0.452,false,CHASE(P+9d)
+219,HTEL.NS,Unclassified,EPISODIC_PIVOT,2,33,55.22,Reversal|IntradayRev,76.82,5.82,5.19,0.34,19.9,0.32,7.46,2.78,0.3737,false,CHASE(P+8d)
+220,RENTOMOJO.NS,Unclassified,CANDIDATE,2,33,55.03,IPO|Reversal,658.65,4.68,31.74,2.16,61.9,0.64,9.61,3.54,0.3609,false,CHASE(P+2d)
+221,AARTIPHARM.NS,Unclassified,STALKING,2,33,54.5,Stage2|MeanRevPB,1168.7,4.55,49.33,2.72,61.2,0.4,14.79,4.98,0.3256,false,CHASE(P+8d)
+222,MILKYMIST.NS,Unclassified,CANDIDATE,2,33,54.44,IPO|ResilienceRS,324.15,4.25,12.65,0.84,40.3,1.25,-8.1,-0.65,0.0,false,OK
+223,VENUSPIPES.NS,Unclassified,STALKING,2,33,53.08,Stage2|MeanRevPB,1798.6,3.31,60.59,0.55,17.2,0.32,5.86,3.08,0.2308,false,CHASE(P+7d)
+224,MIIL.NS,Unclassified,EPISODIC_PIVOT,2,33,53.02,Reversal|IntradayRev,736.45,4.88,38.87,0.75,18.6,1.01,9.89,3.45,0.2272,false,CHASE(P+9d)
+225,AVALON.NS,Unclassified,STALKING,2,33,27.81,Stage2|HighADR,2098.0,5.09,108.51,0.57,60.9,0.68,9.38,3.39,0.2131,false,20DMA-REJ | CHASE(P+7d)
 226,PHOENIXLTD.NS,Realty,STALKING,2,34,84.59,Stage2|ResilienceRS,2414.5,3.21,76.19,2.98,191.6,0.63,9.69,4.37,0.3636,false,OK
 227,ABREL.NS,Realty,EPISODIC_PIVOT,2,34,59.13,MACoil|IntradayRev,1211.6,3.17,37.5,0.52,17.5,0.36,-3.96,-0.0,0.0,false,OK
 228,HINDUNILVR.NS,Fast Moving Consumer Goods,STALKING,2,35,64.87,MACoil|Reversal,2122.0,2.01,42.78,1.5,335.2,0.36,-0.23,0.78,0.0,false,OK
@@ -238,23 +238,23 @@ Rank,Symbol,Industry,Bucket,ScreenHitCount,ThemeRSRank,ConfluenceScore,ScreenHit
 237,GRASIM.NS,Construction Materials,STALKING,2,40,69.54,MACoil|MeanRevPB,3120.2,2.18,66.15,0.55,198.0,0.85,1.19,1.51,0.0816,false,OK
 238,TITAN.NS,Consumer Durables,STALKING,2,43,74.02,MACoil|MeanRevPB,4721.0,2.27,97.89,0.38,447.9,0.56,2.49,2.12,0.15,false,OK
 239,CROMPTON.NS,Consumer Durables,EPISODIC_PIVOT,2,43,46.1,Reversal|IntradayRev,213.17,4.21,9.07,0.56,222.5,0.4,1.77,1.89,0.4091,false,CHASE(P+7d)
-240,TVSMOTOR.NS,Automobile and Auto Components,CANDIDATE,1,21,53.46,Reversal,4328.1,2.35,113.54,-0.22,333.7,0.85,1.27,1.63,0.0,false,OK
-241,HEROMOTOCO.NS,Automobile and Auto Components,CANDIDATE,1,21,49.29,Reversal,5330.0,2.43,131.18,-0.23,336.4,0.79,0.05,1.11,0.0,false,OK
-242,CEATLTD.NS,Automobile and Auto Components,CANDIDATE,1,21,44.27,Reversal,3430.6,2.63,96.47,-0.23,23.3,0.75,-2.03,0.49,0.0,false,OK
-243,CRAFTSMAN.NS,Automobile and Auto Components,STALKING,1,21,39.46,Stage2,14001.0,3.68,526.5,3.91,62.1,0.81,16.92,5.91,0.6049,false,CHASE(P+1d)
-244,MARUTI.NS,Automobile and Auto Components,CANDIDATE,1,21,37.66,Reversal,12878.0,2.04,291.14,-0.18,426.9,0.35,-3.06,-0.34,0.0,false,OK
-245,TMPV.NS,Automobile and Auto Components,CANDIDATE,1,21,31.44,Reversal,246.4,2.48,6.85,-2.73,237.1,0.89,-6.44,-1.12,0.0,false,OK
-246,HYUNDAI.NS,Automobile and Auto Components,CANDIDATE,1,21,30.38,Reversal,1818.0,2.09,39.18,-4.01,113.7,0.69,-5.93,-1.79,0.0,false,OK
-247,ZFCVINDIA.NS,Automobile and Auto Components,CANDIDATE,1,21,30.38,Reversal,1961.6,2.99,61.46,-2.64,20.7,0.84,-8.32,-1.36,0.0,false,OK
-248,JBMA.NS,Automobile and Auto Components,CANDIDATE,1,21,14.69,Reversal,432.4,4.46,24.03,-1.75,86.9,0.37,-5.91,0.54,0.0,false,CHASE(P+5d)
-249,LENSKART.NS,Consumer Services,STALKING,1,22,53.15,MeanRevPB,721.0,2.42,17.59,0.74,325.5,0.79,1.22,1.59,0.0375,false,OK
-250,CARTRADE.NS,Consumer Services,CANDIDATE,1,22,43.9,Reversal,2342.6,4.15,99.91,-2.27,78.6,0.43,-4.18,0.5,0.0,false,OK
-251,DEVYANI.NS,Consumer Services,CANDIDATE,1,22,42.56,Reversal,121.01,3.46,4.41,-0.6,20.0,1.15,-3.85,0.33,0.0,false,OK
-252,NAUKRI.NS,Consumer Services,CANDIDATE,1,22,40.53,Reversal,1150.0,2.94,34.19,-1.63,127.0,0.76,-3.48,0.08,0.0,false,OK
-253,BLS.NS,Consumer Services,STALKING,1,22,38.85,VCP,278.2,5.73,17.88,2.38,229.0,0.46,25.11,5.56,0.5964,false,CHASE(P+9d)
-254,NYKAA.NS,Consumer Services,CANDIDATE,1,22,35.88,ResilienceRS,385.6,2.69,9.37,2.67,191.5,0.55,9.66,5.06,0.3981,false,CHASE(P+8d)
-255,VMM.NS,Consumer Services,CANDIDATE,1,22,31.93,Reversal,84.9,3.9,3.56,-1.22,177.4,0.39,-10.36,-1.0,0.0,false,OK
-256,LEMONTREE.NS,Consumer Services,CANDIDATE,1,22,29.9,Reversal,113.06,2.4,3.01,-1.87,27.6,0.43,-9.33,-2.34,0.0,false,OK
+240,TVSMOTOR.NS,Automobile and Auto Components,CANDIDATE,1,22,52.97,Reversal,4328.1,2.35,113.54,-0.22,333.7,0.85,1.27,1.63,0.0,false,OK
+241,HEROMOTOCO.NS,Automobile and Auto Components,CANDIDATE,1,22,48.81,Reversal,5330.0,2.43,131.18,-0.23,336.4,0.79,0.05,1.11,0.0,false,OK
+242,CEATLTD.NS,Automobile and Auto Components,CANDIDATE,1,22,43.79,Reversal,3430.6,2.63,96.47,-0.23,23.3,0.75,-2.03,0.49,0.0,false,OK
+243,CRAFTSMAN.NS,Automobile and Auto Components,STALKING,1,22,38.98,Stage2,14001.0,3.68,526.5,3.91,62.1,0.81,16.92,5.91,0.6049,false,CHASE(P+1d)
+244,MARUTI.NS,Automobile and Auto Components,CANDIDATE,1,22,37.18,Reversal,12878.0,2.04,291.14,-0.18,426.9,0.35,-3.06,-0.34,0.0,false,OK
+245,TMPV.NS,Automobile and Auto Components,CANDIDATE,1,22,30.96,Reversal,246.4,2.48,6.85,-2.73,237.1,0.89,-6.44,-1.12,0.0,false,OK
+246,HYUNDAI.NS,Automobile and Auto Components,CANDIDATE,1,22,29.9,Reversal,1818.0,2.09,39.18,-4.01,113.7,0.69,-5.93,-1.79,0.0,false,OK
+247,ZFCVINDIA.NS,Automobile and Auto Components,CANDIDATE,1,22,29.9,Reversal,1961.6,2.99,61.46,-2.64,20.7,0.84,-8.32,-1.36,0.0,false,OK
+248,JBMA.NS,Automobile and Auto Components,CANDIDATE,1,22,14.21,Reversal,432.4,4.46,24.03,-1.75,86.9,0.37,-5.91,0.54,0.0,false,CHASE(P+5d)
+249,LENSKART.NS,Consumer Services,STALKING,1,23,52.67,MeanRevPB,721.0,2.42,17.59,0.74,325.5,0.79,1.22,1.59,0.0375,false,OK
+250,CARTRADE.NS,Consumer Services,CANDIDATE,1,23,43.42,Reversal,2342.6,4.15,99.91,-2.27,78.6,0.43,-4.18,0.5,0.0,false,OK
+251,DEVYANI.NS,Consumer Services,CANDIDATE,1,23,42.08,Reversal,121.01,3.46,4.41,-0.6,20.0,1.15,-3.85,0.33,0.0,false,OK
+252,NAUKRI.NS,Consumer Services,CANDIDATE,1,23,40.05,Reversal,1150.0,2.94,34.19,-1.63,127.0,0.76,-3.48,0.08,0.0,false,OK
+253,BLS.NS,Consumer Services,STALKING,1,23,38.37,VCP,278.2,5.73,17.88,2.38,229.0,0.46,25.11,5.56,0.5964,false,CHASE(P+9d)
+254,NYKAA.NS,Consumer Services,CANDIDATE,1,23,35.39,ResilienceRS,385.6,2.69,9.37,2.67,191.5,0.55,9.66,5.06,0.3981,false,CHASE(P+8d)
+255,VMM.NS,Consumer Services,CANDIDATE,1,23,31.44,Reversal,84.9,3.9,3.56,-1.22,177.4,0.39,-10.36,-1.0,0.0,false,OK
+256,LEMONTREE.NS,Consumer Services,CANDIDATE,1,23,29.42,Reversal,113.06,2.4,3.01,-1.87,27.6,0.43,-9.33,-2.34,0.0,false,OK
 257,CASTROLIND.NS,Oil Gas & Consumable Fuels,CANDIDATE,1,24,53.47,Reversal,191.18,1.01,1.97,-0.02,24.3,0.52,2.05,1.82,0.0,false,OK
 258,BPCL.NS,Oil Gas & Consumable Fuels,CANDIDATE,1,24,45.72,Reversal,295.0,1.93,6.39,-0.69,143.2,0.61,-0.26,0.85,0.0,false,OK
 259,GAIL.NS,Oil Gas & Consumable Fuels,CANDIDATE,1,24,42.07,Reversal,182.26,2.43,5.11,-0.42,209.9,0.42,-2.28,0.39,0.0,false,OK
@@ -316,165 +316,160 @@ Rank,Symbol,Industry,Bucket,ScreenHitCount,ThemeRSRank,ConfluenceScore,ScreenHit
 315,UPL.NS,Chemicals,CANDIDATE,1,30,26.06,Reversal,473.2,2.82,13.17,-4.42,102.8,0.43,-14.31,-3.94,0.0,false,OK
 316,SRF.NS,Chemicals,CANDIDATE,1,30,20.48,Reversal,2480.2,2.8,71.19,-0.41,93.3,0.28,-1.92,0.55,0.0,false,4+UP(4d)
 317,ANURAS.NS,Chemicals,CANDIDATE,1,30,7.09,Reversal,1274.3,2.66,39.51,-0.33,66.6,0.47,-3.57,0.13,0.0,false,CHASE(P+7d)
-318,SSWL.NS,Unclassified,CANDIDATE,1,32,60.73,Reversal,472.05,5.25,25.86,-0.55,30.6,0.26,7.48,2.96,0.3759,false,OK
-319,GRMOVER.NS,Unclassified,CANDIDATE,1,32,57.4,Reversal,77.23,5.76,5.12,-1.15,38.5,0.48,8.34,2.93,0.1536,false,OK
-320,HEGRAPHITE.NS,Unclassified,CANDIDATE,1,32,55.76,Reversal,581.65,4.92,27.79,,43.5,,11.86,4.02,0.0443,false,OK
-321,AARTIDRUGS.NS,Unclassified,STALKING,1,32,55.64,Stage2,507.35,3.98,19.94,0.95,27.6,0.18,4.85,2.67,0.0363,false,OK
-322,HDFIRE.NS,Unclassified,CANDIDATE,1,32,55.1,IPO,323.7,4.9,15.53,,16.5,,12.67,4.18,0.0,false,OK
-323,PARASHLTH.NS,Unclassified,CANDIDATE,1,32,55.1,Reversal,887.25,4.12,36.89,,24.6,,4.59,2.57,0.0,false,OK
-324,TEMBO.NS,Unclassified,CANDIDATE,1,32,55.1,Reversal,51.55,4.85,2.09,-0.48,15.9,0.95,8.65,3.59,0.0,false,OK
-325,CMSINFO.NS,Unclassified,CANDIDATE,1,32,52.07,Reversal,207.76,3.59,6.58,-0.2,27.6,1.02,2.62,2.12,0.0,false,OK
-326,MIDHANI.NS,Unclassified,CANDIDATE,1,32,50.31,Reversal,382.25,3.35,12.74,-0.25,40.6,0.31,1.9,1.9,0.0,false,OK
-327,WABAG.NS,Unclassified,CANDIDATE,1,32,49.92,Reversal,1810.2,2.41,45.54,-0.93,51.4,0.44,1.86,1.85,0.0,false,OK
-328,CMLL.NS,Unclassified,CANDIDATE,1,32,49.89,Reversal,530.7,4.25,23.45,-0.55,28.5,0.21,1.55,1.85,0.0,false,OK
-329,MANGLMCEM.NS,Unclassified,CANDIDATE,1,32,49.56,Reversal,885.15,4.03,40.19,-0.7,15.6,0.64,1.35,1.81,0.0,false,OK
-330,VARROC.NS,Unclassified,CANDIDATE,1,32,48.17,Reversal,797.75,3.72,27.45,-0.09,18.4,0.49,0.97,1.63,0.0,false,OK
-331,MARKSANS.NS,Unclassified,CANDIDATE,1,32,46.97,Reversal,272.0,3.38,10.83,-1.81,23.3,0.91,0.17,1.48,0.0,false,OK
-332,HAPPSTMNDS.NS,Unclassified,CANDIDATE,1,32,46.04,Reversal,283.0,2.7,6.46,-2.43,92.4,0.18,0.79,1.37,0.0,false,OK
-333,BONDADA.NS,Unclassified,CANDIDATE,1,32,46.02,IPO,253.1,5.73,15.48,,22.2,,-1.68,1.37,0.0,false,OK
-334,DYCL.NS,Unclassified,CANDIDATE,1,32,45.56,Reversal,324.45,3.76,11.83,-1.56,22.4,0.76,-0.3,1.31,0.0,false,OK
-335,VIYASH.NS,Unclassified,CANDIDATE,1,32,45.29,Reversal,221.76,3.16,7.27,-0.84,28.2,0.46,-0.15,1.27,0.0,false,OK
-336,KIOCL.NS,Unclassified,CANDIDATE,1,32,44.64,Reversal,313.9,3.87,13.1,-0.64,20.3,3.48,-1.15,1.19,0.0,false,OK
-337,WESTLIFE.NS,Unclassified,CANDIDATE,1,32,44.51,Reversal,594.35,3.78,23.55,-0.89,27.5,0.47,-1.04,1.18,0.0,false,OK
-338,JAYNECOIND.NS,Unclassified,CANDIDATE,1,32,43.57,Reversal,85.65,3.81,3.63,-1.64,26.5,1.52,-1.77,1.06,0.0,false,OK
-339,WEBELSOLAR.NS,Unclassified,CANDIDATE,1,32,42.7,Reversal,62.08,5.7,3.2,-1.52,16.4,0.65,-3.2,0.95,0.0,false,OK
-340,INDSWFTLAB.NS,Unclassified,CANDIDATE,1,32,42.2,Reversal,295.2,5.81,18.66,-1.98,15.7,0.57,-4.83,0.89,0.0,false,OK
-341,ESDS.NS,Unclassified,CANDIDATE,1,32,41.53,Reversal,1028.4,4.66,50.41,-1.97,42.7,0.29,-3.65,0.8,0.0,false,OK
-342,SFCTECH.NS,Unclassified,CANDIDATE,1,32,40.32,Reversal,434.65,5.53,25.28,,33.7,,-5.63,0.65,0.0,false,OK
-343,ASHAPURMIN.NS,Unclassified,CANDIDATE,1,32,40.29,Reversal,403.8,4.43,19.81,-0.58,18.3,0.54,-4.99,0.53,0.0633,false,OK
-344,IXIGO.NS,Unclassified,CANDIDATE,1,32,40.18,Reversal,152.59,4.92,8.36,-0.66,32.9,0.24,-5.26,0.64,0.0,false,OK
-345,EPL.NS,Unclassified,CANDIDATE,1,32,40.05,Reversal,222.99,3.57,8.08,-0.17,22.7,0.66,-2.78,0.62,0.0,false,OK
-346,AONESTEELS.NS,Unclassified,CANDIDATE,1,32,39.84,Reversal,403.05,7.29,39.08,-1.59,80.2,1.82,-11.47,0.59,0.0,false,OK
-347,VINCOFE.NS,Unclassified,CANDIDATE,1,32,39.18,Reversal,142.36,3.68,5.84,-1.8,17.3,0.37,-3.89,0.51,0.0,false,OK
-348,MOBIKWIK.NS,Unclassified,CANDIDATE,1,32,38.05,Reversal,196.16,3.94,9.4,-2.18,28.9,0.26,-5.61,0.37,0.0,false,OK
-349,KOPRAN.NS,Unclassified,CANDIDATE,1,32,37.24,Reversal,253.9,5.98,16.36,-1.19,20.6,0.51,-8.96,0.27,0.0,false,OK
-350,MANAKCOAT.NS,Unclassified,CANDIDATE,1,32,37.01,Reversal,128.5,8.95,16.53,-1.79,73.2,0.24,-20.5,0.24,0.0,false,OK
-351,UJJIVANSFB.NS,Unclassified,CANDIDATE,1,32,36.91,Reversal,52.4,3.77,2.04,-1.83,102.9,0.7,-4.67,0.23,0.0,false,OK
-352,SUBEXLTD.NS,Unclassified,CANDIDATE,1,32,36.56,Reversal,18.1,6.58,1.3,-0.29,25.1,1.09,-10.85,0.18,0.0,false,OK
-353,GOODLUCK.NS,Unclassified,CANDIDATE,1,32,36.0,Reversal,469.45,4.48,24.87,-2.22,18.4,1.33,-7.79,0.11,0.0,false,OK
-354,GRWRHITECH.NS,Unclassified,CANDIDATE,1,32,35.58,Reversal,7103.0,3.41,228.32,-0.92,30.8,0.24,-4.01,0.06,0.0,false,OK
-355,SGFIN.NS,Unclassified,CANDIDATE,1,32,35.34,Reversal,587.55,3.43,20.31,-3.67,18.7,0.18,-4.58,0.03,0.0,false,OK
-356,ZETWERK.NS,Unclassified,CANDIDATE,1,32,35.12,IPO,245.22,5.8,13.15,,164.0,,32.69,7.69,0.6685,false,CHASE(P+7d)
-357,TIRUMALCHM.NS,Unclassified,CANDIDATE,1,32,35.08,Reversal,104.4,5.78,5.95,-1.89,24.1,33.48,-9.21,-0.0,0.0,false,OK
-358,DHOOTTRANS.NS,Unclassified,CANDIDATE,1,32,34.23,IPO,1859.5,3.91,70.49,2.82,76.9,0.8,12.46,4.7,0.6092,false,CHASE(P+9d)
-359,SMT.NS,Unclassified,CANDIDATE,1,32,34.19,IPO,645.2,5.79,39.69,,41.1,,29.31,6.41,0.6065,false,CHASE(P+6d)
-360,LALITHAA.NS,Unclassified,CANDIDATE,1,32,33.87,Reversal,281.25,5.22,15.29,-2.51,63.9,1.11,-9.5,-0.15,0.0,false,OK
-361,TONBO.NS,Unclassified,CANDIDATE,1,32,33.08,IPO,1756.5,5.33,94.15,,251.5,,20.33,5.38,0.5321,false,CHASE(P+7d)
-362,FILATEX.NS,Unclassified,CANDIDATE,1,32,33.04,Reversal,103.71,5.33,5.89,-0.2,21.8,0.25,-10.62,-0.26,0.0,false,OK
-363,TEMPSENS.NS,Unclassified,CANDIDATE,1,32,32.99,IPO,578.6,4.24,25.24,1.72,53.3,0.25,10.9,3.99,0.5265,false,CHASE(P+8d)
-364,PRAJIND.NS,Unclassified,CANDIDATE,1,32,32.49,Reversal,225.74,3.46,8.35,-2.41,19.9,0.25,-6.38,-0.33,0.0,false,OK
-365,IBULLSLTD.NS,Unclassified,CANDIDATE,1,32,32.37,Reversal,25.26,4.29,1.06,-3.58,21.8,0.28,-7.57,-0.34,0.0,false,OK
-366,EQUITASBNK.NS,Unclassified,CANDIDATE,1,32,31.77,Reversal,47.41,3.71,1.78,-3.77,36.6,0.14,-6.87,-0.42,0.0,false,OK
-367,SMLMAH.NS,Unclassified,CANDIDATE,1,32,31.71,Reversal,4091.9,3.54,163.87,-3.48,22.8,0.69,-7.49,-0.42,0.0,false,OK
-368,KROSS.NS,Unclassified,CANDIDATE,1,32,31.63,Reversal,243.8,4.97,12.49,-2.55,47.9,0.24,-10.25,-0.43,0.0,false,OK
-369,ACI.NS,Unclassified,CANDIDATE,1,32,31.39,Reversal,548.1,5.44,25.09,2.63,50.9,1.8,26.62,7.33,0.4193,false,CHASE(P+8d)
-370,APOLLO.NS,Unclassified,CANDIDATE,1,32,30.88,Reversal,406.2,3.32,11.46,-1.74,233.5,0.4,-4.9,-0.53,0.0,false,OK
-371,KANOHAR.NS,Unclassified,CANDIDATE,1,32,30.71,Reversal,914.7,3.89,36.81,-1.95,40.4,0.17,-8.04,-0.55,0.0,false,OK
-372,MVELECTRO.NS,Unclassified,CANDIDATE,1,32,30.65,Reversal,664.6,4.15,30.26,-2.74,35.9,0.18,-9.42,-0.56,0.0,false,OK
-373,ONEPOINT.NS,Unclassified,CANDIDATE,1,32,30.37,Reversal,50.2,7.38,6.73,-4.07,53.2,2.81,-32.59,-0.59,0.0,false,OK
-374,KRISHANA.NS,Unclassified,CANDIDATE,1,32,29.6,ResilienceRS,256.04,2.79,7.3,2.34,24.9,0.89,6.36,3.45,0.3002,false,CHASE(P+2d)
-375,JAMNAAUTO.NS,Unclassified,CANDIDATE,1,32,29.48,Reversal,116.96,2.89,3.37,-3.11,17.3,1.39,-5.55,-0.7,0.0,false,OK
-376,GLASSWALL.NS,Unclassified,CANDIDATE,1,32,29.07,Reversal,225.25,4.49,9.17,-2.21,56.4,0.15,-9.0,-0.75,0.0,false,OK
-377,SAREGAMA.NS,Unclassified,CANDIDATE,1,32,28.87,Reversal,533.45,4.16,23.76,-2.23,23.2,0.16,-10.16,-0.78,0.0,false,OK
-378,RAYMOND.NS,Unclassified,CANDIDATE,1,32,28.85,Reversal,1123.6,5.33,60.98,-0.75,44.7,0.23,-12.88,-0.78,0.0,false,OK
-379,IOLCP.NS,Unclassified,CANDIDATE,1,32,28.63,Reversal,150.88,4.19,7.24,-3.38,22.0,0.36,-11.27,-0.81,0.0,false,OK
-380,RCF.NS,Unclassified,CANDIDATE,1,32,28.52,Reversal,93.35,3.0,3.51,-2.05,15.5,0.55,-8.38,-0.82,0.0,false,OK
-381,JSLL.NS,Unclassified,CANDIDATE,1,32,27.73,Reversal,261.75,6.38,19.21,-3.19,72.0,17.8,-19.24,-0.92,0.0,false,OK
-382,REFEX.NS,Unclassified,CANDIDATE,1,32,27.17,Reversal,178.92,3.75,7.02,-4.72,15.8,0.8,-9.52,-0.99,0.0,false,OK
-383,MUFIN.NS,Unclassified,CANDIDATE,1,32,26.48,Reversal,119.41,3.61,3.86,-3.31,44.9,0.41,-7.71,-1.08,0.0,false,OK
-384,E2E.NS,Unclassified,CANDIDATE,1,32,25.81,Reversal,425.7,5.02,23.64,-3.12,50.8,0.39,-15.34,-1.16,0.0,false,OK
-385,EIEL.NS,Unclassified,CANDIDATE,1,32,25.66,Reversal,148.05,4.24,6.06,-2.91,18.1,1.32,-10.79,-1.18,0.0,false,OK
-386,KRN.NS,Unclassified,CANDIDATE,1,32,25.36,Reversal,1022.8,4.41,45.53,-0.26,33.8,0.52,8.69,3.46,0.0178,false,CHASE(P+8d)
-387,HEROMOTORS.NS,Unclassified,CANDIDATE,1,32,25.13,Reversal,95.62,4.04,4.83,-3.77,41.7,0.61,-14.18,-1.25,0.0,false,OK
-388,BALAMINES.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,1559.1,3.92,75.44,-3.22,17.4,0.29,-15.3,-1.62,0.0,false,OK
-389,GUJENERGY.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,224.57,2.73,6.71,-0.46,22.0,0.38,-9.37,-1.88,0.0,false,OK
-390,HCC.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,13.73,3.89,0.6,-4.32,26.9,0.81,-13.57,-1.59,0.0,false,OK
-391,LLOYDSENGG.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,70.63,3.86,2.96,-3.72,35.4,0.92,-11.53,-1.28,0.0,false,OK
-392,NEWGEN.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,345.7,3.15,11.23,-6.7,21.3,0.49,-14.91,-3.27,0.0,false,OK
-393,RAIN.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,139.29,3.82,5.78,-5.01,43.6,0.84,-12.51,-1.55,0.0,false,OK
-394,SHRINGARMS.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,190.95,6.72,15.75,-4.89,31.6,0.37,-25.54,-1.36,0.0,false,OK
-395,SONATSOFTW.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,194.25,3.5,6.96,-4.85,19.9,0.53,-13.37,-2.35,0.0,false,OK
-396,SWSOLAR.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,142.35,3.45,5.82,-2.06,22.9,0.38,-11.19,-1.28,0.0,false,OK
-397,TANLA.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,512.0,3.84,19.74,-5.56,25.4,0.42,-19.91,-3.74,0.0,false,OK
-398,TVSSCS.NS,Unclassified,CANDIDATE,1,32,25.1,Reversal,101.62,4.13,5.05,-3.41,38.1,0.45,-18.54,-2.18,0.0,false,OK
-399,SHARDAMOTR.NS,Unclassified,STALKING,1,32,20.82,Stage2,1107.5,4.08,45.34,2.3,15.6,0.45,-0.66,1.3,0.0233,false,20DMA-REJ
-400,SHUKRAMED.NS,Unclassified,STALKING,1,32,19.1,VCP,100.98,6.85,6.68,1.78,192.4,5.24,-1.55,1.43,0.1693,false,CHASE(P+9d)
-401,INA.NS,Unclassified,CANDIDATE,1,32,14.68,Reversal,66.18,7.6,6.1,-0.86,42.9,0.5,-5.21,1.2,0.0,false,CHASE(P+9d)
-402,SBIFUNDS.NS,Unclassified,CANDIDATE,1,32,12.86,Reversal,498.7,2.29,12.85,-0.56,70.1,0.27,-0.42,0.97,0.0,false,CHASE(P+8d)
-403,REDINGTON.NS,Services,CANDIDATE,1,33,48.63,Reversal,316.15,3.81,11.4,-1.34,94.0,0.44,1.33,1.75,0.0,false,OK
-404,ADANIPORTS.NS,Services,CANDIDATE,1,33,48.62,Reversal,1858.0,1.92,37.11,-0.07,377.2,0.55,1.74,1.75,0.0,false,OK
-405,SCI.NS,Services,CANDIDATE,1,33,26.71,Reversal,213.02,4.39,11.68,-2.79,187.3,0.34,-14.17,-0.99,0.0,false,OK
-406,GMRAIRPORT.NS,Services,CANDIDATE,1,33,26.05,Reversal,91.8,2.5,2.45,-1.6,290.1,0.14,-5.97,-1.07,0.0,false,OK
-407,CONCOR.NS,Services,CANDIDATE,1,33,24.62,Reversal,392.0,2.18,8.86,-3.0,63.0,0.92,-5.73,-1.52,0.0,false,OK
-408,SIGNATURE.NS,Realty,STALKING,1,34,37.55,MACoil,813.5,3.4,28.58,0.47,28.4,0.81,-3.3,0.43,0.0,false,OK
-409,GODREJPROP.NS,Realty,CANDIDATE,1,34,27.44,Reversal,1767.9,3.07,52.21,-0.47,119.5,0.36,-6.15,-0.84,0.0,false,OK
-410,BRIGADE.NS,Realty,CANDIDATE,1,34,24.68,Reversal,546.9,3.51,20.05,-1.21,15.3,0.67,-9.44,-1.18,0.0,false,OK
-411,ANANTRAJ.NS,Realty,CANDIDATE,1,34,24.13,Reversal,386.9,3.42,15.2,-3.82,54.8,1.48,-13.07,-1.89,0.0,false,OK
-412,OBEROIRLTY.NS,Realty,CANDIDATE,1,34,24.13,Reversal,1727.8,2.85,49.17,-1.22,68.3,1.11,-9.46,-2.11,0.0,false,OK
-413,AVANTIFEED.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,55.6,Reversal,731.35,4.64,41.64,0.11,230.3,0.2,5.34,2.55,0.1297,false,OK
-414,LTFOODS.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,50.97,Reversal,410.8,2.82,12.94,-0.1,16.8,0.17,2.53,2.1,0.036,false,OK
-415,GILLETTE.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,46.66,Reversal,7185.0,2.28,169.89,-0.78,17.4,2.5,1.35,1.63,0.0,false,OK
-416,UBL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,38.13,Reversal,1234.6,2.58,32.93,-0.03,18.7,0.21,-1.61,0.56,0.0,false,OK
-417,TATACONSUM.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,37.9,Reversal,1083.1,2.53,32.54,-0.42,133.4,0.71,-2.19,0.53,0.0,false,OK
-418,VBL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,37.45,Reversal,415.0,2.63,10.71,-0.74,166.0,0.52,-1.7,0.47,0.0,false,OK
-419,AWL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,153.73,2.14,3.73,-2.99,20.0,0.33,-6.69,-1.68,0.0,false,OK
-420,BRITANNIA.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,4594.4,2.13,105.28,-2.0,137.3,0.8,-6.0,-1.59,0.0,false,OK
-421,COLPAL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,1595.8,2.17,38.16,-2.54,49.0,0.45,-9.19,-2.78,0.0,false,OK
-422,PATANJALI.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,254.0,7.3,26.61,-4.25,544.8,4.41,-34.23,-1.47,0.0,false,OK
-423,NESTLEIND.NS,Fast Moving Consumer Goods,STALKING,1,35,18.4,MACoil,1283.8,1.78,23.48,0.42,119.4,0.5,0.81,1.22,0.0,false,20DMA-REJ
-424,HEGAM.NS,Capital Goods,CANDIDATE,1,36,49.09,Reversal,331.45,5.7,19.42,1.79,153.0,0.24,2.15,1.99,0.0,false,OK
-425,APARINDS.NS,Capital Goods,CANDIDATE,1,36,47.69,Reversal,14449.0,4.17,622.14,-0.78,291.4,0.74,1.42,1.82,0.0,false,OK
-426,CARBORUNIV.NS,Capital Goods,CANDIDATE,1,36,45.19,Reversal,1041.2,3.57,43.18,-0.15,96.3,0.42,0.16,1.5,0.0,false,OK
-427,CUMMINSIND.NS,Capital Goods,CANDIDATE,1,36,44.53,Reversal,4212.8,2.64,119.04,-0.68,198.0,0.64,0.59,1.42,0.0,false,OK
-428,GPIL.NS,Capital Goods,CANDIDATE,1,36,38.07,Reversal,199.04,3.15,6.46,-1.48,17.1,0.47,-2.28,0.61,0.0,false,OK
-429,TITAGARH.NS,Capital Goods,CANDIDATE,1,36,34.79,ResilienceRS,722.0,2.88,19.74,0.4,31.3,0.67,-2.68,0.2,0.0,false,OK
-430,SCHNEIDER.NS,Capital Goods,CANDIDATE,1,36,32.48,Reversal,1045.3,3.66,40.09,-0.9,19.2,0.95,-5.78,-0.09,0.0,false,OK
-431,CGPOWER.NS,Capital Goods,CANDIDATE,1,36,30.29,Reversal,762.0,2.48,21.96,-1.95,207.6,0.77,-4.57,-0.36,0.0,false,OK
-432,INOXWIND.NS,Capital Goods,CANDIDATE,1,36,30.25,Reversal,46.53,4.87,2.71,-3.36,138.9,1.22,-11.55,-0.36,0.0,false,OK
-433,TMCV.NS,Capital Goods,CANDIDATE,1,36,25.24,Reversal,388.5,3.14,12.31,-2.45,242.9,0.7,-7.25,-0.99,0.0,false,OK
-434,ASHOKLEY.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,133.44,2.4,3.59,-5.15,298.0,1.57,-7.65,-1.68,0.0,false,OK
-435,ELECON.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,400.55,3.19,12.24,-2.7,27.5,0.58,-9.73,-1.92,0.0,false,OK
-436,EMMVEE.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,224.8,3.95,10.2,-2.66,33.7,0.5,-15.54,-1.91,0.0,false,OK
-437,ESCORTS.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,2481.0,3.02,73.41,-0.43,20.9,0.34,-8.24,-1.54,0.0,false,OK
-438,FINCABLES.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,969.6,4.04,42.84,-4.21,68.2,1.2,-18.04,-2.58,0.0,false,OK
-439,KAYNES.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,2311.0,3.83,94.42,-6.34,348.1,1.09,-12.82,-1.68,0.0,false,OK
-440,PREMIERENE.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,694.0,3.38,29.22,-4.26,196.9,0.94,-14.23,-1.91,0.0,false,OK
-441,SUZLON.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,30.8,3.24,1.17,-4.11,189.9,0.7,-13.55,-2.17,0.0,false,OK
-442,TARIL.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,262.35,2.82,8.54,-4.03,22.4,0.52,-10.21,-1.82,0.0,false,OK
-443,POLYCAB.NS,Capital Goods,EPISODIC_PIVOT,1,36,13.18,GapUpEP,7300.0,2.44,194.5,-1.29,358.6,7.28,-1.43,0.63,0.0,false,20DMA-REJ
-444,LLOYDSME.NS,Metals & Mining,CANDIDATE,1,37,46.68,Reversal,1490.6,3.53,57.99,-2.94,99.0,2.04,1.24,1.75,0.0,false,OK
-445,JSWSTEEL.NS,Metals & Mining,CANDIDATE,1,37,40.1,Reversal,1307.1,1.9,23.83,-0.05,164.4,0.59,0.28,0.93,0.0,false,OK
-446,GMDCLTD.NS,Metals & Mining,CANDIDATE,1,37,38.63,Reversal,430.4,4.03,20.99,-0.85,137.5,2.05,-3.92,0.74,0.0,false,OK
-447,JSL.NS,Metals & Mining,CANDIDATE,1,37,33.18,Reversal,699.25,2.25,17.09,-0.35,20.2,0.46,-2.51,0.06,0.0,false,OK
-448,JINDALSTEL.NS,Metals & Mining,CANDIDATE,1,37,33.1,Reversal,1093.0,2.33,24.81,-0.53,72.4,0.48,-2.19,0.05,0.0,false,OK
-449,TATASTEEL.NS,Metals & Mining,CANDIDATE,1,37,32.0,Reversal,156.8,1.8,2.86,-4.2,334.4,0.63,-1.56,-0.09,0.0,false,OK
-450,SAIL.NS,Metals & Mining,CANDIDATE,1,37,23.62,Reversal,145.9,2.65,4.24,-3.84,393.1,0.95,-6.87,-1.13,0.0,false,OK
-451,NMDC.NS,Metals & Mining,CANDIDATE,1,37,22.69,Reversal,63.79,1.74,1.22,-3.19,68.6,0.69,-4.42,-1.49,0.0,false,OK
-452,VISL.NS,Metals & Mining,CANDIDATE,1,37,22.69,Reversal,20.34,3.57,0.86,-4.73,22.9,1.49,-13.17,-1.65,0.0,false,OK
-453,PERSISTENT.NS,Information Technology,STALKING,1,38,41.22,MeanRevPB,6136.0,2.69,170.43,0.12,225.3,0.38,-0.2,1.13,0.0,false,OK
-454,AFFLE.NS,Information Technology,CANDIDATE,1,38,37.49,Reversal,1536.8,3.86,66.48,-0.05,65.0,0.65,-3.58,0.66,0.0,false,OK
-455,WIPRO.NS,Information Technology,CANDIDATE,1,38,30.53,Reversal,185.26,2.35,4.45,-1.48,162.0,0.36,-3.07,-0.21,0.0,false,OK
-456,LTM.NS,Information Technology,CANDIDATE,1,38,29.08,Reversal,4104.0,2.65,102.27,-1.42,173.3,0.36,-3.73,-0.39,0.0,false,OK
-457,IKS.NS,Information Technology,CANDIDATE,1,38,28.36,Reversal,1469.7,3.33,48.53,-2.79,34.4,0.89,-5.97,-0.48,0.0,false,OK
-458,MPHASIS.NS,Information Technology,CANDIDATE,1,38,28.12,Reversal,2279.5,3.23,69.11,-2.39,272.9,0.76,-5.38,-0.51,0.0,false,OK
-459,BSOFT.NS,Information Technology,CANDIDATE,1,38,22.21,Reversal,261.4,3.34,7.19,-5.27,65.0,0.32,-10.92,-2.78,0.0,false,OK
-460,ACC.NS,Construction Materials,CANDIDATE,1,40,21.25,Reversal,1035.2,2.78,34.47,-3.99,27.7,1.1,-14.2,-2.93,0.0,false,OK
-461,AMBUJACEM.NS,Construction Materials,CANDIDATE,1,40,21.25,Reversal,320.0,3.08,11.34,-4.0,133.3,0.72,-14.97,-2.85,0.0,false,OK
-462,KEC.NS,Construction,CANDIDATE,1,41,53.91,Reversal,302.55,3.95,12.03,-0.88,100.4,0.24,5.14,2.73,0.2095,false,OK
-463,TECHNOE.NS,Construction,CANDIDATE,1,41,48.2,Reversal,908.8,3.47,33.49,-0.31,29.1,0.29,2.88,2.18,0.0,false,OK
-464,KPIL.NS,Construction,CANDIDATE,1,41,33.52,Reversal,1275.9,2.64,35.91,-1.26,16.4,0.77,-2.43,0.34,0.0,false,OK
-465,RVNL.NS,Construction,CANDIDATE,1,41,21.81,Reversal,173.9,2.82,5.48,-2.52,95.3,0.69,-7.6,-1.12,0.0,false,OK
-466,AFCONS.NS,Construction,CANDIDATE,1,41,20.77,Reversal,170.89,3.55,6.53,-6.32,41.7,0.69,-28.07,-5.93,0.0,false,OK
-467,IRB.NS,Construction,CANDIDATE,1,41,20.77,Reversal,14.63,2.66,0.45,-4.58,15.5,1.42,-12.79,-2.86,0.0,false,OK
-468,PVRINOX.NS,Media Entertainment & Publication,CANDIDATE,1,42,40.49,Reversal,1607.5,3.33,57.7,-0.05,104.3,0.3,-0.38,1.28,0.0,false,OK
-469,ASIANPAINT.NS,Consumer Durables,CANDIDATE,1,43,27.44,Reversal,2451.1,2.06,55.65,-0.86,170.4,0.57,-2.98,-0.3,0.0,false,OK
-470,PGEL.NS,Consumer Durables,CANDIDATE,1,43,25.48,Reversal,517.95,3.67,20.33,-1.43,60.5,0.96,-7.75,-0.54,0.0,false,OK
-471,BLUESTARCO.NS,Consumer Durables,CANDIDATE,1,43,23.19,Reversal,1567.0,3.22,58.09,-1.69,50.5,0.89,-8.26,-0.83,0.0,false,OK
-472,AMBER.NS,Consumer Durables,CANDIDATE,1,43,19.81,Reversal,6100.0,3.06,185.18,-2.08,114.9,0.48,-8.13,-1.41,0.0,false,OK
-473,BERGEPAINT.NS,Consumer Durables,CANDIDATE,1,43,19.81,Reversal,419.35,2.74,11.97,-3.34,34.1,0.39,-8.94,-1.91,0.0,false,OK
-474,KAJARIACER.NS,Consumer Durables,CANDIDATE,1,43,19.81,Reversal,1091.9,2.52,26.26,-2.7,24.9,0.84,-8.56,-2.49,0.0,false,OK
-475,TATACOMM.NS,Telecommunication,CANDIDATE,1,44,38.06,Reversal,1661.9,3.12,60.74,-1.22,72.7,0.78,-1.1,1.09,0.0,false,OK
-476,RAILTEL.NS,Telecommunication,CANDIDATE,1,44,21.41,Reversal,211.81,3.91,9.94,-2.74,25.8,1.21,-11.82,-0.99,0.0,false,OK
-477,BHARTIARTL.NS,Telecommunication,CANDIDATE,1,44,-0.67,Reversal,1962.0,1.93,37.48,-1.84,1130.3,0.42,-4.2,-1.37,0.0,false,4+UP(4d)
-478,PCJEWELLER.NS,"Gems, Jewellery And Watches",CANDIDATE,1,46,26.51,Reversal,12.43,5.19,0.68,-3.52,457.4,0.71,-9.96,-0.23,0.0,false,OK
-479,JPL.NS,Telecom - Cellular & Fixed line services,CANDIDATE,1,49,23.89,Reversal,1359.5,1.3,17.69,,358.8,,-0.85,-0.38,0.0,false,OK
+318,REDINGTON.NS,Services,CANDIDATE,1,32,49.11,Reversal,316.15,3.81,11.4,-1.34,94.0,0.44,1.33,1.75,0.0,false,OK
+319,ADANIPORTS.NS,Services,CANDIDATE,1,32,49.1,Reversal,1858.0,1.92,37.11,-0.07,377.2,0.55,1.74,1.75,0.0,false,OK
+320,SCI.NS,Services,CANDIDATE,1,32,27.19,Reversal,213.02,4.39,11.68,-2.79,187.3,0.34,-14.17,-0.99,0.0,false,OK
+321,GMRAIRPORT.NS,Services,CANDIDATE,1,32,26.53,Reversal,91.8,2.5,2.45,-1.6,290.1,0.14,-5.97,-1.07,0.0,false,OK
+322,CONCOR.NS,Services,CANDIDATE,1,32,25.1,Reversal,392.0,2.18,8.86,-3.0,63.0,0.92,-5.73,-1.52,0.0,false,OK
+323,SSWL.NS,Unclassified,CANDIDATE,1,33,60.25,Reversal,472.05,5.25,25.86,-0.55,30.6,0.26,7.48,2.96,0.3759,false,OK
+324,GRMOVER.NS,Unclassified,CANDIDATE,1,33,56.92,Reversal,77.23,5.76,5.12,-1.15,38.5,0.48,8.34,2.93,0.1536,false,OK
+325,HEGRAPHITE.NS,Unclassified,CANDIDATE,1,33,55.28,Reversal,581.65,4.92,27.79,,43.5,,11.86,4.02,0.0443,false,OK
+326,AARTIDRUGS.NS,Unclassified,STALKING,1,33,55.16,Stage2,507.35,3.98,19.94,0.95,27.6,0.18,4.85,2.67,0.0363,false,OK
+327,HDFIRE.NS,Unclassified,CANDIDATE,1,33,54.62,IPO,323.7,4.9,15.53,,16.5,,12.67,4.18,0.0,false,OK
+328,PARASHLTH.NS,Unclassified,CANDIDATE,1,33,54.62,Reversal,887.25,4.12,36.89,,24.6,,4.59,2.57,0.0,false,OK
+329,TEMBO.NS,Unclassified,CANDIDATE,1,33,54.62,Reversal,51.55,4.85,2.09,-0.48,15.9,0.95,8.65,3.59,0.0,false,OK
+330,CMSINFO.NS,Unclassified,CANDIDATE,1,33,51.59,Reversal,207.76,3.59,6.58,-0.2,27.6,1.02,2.62,2.12,0.0,false,OK
+331,MIDHANI.NS,Unclassified,CANDIDATE,1,33,49.83,Reversal,382.25,3.35,12.74,-0.25,40.6,0.31,1.9,1.9,0.0,false,OK
+332,WABAG.NS,Unclassified,CANDIDATE,1,33,49.44,Reversal,1810.2,2.41,45.54,-0.93,51.4,0.44,1.86,1.85,0.0,false,OK
+333,CMLL.NS,Unclassified,CANDIDATE,1,33,49.41,Reversal,530.7,4.25,23.45,-0.55,28.5,0.21,1.55,1.85,0.0,false,OK
+334,MANGLMCEM.NS,Unclassified,CANDIDATE,1,33,49.08,Reversal,885.15,4.03,40.19,-0.7,15.6,0.64,1.35,1.81,0.0,false,OK
+335,VARROC.NS,Unclassified,CANDIDATE,1,33,47.69,Reversal,797.75,3.72,27.45,-0.09,18.4,0.49,0.97,1.63,0.0,false,OK
+336,MARKSANS.NS,Unclassified,CANDIDATE,1,33,46.49,Reversal,272.0,3.38,10.83,-1.81,23.3,0.91,0.17,1.48,0.0,false,OK
+337,HAPPSTMNDS.NS,Unclassified,CANDIDATE,1,33,45.56,Reversal,283.0,2.7,6.46,-2.43,92.4,0.18,0.79,1.37,0.0,false,OK
+338,BONDADA.NS,Unclassified,CANDIDATE,1,33,45.54,IPO,253.1,5.73,15.48,,22.2,,-1.68,1.37,0.0,false,OK
+339,DYCL.NS,Unclassified,CANDIDATE,1,33,45.08,Reversal,324.45,3.76,11.83,-1.56,22.4,0.76,-0.3,1.31,0.0,false,OK
+340,VIYASH.NS,Unclassified,CANDIDATE,1,33,44.81,Reversal,221.76,3.16,7.27,-0.84,28.2,0.46,-0.15,1.27,0.0,false,OK
+341,KIOCL.NS,Unclassified,CANDIDATE,1,33,44.16,Reversal,313.9,3.87,13.1,-0.64,20.3,3.48,-1.15,1.19,0.0,false,OK
+342,WESTLIFE.NS,Unclassified,CANDIDATE,1,33,44.03,Reversal,594.35,3.78,23.55,-0.89,27.5,0.47,-1.04,1.18,0.0,false,OK
+343,JAYNECOIND.NS,Unclassified,CANDIDATE,1,33,43.09,Reversal,85.65,3.81,3.63,-1.64,26.5,1.52,-1.77,1.06,0.0,false,OK
+344,WEBELSOLAR.NS,Unclassified,CANDIDATE,1,33,42.22,Reversal,62.08,5.7,3.2,-1.52,16.4,0.65,-3.2,0.95,0.0,false,OK
+345,INDSWFTLAB.NS,Unclassified,CANDIDATE,1,33,41.72,Reversal,295.2,5.81,18.66,-1.98,15.7,0.57,-4.83,0.89,0.0,false,OK
+346,ESDS.NS,Unclassified,CANDIDATE,1,33,41.05,Reversal,1028.4,4.66,50.41,-1.97,42.7,0.29,-3.65,0.8,0.0,false,OK
+347,ASHAPURMIN.NS,Unclassified,CANDIDATE,1,33,39.81,Reversal,403.8,4.43,19.81,-0.58,18.3,0.54,-4.99,0.53,0.0633,false,OK
+348,IXIGO.NS,Unclassified,CANDIDATE,1,33,39.7,Reversal,152.59,4.92,8.36,-0.66,32.9,0.24,-5.26,0.64,0.0,false,OK
+349,EPL.NS,Unclassified,CANDIDATE,1,33,39.57,Reversal,222.99,3.57,8.08,-0.17,22.7,0.66,-2.78,0.62,0.0,false,OK
+350,VINCOFE.NS,Unclassified,CANDIDATE,1,33,38.7,Reversal,142.36,3.68,5.84,-1.8,17.3,0.37,-3.89,0.51,0.0,false,OK
+351,MOBIKWIK.NS,Unclassified,CANDIDATE,1,33,37.56,Reversal,196.16,3.94,9.4,-2.18,28.9,0.26,-5.61,0.37,0.0,false,OK
+352,KOPRAN.NS,Unclassified,CANDIDATE,1,33,36.76,Reversal,253.9,5.98,16.36,-1.19,20.6,0.51,-8.96,0.27,0.0,false,OK
+353,MANAKCOAT.NS,Unclassified,CANDIDATE,1,33,36.53,Reversal,128.5,8.95,16.53,-1.79,73.2,0.24,-20.5,0.24,0.0,false,OK
+354,UJJIVANSFB.NS,Unclassified,CANDIDATE,1,33,36.42,Reversal,52.4,3.77,2.04,-1.83,102.9,0.7,-4.67,0.23,0.0,false,OK
+355,SUBEXLTD.NS,Unclassified,CANDIDATE,1,33,36.08,Reversal,18.1,6.58,1.3,-0.29,25.1,1.09,-10.85,0.18,0.0,false,OK
+356,GOODLUCK.NS,Unclassified,CANDIDATE,1,33,35.52,Reversal,469.45,4.48,24.87,-2.22,18.4,1.33,-7.79,0.11,0.0,false,OK
+357,GRWRHITECH.NS,Unclassified,CANDIDATE,1,33,35.09,Reversal,7103.0,3.41,228.32,-0.92,30.8,0.24,-4.01,0.06,0.0,false,OK
+358,SGFIN.NS,Unclassified,CANDIDATE,1,33,34.86,Reversal,587.55,3.43,20.31,-3.67,18.7,0.18,-4.58,0.03,0.0,false,OK
+359,TIRUMALCHM.NS,Unclassified,CANDIDATE,1,33,34.59,Reversal,104.4,5.78,5.95,-1.89,24.1,33.48,-9.21,-0.0,0.0,false,OK
+360,DHOOTTRANS.NS,Unclassified,CANDIDATE,1,33,33.75,IPO,1859.5,3.91,70.49,2.82,76.9,0.8,12.46,4.7,0.6092,false,CHASE(P+9d)
+361,LALITHAA.NS,Unclassified,CANDIDATE,1,33,33.39,Reversal,281.25,5.22,15.29,-2.51,63.9,1.11,-9.5,-0.15,0.0,false,OK
+362,FILATEX.NS,Unclassified,CANDIDATE,1,33,32.56,Reversal,103.71,5.33,5.89,-0.2,21.8,0.25,-10.62,-0.26,0.0,false,OK
+363,TEMPSENS.NS,Unclassified,CANDIDATE,1,33,32.51,IPO,578.6,4.24,25.24,1.72,53.3,0.25,10.9,3.99,0.5265,false,CHASE(P+8d)
+364,PRAJIND.NS,Unclassified,CANDIDATE,1,33,32.01,Reversal,225.74,3.46,8.35,-2.41,19.9,0.25,-6.38,-0.33,0.0,false,OK
+365,IBULLSLTD.NS,Unclassified,CANDIDATE,1,33,31.89,Reversal,25.26,4.29,1.06,-3.58,21.8,0.28,-7.57,-0.34,0.0,false,OK
+366,EQUITASBNK.NS,Unclassified,CANDIDATE,1,33,31.29,Reversal,47.41,3.71,1.78,-3.77,36.6,0.14,-6.87,-0.42,0.0,false,OK
+367,SMLMAH.NS,Unclassified,CANDIDATE,1,33,31.22,Reversal,4091.9,3.54,163.87,-3.48,22.8,0.69,-7.49,-0.42,0.0,false,OK
+368,KROSS.NS,Unclassified,CANDIDATE,1,33,31.15,Reversal,243.8,4.97,12.49,-2.55,47.9,0.24,-10.25,-0.43,0.0,false,OK
+369,ACI.NS,Unclassified,CANDIDATE,1,33,30.9,Reversal,548.1,5.44,25.09,2.63,50.9,1.8,26.62,7.33,0.4193,false,CHASE(P+8d)
+370,APOLLO.NS,Unclassified,CANDIDATE,1,33,30.4,Reversal,406.2,3.32,11.46,-1.74,233.5,0.4,-4.9,-0.53,0.0,false,OK
+371,KANOHAR.NS,Unclassified,CANDIDATE,1,33,30.23,Reversal,914.7,3.89,36.81,-1.95,40.4,0.17,-8.04,-0.55,0.0,false,OK
+372,MVELECTRO.NS,Unclassified,CANDIDATE,1,33,30.17,Reversal,664.6,4.15,30.26,-2.74,35.9,0.18,-9.42,-0.56,0.0,false,OK
+373,ONEPOINT.NS,Unclassified,CANDIDATE,1,33,29.89,Reversal,50.2,7.38,6.73,-4.07,53.2,2.81,-32.59,-0.59,0.0,false,OK
+374,KRISHANA.NS,Unclassified,CANDIDATE,1,33,29.12,ResilienceRS,256.04,2.79,7.3,2.34,24.9,0.89,6.36,3.45,0.3002,false,CHASE(P+2d)
+375,JAMNAAUTO.NS,Unclassified,CANDIDATE,1,33,29.0,Reversal,116.96,2.89,3.37,-3.11,17.3,1.39,-5.55,-0.7,0.0,false,OK
+376,GLASSWALL.NS,Unclassified,CANDIDATE,1,33,28.59,Reversal,225.25,4.49,9.17,-2.21,56.4,0.15,-9.0,-0.75,0.0,false,OK
+377,SAREGAMA.NS,Unclassified,CANDIDATE,1,33,28.39,Reversal,533.45,4.16,23.76,-2.23,23.2,0.16,-10.16,-0.78,0.0,false,OK
+378,RAYMOND.NS,Unclassified,CANDIDATE,1,33,28.37,Reversal,1123.6,5.33,60.98,-0.75,44.7,0.23,-12.88,-0.78,0.0,false,OK
+379,IOLCP.NS,Unclassified,CANDIDATE,1,33,28.15,Reversal,150.88,4.19,7.24,-3.38,22.0,0.36,-11.27,-0.81,0.0,false,OK
+380,RCF.NS,Unclassified,CANDIDATE,1,33,28.04,Reversal,93.35,3.0,3.51,-2.05,15.5,0.55,-8.38,-0.82,0.0,false,OK
+381,JSLL.NS,Unclassified,CANDIDATE,1,33,27.25,Reversal,261.75,6.38,19.21,-3.19,72.0,17.8,-19.24,-0.92,0.0,false,OK
+382,REFEX.NS,Unclassified,CANDIDATE,1,33,26.69,Reversal,178.92,3.75,7.02,-4.72,15.8,0.8,-9.52,-0.99,0.0,false,OK
+383,MUFIN.NS,Unclassified,CANDIDATE,1,33,26.0,Reversal,119.41,3.61,3.86,-3.31,44.9,0.41,-7.71,-1.08,0.0,false,OK
+384,E2E.NS,Unclassified,CANDIDATE,1,33,25.33,Reversal,425.7,5.02,23.64,-3.12,50.8,0.39,-15.34,-1.16,0.0,false,OK
+385,EIEL.NS,Unclassified,CANDIDATE,1,33,25.18,Reversal,148.05,4.24,6.06,-2.91,18.1,1.32,-10.79,-1.18,0.0,false,OK
+386,KRN.NS,Unclassified,CANDIDATE,1,33,24.88,Reversal,1022.8,4.41,45.53,-0.26,33.8,0.52,8.69,3.46,0.0178,false,CHASE(P+8d)
+387,HEROMOTORS.NS,Unclassified,CANDIDATE,1,33,24.65,Reversal,95.62,4.04,4.83,-3.77,41.7,0.61,-14.18,-1.25,0.0,false,OK
+388,BALAMINES.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,1559.1,3.92,75.44,-3.22,17.4,0.29,-15.3,-1.62,0.0,false,OK
+389,GUJENERGY.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,224.57,2.73,6.71,-0.46,22.0,0.38,-9.37,-1.88,0.0,false,OK
+390,HCC.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,13.73,3.89,0.6,-4.32,26.9,0.81,-13.57,-1.59,0.0,false,OK
+391,LLOYDSENGG.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,70.63,3.86,2.96,-3.72,35.4,0.92,-11.53,-1.28,0.0,false,OK
+392,NEWGEN.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,345.7,3.15,11.23,-6.7,21.3,0.49,-14.91,-3.27,0.0,false,OK
+393,RAIN.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,139.29,3.82,5.78,-5.01,43.6,0.84,-12.51,-1.55,0.0,false,OK
+394,SHRINGARMS.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,190.95,6.72,15.75,-4.89,31.6,0.37,-25.54,-1.36,0.0,false,OK
+395,SONATSOFTW.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,194.25,3.5,6.96,-4.85,19.9,0.53,-13.37,-2.35,0.0,false,OK
+396,SWSOLAR.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,142.35,3.45,5.82,-2.06,22.9,0.38,-11.19,-1.28,0.0,false,OK
+397,TANLA.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,512.0,3.84,19.74,-5.56,25.4,0.42,-19.91,-3.74,0.0,false,OK
+398,TVSSCS.NS,Unclassified,CANDIDATE,1,33,24.62,Reversal,101.62,4.13,5.05,-3.41,38.1,0.45,-18.54,-2.18,0.0,false,OK
+399,SHARDAMOTR.NS,Unclassified,STALKING,1,33,20.34,Stage2,1107.5,4.08,45.34,2.3,15.6,0.45,-0.66,1.3,0.0233,false,20DMA-REJ
+400,SHUKRAMED.NS,Unclassified,STALKING,1,33,18.62,VCP,100.98,6.85,6.68,1.78,192.4,5.24,-1.55,1.43,0.1693,false,CHASE(P+9d)
+401,INA.NS,Unclassified,CANDIDATE,1,33,14.2,Reversal,66.18,7.6,6.1,-0.86,42.9,0.5,-5.21,1.2,0.0,false,CHASE(P+9d)
+402,SBIFUNDS.NS,Unclassified,CANDIDATE,1,33,12.38,Reversal,498.7,2.29,12.85,-0.56,70.1,0.27,-0.42,0.97,0.0,false,CHASE(P+8d)
+403,SIGNATURE.NS,Realty,STALKING,1,34,37.55,MACoil,813.5,3.4,28.58,0.47,28.4,0.81,-3.3,0.43,0.0,false,OK
+404,GODREJPROP.NS,Realty,CANDIDATE,1,34,27.44,Reversal,1767.9,3.07,52.21,-0.47,119.5,0.36,-6.15,-0.84,0.0,false,OK
+405,BRIGADE.NS,Realty,CANDIDATE,1,34,24.68,Reversal,546.9,3.51,20.05,-1.21,15.3,0.67,-9.44,-1.18,0.0,false,OK
+406,ANANTRAJ.NS,Realty,CANDIDATE,1,34,24.13,Reversal,386.9,3.42,15.2,-3.82,54.8,1.48,-13.07,-1.89,0.0,false,OK
+407,OBEROIRLTY.NS,Realty,CANDIDATE,1,34,24.13,Reversal,1727.8,2.85,49.17,-1.22,68.3,1.11,-9.46,-2.11,0.0,false,OK
+408,AVANTIFEED.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,55.6,Reversal,731.35,4.64,41.64,0.11,230.3,0.2,5.34,2.55,0.1297,false,OK
+409,LTFOODS.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,50.97,Reversal,410.8,2.82,12.94,-0.1,16.8,0.17,2.53,2.1,0.036,false,OK
+410,GILLETTE.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,46.66,Reversal,7185.0,2.28,169.89,-0.78,17.4,2.5,1.35,1.63,0.0,false,OK
+411,UBL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,38.13,Reversal,1234.6,2.58,32.93,-0.03,18.7,0.21,-1.61,0.56,0.0,false,OK
+412,TATACONSUM.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,37.9,Reversal,1083.1,2.53,32.54,-0.42,133.4,0.71,-2.19,0.53,0.0,false,OK
+413,VBL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,37.45,Reversal,415.0,2.63,10.71,-0.74,166.0,0.52,-1.7,0.47,0.0,false,OK
+414,AWL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,153.73,2.14,3.73,-2.99,20.0,0.33,-6.69,-1.68,0.0,false,OK
+415,BRITANNIA.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,4594.4,2.13,105.28,-2.0,137.3,0.8,-6.0,-1.59,0.0,false,OK
+416,COLPAL.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,1595.8,2.17,38.16,-2.54,49.0,0.45,-9.19,-2.78,0.0,false,OK
+417,PATANJALI.NS,Fast Moving Consumer Goods,CANDIDATE,1,35,23.65,Reversal,254.0,7.3,26.61,-4.25,544.8,4.41,-34.23,-1.47,0.0,false,OK
+418,NESTLEIND.NS,Fast Moving Consumer Goods,STALKING,1,35,18.4,MACoil,1283.8,1.78,23.48,0.42,119.4,0.5,0.81,1.22,0.0,false,20DMA-REJ
+419,HEGAM.NS,Capital Goods,CANDIDATE,1,36,49.09,Reversal,331.45,5.7,19.42,1.79,153.0,0.24,2.15,1.99,0.0,false,OK
+420,APARINDS.NS,Capital Goods,CANDIDATE,1,36,47.69,Reversal,14449.0,4.17,622.14,-0.78,291.4,0.74,1.42,1.82,0.0,false,OK
+421,CARBORUNIV.NS,Capital Goods,CANDIDATE,1,36,45.19,Reversal,1041.2,3.57,43.18,-0.15,96.3,0.42,0.16,1.5,0.0,false,OK
+422,CUMMINSIND.NS,Capital Goods,CANDIDATE,1,36,44.53,Reversal,4212.8,2.64,119.04,-0.68,198.0,0.64,0.59,1.42,0.0,false,OK
+423,GPIL.NS,Capital Goods,CANDIDATE,1,36,38.07,Reversal,199.04,3.15,6.46,-1.48,17.1,0.47,-2.28,0.61,0.0,false,OK
+424,TITAGARH.NS,Capital Goods,CANDIDATE,1,36,34.79,ResilienceRS,722.0,2.88,19.74,0.4,31.3,0.67,-2.68,0.2,0.0,false,OK
+425,SCHNEIDER.NS,Capital Goods,CANDIDATE,1,36,32.48,Reversal,1045.3,3.66,40.09,-0.9,19.2,0.95,-5.78,-0.09,0.0,false,OK
+426,CGPOWER.NS,Capital Goods,CANDIDATE,1,36,30.29,Reversal,762.0,2.48,21.96,-1.95,207.6,0.77,-4.57,-0.36,0.0,false,OK
+427,INOXWIND.NS,Capital Goods,CANDIDATE,1,36,30.25,Reversal,46.53,4.87,2.71,-3.36,138.9,1.22,-11.55,-0.36,0.0,false,OK
+428,TMCV.NS,Capital Goods,CANDIDATE,1,36,25.24,Reversal,388.5,3.14,12.31,-2.45,242.9,0.7,-7.25,-0.99,0.0,false,OK
+429,ASHOKLEY.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,133.44,2.4,3.59,-5.15,298.0,1.57,-7.65,-1.68,0.0,false,OK
+430,ELECON.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,400.55,3.19,12.24,-2.7,27.5,0.58,-9.73,-1.92,0.0,false,OK
+431,EMMVEE.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,224.8,3.95,10.2,-2.66,33.7,0.5,-15.54,-1.91,0.0,false,OK
+432,ESCORTS.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,2481.0,3.02,73.41,-0.43,20.9,0.34,-8.24,-1.54,0.0,false,OK
+433,FINCABLES.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,969.6,4.04,42.84,-4.21,68.2,1.2,-18.04,-2.58,0.0,false,OK
+434,KAYNES.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,2311.0,3.83,94.42,-6.34,348.1,1.09,-12.82,-1.68,0.0,false,OK
+435,PREMIERENE.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,694.0,3.38,29.22,-4.26,196.9,0.94,-14.23,-1.91,0.0,false,OK
+436,SUZLON.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,30.8,3.24,1.17,-4.11,189.9,0.7,-13.55,-2.17,0.0,false,OK
+437,TARIL.NS,Capital Goods,CANDIDATE,1,36,23.17,Reversal,262.35,2.82,8.54,-4.03,22.4,0.52,-10.21,-1.82,0.0,false,OK
+438,POLYCAB.NS,Capital Goods,EPISODIC_PIVOT,1,36,13.18,GapUpEP,7300.0,2.44,194.5,-1.29,358.6,7.28,-1.43,0.63,0.0,false,20DMA-REJ
+439,LLOYDSME.NS,Metals & Mining,CANDIDATE,1,37,46.68,Reversal,1490.6,3.53,57.99,-2.94,99.0,2.04,1.24,1.75,0.0,false,OK
+440,JSWSTEEL.NS,Metals & Mining,CANDIDATE,1,37,40.1,Reversal,1307.1,1.9,23.83,-0.05,164.4,0.59,0.28,0.93,0.0,false,OK
+441,GMDCLTD.NS,Metals & Mining,CANDIDATE,1,37,38.63,Reversal,430.4,4.03,20.99,-0.85,137.5,2.05,-3.92,0.74,0.0,false,OK
+442,JSL.NS,Metals & Mining,CANDIDATE,1,37,33.18,Reversal,699.25,2.25,17.09,-0.35,20.2,0.46,-2.51,0.06,0.0,false,OK
+443,JINDALSTEL.NS,Metals & Mining,CANDIDATE,1,37,33.1,Reversal,1093.0,2.33,24.81,-0.53,72.4,0.48,-2.19,0.05,0.0,false,OK
+444,TATASTEEL.NS,Metals & Mining,CANDIDATE,1,37,32.0,Reversal,156.8,1.8,2.86,-4.2,334.4,0.63,-1.56,-0.09,0.0,false,OK
+445,SAIL.NS,Metals & Mining,CANDIDATE,1,37,23.62,Reversal,145.9,2.65,4.24,-3.84,393.1,0.95,-6.87,-1.13,0.0,false,OK
+446,NMDC.NS,Metals & Mining,CANDIDATE,1,37,22.69,Reversal,63.79,1.74,1.22,-3.19,68.6,0.69,-4.42,-1.49,0.0,false,OK
+447,VISL.NS,Metals & Mining,CANDIDATE,1,37,22.69,Reversal,20.34,3.57,0.86,-4.73,22.9,1.49,-13.17,-1.65,0.0,false,OK
+448,PERSISTENT.NS,Information Technology,STALKING,1,38,41.22,MeanRevPB,6136.0,2.69,170.43,0.12,225.3,0.38,-0.2,1.13,0.0,false,OK
+449,AFFLE.NS,Information Technology,CANDIDATE,1,38,37.49,Reversal,1536.8,3.86,66.48,-0.05,65.0,0.65,-3.58,0.66,0.0,false,OK
+450,WIPRO.NS,Information Technology,CANDIDATE,1,38,30.53,Reversal,185.26,2.35,4.45,-1.48,162.0,0.36,-3.07,-0.21,0.0,false,OK
+451,LTM.NS,Information Technology,CANDIDATE,1,38,29.08,Reversal,4104.0,2.65,102.27,-1.42,173.3,0.36,-3.73,-0.39,0.0,false,OK
+452,IKS.NS,Information Technology,CANDIDATE,1,38,28.36,Reversal,1469.7,3.33,48.53,-2.79,34.4,0.89,-5.97,-0.48,0.0,false,OK
+453,MPHASIS.NS,Information Technology,CANDIDATE,1,38,28.12,Reversal,2279.5,3.23,69.11,-2.39,272.9,0.76,-5.38,-0.51,0.0,false,OK
+454,BSOFT.NS,Information Technology,CANDIDATE,1,38,22.21,Reversal,261.4,3.34,7.19,-5.27,65.0,0.32,-10.92,-2.78,0.0,false,OK
+455,ACC.NS,Construction Materials,CANDIDATE,1,40,21.25,Reversal,1035.2,2.78,34.47,-3.99,27.7,1.1,-14.2,-2.93,0.0,false,OK
+456,AMBUJACEM.NS,Construction Materials,CANDIDATE,1,40,21.25,Reversal,320.0,3.08,11.34,-4.0,133.3,0.72,-14.97,-2.85,0.0,false,OK
+457,KEC.NS,Construction,CANDIDATE,1,41,53.91,Reversal,302.55,3.95,12.03,-0.88,100.4,0.24,5.14,2.73,0.2095,false,OK
+458,TECHNOE.NS,Construction,CANDIDATE,1,41,48.2,Reversal,908.8,3.47,33.49,-0.31,29.1,0.29,2.88,2.18,0.0,false,OK
+459,KPIL.NS,Construction,CANDIDATE,1,41,33.52,Reversal,1275.9,2.64,35.91,-1.26,16.4,0.77,-2.43,0.34,0.0,false,OK
+460,RVNL.NS,Construction,CANDIDATE,1,41,21.81,Reversal,173.9,2.82,5.48,-2.52,95.3,0.69,-7.6,-1.12,0.0,false,OK
+461,AFCONS.NS,Construction,CANDIDATE,1,41,20.77,Reversal,170.89,3.55,6.53,-6.32,41.7,0.69,-28.07,-5.93,0.0,false,OK
+462,IRB.NS,Construction,CANDIDATE,1,41,20.77,Reversal,14.63,2.66,0.45,-4.58,15.5,1.42,-12.79,-2.86,0.0,false,OK
+463,PVRINOX.NS,Media Entertainment & Publication,CANDIDATE,1,42,40.49,Reversal,1607.5,3.33,57.7,-0.05,104.3,0.3,-0.38,1.28,0.0,false,OK
+464,ASIANPAINT.NS,Consumer Durables,CANDIDATE,1,43,27.44,Reversal,2451.1,2.06,55.65,-0.86,170.4,0.57,-2.98,-0.3,0.0,false,OK
+465,PGEL.NS,Consumer Durables,CANDIDATE,1,43,25.48,Reversal,517.95,3.67,20.33,-1.43,60.5,0.96,-7.75,-0.54,0.0,false,OK
+466,BLUESTARCO.NS,Consumer Durables,CANDIDATE,1,43,23.19,Reversal,1567.0,3.22,58.09,-1.69,50.5,0.89,-8.26,-0.83,0.0,false,OK
+467,AMBER.NS,Consumer Durables,CANDIDATE,1,43,19.81,Reversal,6100.0,3.06,185.18,-2.08,114.9,0.48,-8.13,-1.41,0.0,false,OK
+468,BERGEPAINT.NS,Consumer Durables,CANDIDATE,1,43,19.81,Reversal,419.35,2.74,11.97,-3.34,34.1,0.39,-8.94,-1.91,0.0,false,OK
+469,KAJARIACER.NS,Consumer Durables,CANDIDATE,1,43,19.81,Reversal,1091.9,2.52,26.26,-2.7,24.9,0.84,-8.56,-2.49,0.0,false,OK
+470,TATACOMM.NS,Telecommunication,CANDIDATE,1,44,38.06,Reversal,1661.9,3.12,60.74,-1.22,72.7,0.78,-1.1,1.09,0.0,false,OK
+471,RAILTEL.NS,Telecommunication,CANDIDATE,1,44,21.41,Reversal,211.81,3.91,9.94,-2.74,25.8,1.21,-11.82,-0.99,0.0,false,OK
+472,BHARTIARTL.NS,Telecommunication,CANDIDATE,1,44,-0.67,Reversal,1962.0,1.93,37.48,-1.84,1130.3,0.42,-4.2,-1.37,0.0,false,4+UP(4d)
+473,PCJEWELLER.NS,"Gems, Jewellery And Watches",CANDIDATE,1,46,26.51,Reversal,12.43,5.19,0.68,-3.52,457.4,0.71,-9.96,-0.23,0.0,false,OK
+474,JPL.NS,Telecom - Cellular & Fixed line services,CANDIDATE,1,49,23.89,Reversal,1359.5,1.3,17.69,,358.8,,-0.85,-0.38,0.0,false,OK
