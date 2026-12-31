@@ -1114,7 +1114,7 @@ end
 
         # 7. Migration formula rewriter preserves $ anchors across column/row shifts
         mig_mod = Module(:MigrateTestMod)
-        Base.include(mig_mod, joinpath(REPO_ROOT, "julia", "tools", "migrate_sheet_v5.jl"))
+        Base.include(mig_mod, joinpath(REPO_ROOT, "docs", "archive", "migrate_sheet_v5.jl"))
         f1 = "=IFERROR(INDEX('Live Auto-Scanner'!\$I\$3:\$I\$38, MATCH(A10,'Live Auto-Scanner'!\$A\$3:\$A\$38,0)), \"\")"
         r1 = Base.invokelatest(mig_mod.rewrite_sheet_formula, f1, "Live Auto-Scanner", "Watchlist_Feed"; col_shift = 9)
         @test occursin("Watchlist_Feed!\$R\$3:\$R\$38", r1)
@@ -1199,5 +1199,31 @@ end
         @test alerts[1].industry == "Capital Goods"
         @test alerts[1].extended_caution == true
         @test alerts[1].stocks == 6
+
+        # Surface JS-SECTEXT-01 (>5x ATR) + v5.0.1 cosmetic Sheet labels without shifting v5 coordinates
+        nifty_s = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        ext_su = screen_all(ext_ms, nifty_s, CFG)
+        ext_cf = build_confluence_report(ext_ms, nifty_s, ext_su, CFG)
+        ext_ev = analyse_evening(ext_ms, Dict(CFG.benchmarks.nifty => nifty_s), CFG)
+        s_v5_chk = load_sheet_schema("v5")
+        ext_u = build_evening_sheet_updates(ext_ev, ext_cf, ext_ms, CFG; include_bucket_tab = true, schema = s_v5_chk)
+        @test only([u.second[1][1] for u in ext_u if u.first == "'TODAY'!A20:A20"]) == "NEW-RISK GATES (v5.0.1)"
+        @test occursin("v5.0.1", only([u.second[1][1] for u in ext_u if u.first == "'TODAY'!A29:A29"]))
+        @test only([u.second[1][1] for u in ext_u if u.first == "'System_CI'!F2:F2"]) == "v5.0.1"
+        t_strip = only([u.second for u in ext_u if u.first == "'TODAY'!A48:G52"])
+        @test any(r -> occursin("⚠", String(r[3])), t_strip)
+        wf_rows = only([u.second for u in ext_u if startswith(u.first, "'Watchlist_Feed'!A1:H")])
+        @test any(r -> r[1] == "TOP 5 THEME" && occursin("⚠", String(r[3])), wf_rows)
+        # Verify [ID] tag propagation in build_watchlist_bucket_rows when screen_hits includes HighADR_InsideDay
+        b_id_rows = build_watchlist_bucket_rows(
+            ConfluenceReport(
+                ext_cf.as_of, 1,
+                [ConfluenceCandidate(1, "IDTST", "Capital Goods", 100.0, 5.0, 4.0, 1.0, 50.0, 2.0, 3.0, 0.5, 0.8, false, ["Stage2", "HighADR_InsideDay", "PEG_Delayed"], 3, 1, 90.0, AntiChaseFlags(0, false, false, nothing, false, nothing, false, false, "OK"), "FOCUS", "")],
+                [ConfluenceCandidate(1, "IDTST", "Capital Goods", 100.0, 5.0, 4.0, 1.0, 50.0, 2.0, 3.0, 0.5, 0.8, false, ["Stage2", "HighADR_InsideDay", "PEG_Delayed"], 3, 1, 90.0, AntiChaseFlags(0, false, false, nothing, false, nothing, false, false, "OK"), "FOCUS", "")],
+                ConfluenceCandidate[], ConfluenceCandidate[], ThemeRank[], ThemeRank[],
+            );
+            sector_alerts = Dict(alerts[1].industry => alerts[1]),
+        )
+        @test occursin("ID,PEG,SECT>", String(b_id_rows[2][7]))
     end
 end

@@ -30,6 +30,7 @@ htmlcov/
 data/*.csv
 data/backups/
 julia/out/
+config/india_universe.csv
 
 # Snapshots that must not be mirrored in this public repo
 sheet-snapshot/

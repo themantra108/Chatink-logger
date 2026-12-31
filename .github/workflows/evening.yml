@@ -42,11 +42,14 @@ jobs:
         with:
           version: "1.13"
       - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
-      - name: Restore rolling OHLCV & fundamentals caches from data branch
+        with:
+          cache-name: julia-1.13-shared
+      - name: Restore canonical universe & fundamentals cache from data branch
         run: |
           set -euo pipefail
           mkdir -p julia/out config
-          if git fetch origin data --depth=1; then
+          if git fetch origin +refs/heads/data:refs/remotes/origin/data --depth=1; then
+            git show origin/data:india_universe.csv > config/india_universe.csv 2>/dev/null || rm -f config/india_universe.csv
             git show origin/data:fundamentals_cache.csv > config/fundamentals_cache.csv 2>/dev/null || rm -f config/fundamentals_cache.csv
           fi
       - name: Instantiate dependencies

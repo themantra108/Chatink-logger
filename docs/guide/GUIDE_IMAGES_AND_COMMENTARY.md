@@ -1,6 +1,6 @@
 # Jeff Sun Guide — Images, Reference Charts & X-Post Commentary Catalog
 
-> Generated from the public Substack post [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine?open=false) (`article:modified_time`: `2026-09-24T14:45:30.328Z`), archived verbatim in [JEFF_SUN_GUIDE_RAW.md](JEFF_SUN_GUIDE_RAW.md), and [jeff_sun_guide.csv](jeff_sun_guide.csv).
+> Generated from the public Substack post [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine?open=false) (`article:modified_time`: `2026-09-24T14:45:30.328Z`), tracked via [guide_watch_state.json](guide_watch_state.json), [jeff_guide_rules.yaml](jeff_guide_rules.yaml), and [jeff_sun_guide.csv](jeff_sun_guide.csv).
 >
 > *Note: Paywalled Chapter 17 and login/bot-gated direct `x.com/jfsrev` scraping are excluded. No private tracker sheet IDs, balances, or `Trade Journal` rows appear in this public catalog.*
 
