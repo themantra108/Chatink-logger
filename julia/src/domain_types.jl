@@ -93,7 +93,7 @@ end
 
 """Generic multiple-dispatch hook implemented by concrete providers."""
 function fetch_data(provider::AbstractDataProvider, args...; kwargs...)
-    error("fetch_data not implemented for provider $(typeof(provider))")
+    throw(ArgumentError("fetch_data not implemented for provider $(typeof(provider))"))
 end
 
 fetch_data(::YahooSource, symbol::AbstractString; range_str::AbstractString = "15mo") =
@@ -105,7 +105,7 @@ fetch_data(::BSEMasterSource; as_of::Date = Date(now_ist()), lookback_days::Int 
     fetch_latest_bhavcopy("BSE"; as_of = as_of, lookback_days = lookback_days)
 
 # ---------------------------------------------------------------------------
-# 3. Declarative Metaprogramming: @screener and @guide_rule
+# 3. Declarative Metaprogramming: hygienic @screener, @guide_rule & Tuple
 # ---------------------------------------------------------------------------
 
 abstract type AbstractScreener end
@@ -131,7 +131,7 @@ const REGISTERED_GUIDE_RULES = GuideRuleMeta[]
 
 function _register_screener!(spec::ScreenerSpec)
     idx = findfirst(s -> s.id == spec.id, REGISTERED_SCREENERS)
-    if idx === nothing
+    if isnothing(idx)
         push!(REGISTERED_SCREENERS, spec)
     else
         REGISTERED_SCREENERS[idx] = spec
@@ -139,9 +139,23 @@ function _register_screener!(spec::ScreenerSpec)
     return spec
 end
 
-function _register_guide_rule!(meta::GuideRuleMeta)
+"""
+    register_guide_rule!(id, title, category, status, code_ref, nse_note) -> GuideRuleMeta
+
+Register structured Jeff Sun Guide rule metadata for deterministic auditing
+(`docs/JEFF_GUIDE_AUDIT.md`) and `@testset` parity checks.
+"""
+function register_guide_rule!(
+    id::AbstractString,
+    title::AbstractString,
+    category::AbstractString,
+    status::AbstractString,
+    code_ref::AbstractString,
+    nse_note::AbstractString,
+)::GuideRuleMeta
+    meta = GuideRuleMeta(String(id), String(title), String(category), String(status), String(code_ref), String(nse_note))
     idx = findfirst(r -> r.id == meta.id, REGISTERED_GUIDE_RULES)
-    if idx === nothing
+    if isnothing(idx)
         push!(REGISTERED_GUIDE_RULES, meta)
     else
         REGISTERED_GUIDE_RULES[idx] = meta
@@ -152,33 +166,25 @@ end
 """
     @screener name id description fn
 
-Declaratively register a compiled screener predicate into `REGISTERED_SCREENERS`
-and bind `name::ScreenerSpec` so runtime evaluation, auditing, and testing share
-one single definition.
-
-Example:
-```julia
-@screener tight_vcp_predicate "SCR-VCP" "Daily range contraction VCP" (m, cfg) -> begin
-    m.stage2 && m.adr20_pct !== nothing && m.adr20_pct >= 3.0
-end
-```
+Hygienically register a compiled screener predicate into `REGISTERED_SCREENERS`
+and bind `name::ScreenerSpec`. Only user-supplied expressions are escaped so
+`_register_screener!` and `ScreenerSpec` always resolve inside `JeffSunNSE`.
 """
 macro screener(sym, id, desc, fn_expr)
     sname = String(sym)
-    return esc(quote
-        const $sym = _register_screener!(ScreenerSpec($id, $sname, $desc, $fn_expr))
-    end)
+    return quote
+        const $(esc(sym)) = _register_screener!(ScreenerSpec($(esc(id)), $sname, $(esc(desc)), $(esc(fn_expr))))
+    end
 end
 
 """
     @guide_rule id title category status code_ref nse_note
 
-Register structured Jeff Sun Guide rule metadata for deterministic auditing
-(`docs/JEFF_GUIDE_AUDIT.md`) and `@testset` parity checks.
+Hygienic macro wrapper around `register_guide_rule!`.
 """
 macro guide_rule(id, title, category, status, code_ref, nse_note)
     return quote
-        _register_guide_rule!(GuideRuleMeta($id, $title, $category, $status, $code_ref, $nse_note))
+        register_guide_rule!($(esc(id)), $(esc(title)), $(esc(category)), $(esc(status)), $(esc(code_ref)), $(esc(nse_note)))
     end
 end
 
@@ -186,30 +192,33 @@ end
 @screener SCR_STAGE2_CORE "SCR-01" "Stage 2 Trend Leaders inside active regime extension cap" (m, cfg) -> begin
     rule = asset_dispatch_rule(CashEquity(), parse_regime(cfg.rules.active_regime), cfg)
     m.stage2 &&
-    m.adr20_pct !== nothing && m.adr20_pct >= rule.min_adr20_pct &&
-    m.avg_to_cr !== nothing && m.avg_to_cr >= rule.min_liq_cr &&
-    m.ext_50ma_atr !== nothing && 0.0 <= m.ext_50ma_atr <= rule.max_ext_50ma_atr
+    !isnothing(m.adr20_pct) && m.adr20_pct >= rule.min_adr20_pct &&
+    !isnothing(m.avg_to_cr) && m.avg_to_cr >= rule.min_liq_cr &&
+    !isnothing(m.ext_50ma_atr) && 0.0 <= m.ext_50ma_atr <= rule.max_ext_50ma_atr
 end
 
 @screener SCR_HIGH_ADR "SCR-05" "High-ADR Momentum (ADR20 >= 5.0%, Stage 2)" (m, cfg) -> begin
-    m.stage2 && m.adr20_pct !== nothing && m.adr20_pct >= 5.0
+    m.stage2 && !isnothing(m.adr20_pct) && m.adr20_pct >= 5.0
 end
 
 @screener SCR_MEGACAP_CORE "SCR-08" "Mega-Cap Liquid (AvgTO >= Rs 500 Cr, RVOL-exempt)" (m, cfg) -> begin
     rule = asset_dispatch_rule(MegaCapEquity(), parse_regime(cfg.rules.active_regime), cfg)
-    m.stage2 && m.avg_to_cr !== nothing && m.avg_to_cr >= rule.min_liq_cr
+    m.stage2 && !isnothing(m.avg_to_cr) && m.avg_to_cr >= rule.min_liq_cr
 end
 
 @screener SCR_IPO_CORE "SCR-06" "Recent IPO Base (<252 bars, liquid)" (m, cfg) -> begin
-    length(m.history) < 252 && m.avg_to_cr !== nothing && m.avg_to_cr >= 10.0
+    length(m.history) < 252 && !isnothing(m.avg_to_cr) && m.avg_to_cr >= 10.0
 end
 
+"""Concrete tuple of built-in screeners — avoids dynamic dispatch over abstract Vector{ScreenerSpec}."""
+const CORE_SCREENERS = (SCR_STAGE2_CORE, SCR_HIGH_ADR, SCR_MEGACAP_CORE, SCR_IPO_CORE)
+
 # Core guide rule registry entries (complementing docs/jeff_guide_rules.yaml)
-@guide_rule "JS-LOD-02" "Hard 60% ATR LoD Cap (Strict 50%)" "Entry & Risk" "implemented" "julia/src/queue.jl" "Dispatched via lod_cap_atr(::AbstractMarketRegime, cfg)"
-@guide_rule "JS-ENTRY-01" "09:45 IST M30 ORH Trigger" "Execution" "implemented" "julia/src/live.jl" "Adapted from US 09:30-10:00 ET to NSE 09:15-09:45 IST"
-@guide_rule "JS-EXIT-DAY0" "15:05 IST Day-0 Below-Entry 50% Cut" "Exit Management" "adapted" "julia/src/confluence.jl" "Adapted from US close window to NSE 15:05-15:30 IST CNC"
-@guide_rule "JS-EXIT-DAY3" "15:05 IST Day-3 (T+3) Trim 1/3 + BE" "Exit Management" "implemented" "julia/src/confluence.jl" "Checks trading_days_held == 3 into close"
-@guide_rule "JS-HEALTH-EXCL" "Exclude Healthcare/Pharma/Biotech" "Universe Filter" "adapted" "julia/src/providers.jl" "Screener.in industry backfill + ticker-token guard"
-@guide_rule "JS-UNIV-INDIA" "All-India NSE+BSE ISIN-Deduplicated Universe" "Universe Filter" "adapted" "julia/src/universe_sync.jl" "EQUITY_L + NSE/BSE UDiFF Bhavcopies, 2-stage funnel"
-@guide_rule "JS-FUND-SCR" "Fundamental Backfill (Sales/EPS YoY, MCap, Float)" "Fundamentals" "implemented" "julia/src/providers.jl" "Fail-soft public Screener.in parser + CSV cache"
-@guide_rule "JS-CROSS-VERIFY" "Bhavcopy vs Yahoo Close Cross-Verification" "Data Integrity" "implemented" "julia/src/providers.jl" "Logs mean/max price drift in Compute_Status"
+register_guide_rule!("JS-LOD-02", "Hard 60% ATR LoD Cap (Strict 50%)", "Entry & Risk", "implemented", "julia/src/queue.jl", "Dispatched via lod_cap_atr(::AbstractMarketRegime, cfg)")
+register_guide_rule!("JS-ENTRY-01", "09:45 IST M30 ORH Trigger", "Execution", "implemented", "julia/src/live.jl", "Adapted from US 09:30-10:00 ET to NSE 09:15-09:45 IST")
+register_guide_rule!("JS-EXIT-DAY0", "15:05 IST Day-0 Below-Entry 50% Cut", "Exit Management", "adapted", "julia/src/confluence.jl", "Adapted from US close window to NSE 15:05-15:30 IST CNC")
+register_guide_rule!("JS-EXIT-DAY3", "15:05 IST Day-3 (T+3) Trim 1/3 + BE", "Exit Management", "implemented", "julia/src/confluence.jl", "Checks trading_days_held == 3 into close")
+register_guide_rule!("JS-HEALTH-EXCL", "Exclude Healthcare/Pharma/Biotech", "Universe Filter", "adapted", "julia/src/providers.jl", "Screener.in industry backfill + ticker-token guard")
+register_guide_rule!("JS-UNIV-INDIA", "All-India NSE+BSE ISIN-Deduplicated Universe", "Universe Filter", "adapted", "julia/src/universe_sync.jl", "EQUITY_L + NSE/BSE UDiFF Bhavcopies, 2-stage funnel")
+register_guide_rule!("JS-FUND-SCR", "Fundamental Backfill (Sales/EPS YoY, MCap, Float)", "Fundamentals", "implemented", "julia/src/providers.jl", "Fail-soft public Screener.in parser + CSV cache")
+register_guide_rule!("JS-CROSS-VERIFY", "Bhavcopy vs Yahoo Close Cross-Verification", "Data Integrity", "implemented", "julia/src/providers.jl", "Logs mean/max price drift in Compute_Status")

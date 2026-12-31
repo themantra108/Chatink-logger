@@ -53,18 +53,17 @@ function sign_rs256_jwt(
     ))
     signing_input = _b64url(header_json) * "." * _b64url(claims_json)
 
-    key_path, io = mktemp()
-    try
+    return mktempdir() do dir
+        chmod(dir, 0o700)
+        key_path = joinpath(dir, "sa_key.pem")
+        open(key_path, "w") do io
+            write(io, private_key)
+        end
         chmod(key_path, 0o600)
-        write(io, private_key)
-        close(io)
         sig_buf = IOBuffer()
         cmd = pipeline(`openssl dgst -sha256 -sign $(key_path) -binary`; stdin = IOBuffer(signing_input), stdout = sig_buf)
         run(cmd)
         return signing_input * "." * _b64url(take!(sig_buf))
-    finally
-        isopen(io) && close(io)
-        isfile(key_path) && rm(key_path; force = true)
     end
 end
 
@@ -141,7 +140,7 @@ function sheets_batch_update_values(
     )
     body_str = String(resp.body)
     if resp.status >= 300
-        error("Google Sheets batchUpdate HTTP $(resp.status): $(first(body_str, 500))")
+        throw(SheetsAPIError("values:batchUpdate", resp.status, body_str))
     end
     return JSON.parse(body_str)
 end
@@ -245,7 +244,7 @@ function ensure_sheet_tab!(
         status_exception = false,
     )
     if r2.status >= 300
-        error("Google Sheets addSheet HTTP $(r2.status) for '$(tab_name)': $(first(String(r2.body), 400))")
+        throw(SheetsAPIError("addSheet:$(tab_name)", r2.status, String(r2.body)))
     end
     return true
 end

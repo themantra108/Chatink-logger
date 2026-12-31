@@ -22,22 +22,22 @@ function fetch_yahoo_chart(symbol::AbstractString, interval::AbstractString, ran
             resp = HTTP.get(url, YAHOO_HEADERS; request_timeout = timeout, connect_timeout = timeout, status_exception = true)
             payload = JSON.parse(String(resp.body))
             chart = get(payload, "chart", nothing)
-            chart === nothing && error("empty chart payload")
+            isnothing(chart) && throw(YahooFetchError(ysym, "empty chart payload"))
             results = get(chart, "result", nothing)
-            (results === nothing || isempty(results)) && error("no chart result for $(ysym)")
+            (isnothing(results) || isempty(results)) && throw(YahooFetchError(ysym, "no chart result"))
             return results[1]
         catch err
             last_err = err
         end
     end
-    throw(last_err === nothing ? ErrorException("Yahoo fetch failed for $(ysym)") : last_err)
+    throw(isnothing(last_err) ? YahooFetchError(ysym, "fetch failed on all hosts") : last_err)
 end
 
-_to_f64(x)::Float64 = (x === nothing || x isa Missing) ? NaN : Float64(x)
+_to_f64(x)::Float64 = (isnothing(x) || ismissing(x)) ? NaN : Float64(x)
 
-function chart_to_daily(result)::OHLCVSeries
+function chart_to_daily(result)::DailyOHLCV
     ts_raw = get(result, "timestamp", nothing)
-    (ts_raw === nothing || isempty(ts_raw)) && return OHLCVSeries(Date[], Float64[], Float64[], Float64[], Float64[], Float64[])
+    (isnothing(ts_raw) || isempty(ts_raw)) && return OHLCVSeries(Date[], Float64[], Float64[], Float64[], Float64[], Float64[])
     q = result["indicators"]["quote"][1]
     n = length(ts_raw)
     dates = Vector{Date}(undef, n)
@@ -60,7 +60,7 @@ end
 
 function chart_to_intraday(result)::IntradaySeries
     ts_raw = get(result, "timestamp", nothing)
-    (ts_raw === nothing || isempty(ts_raw)) && return IntradaySeries(DateTime[], Float64[], Float64[], Float64[], Float64[], Float64[])
+    (isnothing(ts_raw) || isempty(ts_raw)) && return IntradaySeries(DateTime[], Float64[], Float64[], Float64[], Float64[], Float64[])
     q = result["indicators"]["quote"][1]
     ts = DateTime[]
     opn = Float64[]
@@ -85,7 +85,7 @@ function chart_to_intraday(result)::IntradaySeries
     return IntradaySeries(ts, opn, hi, lo, cl, vol)
 end
 
-fetch_daily(symbol::AbstractString, range_str::AbstractString = "15mo")::OHLCVSeries =
+fetch_daily(symbol::AbstractString, range_str::AbstractString = "15mo")::DailyOHLCV =
     chart_to_daily(fetch_yahoo_chart(symbol, "1d", range_str))
 
 fetch_intraday(symbol::AbstractString; interval::AbstractString = "5m", range_str::AbstractString = "1d")::IntradaySeries =
@@ -94,47 +94,68 @@ fetch_intraday(symbol::AbstractString; interval::AbstractString = "5m", range_st
 fetch_m30(symbol::AbstractString)::IntradaySeries =
     chart_to_intraday(fetch_yahoo_chart(symbol, "30m", "5d"))
 
-"""
-    fetch_daily_batch(entries; range_str = "15mo", max_concurrency = 8, fetcher = fetch_daily) -> (metrics, failed)
+# Concrete 2-type Union for Union-splitting (zero Vector{Any} boxing)
+struct FetchOk
+    entry::UniverseEntry
+    series::DailyOHLCV
+end
 
-Fetch daily bars concurrently across `entries::Vector{UniverseEntry}` using bounded
-async tasks (`Base.Semaphore`), cutting 500-symbol evening runtime substantially while
-staying polite to Yahoo Finance rate limits.
+struct FetchErr
+    symbol::String
+    reason::String
+end
+
+const FetchResult = Union{FetchOk, FetchErr}
+
+mutable struct FetchStats
+    @atomic incremental_n::Int
+    @atomic full_n::Int
+    @atomic split_resets::Int
+end
+
+FetchStats() = FetchStats(0, 0, 0)
+
+"""
+    fetch_daily_batch(entries; range_str = "15mo", max_concurrency = 10, fetcher = fetch_daily) -> (metrics, failed)
+
+Fetch daily bars concurrently using `Threads.@spawn` + `Base.acquire(sem) do ... end`
+into a concrete `Vector{Union{FetchOk, FetchErr}}` (zero `Vector{Any}` boxing), then
+compute metrics in parallel with `Base.Threads.@threads`.
 """
 function fetch_daily_batch(
     entries::AbstractVector{UniverseEntry};
     range_str::AbstractString = "15mo",
     max_concurrency::Int = 10,
-    fetcher::Function = (sym, rng) -> fetch_daily(sym, rng),
-)
+    fetcher::F = (sym, rng) -> fetch_daily(sym, rng),
+) where {F}
     sem = Base.Semaphore(max(1, max_concurrency))
-    results = Vector{Any}(undef, length(entries))
-    @sync for (i, entry) in enumerate(entries)
-        @async begin
-            Base.acquire(sem)
-            try
-                series = fetcher(entry.symbol, range_str)
-                results[i] = (:ok, entry, series)
+    n = length(entries)
+    results = Vector{FetchResult}(undef, n)
+    rng_s = String(range_str)
+    @sync for i in 1:n
+        entry = entries[i]
+        Threads.@spawn Base.acquire(sem) do
+            results[i] = try
+                FetchOk(entry, fetcher(entry.symbol, rng_s))
             catch err
-                results[i] = (:err, (entry.symbol, first(sprint(showerror, err), 80)))
-            finally
-                Base.release(sem)
+                FetchErr(entry.symbol, first(sprint(showerror, err), 80))
             end
         end
     end
-    ok_items = Tuple{UniverseEntry, OHLCVSeries}[]
+    ok_items = FetchOk[]
     failed = Tuple{String, String}[]
+    sizehint!(ok_items, n)
     for r in results
-        if r[1] === :ok
-            push!(ok_items, (r[2], r[3]))
+        if r isa FetchOk
+            push!(ok_items, r)
         else
-            push!(failed, r[2])
+            push!(failed, (r.symbol, r.reason))
         end
     end
     metrics = Vector{StockMetrics}(undef, length(ok_items))
     Base.Threads.@threads for i in eachindex(ok_items)
-        entry, series = ok_items[i]
-        metrics[i] = compute_metrics(entry.symbol, entry.industry, series)
+        item = ok_items[i]
+        metrics[i] = compute_metrics(item.entry.symbol, item.entry.industry, item.series)
     end
     return (metrics = metrics, failed = failed)
 end

@@ -1,6 +1,8 @@
+using Aqua
 using Dates
 using HTTP
 using JeffSunNSE
+using JET
 using Test
 
 const CFG = load_config()
@@ -927,6 +929,80 @@ end
             save_ohlcv_cache(ocp, Dict("ENG1" => merged_s))
             loaded_c = load_ohlcv_cache(ocp)
             @test haskey(loaded_c, "ENG1") && length(loaded_c["ENG1"]) == 243
+        end
+    end
+
+    @testset "Julia 1.13+ Audit Cleanup v4.1.2 (Hygiene, Typed Errors, Generic Zero-Alloc, Aqua & JET)" begin
+        # 1. Macro hygiene: @screener resolves _register_screener! & ScreenerSpec inside JeffSunNSE from an isolated module
+        mod = Module()
+        Core.eval(mod, :(using JeffSunNSE))
+        Core.eval(mod, :(@screener HYG_SCR "SCR-HYG" "hygiene check" (m, cfg) -> m.stage2))
+        @test isdefined(mod, :HYG_SCR)
+        @test getfield(mod, :HYG_SCR) isa ScreenerSpec
+        @test !isdefined(mod, :_register_screener!) # private helper NOT leaked into caller!
+        filter!(s -> s.id != "SCR-HYG", REGISTERED_SCREENERS)
+
+        # Plain register_guide_rule! works cleanly
+        gr = register_guide_rule!("JS-TEST-TMP", "Temp", "QA", "implemented", "runtests.jl", "note")
+        @test gr isa GuideRuleMeta
+        filter!(r -> r.id != "JS-TEST-TMP", REGISTERED_GUIDE_RULES)
+
+        # 2. Concrete screener Tuple (zero dynamic dispatch over abstract Vector{ScreenerSpec})
+        @test CORE_SCREENERS isa Tuple
+        @test isconcretetype(typeof(CORE_SCREENERS))
+        @test length(CORE_SCREENERS) == 4
+
+        # 3. Typed exception hierarchy (all inherit JeffSunError <: Exception)
+        e_sh = SheetsAPIError("values:batchUpdate", 400, "bad range")
+        e_cv = CoverageError(10, 500, 450, "too low")
+        e_yh = YahooFetchError("TEST.NS", "empty")
+        e_bh = BhavcopyNotFoundError("BSE", Date(2026, 12, 31), 10)
+        for e in (e_sh, e_cv, e_yh, e_bh)
+            @test e isa JeffSunError && e isa Exception
+            @test !isempty(sprint(showerror, e))
+        end
+        @test_throws CoverageError analyse_evening(StockMetrics[], Dict{String, DailyOHLCV}(), CFG)
+
+        # 4. Parameterized OHLCVSeries, generic Float32 indicators & zero-alloc view_series
+        cl32 = Float32[100.0f0 + 0.5f0 * i for i in 1:60]
+        ds60 = [Date(2026, 1, 1) + Day(i) for i in 1:60]
+        s32 = OHLCVSeries(ds60, cl32 .- 0.2f0, cl32 .+ 1.0f0, cl32 .- 1.0f0, cl32, fill(1000.0f0, 60))
+        @test s32 isa OHLCVSeries{Float32, Vector{Float32}, Vector{Date}}
+        @test sma_last(cl32, 20) isa Float32
+        @test ema_last(cl32, 20) isa Float32
+        sv = view_series(s32, 10, 40)
+        @test length(sv) == 31
+        @test sv.close isa SubArray
+
+        # Zero-allocation assertions after warmup
+        cl64 = Float64.(cl32)
+        sma_last(cl64, 20); ema_last(cl64, 20); view_series(s32, 10, 40)
+        @test (@allocated sma_last(cl64, 20)) == 0
+        @test (@allocated ema_last(cl64, 20)) == 0
+        @test (@allocated view_series(s32, 10, 40)) == 0
+
+        # 5. Concrete FetchStats @atomic struct (declared `public`, not exported!)
+        fs = JeffSunNSE.FetchStats()
+        @atomic fs.incremental_n += 3
+        @atomic fs.full_n += 1
+        @test @atomic(fs.incremental_n) == 3 && @atomic(fs.full_n) == 1
+
+        # 6. Aqua.jl package quality checks
+        @testset "Aqua.jl" begin
+            Aqua.test_all(
+                JeffSunNSE;
+                ambiguities = false, # Base/HTTP external ambiguities excluded
+                stale_deps = (ignore = [:YAML],), # YAML is used by julia/tools/guide_coverage.jl & generate_audit.jl
+            )
+            @test isempty(Test.detect_ambiguities(JeffSunNSE))
+        end
+
+        # 7. JET.jl static type-stability & call checks on hot paths
+        @testset "JET.jl" begin
+            s_ok = make_stage2_series(60; start_px = 100.0, step_pct = 0.002)
+            JET.@test_opt target_modules = (JeffSunNSE,) sma_last(cl64, 20)
+            JET.@test_opt target_modules = (JeffSunNSE,) ema_last(cl64, 20)
+            JET.@test_call target_modules = (JeffSunNSE,) compute_metrics("JET1", "Capital Goods", s_ok)
         end
     end
 end

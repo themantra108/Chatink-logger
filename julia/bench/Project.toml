@@ -1,0 +1,15 @@
+name = "JeffSunBench"
+uuid = "e2a4c6b8-1d3f-4e5a-9b7c-2f4d6e8a0b1c"
+version = "1.0.0"
+
+[deps]
+Chairmarks = "0ca39b1e-fe0b-4e98-acfc-b1656634c4de"
+Dates = "ade2ca70-3891-5945-98fb-dc099432e06a"
+JeffSunNSE = "b7a9f2d4-3c81-4e6a-9d52-1f0c8e7a4b12"
+
+[sources]
+JeffSunNSE = {path = ".."}
+
+[compat]
+Chairmarks = "1"
+julia = "1.11"

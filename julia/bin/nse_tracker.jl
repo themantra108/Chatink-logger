@@ -289,7 +289,7 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
         subset = subset[1:limit]
     end
     println("Fetching $(length(subset)) daily histories concurrently (max_concurrency=$(conc), master=$(total_master), cache=$(use_cache))...")
-    benches = Dict{String, OHLCVSeries}()
+    benches = Dict{String, DailyOHLCV}()
     for key in (cfg.benchmarks.nifty, cfg.benchmarks.equal_weight, cfg.benchmarks.niftybees)
         try
             benches[key] = fetch_daily(key, cfg.evening.yahoo_range)
@@ -462,7 +462,7 @@ function _cmd_backtest(cfg::TrackerConfig, args::Vector{String})
     subset = uni[1:min(limit, length(uni))]
     println("Running backtest sweep over $(length(subset)) symbols on $(Threads.nthreads()) thread(s)...")
     nifty = fetch_daily(cfg.benchmarks.nifty, "5y")
-    histories = Dict{String, OHLCVSeries}()
+    histories = Dict{String, DailyOHLCV}()
     for entry in subset
         try
             histories[entry.symbol] = fetch_daily(entry.symbol, "5y")

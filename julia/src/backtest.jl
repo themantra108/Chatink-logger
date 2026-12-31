@@ -199,7 +199,7 @@ end
 Run a multi-threaded parameter grid sweep around the live `config/tracker.json` defaults.
 """
 function sweep(
-    histories::Dict{String, OHLCVSeries},
+    histories::AbstractDict{String, <:OHLCVSeries},
     nifty::OHLCVSeries,
     cfg::TrackerConfig;
     start_date::Date = Date(2021, 1, 1),
@@ -288,7 +288,7 @@ function write_backtest_reports(
             r.stall_days, r.stall_r, r.gap_caution * 100.0, r.nifty_ext_cap,
             r.trades, r.win_rate * 100.0, r.net_pnl, r.avg_r, r.live_default ? "YES" : "")
     end
-    md = String(take!(buf))
+    md = takestring!(buf)
     write(md_path, md)
     write(latest_path, md)
     return (csv = csv_path, md = md_path, latest = latest_path)
@@ -314,7 +314,7 @@ Compare live v4.0.0 defaults side-by-side against the unapplied proposals in
 without altering `config/tracker.json`.
 """
 function compare_proposed_rules(
-    histories::Dict{String, OHLCVSeries},
+    histories::AbstractDict{String, <:OHLCVSeries},
     nifty::OHLCVSeries,
     cfg::TrackerConfig;
     industries::Dict{String, String} = Dict{String, String}(),

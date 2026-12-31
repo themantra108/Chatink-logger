@@ -3,14 +3,16 @@ Columnar OHLCV time series and daily technical indicators for the Jeff Sun NSE s
 ATR is a 14-bar SMA of true range to match the v4.0.0 engine.
 """
 
-struct OHLCVSeries
-    dates::Vector{Date}
-    open::Vector{Float64}
-    high::Vector{Float64}
-    low::Vector{Float64}
-    close::Vector{Float64}
-    volume::Vector{Float64}
+struct OHLCVSeries{T<:Real, V<:AbstractVector{T}, D<:AbstractVector{Date}}
+    dates::D
+    open::V
+    high::V
+    low::V
+    close::V
+    volume::V
 end
+
+const DailyOHLCV = OHLCVSeries{Float64, Vector{Float64}, Vector{Date}}
 
 struct IntradaySeries
     timestamps_ist::Vector{DateTime}
@@ -49,7 +51,7 @@ struct StockMetrics
     avg_rupee_vol20::Union{Float64, Nothing}
     high_52w::Float64
     low_52w::Float64
-    history::OHLCVSeries
+    history::DailyOHLCV
 end
 
 Base.length(s::OHLCVSeries)::Int = length(s.dates)
@@ -57,8 +59,24 @@ Base.isempty(s::OHLCVSeries)::Bool = isempty(s.dates)
 Base.length(s::IntradaySeries)::Int = length(s.timestamps_ist)
 Base.isempty(s::IntradaySeries)::Bool = isempty(s.timestamps_ist)
 
-function slice_series(s::OHLCVSeries, start_idx::Int, end_idx::Int)::OHLCVSeries
+function slice_series(s::OHLCVSeries, start_idx::Int, end_idx::Int)::DailyOHLCV
     return OHLCVSeries(
+        s.dates[start_idx:end_idx],
+        Float64.(s.open[start_idx:end_idx]),
+        Float64.(s.high[start_idx:end_idx]),
+        Float64.(s.low[start_idx:end_idx]),
+        Float64.(s.close[start_idx:end_idx]),
+        Float64.(s.volume[start_idx:end_idx]),
+    )
+end
+
+"""
+    view_series(s::OHLCVSeries, start_idx, end_idx) -> OHLCVSeries (SubArray views)
+
+Zero-allocation slicing view for hot backtest/screener loops.
+"""
+function view_series(s::OHLCVSeries, start_idx::Int, end_idx::Int)
+    @views return OHLCVSeries(
         s.dates[start_idx:end_idx],
         s.open[start_idx:end_idx],
         s.high[start_idx:end_idx],
@@ -68,7 +86,7 @@ function slice_series(s::OHLCVSeries, start_idx::Int, end_idx::Int)::OHLCVSeries
     )
 end
 
-function filter_valid(s::OHLCVSeries)::OHLCVSeries
+function filter_valid(s::OHLCVSeries)::DailyOHLCV
     keep = Int[]
     sizehint!(keep, length(s))
     for i in eachindex(s.dates)
@@ -76,38 +94,41 @@ function filter_valid(s::OHLCVSeries)::OHLCVSeries
             push!(keep, i)
         end
     end
-    vol = [isfinite(s.volume[i]) ? s.volume[i] : 0.0 for i in keep]
-    opn = [isfinite(s.open[i]) ? s.open[i] : s.close[i] for i in keep]
-    return OHLCVSeries(s.dates[keep], opn, s.high[keep], s.low[keep], s.close[keep], vol)
+    vol = Float64[isfinite(s.volume[i]) ? Float64(s.volume[i]) : 0.0 for i in keep]
+    opn = Float64[isfinite(s.open[i]) ? Float64(s.open[i]) : Float64(s.close[i]) for i in keep]
+    return OHLCVSeries(s.dates[keep], opn, Float64.(s.high[keep]), Float64.(s.low[keep]), Float64.(s.close[keep]), vol)
 end
 
-function sma_last(values::AbstractVector{<:Real}, window::Int; offset_from_end::Int = 0)::Union{Float64, Nothing}
+function sma_last(values::AbstractVector{<:Real}, window::Int; offset_from_end::Int = 0)
+    T = float(eltype(values))
     last_idx = length(values) - offset_from_end
     first_idx = last_idx - window + 1
     (first_idx < 1 || window <= 0 || last_idx > length(values)) && return nothing
-    acc = 0.0
+    acc = zero(T)
     @inbounds for i in first_idx:last_idx
-        v = Float64(values[i])
+        v = T(values[i])
         isfinite(v) || return nothing
         acc += v
     end
-    return acc / window
+    return acc / T(window)
 end
 
-function ema_last(values::AbstractVector{<:Real}, period::Int)::Union{Float64, Nothing}
+function ema_last(values::AbstractVector{<:Real}, period::Int)
+    T = float(eltype(values))
     (length(values) < period || period <= 0) && return nothing
-    acc = 0.0
+    acc = zero(T)
     @inbounds for i in 1:period
-        v = Float64(values[i])
+        v = T(values[i])
         isfinite(v) || return nothing
         acc += v
     end
-    ema = acc / period
-    k = 2.0 / (period + 1.0)
+    ema = acc / T(period)
+    k = T(2) / T(period + 1)
+    one_minus_k = one(T) - k
     @inbounds for i in (period + 1):length(values)
-        v = Float64(values[i])
+        v = T(values[i])
         isfinite(v) || return nothing
-        ema = v * k + ema * (1.0 - k)
+        ema = v * k + ema * one_minus_k
     end
     return ema
 end
