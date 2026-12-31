@@ -339,6 +339,32 @@ function apply_v5_migration!(
         end
     end
 
+    # Idempotently un-shift any copyPaste-shifted Focus & Watchlist refs (77..81 -> 3..7) in Settings!A111:C115 (T36)
+    if haskey(meta, "Settings")
+        s_rows = _read_formulas(token, sid, "'Settings'!A111:C115")
+        fix_updates = Pair{String, Vector{Vector{Any}}}[]
+        for (ri, row) in enumerate(s_rows)
+            for (ci, cell) in enumerate(row)
+                if cell isa AbstractString && startswith(cell, "=") && occursin("'Focus & Watchlist'!", cell)
+                    fixed = replace(cell, r"'Focus & Watchlist'!([A-Z]+)(\d+)" => m -> begin
+                        mm = match(r"'Focus & Watchlist'!([A-Z]+)(\d+)", m)
+                        rnum = parse(Int, mm.captures[2])
+                        rnum >= 77 ? "'Focus & Watchlist'!$(mm.captures[1])$(rnum - row_shift_cfg)" : m
+                    end)
+                    if fixed != cell
+                        col_let = _num_to_col(ci)
+                        row_abs = 110 + ri
+                        push!(fix_updates, "'Settings'!$(col_let)$(row_abs):$(col_let)$(row_abs)" => Vector{Any}[Any[fixed]])
+                    end
+                end
+            end
+        end
+        if !isempty(fix_updates)
+            sheets_batch_update_values(token, sid, fix_updates; value_input_option = "USER_ENTERED")
+            println("  Restored $(length(fix_updates)) Focus & Watchlist formula ref(s) in 'Settings'!A111:C115")
+        end
+    end
+
     # 3. Verify zero incoming formula references before deleting any retired tab
     meta = _get_sheet_meta(token, sid)
     remaining_refs = Set{String}()
@@ -448,7 +474,7 @@ function apply_v5_migration!(
     end
     !isempty(style_reqs) && sheets_apply_batch_requests(token, sid, style_reqs)
 
-    # 5. Live post-migration verification readout
+    # 5. Live post-migration verification readout (check Column F status strictly!)
     final_meta = _get_sheet_meta(token, sid)
     ordered_tabs = sort!(collect(values(final_meta)); by = p -> Int(get(p, "index", 99)))
     println("\n=== Post-Migration Tabs ($(length(ordered_tabs))) ===")
@@ -464,11 +490,12 @@ function apply_v5_migration!(
             isempty(r) && continue
             id = strip(string(r[1]))
             occursin(r"^T\d+", id) || continue
-            joined = uppercase(join([string(x) for x in r], " "))
-            if occursin("FAIL", joined) || occursin("#REF!", joined)
-                push!(fail_rows, r)
-            elseif occursin("PASS", joined)
+            status_cell = length(r) >= 6 ? uppercase(strip(string(r[6]))) : ""
+            result_cell = length(r) >= 5 ? uppercase(strip(string(r[5]))) : ""
+            if status_cell == "PASS" && !occursin("#REF!", result_cell)
                 pass_n += 1
+            elseif status_cell == "FAIL" || occursin("#REF!", result_cell)
+                push!(fail_rows, r)
             end
         end
         println("\n=== Live System_CI: $(pass_n) PASS / $(length(fail_rows)) FAIL ===")
