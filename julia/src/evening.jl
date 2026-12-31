@@ -152,7 +152,7 @@ function analyse_evening(
     filtered = [
         r for r in valid if
         r.stage2 &&
-        !_industry_excluded(r.industry, exclude_industries) &&
+        !is_health_pharma_excluded(r.symbol, r.industry, exclude_industries) &&
         r.adr20_pct !== nothing && r.adr20_pct >= rule.min_adr20_pct &&
         r.avg_to_cr !== nothing && r.avg_to_cr >= rule.min_liq_cr &&
         r.ext_50ma_atr !== nothing && 0.0 <= r.ext_50ma_atr <= max_ext

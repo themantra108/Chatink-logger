@@ -1,4 +1,5 @@
 using Dates
+using HTTP
 using JeffSunNSE
 using Test
 
@@ -814,6 +815,115 @@ end
             loaded = load_india_universe(p)
             @test length(loaded) == length(merged)
             @test any(r -> r.yahoo_ticker == "BSEONLY.BO", loaded)
+        end
+    end
+
+    @testset "TODAY Queue Collision Fix, Providers, Pharma Guard, Types/Macros & OHLCV Cache" begin
+        # 1. Evening NEVER overwrites TODAY!A32:O46; routes Top 5 Themes to TODAY!A48:G52 + Watchlist_Buckets tab
+        nifty = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.0005, spread_pct = 0.01, vol = 0.0)
+        ms = [
+            compute_metrics("ENG$(i)", i <= 2 ? "Capital Goods" : "IT", make_stage2_series(260; start_px = 150.0 + 10i, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0))
+            for i in 1:4
+        ]
+        ev = analyse_evening(ms, Dict(CFG.benchmarks.nifty => nifty), CFG)
+        suite = screen_all(ms, nifty, CFG)
+        conf = build_confluence_report(ms, nifty, suite, CFG)
+        ev_u = build_evening_sheet_updates(ev, conf, ms, CFG; include_bucket_tab = true, provider_statuses = [ProviderStatus("Bhavcopy_vs_Yahoo", "OK", 5, 4, "avg_diff=0.05%")])
+        @test !any(u -> startswith(u.first, "'TODAY'!A32:"), ev_u)
+        @test any(u -> u.first == "'TODAY'!A48:G52", ev_u)
+        @test any(u -> startswith(u.first, "'Watchlist_Buckets'!A1:H"), ev_u)
+        @test_throws ArgumentError ensure_sheet_tab!("tok", "id", "Trade Journal")
+
+        # 2. Live always writes exact 15x15 padded grid to TODAY!A32:O46 (zero stale trailing cols!)
+        q_row = QueueRow("ENG1", "GO — KITE CNC", 10, 100.0, 99.0, 98.0, 105.0, "BUY 10", 1.8, 0.42, 101.0, 101.5, 101.2, 101.5, "2026-12-31 09:45 IST")
+        formatted = format_queue_row(q_row)
+        @test length(formatted) == 15
+        @test formatted[1] == "ENG1" && formatted[8] == "BUY 10" && formatted[15] == "2026-12-31 09:45 IST"
+        lp_q = LivePayload("live", CFG.version, "OK", "ok", "2026-12-31 09:45 IST", "DELAYED", 1.1, 0.001, false, 1, [base_quote(symbol = "ENG1", ltp = 101.0, sma10 = 99.0, prev_close = 100.0, sma50 = 95.0, atr14 = 5.0)], Tuple{String, String}[])
+        live_u = build_live_sheet_updates(lp_q, CFG; window = "09:45_ENTRY", queue_rows = [q_row])
+        q_grid = only([u.second for u in live_u if u.first == "'TODAY'!A32:O46"])
+        @test length(q_grid) == 15
+        @test all(r -> length(r) == 15, q_grid)
+        @test q_grid[1][1] == "ENG1" && q_grid[1][8] == "BUY 10"
+        @test all(==(""), q_grid[2]) # unused row fully cleared!
+
+        # 3. Strict Healthcare/Pharma/Biotech guard catches unclassified Pharma tickers
+        @test is_health_pharma_excluded("JUBLPHARMA.NS", "Unclassified", CFG.evening.exclude_industries) == true
+        @test is_health_pharma_excluded("SUDEEPPHRM.NS", "Unclassified", CFG.evening.exclude_industries) == true
+        @test is_health_pharma_excluded("UJINPHARMA.NS", "", CFG.evening.exclude_industries) == true
+        @test is_health_pharma_excluded("METROPOLIS.NS", "Unclassified", CFG.evening.exclude_industries) == true
+        @test is_health_pharma_excluded("XYZ", "Diagnostics & Labs", CFG.evening.exclude_industries) == true
+        @test is_health_pharma_excluded("ENGINERSIN.NS", "Capital Goods", CFG.evening.exclude_industries) == false
+
+        # 4. Screener.in HTML parser & cache round-trip
+        sample_html = """
+        <div id="top-ratios">
+          <li><span class="name">Market Cap</span><span class="number">14,520</span></li>
+          <li><span class="name">Stock P/E</span><span class="number">42.5</span></li>
+          <li><span class="name">ROCE</span><span class="number">15.2</span></li>
+          <li><span class="name">ROE</span><span class="number">12.1</span></li>
+        </div>
+        <a href="/market/IN06/">Healthcare</a>
+        <a href="/market/IN06/IN0601/">Pharmaceuticals</a>
+        <section id="quarters"><table>
+          <tr><td>Sales +</td><td>1,000</td><td>1,050</td><td>1,100</td><td>1,120</td><td>1,300</td></tr>
+          <tr><td>EPS in Rs</td><td>10.0</td><td>11.0</td><td>12.0</td><td>12.5</td><td>14.0</td></tr>
+        </table></section>
+        <section id="shareholding"><table>
+          <tr><td>Promoters +</td><td>50.1</td><td>50.7</td></tr>
+        </table></section>
+        """
+        rec = parse_screener_html("JUBLPHARMA.NS", sample_html; fetched_at = Date(2026, 12, 31))
+        @test rec.symbol == "JUBLPHARMA"
+        @test rec.sector == "Healthcare" && rec.industry == "Pharmaceuticals"
+        @test rec.market_cap_cr ≈ 14520.0
+        @test rec.stock_pe ≈ 42.5
+        @test rec.sales_yoy_pct ≈ 30.0
+        @test rec.eps_yoy_pct ≈ 40.0
+        @test rec.promoter_pct ≈ 50.7 && rec.free_float_pct ≈ 49.3
+        mktempdir() do dir
+            cp = joinpath(dir, "fund.csv")
+            save_fundamentals_cache(cp, Dict("JUBLPHARMA" => rec))
+            loaded_f = load_fundamentals_cache(cp)
+            @test haskey(loaded_f, "JUBLPHARMA") && loaded_f["JUBLPHARMA"].industry == "Pharmaceuticals"
+        end
+
+        # 5. Chartink fail-soft fallback (never crashes on 403/bot gate)
+        ck_res = fetch_data(ChartinkSource(), "test"; get_fn = _ -> HTTP.Response(403, "blocked"))
+        @test isempty(ck_res.symbols) && ck_res.status.status == "FALLBACK"
+
+        # 6. Bhavcopy vs Yahoo cross-verification
+        irows = [IndiaUniverseRow("ENG1", "ENG1.NS", "INE000A01001", "NSE", "EQ", Date(2015, 1, 1), "Capital Goods", true, 50.0, ms[1].close)]
+        ver = verify_bhavcopy_vs_yahoo(irows, ms)
+        @test ver.compared_n == 1 && ver.avg_diff_pct == 0.0 && ver.status.status == "OK"
+
+        # 7. Idiomatic Julia 1.13 domain types, multiple dispatch & declarative macros
+        @test regime_risk_pct(AggressiveRegime(), CFG) == 0.005
+        @test regime_risk_pct(SelectiveRegime(), CFG) == 0.0035
+        @test regime_risk_pct(DefensiveRegime(), CFG) == 0.0025
+        @test lod_cap_atr(DefensiveRegime(), CFG) == 0.50
+        @test requires_rvol(CashEquity(), SelectiveRegime()) == true
+        @test requires_rvol(LiquidETF(), SelectiveRegime()) == false
+        @test requires_rvol(MegaCapEquity(), SelectiveRegime()) == false
+        @test length(REGISTERED_SCREENERS) >= 4
+        @test length(REGISTERED_GUIDE_RULES) >= 8
+        @test SCR_STAGE2_CORE.predicate isa Function
+
+        # 8. Incremental OHLCV cache merge, split detection & save/load round-trip
+        base_s = make_stage2_series(240; start_px = 100.0, step_pct = 0.001)
+        new_d = [base_s.dates[end] + Day(k) for k in 1:3]
+        inc_s = OHLCVSeries(new_d, fill(base_s.close[end], 3), fill(base_s.close[end] + 1, 3), fill(base_s.close[end] - 1, 3), fill(base_s.close[end] + 0.5, 3), fill(1_000_000.0, 3))
+        merged_s, reset_flag = merge_ohlcv(base_s, inc_s; max_bars = 320)
+        @test !reset_flag && length(merged_s) == 243
+        # Split discontinuity (>15% on overlapping date) triggers reset
+        split_s = OHLCVSeries([base_s.dates[end]], [base_s.close[end] * 0.5], [base_s.close[end] * 0.51], [base_s.close[end] * 0.49], [base_s.close[end] * 0.5], [2_000_000.0])
+        _, split_reset = merge_ohlcv(base_s, split_s)
+        @test split_reset == true
+        mktempdir() do dir
+            ocp = joinpath(dir, "ohlcv.csv")
+            save_ohlcv_cache(ocp, Dict("ENG1" => merged_s))
+            loaded_c = load_ohlcv_cache(ocp)
+            @test haskey(loaded_c, "ENG1") && length(loaded_c["ENG1"]) == 243
         end
     end
 end

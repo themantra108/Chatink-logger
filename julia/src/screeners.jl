@@ -90,7 +90,7 @@ function _eligible_equity(
     exclude_industries::AbstractVector{<:AbstractString} = cfg.evening.exclude_industries,
 )::Bool
     _is_etf_symbol(m.symbol, m.industry) && return false
-    _industry_excluded(m.industry, exclude_industries) && return false
+    is_health_pharma_excluded(m.symbol, m.industry, exclude_industries) && return false
     return m.avg_to_cr !== nothing && m.avg_to_cr >= min_liq_cr
 end
 

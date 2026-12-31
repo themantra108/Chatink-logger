@@ -29,8 +29,11 @@ jobs:
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate(); Pkg.precompile()'
       - name: Unit and rule tests
         run: julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
-      - name: Jeff guide rule coverage (50/50)
-        run: julia --project=julia julia/tools/guide_coverage.jl
+      - name: Jeff guide rule coverage (50/50) & audit report check
+        run: |
+          julia --project=julia julia/tools/guide_coverage.jl
+          julia --project=julia julia/tools/generate_audit.jl
+          test -f docs/JEFF_GUIDE_AUDIT.md
       - name: Offline CLI smoke checks
         run: |
           julia --project=julia -t auto julia/bin/nse_tracker.jl demo

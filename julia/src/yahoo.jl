@@ -104,7 +104,7 @@ staying polite to Yahoo Finance rate limits.
 function fetch_daily_batch(
     entries::AbstractVector{UniverseEntry};
     range_str::AbstractString = "15mo",
-    max_concurrency::Int = 8,
+    max_concurrency::Int = 10,
     fetcher::Function = (sym, rng) -> fetch_daily(sym, rng),
 )
     sem = Base.Semaphore(max(1, max_concurrency))
@@ -114,7 +114,7 @@ function fetch_daily_batch(
             Base.acquire(sem)
             try
                 series = fetcher(entry.symbol, range_str)
-                results[i] = (:ok, compute_metrics(entry.symbol, entry.industry, series))
+                results[i] = (:ok, entry, series)
             catch err
                 results[i] = (:err, (entry.symbol, first(sprint(showerror, err), 80)))
             finally
@@ -122,14 +122,19 @@ function fetch_daily_batch(
             end
         end
     end
-    metrics = StockMetrics[]
+    ok_items = Tuple{UniverseEntry, OHLCVSeries}[]
     failed = Tuple{String, String}[]
     for r in results
         if r[1] === :ok
-            push!(metrics, r[2])
+            push!(ok_items, (r[2], r[3]))
         else
             push!(failed, r[2])
         end
+    end
+    metrics = Vector{StockMetrics}(undef, length(ok_items))
+    Base.Threads.@threads for i in eachindex(ok_items)
+        entry, series = ok_items[i]
+        metrics[i] = compute_metrics(entry.symbol, entry.industry, series)
     end
     return (metrics = metrics, failed = failed)
 end
