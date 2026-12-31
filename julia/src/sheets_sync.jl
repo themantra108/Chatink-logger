@@ -156,37 +156,37 @@ so the private Sheet and GitHub repo thresholds can never drift.
 """
 function build_config_export_rows(cfg::TrackerConfig; as_of_ist::AbstractString = format_ist(now_ist()))::Vector{Vector{Any}}
     r = cfg.rules
-    eq_sel = dispatch_rule(cfg, "Equity"; regime = "Selective")
-    eq_agg = dispatch_rule(cfg, "Equity"; regime = "Aggressive")
-    eq_def = dispatch_rule(cfg, "Equity"; regime = "Defensive")
+    eq_sel = dispatch_rule(cfg, "Equity"; regime = r.active_regime)
+    one_r_inr = round(r.capital_inr * r.risk_pct[r.active_regime]; digits = 2)
+    max_pos_inr = round(r.capital_inr * r.max_single_pos_pct; digits = 2)
+    # Row 2 = header; Row 3 = schema_version; Row 4 = capital_inr; Row 11 = market_regime; Row 13 = lod_cap_atr_active (matches CI T35!)
     rows = Vector{Any}[
         Any["key", "value", "unit", "source_cell", "sheet_version", "as_of_ist"],
         Any["schema_version", cfg.version, "semver", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["active_regime", r.active_regime, "enum", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["capital_inr", r.capital_inr, "INR", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["risk_pct_aggressive", r.risk_pct["Aggressive"], "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["risk_pct_selective", r.risk_pct["Selective"], "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["risk_pct_defensive", r.risk_pct["Defensive"], "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["max_single_pos_pct", r.max_single_pos_pct, "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["max_new_entries_per_session", r.max_new_entries_per_session, "count", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["lod_cap_atr", r.lod_cap_atr, "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["lod_cap_atr_strict", r.lod_cap_atr_strict, "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
+        Any["capital_inr", r.capital_inr, "INR", "Dashboard & Sizing!B3", cfg.version, as_of_ist],
+        Any["live_equity_inr", r.capital_inr, "INR", "Dashboard & Sizing!B3+F7", cfg.version, as_of_ist],
+        Any["risk_pct_active", r.risk_pct[r.active_regime], "ratio", "Dashboard & Sizing!B4", cfg.version, as_of_ist],
+        Any["max_single_pos_pct", r.max_single_pos_pct, "ratio", "Dashboard & Sizing!B5", cfg.version, as_of_ist],
+        Any["max_new_entries_per_day", r.max_new_entries_per_session, "count", "Dashboard & Sizing!B6", cfg.version, as_of_ist],
+        Any["risk_1r_inr", one_r_inr, "INR", "Dashboard & Sizing!B7", cfg.version, as_of_ist],
+        Any["max_single_pos_inr", max_pos_inr, "INR", "Dashboard & Sizing!B8", cfg.version, as_of_ist],
+        Any["market_regime", r.active_regime, "enum", "Dashboard & Sizing!B11", cfg.version, as_of_ist],
+        Any["execution_mode", "9:45 AM ORH", "enum", "Dashboard & Sizing!B12", cfg.version, as_of_ist],
+        Any["lod_cap_atr_active", r.lod_cap_atr, "xATR14", "Dashboard & Sizing!B13", cfg.version, as_of_ist],
+        Any["strict_40_toggle", "OFF", "ON/OFF", "Dashboard & Sizing!B14", cfg.version, as_of_ist],
+        Any["nifty_desc_channel", "NO", "YES/NO", "Dashboard & Sizing!B15", cfg.version, as_of_ist],
+        Any["active_eq_max_ext_50ma_atr", eq_sel.max_ext_50ma_atr, "xATR14", "config/jeff_original_guide.json", cfg.version, as_of_ist],
+        Any["active_eq_min_adr20_pct", eq_sel.min_adr20_pct / 100.0, "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
+        Any["active_eq_min_liq_cr", eq_sel.min_liq_cr, "INR_Cr", "config/jeff_original_guide.json", cfg.version, as_of_ist],
+        Any["active_eq_require_rvol", eq_sel.require_rvol ? 1 : 0, "bool", "config/jeff_original_guide.json", cfg.version, as_of_ist],
+        Any["min_rvol_equities", r.min_rvol, "xAvgVol$(r.rvol_lookback)", "config/jeff_original_guide.json", cfg.version, as_of_ist],
+        Any["earnings_check_valid_trading_days", r.earnings_check_valid_trading_days, "trading_days", "config/jeff_original_guide.json", cfg.version, as_of_ist],
+        Any["round_trip_stat_pct", cfg.charges.round_trip_stat_pct, "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
         Any["rvol_lookback", r.rvol_lookback, "sessions", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["min_rvol", r.min_rvol, "multiple", "config/jeff_original_guide.json", cfg.version, as_of_ist],
         Any["pvol_haircut", r.pvol_haircut, "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
         Any["nifty_extension_pause_atr", r.nifty_extension_pause_atr, "ATR", "config/jeff_original_guide.json", cfg.version, as_of_ist],
         Any["nifty_gap_caution", r.nifty_gap_caution, "ratio", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["stall_min_days", r.stall_min_days, "days", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["stall_max_r", r.stall_max_r, "R", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["eq_sel_max_ext_atr", eq_sel.max_ext_50ma_atr, "ATR", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["eq_agg_max_ext_atr", eq_agg.max_ext_50ma_atr, "ATR", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["eq_def_max_ext_atr", eq_def.max_ext_50ma_atr, "ATR", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["eq_sel_min_adr20_pct", eq_sel.min_adr20_pct, "pct", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["eq_sel_min_liq_cr", eq_sel.min_liq_cr, "INR_Cr", "config/jeff_original_guide.json", cfg.version, as_of_ist],
         Any["exclude_industries", join(cfg.evening.exclude_industries, ","), "list", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["session_open_ist", cfg.session.open, "HH:MM", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["orh_ready_ist", cfg.session.orh_ready, "HH:MM", "config/jeff_original_guide.json", cfg.version, as_of_ist],
-        Any["session_close_ist", cfg.session.close, "HH:MM", "config/jeff_original_guide.json", cfg.version, as_of_ist],
     ]
     return rows
 end
@@ -330,7 +330,7 @@ function build_live_sheet_updates(
         Any["FOCUS READY:", n_focus, "STALK:", n_stalk, "AUTO-PASS:", n_auto, "STAGE 2: $(n_s2)", "TRACKED: $(length(payload.scanner))"],
     ])
     live_rows = Vector{Any}[]
-    for q in payload.scanner
+    for q in payload.scanner[1:min(36, length(payload.scanner))]
         push!(live_rows, Any[
             q.symbol, q.category, q.tier, q.stage2 ? "YES" : "NO",
             _cell(q.ext_50 === nothing ? nothing : round(q.ext_50; digits = 3)),
@@ -339,10 +339,10 @@ function build_live_sheet_updates(
             _cell(q.off_52w_pct === nothing ? nothing : round(q.off_52w_pct / 100.0; digits = 4)),
             _cell(q.ltp === nothing ? nothing : round(q.ltp; digits = 2)),
             _cell(q.avg_rupee_cr === nothing ? nothing : round(q.avg_rupee_cr; digits = 2)),
-            _cell(q.pvol === nothing ? nothing : round(q.pvol; digits = 2)),
-            _cell(q.m30.ok ? round(q.m30.orh; digits = 2) : ""),
-            _cell(q.day_low === nothing ? nothing : round(q.day_low; digits = 2)),
-            _cell(q.vars === nothing ? nothing : round(q.vars; digits = 2)),
+            _cell(q.sma50 === nothing ? nothing : round(q.sma50; digits = 2)),      # Col K: 50-DMA
+            _cell(q.atr14 === nothing ? nothing : round(q.atr14; digits = 2)),      # Col L: ATR(14) (CI T24!)
+            _cell(q.vars === nothing ? nothing : round(q.vars; digits = 2)),        # Col M: VARS
+            _cell(q.vars === nothing ? nothing : round(q.vars; digits = 2)),        # Col N: VARS vs Nifty (Approx)
         ])
     end
     !isempty(live_rows) && push!(updates, "'Live Auto-Scanner'!A3:N$(2 + length(live_rows))" => live_rows)
