@@ -575,7 +575,7 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
     end
 
     rep = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
-    println("=== Jeff Sun 13-Screener Suite ($(rep.scanned_n) symbols | excl: $(isempty(rep.excluded_industries) ? "none" : join(rep.excluded_industries, ", "))) ===")
+    println("=== Jeff Sun 15-Screener Suite ($(rep.scanned_n) symbols | excl: $(isempty(rep.excluded_industries) ? "none" : join(rep.excluded_industries, ", "))) ===")
     _print_hits("1. Stage 2 Trend", rep.stage2_trend)
     _print_hits("2. MA Contraction (6-MA)", rep.ma_contraction)
     _print_hits("3. VCP / Daily Tightness", rep.vcp_tightness)
@@ -589,6 +589,8 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
     _print_hits("11. Resilience & VARS", rep.resilience_rs)
     _print_hits("12. Mean-Reversion Pullback", rep.mean_reversion_pullback)
     _print_hits("13. Focus Intraday Reversal", rep.focus_intraday_reversal)
+    _print_hits("14. High ADR% + Inside Day", rep.high_adr_inside_day)
+    _print_hits("15. PEG Delayed Reaction (PEAD)", rep.peg_delayed_reaction)
 
     if !offline
         csv_p = write_screener_suite_csv(joinpath(out_dir, "screener_suite.csv"), rep)

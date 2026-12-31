@@ -280,6 +280,8 @@ function build_confluence_report(
         ("ResilienceRS", suite.resilience_rs),
         ("MeanRevPB", suite.mean_reversion_pullback),
         ("IntradayRev", suite.focus_intraday_reversal),
+        ("HighADR_InsideDay", suite.high_adr_inside_day),
+        ("PEG_Delayed", suite.peg_delayed_reaction),
     )
     for (tag, grp) in named_groups, h in grp
         lst = get!(hit_map, h.symbol, String[])
@@ -461,4 +463,46 @@ function evaluate_1505_exit_window(
     end
 
     return ClosingWindowCue(entry.symbol, days, action, reason, ltp, s10, s20, b10, b20)
+end
+
+struct SectorExtensionAlert
+    industry::String
+    stocks::Int
+    median_ext_50ma_atr::Float64
+    pct_above_warn::Float64
+    extended_caution::Bool
+    note::String
+end
+
+"""
+    compute_sector_extension_alerts(metrics, cfg; warn_atr = 5.0, min_stocks = 5)
+
+Evaluate sector/theme 50-DMA ATR extension clusters (Ch. 16 FAQ: *"XLK approaching >5x ATR"*),
+flagging `>= min_stocks` non-excluded groups whose median constituent extension exceeds `warn_atr`.
+"""
+function compute_sector_extension_alerts(
+    metrics::AbstractVector{StockMetrics},
+    cfg::TrackerConfig;
+    warn_atr::Float64 = 5.0,
+    min_stocks::Int = 5,
+)::Vector{SectorExtensionAlert}
+    groups = Dict{String, Vector{Float64}}()
+    for m in metrics
+        ind = strip(m.industry)
+        (isempty(ind) || lowercase(ind) == "unclassified") && continue
+        is_health_pharma_excluded(m.symbol, ind, cfg.evening.exclude_industries) && continue
+        m.ext_50ma_atr === nothing && continue
+        isfinite(m.ext_50ma_atr) || continue
+        push!(get!(groups, String(ind), Float64[]), m.ext_50ma_atr)
+    end
+    alerts = SectorExtensionAlert[]
+    for (ind, exts) in groups
+        length(exts) >= min_stocks || continue
+        med_ext = round(median(exts); digits = 2)
+        pct_hi = round(count(>(warn_atr), exts) / length(exts) * 100.0; digits = 1)
+        caution = med_ext > warn_atr
+        note = caution ? "CAUTION: median $(med_ext)x > $(warn_atr)x ATR" : "OK ($(med_ext)x ATR)"
+        push!(alerts, SectorExtensionAlert(ind, length(exts), med_ext, pct_hi, caution, note))
+    end
+    return sort!(alerts; by = a -> (-a.median_ext_50ma_atr, -a.stocks, a.industry))
 end

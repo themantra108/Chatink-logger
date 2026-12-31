@@ -1,6 +1,6 @@
 # Jeff Sun Guide — Images, Reference Charts & X-Post Commentary Catalog
 
-> Generated from the public Substack post [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine) (`article:modified_time`: `2026-09-24T14:45:30.328Z`) and [docs/jeff_sun_guide.csv](jeff_sun_guide.csv).
+> Generated from the public Substack post [The Complete Trader's Guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine?open=false) (`article:modified_time`: `2026-09-24T14:45:30.328Z`), archived verbatim in [JEFF_SUN_GUIDE_RAW.md](JEFF_SUN_GUIDE_RAW.md), and [jeff_sun_guide.csv](jeff_sun_guide.csv).
 >
 > *Note: Paywalled Chapter 17 and login/bot-gated direct `x.com/jfsrev` scraping are excluded. No private tracker sheet IDs, balances, or `Trade Journal` rows appear in this public catalog.*
 
@@ -8,12 +8,12 @@
 
 | Asset | Count | Notes |
 |---|---:|---|
-| Embedded Substack guide images (public HTML) | **36** | Direct Substack CDN media references across Ch. 2–16 |
+| Embedded Substack guide images (public HTML) | **36** | All 36/36 chart/guide images indexed across Ch. 2–16 *(8 extra UUIDs in body HTML verified as Substack user avatars & publication logos, not charts)* |
 | Private Drive `02_Guide_Reference_Charts/` files | **30** | Covers **28** rows (`R6` & `R125` each store 2 charts) |
 | Unique `@jfsrev` X status links in live Substack | **377** | Monitored weekly by `guide-watch.yml` (Sunday 19:00 IST) |
-| Unique curated third-party X study links in live Substack | **22** | Newly monitored by upgraded `guide_watch.jl` |
-| Rows with `[Primary X Post ...]` commentary in CSV | **48** | Full transcribed text preserved in `docs/jeff_sun_guide.csv` |
-| Live `@jfsrev` X links added to CSV in this audit | **3** | `R466–R468` (Ch. 2 mobile demo, Ch. 7 time patience, Ch. 8 long-term growth) |
+| Unique curated third-party X study links in live Substack | **22** | Monitored by `guide_watch.jl` (`399/399` total body X URLs present in docs) |
+| Rows with `[Primary X Post ...]` commentary in CSV | **48** | Full transcribed text preserved in `docs/guide/jeff_sun_guide.csv` |
+| Live `@jfsrev` X links added to CSV in audit | **3** | `R466–R468` (Ch. 2 mobile demo, Ch. 7 time patience, Ch. 8 long-term growth) |
 
 ## 1. Embedded Substack Guide Images (36 Public Media Links)
 

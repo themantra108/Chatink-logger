@@ -3,7 +3,7 @@
 
 Modern Julia 1.13+ implementation of the Jeff Sun long-only NSE cash (CNC)
 swing trading system (`v5.0.1`), preserving all guide thresholds from
-`config/jeff_original_guide.json` and 51/51 implemented rules in `docs/guide/jeff_guide_rules.yaml`.
+`config/jeff_original_guide.json` and 54/54 implemented rules in `docs/guide/jeff_guide_rules.yaml`.
 """
 module JeffSunNSE
 
@@ -116,10 +116,12 @@ export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNot
        screen_liquid_etfs, screen_megacap_liquid, screen_gap_up_continuation,
        screen_reversal_setups, screen_resilience_rs,
        screen_mean_reversion_pullback, screen_focus_intraday_reversal,
+       screen_high_adr_inside_day, screen_peg_delayed_reaction,
        screen_all, write_screener_suite_csv,
        ThemeRank, AntiChaseFlags, ConfluenceCandidate, ConfluenceReport,
        consecutive_up_days, detect_dma20_rejection, days_since_pivot, compute_anti_chase_flags,
        compute_theme_rankings, build_confluence_report,
+       SectorExtensionAlert, compute_sector_extension_alerts,
        classify_live_window, ClosingWindowCue, evaluate_1505_exit_window,
        LoDPlan, lod_calculator,
        ReentryPlan, reentry_sizing_plan,

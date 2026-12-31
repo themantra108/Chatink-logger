@@ -107,7 +107,7 @@ function generate_audit(; write_file::Bool = true)::String
     println(io, "| Component | Status | Module / Artifact |")
     println(io, "|---|---|---|")
     println(io, "| All-India NSE+BSE ISIN-Deduplicated Universe | **Implemented & Verified** | `julia/src/universe_sync.jl` (`config/india_universe.csv`) |")
-    println(io, "| 13-Screener Suite & Anti-Chase Flags | **Implemented & Verified** | `julia/src/screeners.jl`, `julia/src/confluence.jl` |")
+    println(io, "| 15-Screener Suite & Anti-Chase Flags | **Implemented & Verified** | `julia/src/screeners.jl`, `julia/src/confluence.jl` |")
     println(io, "| 4-Bucket Watchlists (`Focus <=5`, `Stalking`, `EP`, `Top 5 Themes`) | **Implemented & Verified** | `Watchlist_Feed` hidden tab + `TODAY!A47:G52` (non-overlapping!) |")
     println(io, "| 09:45 IST M30 ORH Execution Queue (`TODAY!A32:O46`) | **Implemented & Verified** | `julia/src/queue.jl`, `julia/src/sheets_sync.jl` (15-col padded) |")
     println(io, "| 15:05 IST Closing-Window Exit Evaluator | **Adapted for NSE Cash CNC** | `julia/src/confluence.jl` (`evaluate_1505_exit_window`) |")
