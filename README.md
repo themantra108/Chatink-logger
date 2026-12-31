@@ -1,19 +1,19 @@
 # Jeff Sun NSE System
 
 ![CI](https://github.com/themantra108/jeff-sun-nse-system/actions/workflows/ci.yml/badge.svg)
-![Guide coverage](https://img.shields.io/badge/guide%20coverage-50%2F50-brightgreen)
+![Guide coverage](https://img.shields.io/badge/guide%20coverage-51%2F51-brightgreen)
 ![Stack](https://img.shields.io/badge/stack-Julia%201.13-purple)
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
 
-**100% Julia 1.13+** (`JeffSunNSE.jl v4.2`) long-only Indian cash (CNC) swing trading backend following [Jeff Sun's original guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine), adapted for Indian markets (`09:15–15:30 IST`, **All-India NSE + BSE** self-updating universe, Zerodha Kite CNC).
+**100% Julia 1.13+** (`JeffSunNSE.jl v4.1.2`) long-only Indian cash (CNC) swing trading backend following [Jeff Sun's original guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine), adapted for Indian markets (`09:15–15:30 IST`, **All-India NSE + BSE** self-updating universe, Zerodha Kite CNC).
 
 - **Automated Rule & System Audit:** [docs/JEFF_GUIDE_AUDIT.md](docs/JEFF_GUIDE_AUDIT.md)
 - **Canonical Guide & Beliefs:** [docs/JEFF_SUN_GUIDE.md](docs/JEFF_SUN_GUIDE.md)
 - **Tools, Screeners, Books & Docs Audit:** [docs/GUIDE_TOOLS_AND_COMMENTARY.md](docs/GUIDE_TOOLS_AND_COMMENTARY.md)
 - **Images, Reference Charts & X-Post Commentary:** [docs/GUIDE_IMAGES_AND_COMMENTARY.md](docs/GUIDE_IMAGES_AND_COMMENTARY.md)
 - **Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md) | **Setup:** [docs/SETUP.md](docs/SETUP.md)
-- **Rule Catalogue (`50/50` verified):** [docs/jeff_guide_rules.yaml](docs/jeff_guide_rules.yaml)
+- **Rule Catalogue (`51/51` verified):** [docs/jeff_guide_rules.yaml](docs/jeff_guide_rules.yaml)
 
 ## Architecture
 

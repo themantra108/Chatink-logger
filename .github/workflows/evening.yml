@@ -2,7 +2,7 @@ name: Evening Scan (Julia)
 
 on:
   schedule:
-    - cron: "15 11 * * 1-5" # 16:45 IST
+    - cron: "45 12 * * 1-5" # 18:15 IST (post-NSE UDiFF Bhavcopy publication)
   workflow_dispatch:
     inputs:
       mode:

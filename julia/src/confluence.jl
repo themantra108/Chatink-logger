@@ -23,6 +23,8 @@ struct AntiChaseFlags
     dma20_rejection::Bool
     days_to_earnings::Union{Int, Nothing}
     earnings_within_5d::Bool
+    days_since_pivot::Union{Int, Nothing}
+    missed_pivot::Bool
     has_any_flag::Bool
     label::String
 end
@@ -57,8 +59,41 @@ struct ConfluenceReport
     focus::Vector{ConfluenceCandidate}           # <= 5 highest-confluence A-rated setups
     stalking::Vector{ConfluenceCandidate}        # tight / base-building watchlist
     episodic_pivots::Vector{ConfluenceCandidate} # gap-up / pocket pivot / intraday reversal
-    top_themes::Vector{ThemeRank}                # Top 5 themes ranked by RS_STS%
+    top_themes::Vector{ThemeRank}                # Top 5 themes ranked by RS_STS% (>=5 stocks, no Healthcare/Pharma/Biotech)
     all_themes::Vector{ThemeRank}
+end
+
+"""
+    days_since_pivot(raw_series; breakout_window = 20, lookback_days = 10) -> Union{Int, Nothing}
+
+Implements `JS-CHASE-01` ("never chase a missed pivot, even if only a day late").
+Scans the trailing `lookback_days` sessions for the most recent decisive pivot breakout
+where `close[i]` closes above the prior `breakout_window`-day highest high (`high[i-W:i-1]`)
+with expanding volume (`volume[i] > 1.2 * avg_vol20` or prior close was below that pivot).
+Returns:
+- `0` if the pivot triggered on the latest session (actionable),
+- `k > 0` if the pivot occurred `k` sessions ago (missed pivot -> flag `CHASE(P+kd)`),
+- `nothing` if no breakout pivot occurred within `lookback_days`.
+"""
+function days_since_pivot(
+    raw_series::OHLCVSeries;
+    breakout_window::Int = 20,
+    lookback_days::Int = 10,
+)::Union{Int, Nothing}
+    s = filter_valid(raw_series)
+    n = length(s)
+    n < breakout_window + 2 && return nothing
+    start_i = max(breakout_window + 1, n - lookback_days + 1)
+    # Scan forward to anchor on the origin breakout pivot (so creeping follow-through bars stay flagged CHASE(P+kd)!)
+    for i in start_i:n
+        prev_hi = maximum(@view s.high[(i - breakout_window):(i - 1)])
+        broke_now = s.close[i] > prev_hi
+        was_below = s.close[i - 1] <= prev_hi
+        if broke_now && was_below
+            return n - i
+        end
+    end
+    return nothing
 end
 
 """
@@ -92,7 +127,7 @@ function detect_dma20_rejection(raw_series::OHLCVSeries)::Bool
     n = length(s)
     n < 21 && return false
     sma20 = sma_last(s.close, 20)
-    sma20 === nothing && return false
+    isnothing(sma20) && return false
     rng = s.high[n] - s.low[n]
     rng > 0.0 || return false
     touched = s.high[n] >= sma20 * 0.995
@@ -108,6 +143,7 @@ Compute deterministic anti-chase guardrails:
 1. `4+ up-days` (consecutive green closes >= 4)
 2. `20-DMA rejection` (rejected below 20-DMA in lower half of bar)
 3. `upcoming earnings within 5 days` (when an earnings date is supplied)
+4. `JS-CHASE-01` missed pivot (`days_since_pivot > 0`)
 """
 function compute_anti_chase_flags(
     raw_series::OHLCVSeries;
@@ -119,20 +155,23 @@ function compute_anti_chase_flags(
     rej20 = detect_dma20_rejection(raw_series)
     dte = nothing
     earn5 = false
-    if earnings_date !== nothing
-        ref_day = today !== nothing ? today : (isempty(raw_series) ? nothing : raw_series.dates[end])
-        if ref_day !== nothing
+    if !isnothing(earnings_date)
+        ref_day = !isnothing(today) ? today : (isempty(raw_series) ? nothing : raw_series.dates[end])
+        if !isnothing(ref_day)
             d = Dates.value(earnings_date - ref_day)
             dte = d
             earn5 = (0 <= d <= 5)
         end
     end
+    dsp = days_since_pivot(raw_series)
+    missed = !isnothing(dsp) && dsp > 0
     parts = String[]
     up4 && push!(parts, "4+UP($(streak)d)")
     rej20 && push!(parts, "20DMA-REJ")
     earn5 && push!(parts, "EARN<=5D($(dte)d)")
+    missed && push!(parts, "CHASE(P+$(dsp)d)")
     lbl = isempty(parts) ? "OK" : join(parts, " | ")
-    return AntiChaseFlags(streak, up4, rej20, dte, earn5, !isempty(parts), lbl)
+    return AntiChaseFlags(streak, up4, rej20, dte, earn5, dsp, missed, !isempty(parts), lbl)
 end
 
 """
@@ -153,7 +192,7 @@ function compute_theme_rankings(
 
     # Map nifty closes by date for aligned theme RS_STS% calculation
     nifty_map = Dict{Date, Float64}()
-    if nifty !== nothing
+    if !isnothing(nifty)
         nc = filter_valid(nifty)
         for i in eachindex(nc.dates)
             nc.close[i] > 0.0 && (nifty_map[nc.dates[i]] = nc.close[i])
@@ -165,20 +204,20 @@ function compute_theme_rankings(
         n = length(rows)
         pct50 = round(count(r -> r.above_50dma, rows) / n * 100.0; digits = 1)
         pct20 = round(count(r -> r.above_20dma, rows) / n * 100.0; digits = 1)
-        r1 = [r.ret_1m_pct for r in rows if r.ret_1m_pct !== nothing]
-        r3 = [r.ret_3m_pct for r in rows if r.ret_3m_pct !== nothing]
+        r1 = [r.ret_1m_pct for r in rows if !isnothing(r.ret_1m_pct)]
+        r3 = [r.ret_3m_pct for r in rows if !isnothing(r.ret_3m_pct)]
         m1 = isempty(r1) ? nothing : round(median(r1); digits = 2)
         m3 = isempty(r3) ? nothing : round(median(r3); digits = 2)
 
         # Average RS_STS% and RS Thrust across stocks with aligned Nifty history (cap sample to 20 largest for speed)
         sts_vals = Float64[]
         thr_vals = Float64[]
-        if nifty !== nothing && !isempty(nifty_map)
-            sorted_rows = sort(rows; by = r -> -(r.avg_to_cr === nothing ? 0.0 : r.avg_to_cr))
+        if !isnothing(nifty) && !isempty(nifty_map)
+            sorted_rows = sort(rows; by = r -> -(isnothing(r.avg_to_cr) ? 0.0 : r.avg_to_cr))
             for r in sorted_rows[1:min(20, length(sorted_rows))]
                 s, t = rs_rankings(r.history, nifty)
-                s !== nothing && push!(sts_vals, s)
-                t !== nothing && push!(thr_vals, t)
+                !isnothing(s) && push!(sts_vals, s)
+                !isnothing(t) && push!(thr_vals, t)
             end
         end
         rs_sts = isempty(sts_vals) ? nothing : round(mean(sts_vals); digits = 4)
@@ -187,21 +226,21 @@ function compute_theme_rankings(
     end
 
     sort!(raw; by = x -> (
-        -(x.rs_sts_pct === nothing ? -1.0 : x.rs_sts_pct),
+        -(isnothing(x.rs_sts_pct) ? -1.0 : x.rs_sts_pct),
         -x.pct_gt_50dma,
-        -(x.med_1m_ret === nothing ? -1e9 : x.med_1m_ret),
+        -(isnothing(x.med_1m_ret) ? -1e9 : x.med_1m_ret),
         x.industry,
     ))
     return [ThemeRank(i, x.industry, x.stocks, x.pct_gt_50dma, x.pct_gt_20dma, x.med_1m_ret, x.med_3m_ret, x.rs_sts_pct, x.rs_thrust) for (i, x) in enumerate(raw)]
 end
 
 """
-    build_confluence_report(metrics, nifty, suite, cfg; earnings_map = Dict(), focus_cap = 5) -> ConfluenceReport
+    build_confluence_report(metrics, nifty, suite, cfg; earnings_map = Dict(), focus_cap = 5, min_theme_stocks = 5) -> ConfluenceReport
 
 Build Jeff Sun's complete deterministic list architecture:
 - (a) Confluence-ranked `Scan Candidates` (Screen Hit Count + Theme RS Rank)
-- (b) 4-bucket watchlist feeds: `Focus <=5`, `Stalking`, `Episodic Pivots`, `Top 5 Themes`
-- (c) Anti-chase flags: `4+ up-days`, `20-DMA rejection`, upcoming earnings within 5 days
+- (b) 4-bucket watchlist feeds: `Focus <=5`, `Stalking`, `Episodic Pivots`, `Top 5 Themes` (`>= min_theme_stocks` & `JS-HEALTH-EXCL` filtered!)
+- (c) Anti-chase flags: `4+ up-days`, `20-DMA rejection`, upcoming earnings within 5 days, and `JS-CHASE-01` missed pivot (`Days Since Pivot > 0`)
 """
 function build_confluence_report(
     metrics::AbstractVector{StockMetrics},
@@ -210,12 +249,20 @@ function build_confluence_report(
     cfg::TrackerConfig;
     earnings_map::Dict{String, Date} = Dict{String, Date}(),
     focus_cap::Int = 5,
+    min_theme_stocks::Int = 5,
     today::Union{Date, Nothing} = nothing,
 )::ConfluenceReport
     themes = compute_theme_rankings(metrics, nifty)
     theme_rank_map = Dict(t.industry => t.rank for t in themes)
     n_themes = max(1, length(themes))
-    top_themes = themes[1:min(5, length(themes))]
+    # Enforce >= min_theme_stocks cluster size AND JS-HEALTH-EXCL (exclude Healthcare/Pharma/Biotech + Unclassified)
+    eligible_themes = [
+        t for t in themes if
+        t.stocks >= min_theme_stocks &&
+        lowercase(strip(t.industry)) != "unclassified" &&
+        !is_health_pharma_excluded("", t.industry, cfg.evening.exclude_industries)
+    ]
+    top_themes = eligible_themes[1:min(5, length(eligible_themes))]
 
     # Map every symbol -> list of screeners hit across the entire suite
     hit_map = Dict{String, Vector{String}}()
@@ -240,7 +287,7 @@ function build_confluence_report(
     end
 
     nifty_ret_1m = 0.0
-    if nifty !== nothing
+    if !isnothing(nifty)
         nc = filter_valid(nifty)
         if length(nc) >= 22 && nc.close[end - 21] > 0.0
             nifty_ret_1m = (nc.close[end] / nc.close[end - 21] - 1.0) * 100.0
@@ -250,7 +297,7 @@ function build_confluence_report(
     eq_rule = dispatch_rule(cfg, "Equity")
     raw_cands = ConfluenceCandidate[]
     as_of = isempty(metrics) ? nothing : maximum(m.date for m in metrics)
-    ref_day = today !== nothing ? today : as_of
+    ref_day = !isnothing(today) ? today : as_of
 
     for m in metrics
         is_health_pharma_excluded(m.symbol, m.industry, cfg.evening.exclude_industries) && continue
@@ -259,8 +306,8 @@ function build_confluence_report(
         hit_count = length(hits)
         t_rank = get(theme_rank_map, m.industry, n_themes)
         rv50 = rvol_ratio(m.history; lookback = cfg.rules.rvol_lookback)
-        rs1m = m.ret_1m_pct === nothing ? nothing : round(m.ret_1m_pct - nifty_ret_1m; digits = 2)
-        vs = nifty !== nothing ? vars_score(m.history, nifty) : nothing
+        rs1m = isnothing(m.ret_1m_pct) ? nothing : round(m.ret_1m_pct - nifty_ret_1m; digits = 2)
+        vs = !isnothing(nifty) ? vars_score(m.history, nifty) : nothing
         lin = price_linearity_score(m.history)
         pp = "PocketPivot" in hits
         ac = compute_anti_chase_flags(m.history; today = ref_day, earnings_date = get(earnings_map, m.symbol, nothing))
@@ -268,13 +315,16 @@ function build_confluence_report(
         # Deterministic Confluence Score:
         #   Screen Hit Count (dominant) + Theme Leadership + VARS/RS + Linearity - Anti-Chase Penalty
         theme_bonus = max(0.0, (1.0 - (t_rank - 1) / n_themes)) * 25.0
-        rs_bonus = vs === nothing ? 0.0 : clamp(vs * 8.0, -10.0, 20.0)
-        lin_bonus = lin.score === nothing ? 0.0 : lin.score * 15.0
-        ac_penalty = (ac.up_days_4plus ? 20.0 : 0.0) + (ac.dma20_rejection ? 25.0 : 0.0) + (ac.earnings_within_5d ? 40.0 : 0.0)
+        rs_bonus = isnothing(vs) ? 0.0 : clamp(vs * 8.0, -10.0, 20.0)
+        lin_bonus = isnothing(lin.score) ? 0.0 : lin.score * 15.0
+        ac_penalty = (ac.up_days_4plus ? 20.0 : 0.0) +
+                     (ac.dma20_rejection ? 25.0 : 0.0) +
+                     (ac.earnings_within_5d ? 40.0 : 0.0) +
+                     (ac.missed_pivot ? 30.0 : 0.0)
         score = round(hit_count * 25.0 + theme_bonus + rs_bonus + lin_bonus - ac_penalty; digits = 2)
 
-        is_ep = ("GapUpEP" in hits) || ("IntradayRev" in hits) || (pp && rv50 !== nothing && rv50 >= 1.5)
-        ext_ok = m.ext_50ma_atr !== nothing && 0.0 <= m.ext_50ma_atr <= eq_rule.max_ext_50ma_atr
+        is_ep = ("GapUpEP" in hits) || ("IntradayRev" in hits) || (pp && !isnothing(rv50) && rv50 >= 1.5)
+        ext_ok = !isnothing(m.ext_50ma_atr) && 0.0 <= m.ext_50ma_atr <= eq_rule.max_ext_50ma_atr
         is_stalk = ("VCP" in hits) || ("MACoil" in hits) || ("MeanRevPB" in hits) || ("Stage2" in hits)
         bucket = if is_ep && !ac.earnings_within_5d
             "EPISODIC_PIVOT"

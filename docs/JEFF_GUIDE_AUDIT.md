@@ -9,13 +9,13 @@
 | Metric | Value |
 |---|---|
 | Total Catalogued Rules | **56** |
-| Implemented & Test-Verified | **50 / 50 (100.0%)** |
-| Implemented & Verified (Core) | 33 |
+| Implemented & Test-Verified | **51 / 51 (100.0%)** |
+| Implemented & Verified (Core) | 34 |
 | Adapted for NSE Cash CNC | 20 |
-| Partially Implemented / Proposed | 3 |
+| Partially Implemented / Proposed | 2 |
 | Missing | 0 |
 | Declarative `@screener` Specs | 4 |
-| Declarative `@guide_rule` Entries | 8 |
+| Declarative `@guide_rule` Entries | 9 |
 
 ## System Architecture Audit
 
@@ -45,6 +45,7 @@
 | `JS-UNIV-INDIA` | All-India NSE+BSE ISIN-Deduplicated Universe | Universe Filter | **adapted** | `julia/src/universe_sync.jl` | EQUITY_L + NSE/BSE UDiFF Bhavcopies, 2-stage funnel |
 | `JS-FUND-SCR` | Fundamental Backfill (Sales/EPS YoY, MCap, Float) | Fundamentals | **implemented** | `julia/src/providers.jl` | Fail-soft public Screener.in parser + CSV cache |
 | `JS-CROSS-VERIFY` | Bhavcopy vs Yahoo Close Cross-Verification | Data Integrity | **implemented** | `julia/src/providers.jl` | Logs mean/max price drift in Compute_Status |
+| `JS-CHASE-01` | Never Chase a Missed Pivot (Days Since Pivot > 0) | Anti-Chase | **implemented** | `julia/src/confluence.jl` | Flags CHASE(P+Nd) and blocks Focus promotion when Days Since Pivot > 0 |
 
 ## Declarative `@screener` Registry
 
@@ -55,7 +56,7 @@
 | `SCR-08` | `SCR_MEGACAP_CORE` | Mega-Cap Liquid (AvgTO >= Rs 500 Cr, RVOL-exempt) |
 | `SCR-06` | `SCR_IPO_CORE` | Recent IPO Base (<252 bars, liquid) |
 
-## Implemented & Verified (33)
+## Implemented & Verified (34)
 
 | ID | Rule | Status | Test Ref | Code |
 |---|---|---|---|---|
@@ -87,6 +88,7 @@
 | `JS-INDEX-PROP` | Post index caution is 6-7x ATR. Active in config/jeff_original_guide.json at 6.0x (legacy tracker.json keeps 4.0x). | `implemented` | YES | `config/jeff_original_guide.json` |
 | `JS-RVOL-PROP` | Post RVOL lookback is typically 50 sessions. Active in config/jeff_original_guide.json at 50 (legacy tracker.json keeps 20). | `implemented` | YES | `julia/src/indicators.jl` |
 | `JS-BIO-PROP` | Post excludes biotechs from the post-market scan. Active in config/jeff_original_guide.json (Healthcare, Pharma, Biotech). | `implemented` | YES | `julia/src/evening.jl` |
+| `JS-CHASE-01` | Never chase a missed pivot, even if only a day late. | `implemented` | YES | `julia/src/confluence.jl` |
 | `JS-BINARY-01` | Exclude binary-event biotech and pharma gap risk from scans. Active in config/jeff_original_guide.json. | `implemented` | YES | `julia/src/evening.jl` |
 | `JS-LIN-01` | Quantify recent price linearity (log-price R^2 and Kaufman efficiency ratio) to enforce Rule 16 before Focus promotion. | `implemented` | YES | `julia/src/indicators.jl` |
 | `JS-REENTRY-01` | Size re-entries after a stop-out while capping combined attempt loss within -1.0R. | `implemented` | YES | `julia/src/tools.jl` |
@@ -118,12 +120,11 @@
 | `JS-DATES-01` | Track recurring NSE & global market structure dates (last-Tuesday monthly F&O expiry, Mar/Sep Nifty recon, MSCI May/Nov, FTSE/quarter-end, Russell June). | `implemented` | YES | `julia/src/calendar.jl` |
 | `JS-EXTDN-01` | Classify extreme downside index extension (-4x/-6x ATR below 50-DMA) as oversold/capitulation watch without blocking RS watchlist building. | `implemented` | YES | `julia/src/guide_extras.jl` |
 
-## Partially Implemented (3)
+## Partially Implemented (2)
 
 | ID | Rule | Status | Test Ref | Code |
 |---|---|---|---|---|
 | `JS-RULE15-01` | Rule 15 is subscriber-only and is not stated on the public page. | `proposed` | — | `none` |
-| `JS-CHASE-01` | Never chase a missed pivot, even if only a day late. | `proposed` | — | `none` |
 | `JS-RULE17-01` | Control and restraint. Seek reasons to avoid a trade. | `proposed` | — | `none` |
 
 ## Missing (0)

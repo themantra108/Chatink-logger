@@ -249,6 +249,21 @@ function ensure_sheet_tab!(
     return true
 end
 
+const DEFAULT_SHEET_SCHEMA_PATH = joinpath(REPO_ROOT, "config", "sheet_schema.json")
+
+struct SheetSchema
+    version::String
+    ranges::Dict{String, Any}
+end
+
+"""Load a named Google Sheet layout schema (`"v4"` or `"v5"`) from `config/sheet_schema.json`."""
+function load_sheet_schema(version::AbstractString = "v4"; path::AbstractString = DEFAULT_SHEET_SCHEMA_PATH)::SheetSchema
+    raw = JSON.parsefile(path)
+    ver = isempty(strip(version)) ? String(raw["active_schema"]) : String(version)
+    s = raw["schemas"][ver]
+    return SheetSchema(String(s["version"]), Dict{String, Any}(String(k) => v for (k, v) in s["ranges"]))
+end
+
 """
     format_queue_row(r::QueueRow) -> Vector{Any}
 
@@ -256,11 +271,11 @@ Exact 15-column layout matching `TODAY!A31:O31`:
 `Symbol | Verdict | Qty | S1 | S2 | S3 (LoD) | T1 +2R | Kite Order Text | PVol | LoD% | LTP | Max Entry | Trigger (M30 ORH) | GTT Limit Cap | Updated (IST)`
 """
 function format_queue_row(r::QueueRow)::Vector{Any}
-    rd(x, d = 2) = x === nothing ? "" : (isfinite(x) ? round(x; digits = d) : "")
+    rd(x, d = 2) = isnothing(x) ? "" : (isfinite(x) ? round(x; digits = d) : "")
     return Any[
         r.symbol,
         r.verdict,
-        r.qty === nothing ? "" : r.qty,
+        isnothing(r.qty) ? "" : r.qty,
         rd(r.s1),
         rd(r.s2),
         rd(r.lod),
@@ -276,24 +291,89 @@ function format_queue_row(r::QueueRow)::Vector{Any}
     ]
 end
 
-"""
-    build_watchlist_bucket_rows(conf; run_ist) -> Vector{Vector{Any}}
+_strip_exchange_suffix(sym::AbstractString)::String = uppercase(replace(strip(sym), r"\.(NS|BO)$" => ""))
 
-Rows for the dedicated non-overlapping `Watchlist_Buckets` tab (`Focus <=5`,
-`EPISODIC PIVOT`, `STALKING`, and `TOP 5 THEME`). Never collides with `TODAY!A32:O46`
-or user-owned `Focus & Watchlist!A1:O37`.
 """
-function build_watchlist_bucket_rows(conf::ConfluenceReport; run_ist::AbstractString = format_ist(now_ist()))::Vector{Vector{Any}}
+    format_section_c_rows(scanner; symbol_order = String[], total_rows = 26) -> Vector{Vector{Any}}
+
+Build ONE atomic, ticker-ordered 14-column matrix for `Scan Candidates!A71:N96`
+padded with blank rows to `total_rows`, preventing ticker/metric misalignment forever.
+"""
+function format_section_c_rows(
+    scanner::AbstractVector{LiveQuote};
+    symbol_order::AbstractVector{<:AbstractString} = String[],
+    total_rows::Int = 26,
+)::Vector{Vector{Any}}
+    by_sym = Dict{String, LiveQuote}(_strip_exchange_suffix(q.symbol) => q for q in scanner)
+    ordered = LiveQuote[]
+    seen = Set{String}()
+    for raw_s in symbol_order
+        s = _strip_exchange_suffix(raw_s)
+        q = get(by_sym, s, nothing)
+        if !isnothing(q) && !(s in seen)
+            push!(ordered, q)
+            push!(seen, s)
+        end
+    end
+    for q in scanner
+        s = _strip_exchange_suffix(q.symbol)
+        if !(s in seen)
+            push!(ordered, q)
+            push!(seen, s)
+        end
+    end
+
+    rows = Vector{Any}[]
+    for q in ordered[1:min(total_rows, length(ordered))]
+        push!(rows, Any[
+            _strip_exchange_suffix(q.symbol), q.category, q.tier, q.stage2 ? "YES" : "NO",
+            _cell(isnothing(q.ext_50) ? nothing : round(q.ext_50; digits = 3)),
+            _cell(isnothing(q.adr20_pct) ? nothing : round(q.adr20_pct / 100.0; digits = 4)),
+            _cell(isnothing(q.ret_1m_pct) ? nothing : round(q.ret_1m_pct / 100.0; digits = 4)),
+            _cell(isnothing(q.off_52w_pct) ? nothing : round(q.off_52w_pct / 100.0; digits = 4)),
+            _cell(isnothing(q.ltp) ? nothing : round(q.ltp; digits = 2)),
+            _cell(isnothing(q.avg_rupee_cr) ? nothing : round(q.avg_rupee_cr; digits = 2)),
+            _cell(isnothing(q.sma50) ? nothing : round(q.sma50; digits = 2)),
+            _cell(isnothing(q.atr14) ? nothing : round(q.atr14; digits = 2)),
+            _cell(isnothing(q.vars) ? nothing : round(q.vars; digits = 2)),
+            _cell(isnothing(q.vars) ? nothing : round(q.vars; digits = 2)),
+        ])
+    end
+    while length(rows) < total_rows
+        push!(rows, Any["" for _ in 1:14])
+    end
+    return rows
+end
+
+"""
+    build_watchlist_bucket_rows(conf; run_ist, industry_map = Dict()) -> Vector{Vector{Any}}
+
+Rows for the dedicated non-overlapping `Watchlist_Buckets` (v4) / `Watchlist_Feed` (v5) tab.
+Strips `.NS`/`.BO` suffixes and backfills `Unclassified` industries from `industry_map`.
+"""
+function build_watchlist_bucket_rows(
+    conf::ConfluenceReport;
+    run_ist::AbstractString = format_ist(now_ist()),
+    industry_map::AbstractDict{String, String} = Dict{String, String}(),
+)::Vector{Vector{Any}}
     rows = Vector{Any}[
         Any["Bucket", "Symbol / Theme", "Industry", "Hits", "ThemeRank", "Score / RS_STS", "Anti-Chase / Breadth", "Updated (IST)"],
     ]
+    resolve_ind(sym, ind) = begin
+        if isempty(strip(ind)) || lowercase(strip(ind)) == "unclassified"
+            mapped = get(industry_map, sym, "")
+            return isempty(strip(mapped)) ? "Unclassified" : mapped
+        end
+        return ind
+    end
     for (lbl, lst) in (
         ("FOCUS (<=5)", conf.focus),
         ("EPISODIC PIVOT", conf.episodic_pivots[1:min(15, end)]),
         ("STALKING", conf.stalking[1:min(40, end)]),
     )
         for c in lst
-            push!(rows, Any[lbl, c.symbol, c.industry, c.screen_hit_count, c.theme_rs_rank, c.confluence_score, c.anti_chase.label, run_ist])
+            clean_sym = _strip_exchange_suffix(c.symbol)
+            push!(rows, Any[lbl, clean_sym, resolve_ind(clean_sym, c.industry), c.screen_hit_count, c.theme_rs_rank, c.confluence_score, c.anti_chase.label, run_ist])
         end
     end
     for t in conf.top_themes
@@ -303,13 +383,10 @@ function build_watchlist_bucket_rows(conf::ConfluenceReport; run_ist::AbstractSt
 end
 
 """
-    build_evening_sheet_updates(res, conf, metrics, cfg; run_ist, rule_coverage_label, provider_statuses, include_bucket_tab)
+    build_evening_sheet_updates(res, conf, metrics, cfg; ...)
 
-Build atomic `values:batchUpdate` payload covering:
-`Scan Candidates`, `Market Diary`, `EOD_Cache`, `CSV Data`, `Config_Export`,
-`Compute_Status`, `Dashboard & Sizing`, `TODAY!A30:D30` & `TODAY!A48:G52` (Top 5 Themes only —
-NEVER overwrites 9:45 Queue `TODAY!A32:O46`!), `Watchlist_Buckets` (non-overlapping),
-and `Jeff Sun Guide!E1`. Never touches `Trade Journal`, `AI Messages`, or `Focus & Watchlist`.
+Config-driven atomic `values:batchUpdate` payload (uses `config/sheet_schema.json`).
+Never overwrites 9:45 Queue `TODAY!A32:O46`, `Trade Journal`, `AI Messages`, or `Focus & Watchlist`.
 """
 function build_evening_sheet_updates(
     res::EveningResult,
@@ -317,125 +394,130 @@ function build_evening_sheet_updates(
     metrics::AbstractVector{StockMetrics},
     cfg::TrackerConfig;
     run_ist::AbstractString = format_ist(now_ist()),
-    rule_coverage_label::AbstractString = "50/50 (100%)",
+    rule_coverage_label::AbstractString = "51/51 (100%)",
     provider_statuses::Vector{ProviderStatus} = ProviderStatus[],
     include_bucket_tab::Bool = false,
+    industry_map::AbstractDict{String, String} = Dict{String, String}(),
+    schema::SheetSchema = load_sheet_schema("v4"),
 )::Vector{Pair{String, Vector{Vector{Any}}}}
+    rg = schema.ranges
     updates = Pair{String, Vector{Vector{Any}}}[]
 
     # 1. Scan Candidates (Section A: confluence-ranked | Section B: Top themes | Section Z: screen flags)
     sc_meta = Vector{Any}[
         Any["Data As-Of", string(res.as_of), "Run Time (IST)", run_ist, "Universe Coverage", "$(res.valid_n)/$(res.universe_n)", "Active Regime", res.regime, "Engine", "JeffSunNSE.jl $(cfg.version)"],
     ]
-    push!(updates, "'Scan Candidates'!A2:J2" => sc_meta)
+    push!(updates, String(rg["scan_meta"]) => sc_meta)
 
     cand_rows = Vector{Any}[]
     for c in res.candidates
         push!(cand_rows, Any[
-            c.rank, c.symbol, c.industry, round(c.close; digits = 2),
+            c.rank, _strip_exchange_suffix(c.symbol), c.industry, round(c.close; digits = 2),
             round(c.adr20_pct / 100.0; digits = 4), round(c.atr14; digits = 2),
             @sprintf("%.2fx", c.ext_50ma_atr), round(c.avg_to_cr; digits = 1),
-            c.rvol20 === nothing ? "" : @sprintf("%.2fx", c.rvol20),
-            c.rs_1m_vs_nifty === nothing ? "" : round(c.rs_1m_vs_nifty / 100.0; digits = 4),
-            c.ret_3m_pct === nothing ? "" : round(c.ret_3m_pct / 100.0; digits = 4),
-            c.off_52w_high_pct === nothing ? "" : round(c.off_52w_high_pct / 100.0; digits = 4),
+            isnothing(c.rvol20) ? "" : @sprintf("%.2fx", c.rvol20),
+            isnothing(c.rs_1m_vs_nifty) ? "" : round(c.rs_1m_vs_nifty / 100.0; digits = 4),
+            isnothing(c.ret_3m_pct) ? "" : round(c.ret_3m_pct / 100.0; digits = 4),
+            isnothing(c.off_52w_high_pct) ? "" : round(c.off_52w_high_pct / 100.0; digits = 4),
             c.ticket_note, "Julia EOD $(res.as_of)",
         ])
     end
-    !isempty(cand_rows) && push!(updates, "'Scan Candidates'!A6:N$(5 + length(cand_rows))" => cand_rows)
+    !isempty(cand_rows) && push!(updates, "$(rg["scan_candidates_prefix"])$(5 + length(cand_rows))" => cand_rows)
 
     theme_rows = Vector{Any}[]
     for t in conf.all_themes[1:min(60, length(conf.all_themes))]
         push!(theme_rows, Any[
             t.rank, t.industry, t.stocks, t.pct_gt_50dma / 100.0, t.pct_gt_20dma / 100.0,
-            _cell(t.med_1m_ret === nothing ? nothing : t.med_1m_ret / 100.0),
-            _cell(t.med_3m_ret === nothing ? nothing : t.med_3m_ret / 100.0),
+            _cell(isnothing(t.med_1m_ret) ? nothing : t.med_1m_ret / 100.0),
+            _cell(isnothing(t.med_3m_ret) ? nothing : t.med_3m_ret / 100.0),
             _cell(t.rs_sts_pct), _cell(t.rs_thrust),
-            t.rs_sts_pct === nothing ? "" : t.rank, # CI T48: Rank count == numeric RS_STS% count
+            isnothing(t.rs_sts_pct) ? "" : t.rank, # CI T48: Rank count == numeric RS_STS% count
         ])
     end
     while length(theme_rows) < 60
         push!(theme_rows, Any["" for _ in 1:10])
     end
-    push!(updates, "'Scan Candidates'!P6:Y65" => theme_rows)
+    push!(updates, String(rg["scan_themes"]) => theme_rows)
 
     flag_rows = [Any[c.screens.r84, c.screens.r90, c.screens.r95, c.screens.r85] for c in res.candidates]
-    !isempty(flag_rows) && push!(updates, "'Scan Candidates'!Z6:AC$(5 + length(flag_rows))" => flag_rows)
+    !isempty(flag_rows) && push!(updates, "$(rg["scan_flags_prefix"])$(5 + length(flag_rows))" => flag_rows)
 
-    # 2. Config_Export (Single source of truth from config/jeff_original_guide.json)
+    # 2. Config_Export / Settings
     cfg_rows = build_config_export_rows(cfg; as_of_ist = run_ist)
-    push!(updates, "'Config_Export'!A2:F$(1 + length(cfg_rows))" => cfg_rows)
+    push!(updates, "$(rg["config_export_prefix"])$(1 + length(cfg_rows))" => cfg_rows)
 
     # 3. Compute_Status (includes provider telemetry summary)
     status_str = isempty(res.failed) ? "OK" : "PARTIAL"
     prov_summary = isempty(provider_statuses) ? "" :
                    " | " * join(["$(p.provider):$(p.status)" for p in provider_statuses], " ")
-    push!(updates, "'Compute_Status'!A3:F3" => Vector{Any}[
+    push!(updates, String(rg["compute_status_evening"]) => Vector{Any}[
         Any["evening", run_ist, status_str, "Coverage $(res.valid_n)/$(res.universe_n) | cand $(length(res.candidates)) | Focus $(length(conf.focus)) | Stalk $(length(conf.stalking)) | EP $(length(conf.episodic_pivots))$(prov_summary)", "EOD Yahoo + Bhavcopy/Screener.in/Chartink", cfg.version],
     ])
 
     # 4. EOD_Cache
-    push!(updates, "'EOD_Cache'!A2:F2" => Vector{Any}[
+    push!(updates, String(rg["eod_cache_meta"]) => Vector{Any}[
         Any["Updated (IST)", run_ist, "Data As-Of", string(res.as_of), "Coverage", "$(res.valid_n)/$(res.universe_n)"],
     ])
     eod_rows = Vector{Any}[Any["Symbol", "Industry", "Date", "Close", "ADR20%", "ATR14", "Ext50MA", "AvgTO_Cr", "Stage2"]]
     for m in metrics[1:min(500, length(metrics))]
         push!(eod_rows, Any[
-            m.symbol, m.industry, string(m.date), round(m.close; digits = 2),
-            _cell(m.adr20_pct === nothing ? nothing : round(m.adr20_pct; digits = 2)),
-            _cell(m.atr14 === nothing ? nothing : round(m.atr14; digits = 2)),
-            _cell(m.ext_50ma_atr === nothing ? nothing : round(m.ext_50ma_atr; digits = 2)),
-            _cell(m.avg_to_cr === nothing ? nothing : round(m.avg_to_cr; digits = 1)),
+            _strip_exchange_suffix(m.symbol), m.industry, string(m.date), round(m.close; digits = 2),
+            _cell(isnothing(m.adr20_pct) ? nothing : round(m.adr20_pct; digits = 2)),
+            _cell(isnothing(m.atr14) ? nothing : round(m.atr14; digits = 2)),
+            _cell(isnothing(m.ext_50ma_atr) ? nothing : round(m.ext_50ma_atr; digits = 2)),
+            _cell(isnothing(m.avg_to_cr) ? nothing : round(m.avg_to_cr; digits = 1)),
             m.stage2 ? "YES" : "NO",
         ])
     end
-    push!(updates, "'EOD_Cache'!A4:I$(3 + length(eod_rows))" => eod_rows)
+    push!(updates, "$(rg["eod_cache_prefix"])$(3 + length(eod_rows))" => eod_rows)
 
     # 5. CSV Data mirror
-    push!(updates, "'CSV Data'!A3:D3" => Vector{Any}[Any["evening", run_ist, status_str, res.notes]])
-    push!(updates, "'CSV Data'!Y3:AD3" => Vector{Any}[Any[string(res.as_of), _cell(res.nifty_close), res.regime, res.pct20, res.nh_52w, res.nl_52w]])
+    push!(updates, String(rg["csv_data_status"]) => Vector{Any}[Any["evening", run_ist, status_str, res.notes]])
+    push!(updates, String(rg["csv_data_diary"]) => Vector{Any}[Any[string(res.as_of), _cell(res.nifty_close), res.regime, res.pct20, res.nh_52w, res.nl_52w]])
 
     # 6. Dashboard & Sizing snapshot strip
-    push!(updates, "'Dashboard & Sizing'!I3:I5" => Vector{Any}[
+    push!(updates, String(rg["dashboard_snapshot"]) => Vector{Any}[
         Any["$(cfg.version) | Rules $(rule_coverage_label)"],
         Any["$(res.regime) | $(cfg.session.orh_ready) IST ORH"],
         Any["$(round(Int, cfg.rules.lod_cap_atr * 100))% (Strict=$(round(Int, cfg.rules.lod_cap_atr_strict * 100))%)"],
     ])
 
-    # 7. TODAY non-overlapping status + compact Top 5 Themes strip ONLY (A48:G52)!
-    #    NEVER write to TODAY!A32:O46 here — that belongs exclusively to the 9:45 Queue!
-    push!(updates, "'TODAY'!A30:D30" => Vector{Any}[
+    # 7. TODAY non-overlapping status + clean TOP 5 THEMES header (A47:G47) + strip (A48:G52)!
+    #    Replaces stale orphan row at A47:G47 with ZERO row shifts above row 47!
+    push!(updates, String(rg["today_status"]) => Vector{Any}[
         Any["Status", "Evening EOD written $(run_ist)", "Last update (IST)", run_ist],
+    ])
+    push!(updates, String(rg["today_themes_header"]) => Vector{Any}[
+        Any["TOP 5 THEMES", "Industry", "Cluster", "% > 50-DMA", "% > 20-DMA", "RS_STS%", "Med 1M%"],
     ])
     theme_strip = Vector{Any}[]
     for i in 1:5
         if i <= length(conf.top_themes)
             t = conf.top_themes[i]
             push!(theme_strip, Any[
-                "TOP #$(t.rank)", t.industry, "$(t.stocks) stk",
+                "TOP #$(i)", t.industry, "$(t.stocks) stk",
                 @sprintf("%.0f%% >50D", t.pct_gt_50dma),
                 @sprintf("%.0f%% >20D", t.pct_gt_20dma),
                 _cell(t.rs_sts_pct),
-                _cell(t.med_1m_ret === nothing ? nothing : round(t.med_1m_ret; digits = 1)),
+                _cell(isnothing(t.med_1m_ret) ? nothing : round(t.med_1m_ret; digits = 1)),
             ])
         else
             push!(theme_strip, Any["", "", "", "", "", "", ""])
         end
     end
-    push!(updates, "'TODAY'!A48:G52" => theme_strip)
+    push!(updates, String(rg["today_themes"]) => theme_strip)
 
-    # Dedicated Watchlist_Buckets tab (opt-in after ensure_sheet_tab!)
+    # Dedicated Watchlist_Buckets / Watchlist_Feed tab (clean tickers + backfilled industries!)
     if include_bucket_tab
-        b_rows = build_watchlist_bucket_rows(conf; run_ist = run_ist)
-        # Pad trailing clear rows to avoid stale entries from previous days
+        b_rows = build_watchlist_bucket_rows(conf; run_ist = run_ist, industry_map = industry_map)
         while length(b_rows) < 70
-            push!(b_rows, Any["", "", "", "", "", "", "", ""])
+            push!(b_rows, Any["" for _ in 1:8])
         end
-        push!(updates, "'Watchlist_Buckets'!A1:H$(length(b_rows))" => b_rows)
+        push!(updates, "$(rg["watchlist_buckets_prefix"])$(length(b_rows))" => b_rows)
     end
 
-    # 8. Jeff Sun Guide rule-coverage status inside existing A:G grid (Col E1 header — never touches A:D or F:G!)
-    push!(updates, "'Jeff Sun Guide'!E1:E1" => Vector{Any}[
+    # 8. Jeff Sun Guide / Rules & Guide rule-coverage status inside existing A:G grid
+    push!(updates, String(rg["guide_status"]) => Vector{Any}[
         Any["Covered in tracker? (Auto: $(rule_coverage_label) | Synced $(run_ist))"],
     ])
 
@@ -443,12 +525,13 @@ function build_evening_sheet_updates(
 end
 
 """
-    build_live_sheet_updates(payload, cfg; window, closing_cues, queue_rows)
+    build_live_sheet_updates(payload, cfg; window, closing_cues, queue_rows, symbol_order, schema)
 
-Build atomic `values:batchUpdate` payload for `live.yml` (`Live Auto-Scanner`, `Compute_Status`,
-and `TODAY`). Always writes a full padded 15x15 block to `TODAY!A32:O46` (zero stale trailing cols).
-Supports both **09:45 IST** entry checks and **15:05 IST** closing-window exit cues.
-Never touches `Trade Journal` or `AI Messages`.
+Config-driven atomic `values:batchUpdate` payload for `live.yml`.
+- Writes atomic ticker-ordered 26-row matrix to `Scan Candidates!A71:N96` (Section C — zero misalignment!).
+- Writes full padded 15×15 Queue grid to `TODAY!A32:O46`.
+- Writes `Nifty Gap at Open` to `TODAY!D25` (mirrored on `Dashboard & Sizing!B66`).
+Never touches `Trade Journal`, `AI Messages`, or `Focus & Watchlist`.
 """
 function build_live_sheet_updates(
     payload::LivePayload,
@@ -456,42 +539,55 @@ function build_live_sheet_updates(
     window::AbstractString = "INTRADAY",
     closing_cues::Vector{ClosingWindowCue} = ClosingWindowCue[],
     queue_rows::Vector{QueueRow} = QueueRow[],
+    symbol_order::AbstractVector{<:AbstractString} = cfg.scanner_symbols,
+    schema::SheetSchema = load_sheet_schema("v4"),
 )::Vector{Pair{String, Vector{Vector{Any}}}}
+    rg = schema.ranges
     updates = Pair{String, Vector{Vector{Any}}}[]
     n_focus = count(q -> q.tier == "FOCUS READY", payload.scanner)
     n_stalk = count(q -> q.tier == "STALK", payload.scanner)
     n_auto = count(q -> q.tier == "AUTO-PASS", payload.scanner)
     n_s2 = count(q -> q.stage2, payload.scanner)
 
-    push!(updates, "'Live Auto-Scanner'!E1:L1" => Vector{Any}[
+    push!(updates, String(rg["live_scanner_header"]) => Vector{Any}[
         Any["FOCUS READY:", n_focus, "STALK:", n_stalk, "AUTO-PASS:", n_auto, "STAGE 2: $(n_s2)", "TRACKED: $(length(payload.scanner))"],
     ])
     live_rows = Vector{Any}[]
     for q in payload.scanner[1:min(36, length(payload.scanner))]
         push!(live_rows, Any[
-            q.symbol, q.category, q.tier, q.stage2 ? "YES" : "NO",
-            _cell(q.ext_50 === nothing ? nothing : round(q.ext_50; digits = 3)),
-            _cell(q.adr20_pct === nothing ? nothing : round(q.adr20_pct / 100.0; digits = 4)),
-            _cell(q.ret_1m_pct === nothing ? nothing : round(q.ret_1m_pct / 100.0; digits = 4)),
-            _cell(q.off_52w_pct === nothing ? nothing : round(q.off_52w_pct / 100.0; digits = 4)),
-            _cell(q.ltp === nothing ? nothing : round(q.ltp; digits = 2)),
-            _cell(q.avg_rupee_cr === nothing ? nothing : round(q.avg_rupee_cr; digits = 2)),
-            _cell(q.sma50 === nothing ? nothing : round(q.sma50; digits = 2)),      # Col K: 50-DMA
-            _cell(q.atr14 === nothing ? nothing : round(q.atr14; digits = 2)),      # Col L: ATR(14) (CI T24!)
-            _cell(q.vars === nothing ? nothing : round(q.vars; digits = 2)),        # Col M: VARS
-            _cell(q.vars === nothing ? nothing : round(q.vars; digits = 2)),        # Col N: VARS vs Nifty (Approx)
+            _strip_exchange_suffix(q.symbol), q.category, q.tier, q.stage2 ? "YES" : "NO",
+            _cell(isnothing(q.ext_50) ? nothing : round(q.ext_50; digits = 3)),
+            _cell(isnothing(q.adr20_pct) ? nothing : round(q.adr20_pct / 100.0; digits = 4)),
+            _cell(isnothing(q.ret_1m_pct) ? nothing : round(q.ret_1m_pct / 100.0; digits = 4)),
+            _cell(isnothing(q.off_52w_pct) ? nothing : round(q.off_52w_pct / 100.0; digits = 4)),
+            _cell(isnothing(q.ltp) ? nothing : round(q.ltp; digits = 2)),
+            _cell(isnothing(q.avg_rupee_cr) ? nothing : round(q.avg_rupee_cr; digits = 2)),
+            _cell(isnothing(q.sma50) ? nothing : round(q.sma50; digits = 2)),      # Col K: 50-DMA
+            _cell(isnothing(q.atr14) ? nothing : round(q.atr14; digits = 2)),      # Col L: ATR(14) (CI T24!)
+            _cell(isnothing(q.vars) ? nothing : round(q.vars; digits = 2)),        # Col M: VARS
+            _cell(isnothing(q.vars) ? nothing : round(q.vars; digits = 2)),        # Col N: VARS vs Nifty (Approx)
         ])
     end
-    !isempty(live_rows) && push!(updates, "'Live Auto-Scanner'!A3:N$(2 + length(live_rows))" => live_rows)
+    !isempty(live_rows) && push!(updates, "$(rg["live_scanner_prefix"])$(2 + length(live_rows))" => live_rows)
 
-    push!(updates, "'Compute_Status'!A5:F5" => Vector{Any}[
+    # Atomic whole-range write for Scan Candidates Section C (A71:N96) — ticker + metrics always aligned!
+    sec_c_rows = format_section_c_rows(payload.scanner; symbol_order = symbol_order, total_rows = Int(rg["section_c_rows"]))
+    push!(updates, String(rg["section_c"]) => sec_c_rows)
+
+    push!(updates, String(rg["compute_status_live"]) => Vector{Any}[
         Any["live", payload.run_ist, payload.status, "$(window) | $(length(payload.scanner)) syms | q=$(length(queue_rows)) | fail $(length(payload.failed)) | cues $(length(closing_cues))", payload.delay_label, cfg.version],
     ])
-    push!(updates, "'TODAY'!A30:D30" => Vector{Any}[
+    push!(updates, String(rg["today_status"]) => Vector{Any}[
         Any["Status", "Live [$(window)] $(payload.status) — $(payload.run_ist)", "Last update (IST)", payload.run_ist],
     ])
-    if payload.nifty_ext !== nothing
-        push!(updates, "'TODAY'!E4:E4" => Vector{Any}[Any[round(payload.nifty_ext; digits = 3)]])
+    if !isnothing(payload.nifty_ext)
+        push!(updates, String(rg["today_nifty_ext"]) => Vector{Any}[Any[round(payload.nifty_ext; digits = 3)]])
+    end
+    if !isnothing(payload.nifty_gap)
+        gap_pct_str = @sprintf("%+.2f%%", payload.nifty_gap * 100.0)
+        gap_label = payload.nifty_gap_caution ? "CAUTION: $(gap_pct_str) (>1.5%)" : gap_pct_str
+        push!(updates, String(rg["today_nifty_gap"]) => Vector{Any}[Any[gap_label]])
+        push!(updates, String(rg["dashboard_nifty_gap"]) => Vector{Any}[Any[gap_label]])
     end
 
     # Clean 15-column 9:45 Queue written to TODAY!A32:O46 (padded to ALL 15 rows -> zero stale cells in H:O!)
@@ -502,41 +598,56 @@ function build_live_sheet_updates(
     while length(q_grid) < 15
         push!(q_grid, Any["" for _ in 1:15])
     end
-    push!(updates, "'TODAY'!A32:O46" => q_grid)
+    push!(updates, String(rg["today_queue"]) => q_grid)
 
     if !isempty(closing_cues)
         cue_rows = Vector{Any}[Any["Symbol", "Days", "15:05 IST Exit Cue", "Reason", "LTP", "10-DMA", "20-DMA"]]
         for c in closing_cues
             push!(cue_rows, Any[
-                c.symbol, c.days_held, c.action, c.reason,
-                _cell(c.ltp === nothing ? nothing : round(c.ltp; digits = 2)),
-                _cell(c.sma10 === nothing ? nothing : round(c.sma10; digits = 2)),
-                _cell(c.sma20 === nothing ? nothing : round(c.sma20; digits = 2)),
+                _strip_exchange_suffix(c.symbol), c.days_held, c.action, c.reason,
+                _cell(isnothing(c.ltp) ? nothing : round(c.ltp; digits = 2)),
+                _cell(isnothing(c.sma10) ? nothing : round(c.sma10; digits = 2)),
+                _cell(isnothing(c.sma20) ? nothing : round(c.sma20; digits = 2)),
             ])
         end
-        push!(updates, "'TODAY'!A7:G$(6 + length(cue_rows))" => cue_rows)
+        push!(updates, "$(rg["today_exit_cues_prefix"])$(6 + length(cue_rows))" => cue_rows)
     end
     return updates
 end
 
 """
-    append_market_diary_if_new(token, sheet_id, res) -> Bool
+    append_market_diary_if_new(token, sheet_id, res; breadth_source = ...) -> Bool
 
-Append a new row to `Market Diary` only if `string(res.as_of)` is not already logged.
+Append a new row to `Market Diary!A:K` (including Col I actual coverage source and
+Col K `Nifty Up-Day Streak`). If `string(res.as_of)` already exists, updates Col I & K
+in place so streak and coverage stay accurate without duplicating the row!
 """
-function append_market_diary_if_new(token::AbstractString, sheet_id::AbstractString, res::EveningResult)::Bool
-    existing = sheets_read_values(token, sheet_id, "'Market Diary'!A3:A100")
+function append_market_diary_if_new(
+    token::AbstractString,
+    sheet_id::AbstractString,
+    res::EveningResult;
+    breadth_source::AbstractString = "All-India NSE+BSE Bhavcopy + Yahoo (n=$(res.valid_n)/$(res.universe_n))",
+    schema::SheetSchema = load_sheet_schema("v4"),
+)::Bool
+    existing = sheets_read_values(token, sheet_id, String(schema.ranges["market_diary_read"]))
     target = string(res.as_of)
-    for row in existing
-        !isempty(row) && occursin(target, string(row[1])) && return false
+    streak_cell = _cell(res.nifty_streak)
+    for (idx, row) in enumerate(existing)
+        if !isempty(row) && occursin(target, string(row[1]))
+            rnum = 2 + idx
+            sheets_batch_update_values(token, sheet_id, [
+                "'Market Diary'!I$(rnum):K$(rnum)" => Vector{Any}[Any[breadth_source, res.notes, streak_cell]],
+            ])
+            return false
+        end
     end
     next_row = 3 + length(existing)
     row_vals = Any[
         target, _cell(res.nifty_close), res.regime, round(res.pct20 / 100.0; digits = 4),
         res.nh_52w, res.nl_52w, res.nh_52w - res.nl_52w, _cell(res.ew_ratio),
-        "Yahoo EOD concurrent (n=$(res.valid_n)/$(res.universe_n))", res.notes,
+        breadth_source, res.notes, streak_cell,
     ]
-    sheets_batch_update_values(token, sheet_id, ["'Market Diary'!A$(next_row):J$(next_row)" => Vector{Any}[row_vals]])
+    sheets_batch_update_values(token, sheet_id, ["'Market Diary'!A$(next_row):K$(next_row)" => Vector{Any}[row_vals]])
     return true
 end
 
