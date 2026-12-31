@@ -1007,28 +1007,33 @@ end
     end
 
     @testset "v5 Sheet Schema, Live Sheet Data Bug Fixes & JS-CHASE-01" begin
-        # 1. Config-driven schema loader (v4 current live & v5 clean 10-tab lean)
+        # 1. Config-driven schema loader (v4 legacy & v5 clean 10-tab lean zero-#REF!)
         s_v4 = load_sheet_schema("v4")
         s_v5 = load_sheet_schema("v5")
         @test s_v4.ranges["today_queue"] == "'TODAY'!A32:O46"
         @test s_v4.ranges["section_c"] == "'Scan Candidates'!A71:N96"
-        @test s_v5.ranges["today_queue"] == "'TODAY'!A20:O34"
+        @test s_v5.ranges["today_queue"] == "'TODAY'!A32:O46"
+        @test s_v5.ranges["config_export_prefix"] == "'Settings'!A76:F"
         @test s_v5.ranges["watchlist_buckets_tab"] == "Watchlist_Feed"
+        @test s_v5.ranges["live_scanner_prefix"] == "'Watchlist_Feed'!J3:W"
+        @test s_v5.ranges["guide_status"] == "'Rules & Guide'!P1:P1"
 
-        # 2. Atomic Section C write (ticker-ordered 26-row matrix, blank-padded)
+        # 2. Atomic Section C write (ticker-ordered 26-row matrix, Col B Cat/Industry backfilled, blank-padded)
         q1 = base_quote(symbol = "ENGINERSIN.NS", ltp = 340.0, sma10 = 335.0, prev_close = 338.0, sma50 = 320.0, atr14 = 10.0)
         q2 = base_quote(symbol = "CYIENT.NS", ltp = 1420.0, sma10 = 1400.0, prev_close = 1410.0, sma50 = 1350.0, atr14 = 40.0)
-        sec_c = format_section_c_rows([q2, q1]; symbol_order = ["ENGINERSIN", "CYIENT"], total_rows = 26)
+        imap = Dict("ENGINERSIN" => "Construction", "CYIENT" => "Information Technology")
+        sec_c = format_section_c_rows([q2, q1]; symbol_order = ["ENGINERSIN", "CYIENT"], total_rows = 26, industry_map = imap)
         @test length(sec_c) == 26
         @test all(r -> length(r) == 14, sec_c)
-        @test sec_c[1][1] == "ENGINERSIN" && sec_c[1][9] == 340.0
-        @test sec_c[2][1] == "CYIENT" && sec_c[2][9] == 1420.0
+        @test sec_c[1][1] == "ENGINERSIN" && sec_c[1][2] == "Construction" && sec_c[1][9] == 340.0
+        @test sec_c[2][1] == "CYIENT" && sec_c[2][2] == "Information Technology" && sec_c[2][9] == 1420.0
         @test all(==(""), sec_c[3])
 
         # 3. Live payload writes Section C A71:N96 + mirrors Nifty Gap on TODAY!D25 & Dashboard!B66
         lp_gap = LivePayload("live", CFG.version, "OK", "ok", "2026-12-31 09:45 IST", "DELAYED", 1.1, 0.021, true, 2, [q2, q1], Tuple{String, String}[])
-        live_u = build_live_sheet_updates(lp_gap, CFG; window = "09:45_ENTRY", symbol_order = ["ENGINERSIN", "CYIENT"])
-        @test any(u -> u.first == "'Scan Candidates'!A71:N96", live_u)
+        live_u = build_live_sheet_updates(lp_gap, CFG; window = "09:45_ENTRY", symbol_order = ["ENGINERSIN", "CYIENT"], industry_map = imap)
+        sec_c_live = only([u.second for u in live_u if u.first == "'Scan Candidates'!A71:N96"])
+        @test sec_c_live[1][2] == "Construction" && sec_c_live[2][2] == "Information Technology"
         t_gap = only([u.second[1][1] for u in live_u if u.first == "'TODAY'!D25:D25"])
         d_gap = only([u.second[1][1] for u in live_u if u.first == "'Dashboard & Sizing'!B66:B66"])
         @test t_gap == d_gap && occursin("CAUTION", t_gap)
@@ -1061,6 +1066,39 @@ end
         hdr47 = only([u.second[1] for u in ev_u if u.first == "'TODAY'!A47:G47"])
         @test hdr47[1] == "TOP 5 THEMES"
 
+        # 5b. v5 evening payload writes Settings!A76:F101 (never backwards!) and skips retired EOD_Cache/CSV Data tabs
+        ev_v5 = build_evening_sheet_updates(ev, cf, ms_themes, CFG; include_bucket_tab = true, schema = s_v5)
+        @test any(u -> u.first == "'Settings'!A76:F101", ev_v5)
+        @test any(u -> startswith(u.first, "'Watchlist_Feed'!A1:H"), ev_v5)
+        @test any(u -> u.first == "'Rules & Guide'!P1:P1", ev_v5)
+        @test !any(u -> startswith(u.first, "'EOD_Cache'") || startswith(u.first, "'CSV Data'"), ev_v5)
+
+        # 5c. Market Diary uses USER_ENTERED so dates become true serials (TODAY!B24 resolves latest session)
+        md_new = build_market_diary_row_update([Any["2026-12-28"], Any["2026-12-30"]], ev)
+        @test md_new.appended == true
+        @test md_new.value_input_option == "USER_ENTERED"
+        @test md_new.row == 5
+        md_ref = build_market_diary_row_update([Any["2026-12-28"], Any[string(ev.as_of)]], ev)
+        @test md_ref.appended == false
+        @test md_ref.value_input_option == "USER_ENTERED"
+        @test any(u -> startswith(u.first, "'Market Diary'!A4:A4"), md_ref.updates)
+        @test any(u -> startswith(u.first, "'Market Diary'!I4:K4"), md_ref.updates)
+        # Numeric serial match (e.g. from unformatted read)
+        ev_serial = Dates.value(ev.as_of - Date(1899, 12, 30))
+        md_ser = build_market_diary_row_update([Any[ev_serial]], ev)
+        @test md_ser.appended == false && md_ser.row == 3
+
+        # 5d. Focus & Watchlist blank-only Industry backfill (never overwrites manual cells or Total row)
+        focus_sample = Vector{Any}[
+            Any["ENGINERSIN", "", "", "", "", "", "", "", "", "", "", "", "Construction"],
+            Any["CYIENT", "", "", "", "", "", "", "", "", "", "", "", ""],
+            Any["Total Focus List", "2"],
+        ]
+        fb_updates = build_focus_industry_backfill_updates(focus_sample, imap)
+        @test length(fb_updates) == 1
+        @test fb_updates[1].first == "'Focus & Watchlist'!M4:M4"
+        @test fb_updates[1].second[1][1] == "Information Technology"
+
         # 6. JS-CHASE-01: days_since_pivot flags missed pivots (> 0) and allows fresh day-0 pivots (== 0)
         flat_px = fill(100.0, 30)
         s_day0 = make_series(vcat(flat_px, [106.0]); spread_pct = 0.01, vol = 1_000_000.0)
@@ -1073,5 +1111,19 @@ end
         ac_late = compute_anti_chase_flags(s_late)
         @test ac_late.missed_pivot == true
         @test occursin("CHASE(P+2d)", ac_late.label)
+
+        # 7. Migration formula rewriter preserves $ anchors across column/row shifts
+        mig_mod = Module(:MigrateTestMod)
+        Base.include(mig_mod, joinpath(REPO_ROOT, "julia", "tools", "migrate_sheet_v5.jl"))
+        f1 = "=IFERROR(INDEX('Live Auto-Scanner'!\$I\$3:\$I\$38, MATCH(A10,'Live Auto-Scanner'!\$A\$3:\$A\$38,0)), \"\")"
+        r1 = Base.invokelatest(mig_mod.rewrite_sheet_formula, f1, "Live Auto-Scanner", "Watchlist_Feed"; col_shift = 9)
+        @test occursin("Watchlist_Feed!\$R\$3:\$R\$38", r1)
+        @test occursin("Watchlist_Feed!\$J\$3:\$J\$38", r1)
+        f2 = "=AND(Config_Export!B4=Settings!B3,Config_Export!B13=Settings!B13)"
+        r2 = Base.invokelatest(mig_mod.rewrite_sheet_formula, f2, "Config_Export", "Settings"; row_shift = 74)
+        @test r2 == "=AND(Settings!B78=Settings!B3,Settings!B87=Settings!B13)"
+        f3 = "=SUMPRODUCT(--ISERROR('Jeff Sun Guide'!A2:F377))"
+        r3 = Base.invokelatest(mig_mod.rewrite_sheet_formula, f3, "Jeff Sun Guide", "Rules & Guide"; col_shift = 11)
+        @test r3 == "=SUMPRODUCT(--ISERROR('Rules & Guide'!L2:Q377))"
     end
 end

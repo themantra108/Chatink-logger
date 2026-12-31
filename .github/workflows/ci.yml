@@ -34,7 +34,7 @@ jobs:
           julia --project=julia julia/tools/guide_coverage.jl
           julia --project=julia julia/tools/generate_audit.jl
           julia --project=julia julia/tools/migrate_sheet_v5.jl --dry-run
-          test -f docs/JEFF_GUIDE_AUDIT.md
+          test -f docs/guide/JEFF_GUIDE_AUDIT.md
       - name: Offline CLI smoke checks
         run: |
           julia --project=julia -t auto julia/bin/nse_tracker.jl demo
@@ -61,6 +61,8 @@ jobs:
           test -z "$(find . -name '*.py' -not -path './.git/*')"
           test ! -e python
           test ! -e tools/guide_coverage.py
+          test ! -e SETUP.md
+          test ! -e cliff.toml
           if grep -rn "JSON3" julia/ README.md docs/ARCHITECTURE.md docs/SETUP.md .github/pull_request_template.md; then
             echo "Found stale JSON3 reference"
             exit 1
@@ -69,7 +71,7 @@ jobs:
             echo "Potential secret detected"
             exit 1
           fi
-          for f in config/*.json docs/guide_watch_state.json; do
+          for f in config/*.json docs/guide/guide_watch_state.json; do
             test -f "$f" && jq empty "$f"
           done
           echo "Hygiene checks OK"
@@ -83,8 +85,8 @@ jobs:
           fetch-depth: 1
       - name: Confirm Apps Script archive note and Julia-only layout
         run: |
-          test -f docs/ARCHIVE.md
-          grep -q "99_Archive" docs/ARCHIVE.md
+          test -f docs/archive/ARCHIVE.md
+          grep -q "99_Archive" docs/archive/ARCHIVE.md
           test ! -e python
           test ! -e tools/guide_coverage.py
           test ! -e archive/apps-script-v3.7.5

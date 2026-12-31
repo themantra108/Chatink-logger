@@ -1,6 +1,6 @@
 {
-  "active_schema": "v4",
-  "description": "Single source of truth for Google Sheet cell coordinates. Default v4 preserves the current live Master Sheet; opt-in v5 defines the clean 10-tab lean architecture.",
+  "active_schema": "v5",
+  "description": "Single source of truth for Google Sheet cell coordinates. Default v5 targets the clean 10-tab lean architecture (zero-#REF! consolidated from v4); v4 remains available for backward compatibility.",
   "schemas": {
     "v4": {
       "version": "v4.1.2",
@@ -59,7 +59,7 @@
       }
     },
     "v5": {
-      "version": "v5.0.0",
+      "version": "v5.0.1",
       "visible_tabs": [
         "TODAY",
         "Focus & Watchlist",
@@ -74,50 +74,63 @@
         "Compute_Status",
         "System_CI"
       ],
+      "retired_tabs": [
+        "945 AM Execution",
+        "Live Auto-Scanner",
+        "EOD_Cache",
+        "CSV Data",
+        "Config_Export",
+        "Jeff Sun Guide"
+      ],
       "protected_tabs": ["Trade Journal"],
       "allow_merged_cells_in_data_tabs": false,
+      "consolidation_offsets": {
+        "live_scanner_to_watchlist_feed_col_shift": 9,
+        "config_export_to_settings_row_shift": 74,
+        "jeff_guide_to_rules_guide_col_shift": 11
+      },
       "ranges": {
         "scan_meta": "'Scan Candidates'!A2:J2",
-        "scan_candidates_prefix": "'Scan Candidates'!A5:N",
-        "scan_themes": "'Scan Candidates'!P5:Y64",
-        "scan_flags_prefix": "'Scan Candidates'!Z5:AC",
-        "section_c": "'Scan Candidates'!A70:N95",
+        "scan_candidates_prefix": "'Scan Candidates'!A6:N",
+        "scan_themes": "'Scan Candidates'!P6:Y65",
+        "scan_flags_prefix": "'Scan Candidates'!Z6:AC",
+        "section_c": "'Scan Candidates'!A71:N96",
         "section_c_rows": 26,
-        "config_export_prefix": "'Settings'!A2:F",
+        "config_export_prefix": "'Settings'!A76:F",
         "compute_status_evening": "'Compute_Status'!A3:F3",
-        "compute_status_live": "'Compute_Status'!A4:F4",
+        "compute_status_live": "'Compute_Status'!A5:F5",
         "eod_cache_meta": "'Compute_Status'!A8:F8",
-        "eod_cache_prefix": "'Watchlist_Feed'!A80:I",
-        "csv_data_status": "'Compute_Status'!A6:D6",
-        "csv_data_diary": "'Market Diary'!A3:K3",
+        "eod_cache_prefix": "",
+        "csv_data_status": "'Compute_Status'!A10:D10",
+        "csv_data_diary": "",
         "dashboard_snapshot": "'Settings'!I3:I5",
-        "dashboard_nifty_gap": "'Settings'!B20:B20",
-        "today_status": "'TODAY'!A2:D2",
+        "dashboard_nifty_gap": "'Settings'!B66:B66",
+        "today_status": "'TODAY'!A30:D30",
         "today_nifty_ext": "'TODAY'!E4:E4",
-        "today_nifty_gap": "'TODAY'!D10:D10",
-        "today_queue": "'TODAY'!A20:O34",
+        "today_nifty_gap": "'TODAY'!D25:D25",
+        "today_queue": "'TODAY'!A32:O46",
         "today_queue_rows": 15,
-        "today_themes_header": "'TODAY'!A37:G37",
-        "today_themes": "'TODAY'!A38:G42",
-        "today_exit_cues_prefix": "'TODAY'!A12:G",
+        "today_themes_header": "'TODAY'!A47:G47",
+        "today_themes": "'TODAY'!A48:G52",
+        "today_exit_cues_prefix": "'TODAY'!A7:G",
         "watchlist_buckets_tab": "Watchlist_Feed",
         "watchlist_buckets_prefix": "'Watchlist_Feed'!A1:H",
         "market_diary_read": "'Market Diary'!A3:A200",
         "market_diary_write_cols": "A:K",
-        "live_scanner_header": "'Watchlist_Feed'!J1:Q1",
+        "live_scanner_header": "'Watchlist_Feed'!N1:U1",
         "live_scanner_prefix": "'Watchlist_Feed'!J3:W",
-        "guide_status": "'Rules & Guide'!E1:E1"
+        "guide_status": "'Rules & Guide'!P1:P1"
       },
       "system_ci_assertions": [
-        {"id": "V5-T01", "name": "TODAY::UnifiedQueue", "range": "'TODAY'!A19:O34", "rule": "Single 15-row 9:45 Queue (no duplicate queue tab); exact 15 columns, zero stale cells"},
-        {"id": "V5-T02", "name": "TODAY::Top5Themes", "range": "'TODAY'!A37:G42", "rule": "Header at A37:G37; <=5 themes; each >=5 stocks and excludes Healthcare/Pharma/Biotech"},
-        {"id": "V5-T03", "name": "TODAY::NiftyGapCaution", "range": "'TODAY'!D10;'Settings'!B20", "rule": "TODAY mirrors Settings gap reading; caution text appears only when |gap| > 1.5%"},
-        {"id": "V5-T04", "name": "ScanCandidates::SectionC", "range": "'Scan Candidates'!A70:N95", "rule": "Atomic ticker-ordered 26-row block padded with blanks; zero misalignment"},
-        {"id": "V5-T05", "name": "ScanCandidates::RSRankParity", "range": "'Scan Candidates'!W5:Y64", "rule": "RS Rank count in Col Y equals numeric RS_STS% count in Col W"},
-        {"id": "V5-T06", "name": "MarketDiary::StreakAndSource", "range": "'Market Diary'!I3:K200", "rule": "Col I reports All-India n/N coverage; Col K records integer Nifty Up-Day Streak"},
+        {"id": "V5-T01", "name": "TODAY::UnifiedQueue", "range": "'TODAY'!A31:O46", "rule": "Single 15-row 9:45 Queue (no duplicate queue tab); exact 15 columns, zero stale cells"},
+        {"id": "V5-T02", "name": "TODAY::Top5Themes", "range": "'TODAY'!A47:G52", "rule": "Header at A47:G47; <=5 themes; each >=5 stocks and excludes Healthcare/Pharma/Biotech"},
+        {"id": "V5-T03", "name": "TODAY::NiftyGapCaution", "range": "'TODAY'!D25;'Settings'!B66", "rule": "TODAY mirrors Settings gap reading; caution text appears only when |gap| > 1.5%"},
+        {"id": "V5-T04", "name": "ScanCandidates::SectionC", "range": "'Scan Candidates'!A71:N96", "rule": "Atomic ticker-ordered 26-row block with Col B Cat/Industry; blank-padded"},
+        {"id": "V5-T05", "name": "ScanCandidates::RSRankParity", "range": "'Scan Candidates'!W6:Y65", "rule": "RS Rank count in Col Y equals numeric RS_STS% count in Col W"},
+        {"id": "V5-T06", "name": "MarketDiary::StreakAndSource", "range": "'Market Diary'!A3:K200", "rule": "Col A USER_ENTERED date serial; Col I All-India n/N coverage; Col K Nifty Up-Day Streak"},
         {"id": "V5-T07", "name": "WatchlistFeed::CleanTickers", "range": "'Watchlist_Feed'!A2:C70", "rule": "No .NS/.BO suffixes; industries backfilled from universe/Screener.in cache"},
         {"id": "V5-T08", "name": "TradeJournal::Protected", "range": "'Trade Journal'!A1:Z1", "rule": "Automated pipeline never writes to Trade Journal"},
-        {"id": "V5-T09", "name": "Layout::NoMergedDataCells", "range": "'TODAY','Scan Candidates','Market Diary','Watchlist_Feed','Settings','System_CI'", "rule": "Zero merged cells in data tabs"}
+        {"id": "V5-T09", "name": "Layout::NoMergedDataCells", "range": "'Scan Candidates','Market Diary','Watchlist_Feed','Compute_Status'", "rule": "Zero merged cells in data tabs"}
       ]
     }
   }

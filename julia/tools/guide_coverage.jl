@@ -1,13 +1,13 @@
 #!/usr/bin/env julia
 """
-Verify that every `status: implemented` rule in `docs/jeff_guide_rules.yaml`
+Verify that every `status: implemented` rule in `docs/guide/jeff_guide_rules.yaml`
 is referenced by at least one test in `julia/test/runtests.jl`.
 """
 
 using YAML
 
 const ROOT = normpath(joinpath(@__DIR__, "..", ".."))
-const RULES_PATH = joinpath(ROOT, "docs", "jeff_guide_rules.yaml")
+const RULES_PATH = joinpath(ROOT, "docs", "guide", "jeff_guide_rules.yaml")
 const TESTS_PATH = joinpath(ROOT, "julia", "test", "runtests.jl")
 
 function expand_ids(test_src::AbstractString)::Set{String}

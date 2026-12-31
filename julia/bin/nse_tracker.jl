@@ -333,15 +333,31 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
         println("Chartink cross-check: $(ck.status.status) — $(ck.status.note) ($(ck.status.items) hits)")
     end
 
-    # Fail-soft Screener.in fundamentals & industry backfill for unclassified / top liquidity leaders
+    # Initial screen + confluence so Screener.in enrichment prioritizes real Focus/EP/Stalk/scanner names first
+    res = analyse_evening(
+        metrics, benches, cfg;
+        failed = failed, universe_n = length(subset),
+        exclude_industries = excl_final, max_ext_override = max_ext_override,
+    )
+    suite = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
+    conf = build_confluence_report(metrics, nifty, suite, cfg; earnings_map = Dict{String, Date}())
+
+    # Fail-soft Screener.in fundamentals & industry backfill for unclassified Focus/EP/Stalk/scanner + liquidity leaders
     if run_enrich && !isempty(metrics)
-        unclass = [m.symbol for m in metrics if isempty(strip(m.industry)) || lowercase(strip(m.industry)) == "unclassified"]
-        top_liq = [m.symbol for m in sort(metrics; by = x -> -(x.avg_to_cr === nothing ? 0.0 : x.avg_to_cr))[1:min(25, end)]]
-        enrich_targets = unique(vcat(unclass[1:min(20, end)], top_liq))
-        enr = enrich_fundamentals_batch(enrich_targets; cache_path = fund_cache_path, max_fetch = 15, sleep_sec = 0.2)
+        priority_syms = vcat(
+            cfg.scanner_symbols,
+            [c.symbol for c in conf.focus],
+            [c.symbol for c in conf.episodic_pivots[1:min(20, end)]],
+            [c.symbol for c in conf.stalking[1:min(40, end)]],
+            [m.symbol for m in sort(metrics; by = x -> -(x.avg_to_cr === nothing ? 0.0 : x.avg_to_cr))[1:min(25, end)]],
+        )
+        unclass_all = Set([uppercase(replace(strip(m.symbol), r"\.(NS|BO)$" => "")) for m in metrics if isempty(strip(m.industry)) || lowercase(strip(m.industry)) == "unclassified"])
+        unclass_priority = [s for s in unique([uppercase(replace(strip(x), r"\.(NS|BO)$" => "")) for x in priority_syms]) if s in unclass_all]
+        enrich_targets = unique(vcat(unclass_priority, [uppercase(replace(strip(x), r"\.(NS|BO)$" => "")) for x in priority_syms]))
+        enr = enrich_fundamentals_batch(enrich_targets; cache_path = fund_cache_path, max_fetch = 45, sleep_sec = 0.2)
         push!(provider_statuses, enr.status)
-        println("Screener.in enrichment: $(enr.status.status) — $(enr.status.note)")
-        # Backfill exact industries into in-memory metrics (triggers accurate Pharma/Healthcare exclusion!)
+        println("Screener.in enrichment: $(enr.status.status) — $(enr.status.note) (unclass_prio=$(length(unclass_priority)))")
+        # Backfill exact industries into in-memory metrics (triggers accurate Pharma/Healthcare exclusion + clean Watchlist_Feed!)
         updated_n = 0
         for i in eachindex(metrics)
             m = metrics[i]
@@ -352,16 +368,17 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
                 updated_n += 1
             end
         end
-        updated_n > 0 && println("Backfilled $(updated_n) previously Unclassified industry label(s) from Screener.in cache")
+        if updated_n > 0
+            println("Backfilled $(updated_n) previously Unclassified industry label(s) from Screener.in cache; re-running confluence")
+            res = analyse_evening(
+                metrics, benches, cfg;
+                failed = failed, universe_n = length(subset),
+                exclude_industries = excl_final, max_ext_override = max_ext_override,
+            )
+            suite = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
+            conf = build_confluence_report(metrics, nifty, suite, cfg; earnings_map = Dict{String, Date}())
+        end
     end
-
-    res = analyse_evening(
-        metrics, benches, cfg;
-        failed = failed, universe_n = length(subset),
-        exclude_industries = excl_final, max_ext_override = max_ext_override,
-    )
-    suite = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
-    conf = build_confluence_report(metrics, nifty, suite, cfg; earnings_map = Dict{String, Date}())
 
     p_cand = write_scan_candidates_csv(joinpath(out_dir, "scan_candidates.csv"), res)
     p_diary = write_market_diary_csv(joinpath(out_dir, "market_diary.csv"), res)
@@ -379,23 +396,14 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     if sync_sheets || dry_run_sheets
         schema_ver = _parse_flag(args, "--schema", "v4")
         schema = load_sheet_schema(schema_ver)
-        # Build clean industry_map from All-India universe + Screener.in fundamentals cache
-        ind_map = Dict{String, String}()
-        for r in india_rows
-            if !isempty(strip(r.industry)) && lowercase(strip(r.industry)) != "unclassified"
-                ind_map[uppercase(r.symbol)] = r.industry
-            end
-        end
-        for (sym, rec) in load_fundamentals_cache(fund_cache_path)
-            !isempty(strip(rec.industry)) && (ind_map[uppercase(sym)] = rec.industry)
-        end
+        ind_map = load_industry_map(; fundamentals_cache_path = fund_cache_path)
 
         bucket_tab = String(schema.ranges["watchlist_buckets_tab"])
         use_bucket_tab = dry_run_sheets
         if sync_sheets && !dry_run_sheets && !isempty(strip(get(ENV, "GCP_SERVICE_ACCOUNT", ""))) && !isempty(strip(get(ENV, "TRACKER_SHEET_ID", "")))
             try
                 tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
-                created = ensure_sheet_tab!(tok, strip(ENV["TRACKER_SHEET_ID"]), bucket_tab; rows = 100, cols = 8)
+                created = ensure_sheet_tab!(tok, strip(ENV["TRACKER_SHEET_ID"]), bucket_tab; rows = 100, cols = 24)
                 created && println("Created dedicated tab: $(bucket_tab)")
                 use_bucket_tab = true
             catch err
@@ -417,7 +425,9 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
                 "Yahoo EOD concurrent (n=$(res.valid_n)/$(res.universe_n))" :
                 "All-India NSE+BSE Bhavcopy + Yahoo (n=$(res.valid_n)/$(res.universe_n))"
             appended = append_market_diary_if_new(tok, strip(ENV["TRACKER_SHEET_ID"]), res; breadth_source = src_label, schema = schema)
-            println("Market Diary row appended (false = refreshed Col I/K in place): $(appended)")
+            println("Market Diary row appended (false = refreshed Col A serial + I:K in place): $(appended)")
+            filled = backfill_focus_industries!(tok, strip(ENV["TRACKER_SHEET_ID"]), ind_map)
+            filled > 0 && println("Backfilled $(filled) blank Industry cell(s) on Focus & Watchlist")
         end
     end
 end
@@ -427,12 +437,23 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
     out_dir = _parse_flag(args, "--out-dir", joinpath(REPO_ROOT, "julia", "out"))
     sync_sheets = "--sync-sheets" in args
     dry_run_sheets = "--dry-run-sheets" in args
+    schema_ver = _parse_flag(args, "--schema", "v4")
+    schema = load_sheet_schema(schema_ver)
     now_dt = now_ist()
     window = classify_live_window(now_dt)
+
+    ind_map = load_industry_map()
+    etf_set = Set([uppercase(replace(strip(s), r"\.(NS|BO)$" => "")) for s in cfg.sector_etfs])
+    categories = Dict{String, String}()
+    for s in cfg.scanner_symbols
+        clean_s = uppercase(replace(strip(s), r"\.(NS|BO)$" => ""))
+        categories[s] = clean_s in etf_set ? "ETF" : get(ind_map, clean_s, "")
+    end
 
     payload = build_live_payload(
         cfg,
         cfg.scanner_symbols;
+        categories = categories,
         daily_fetcher = sym -> fetch_daily(sym, "15mo"),
         intraday_fetcher = sym -> fetch_intraday(sym),
         m30_fetcher = sym -> fetch_m30(sym),
@@ -472,9 +493,20 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
         println("Saved CSV: $(csv_p) (Queue rows=$(length(queue_rows)))")
     end
     if (sync_sheets || dry_run_sheets) && payload.status != "SKIPPED"
-        updates = build_live_sheet_updates(payload, cfg; window = window, queue_rows = queue_rows)
+        updates = build_live_sheet_updates(
+            payload, cfg;
+            window = window,
+            queue_rows = queue_rows,
+            industry_map = ind_map,
+            schema = schema,
+        )
         sr = sync_to_google_sheets(updates; dry_run = dry_run_sheets)
-        println("Google Sheets sync: $(sr.status) — $(sr.message)")
+        println("Google Sheets sync ($(schema.version)): $(sr.status) — $(sr.message)")
+        if sr.status == "SYNCED"
+            tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
+            filled = backfill_focus_industries!(tok, strip(ENV["TRACKER_SHEET_ID"]), ind_map)
+            filled > 0 && println("Backfilled $(filled) blank Industry cell(s) on Focus & Watchlist")
+        end
     end
 end
 
@@ -650,7 +682,7 @@ function _cmd_risk_math(cfg::TrackerConfig, args::Vector{String})
 end
 
 function _cmd_watch_guide(args::Vector{String})
-    state_path = _parse_flag(args, "--state", joinpath(REPO_ROOT, "docs", "guide_watch_state.json"))
+    state_path = _parse_flag(args, "--state", joinpath(REPO_ROOT, "docs", "guide", "guide_watch_state.json"))
     report_path = _parse_flag(args, "--report", joinpath(REPO_ROOT, "julia", "out", "guide_watch_report.md"))
     update_state = "--update-state" in args
     res = check_guide_updates(; state_path = state_path, report_path = report_path, update_state = update_state)

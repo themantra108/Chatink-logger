@@ -12,6 +12,10 @@ on:
         type: boolean
         required: false
         default: false
+      schema:
+        description: "Google Sheet schema version (v5 consolidated 10-tab or v4 legacy)"
+        required: false
+        default: "v5"
 
 permissions:
   contents: read
@@ -39,7 +43,8 @@ jobs:
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           TRACKER_SHEET_ID: ${{ secrets.TRACKER_SHEET_ID }}
         run: |
-          FLAGS="--out-dir julia/out --sync-sheets"
+          SCHEMA="${{ github.event.inputs.schema || 'v5' }}"
+          FLAGS="--out-dir julia/out --sync-sheets --schema $SCHEMA"
           if [ "${{ github.event.inputs.force }}" = "true" ]; then
             FLAGS="$FLAGS --force"
           fi

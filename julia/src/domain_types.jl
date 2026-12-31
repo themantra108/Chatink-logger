@@ -143,7 +143,7 @@ end
     register_guide_rule!(id, title, category, status, code_ref, nse_note) -> GuideRuleMeta
 
 Register structured Jeff Sun Guide rule metadata for deterministic auditing
-(`docs/JEFF_GUIDE_AUDIT.md`) and `@testset` parity checks.
+(`docs/guide/JEFF_GUIDE_AUDIT.md`) and `@testset` parity checks.
 """
 function register_guide_rule!(
     id::AbstractString,
@@ -213,7 +213,7 @@ end
 """Concrete tuple of built-in screeners — avoids dynamic dispatch over abstract Vector{ScreenerSpec}."""
 const CORE_SCREENERS = (SCR_STAGE2_CORE, SCR_HIGH_ADR, SCR_MEGACAP_CORE, SCR_IPO_CORE)
 
-# Core guide rule registry entries (complementing docs/jeff_guide_rules.yaml)
+# Core guide rule registry entries (complementing docs/guide/jeff_guide_rules.yaml)
 register_guide_rule!("JS-LOD-02", "Hard 60% ATR LoD Cap (Strict 50%)", "Entry & Risk", "implemented", "julia/src/queue.jl", "Dispatched via lod_cap_atr(::AbstractMarketRegime, cfg)")
 register_guide_rule!("JS-ENTRY-01", "09:45 IST M30 ORH Trigger", "Execution", "implemented", "julia/src/live.jl", "Adapted from US 09:30-10:00 ET to NSE 09:15-09:45 IST")
 register_guide_rule!("JS-EXIT-DAY0", "15:05 IST Day-0 Below-Entry 50% Cut", "Exit Management", "adapted", "julia/src/confluence.jl", "Adapted from US close window to NSE 15:05-15:30 IST CNC")

@@ -310,7 +310,7 @@ end
     compare_proposed_rules(histories, nifty, cfg; industries = Dict(), start_date = Date(2021, 1, 1))
 
 Compare live v4.0.0 defaults side-by-side against the unapplied proposals in
-`docs/PROPOSED_RULE_CHANGES.md` (4.0x stock ext, 6.0x/7.0x Nifty pause, Healthcare/Pharma exclusion)
+`docs/guide/PROPOSED_RULE_CHANGES.md` (4.0x stock ext, 6.0x/7.0x Nifty pause, Healthcare/Pharma exclusion)
 without altering `config/tracker.json`.
 """
 function compare_proposed_rules(
