@@ -723,11 +723,13 @@ end
         @test length(b_res.metrics) == 1 && b_res.metrics[1].symbol == "SYM1"
         @test length(b_res.failed) == 1 && b_res.failed[1][1] == "BAD"
 
-        # Google Sheets payload builders & hard write-protection guard
+        # Google Sheets payload builders & hard write-protection guard (CI T35 exact row indices!)
         cfg_rows = build_config_export_rows(CFG)
         @test cfg_rows[1][1] == "key"
-        @test any(r -> r[1] == "eq_sel_max_ext_atr" && r[2] == 4.0, cfg_rows)
-        @test any(r -> r[1] == "nifty_extension_pause_atr" && r[2] == 6.0, cfg_rows)
+        @test cfg_rows[2][1] == "schema_version"
+        @test cfg_rows[3][1] == "capital_inr" && cfg_rows[3][2] == 55000.0        # B4
+        @test cfg_rows[10][1] == "market_regime" && cfg_rows[10][2] == "Selective" # B11
+        @test cfg_rows[12][1] == "lod_cap_atr_active" && cfg_rows[12][2] == 0.6    # B13
 
         ev = analyse_evening(metrics, Dict(CFG.benchmarks.nifty => nifty), CFG)
         ev_updates = build_evening_sheet_updates(ev, conf, metrics, CFG)
@@ -736,10 +738,14 @@ end
         @test_throws ArgumentError sync_to_google_sheets(["'Trade Journal'!A1:B2" => Vector{Any}[Any["x"]]]; dry_run = true)
         @test_throws ArgumentError sync_to_google_sheets(["'AI Messages'!A1:B2" => Vector{Any}[Any["x"]]]; dry_run = true)
 
-        # Live sheet payload builder
+        # Live sheet payload builder (CI T24: K=sma50, L=atr14, M=vars, N=vars)
         lp = LivePayload("live", CFG.version, "OK", "ok", "2026-12-30 15:05 IST", "DELAYED", 1.2, 0.002, false, 1, [q_d0], Tuple{String, String}[])
         live_updates = build_live_sheet_updates(lp, CFG; window = "15:05_EXIT", closing_cues = [evaluate_1505_exit_window(e_d0, q_d0, BASE_DAY, CFG.holidays, CFG; sma20 = 94.0)])
         @test sync_to_google_sheets(live_updates; dry_run = true).status == "DRY_RUN"
+        live_data = only([u.second for u in live_updates if startswith(u.first, "'Live Auto-Scanner'!A3:")])
+        @test live_data[1][11] == 95.0 # Col K: 50-DMA
+        @test live_data[1][12] == 5.0  # Col L: ATR(14) (NOT price!)
+        @test 0.45 <= (live_data[1][6] / (live_data[1][12] / live_data[1][9])) <= 2.2
 
         # Real RS256 JWT signing with ephemeral RSA key via openssl
         mktempdir() do dir
@@ -750,6 +756,64 @@ end
             parts = split(jwt, '.')
             @test length(parts) == 3
             @test all(!isempty, parts)
+        end
+    end
+
+    @testset "All-India (NSE+BSE) Universe Sync & 2-Stage Funnel" begin
+        eq_l_csv = """
+        SYMBOL,NAME OF COMPANY, SERIES, DATE OF LISTING, PAID UP VALUE, MARKET LOT, ISIN NUMBER, FACE VALUE
+        ABB,ABB India Limited,EQ,08-FEB-1995,2,1,INE117A01022,2
+        NEWIPO,New IPO Ltd,EQ,01-OCT-2026,10,1,INE999Z01011,10
+        SMENAME,Ignored SME,SM,01-JAN-2025,10,1000,INE888Z01011,10
+        """
+        nse_bhav_csv = """
+        TradDt,BizDt,Sgmt,Src,FinInstrmTp,FinInstrmId,ISIN,TckrSymb,SctySrs,XpryDt,FininstrmActlXpryDt,StrkPric,OptnTp,FinInstrmNm,OpnPric,HghPric,LwPric,ClsPric,LastPric,PrvsClsgPric,UndrlygPric,SttlmPric,OpnIntrst,ChngInOpnIntrst,TtlTradgVol,TtlTrfVal,TtlNbOfTxsExctd,SsnId,NewBrdLotQty
+        2026-12-30,2026-12-30,CM,NSE,STK,1,INE117A01022,ABB,EQ,,,,,ABB INDIA,7500,7600,7450,7470,7470,7520,,7470,,,50000,373500000,1000,F1,1
+        2026-12-30,2026-12-30,CM,NSE,STK,2,INE999Z01011,NEWIPO,EQ,,,,,NEW IPO,200,210,198,205,205,200,,205,,,200000,41000000,500,F1,1
+        """
+        bse_bhav_csv = """
+        TradDt,BizDt,Sgmt,Src,FinInstrmTp,FinInstrmId,ISIN,TckrSymb,SctySrs,XpryDt,FininstrmActlXpryDt,StrkPric,OptnTp,FinInstrmNm,OpnPric,HghPric,LwPric,ClsPric,LastPric,PrvsClsgPric,UndrlygPric,SttlmPric,OpnIntrst,ChngInOpnIntrst,TtlTradgVol,TtlTrfVal,TtlNbOfTxsExctd,SsnId,NewBrdLotQty
+        2026-12-30,2026-12-30,CM,BSE,STK,500002,INE117A01022,ABB,A,,,,,ABB INDIA,7500,7600,7450,7470,7470,7520,,7470,,,5000,37350000,100,F1,1
+        2026-12-30,2026-12-30,CM,BSE,STK,599999,INE777B01011,BSEONLY,B,,,,,BSE ONLY CO,100,105,99,104,104,100,,104,,,1000000,104000000,200,F1,1
+        2026-12-30,2026-12-30,CM,BSE,STK,588888,INE666B01011,PENNYCO,X,,,,,PENNY CO,4,4.2,3.9,4.0,4.0,4.0,,4.0,,,100000,400000,10,F1,1
+        """
+        m_nse = parse_nse_equity_l(eq_l_csv)
+        @test haskey(m_nse, "INE117A01022") && haskey(m_nse, "INE999Z01011")
+        @test !haskey(m_nse, "INE888Z01011") # SM excluded
+
+        b_nse = parse_udiff_bhavcopy(nse_bhav_csv, "NSE")
+        b_bse = parse_udiff_bhavcopy(bse_bhav_csv, "BSE")
+        @test b_nse["INE117A01022"].turnover_cr ≈ 37.35 atol = 1e-2
+
+        prev = [IndiaUniverseRow("OLDCO", "OLDCO.NS", "INE000A01011", "NSE", "EQ", Date(2015, 1, 1), "IT", true, 20.0, 500.0)]
+        merged = merge_india_universe(m_nse, b_nse, b_bse; industry_map = Dict("ABB" => "Capital Goods"), prev_rows = prev)
+        @test count(r -> r.isin == "INE117A01022", merged) == 1 # ISIN deduplicated!
+        abb = only(filter(r -> r.isin == "INE117A01022", merged))
+        @test abb.exchange == "NSE" && abb.yahoo_ticker == "ABB.NS" && abb.industry == "Capital Goods"
+        bseo = only(filter(r -> r.isin == "INE777B01011", merged))
+        @test bseo.exchange == "BSE" && bseo.yahoo_ticker == "BSEONLY.BO"
+        old = only(filter(r -> r.isin == "INE000A01011", merged))
+        @test old.active_flag == false # delisted retired cleanly
+
+        # Diff & <=180d IPO tagging
+        diff = diff_india_universe(prev, merged; today = Date(2026, 12, 31))
+        @test length(diff.added) == 4
+        @test [r.symbol for r in diff.delisted] == ["OLDCO"]
+        @test [r.symbol for r in diff.ipos_180d] == ["NEWIPO"]
+
+        # Stage-1 Bhavcopy funnel keeps liquid NSE+BSE + recent IPO, drops penny/illiquid
+        surv = stage1_bhavcopy_filter(merged; min_liq_cr = 7.5, min_price = 10.0, today = Date(2026, 12, 31))
+        surv_syms = Set(r.symbol for r in surv)
+        @test "ABB" in surv_syms && "BSEONLY" in surv_syms && "NEWIPO" in surv_syms
+        @test !("PENNYCO" in surv_syms) && !("OLDCO" in surv_syms)
+
+        # Round-trip save/load CSV
+        mktempdir() do dir
+            p = joinpath(dir, "india_universe.csv")
+            save_india_universe(p, merged)
+            loaded = load_india_universe(p)
+            @test length(loaded) == length(merged)
+            @test any(r -> r.yahoo_ticker == "BSEONLY.BO", loaded)
         end
     end
 end

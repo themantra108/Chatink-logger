@@ -31,6 +31,7 @@ include("yahoo.jl")
 include("screeners.jl")
 include("confluence.jl")
 include("exports.jl")
+include("universe_sync.jl")
 include("tools.jl")
 include("sheets_sync.jl")
 include("guide_watch.jl")
@@ -73,6 +74,13 @@ export SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
        write_safe_csv, write_scan_candidates_csv, write_market_diary_csv,
        write_compute_status_csv, write_confluence_csv, write_watchlist_buckets_csv,
        write_themes_csv, write_live_quotes_csv, write_eod_cache_csv,
+       NSE_EQUITY_L_URL, NSE_BHAVCOPY_FMT, BSE_BHAVCOPY_FMT,
+       NSE_MAINBOARD_SERIES, BSE_MAINBOARD_SERIES, DEFAULT_INDIA_UNIVERSE_PATH,
+       INDIA_UNIVERSE_HEADERS, IndiaUniverseRow, BhavcopyRow, UniverseDiff,
+       parse_nse_equity_l, parse_udiff_bhavcopy, merge_india_universe,
+       is_recent_ipo, diff_india_universe, stage1_bhavcopy_filter,
+       save_india_universe, load_india_universe, to_universe_entries,
+       fetch_nse_equity_l, fetch_latest_bhavcopy, sync_india_universe,
        ScreenerHit, ScreenerSuiteReport,
        screen_stage2_trend, screen_ma_contraction, screen_vcp_tightness,
        screen_pocket_pivots, screen_high_adr_momentum, screen_ipo_base,

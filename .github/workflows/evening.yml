@@ -5,12 +5,16 @@ on:
     - cron: "15 11 * * 1-5" # 16:45 IST
   workflow_dispatch:
     inputs:
-      limit:
-        description: "Number of Nifty 500 symbols to scan"
+      mode:
+        description: "Universe mode: all-india (NSE+BSE 2-stage funnel) or nifty500"
         required: false
-        default: "500"
+        default: "all-india"
+      limit:
+        description: "Max survivors to scan (0 = all Stage-1 liquid survivors)"
+        required: false
+        default: "0"
       publish_data_branch:
-        description: "Push sanitized public CSVs to the data branch"
+        description: "Push sanitized public CSVs + india_universe.csv to the data branch"
         type: boolean
         required: false
         default: true
@@ -36,35 +40,43 @@ jobs:
       - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
       - name: Instantiate dependencies
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
-      - name: Run concurrent Julia evening scan, 13-screener suite, confluence, and Sheet sync
+      - name: Sync All-India (NSE+BSE) universe & run 2-stage evening scan + Sheet sync
         env:
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           TRACKER_SHEET_ID: ${{ secrets.TRACKER_SHEET_ID }}
         run: |
-          LIMIT="${{ github.event.inputs.limit || '500' }}"
-          julia --project=julia -t auto julia/bin/nse_tracker.jl evening \
-            --limit "$LIMIT" \
-            --out-dir julia/out \
-            --concurrency 8 \
-            --sync-sheets
+          MODE="${{ github.event.inputs.mode || 'all-india' }}"
+          LIMIT="${{ github.event.inputs.limit || '0' }}"
+          FLAGS="--out-dir julia/out --concurrency 10 --sync-sheets"
+          if [ "$MODE" = "all-india" ]; then
+            julia --project=julia julia/bin/nse_tracker.jl universe-sync --out config/india_universe.csv --ipo-out julia/out/ipo_stalk.csv || echo "WARN: universe-sync failed; falling back to existing master"
+            FLAGS="$FLAGS --all-india"
+          fi
+          if [ "$LIMIT" != "0" ] && [ -n "$LIMIT" ]; then
+            FLAGS="$FLAGS --limit $LIMIT"
+          fi
+          julia --project=julia -t auto julia/bin/nse_tracker.jl evening $FLAGS
       - name: Upload CSV scan outputs
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: evening-csv-julia
-          path: julia/out/*.csv
+          path: |
+            julia/out/*.csv
+            config/india_universe.csv
       - name: Publish sanitized public CSVs to data branch
-        if: ${{ github.event_name == 'schedule' || github.event.inputs.publish_data_branch != 'false' }}
+        if: ${{ github.event_name == 'schedule' || github.event_inputs.publish_data_branch != 'false' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           TMP_DIR="$(mktemp -d)"
           trap 'rm -rf "$TMP_DIR"' EXIT
-          cp julia/out/*.csv "$TMP_DIR/"
+          cp julia/out/*.csv "$TMP_DIR/" || true
+          [ -f config/india_universe.csv ] && cp config/india_universe.csv "$TMP_DIR/india_universe.csv"
           git fetch origin data --depth=1
           git worktree add "$TMP_DIR/wt" origin/data
           git -C "$TMP_DIR/wt" checkout -B data origin/data
-          for f in scan_candidates.csv market_diary.csv compute_status.csv screener_suite.csv confluence_candidates.csv watchlist_buckets.csv themes_rs.csv eod_cache.csv; do
+          for f in scan_candidates.csv market_diary.csv compute_status.csv screener_suite.csv confluence_candidates.csv watchlist_buckets.csv themes_rs.csv eod_cache.csv india_universe.csv ipo_stalk.csv; do
             if [ -f "$TMP_DIR/$f" ]; then
               cp "$TMP_DIR/$f" "$TMP_DIR/wt/$f"
             fi
@@ -72,7 +84,7 @@ jobs:
           cd "$TMP_DIR/wt"
           if git status --porcelain | grep -q .; then
             git add -A
-            git commit -m "chore(data): update sanitized evening CSVs ($(date -u +%Y-%m-%d))"
+            git commit -m "chore(data): update All-India universe & sanitized evening CSVs ($(date -u +%Y-%m-%d))"
             git push origin data
           else
             echo "No CSV changes to publish."

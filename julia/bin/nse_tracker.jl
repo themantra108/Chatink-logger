@@ -228,10 +228,26 @@ function _load_earnings_map(path::AbstractString)::Dict{String, Date}
     return out
 end
 
+function _cmd_universe_sync(cfg::TrackerConfig, args::Vector{String})
+    out_path = _parse_flag(args, "--out", DEFAULT_INDIA_UNIVERSE_PATH)
+    ipo_out = _parse_flag(args, "--ipo-out", joinpath(REPO_ROOT, "julia", "out", "ipo_stalk.csv"))
+    res = sync_india_universe(; out_path = out_path)
+    d = res.diff
+    println("=== All-India (NSE + BSE) Universe Sync ===")
+    println("  NSE Bhavcopy: $(res.nse_bhav_date) | BSE Bhavcopy: $(res.bse_bhav_date)")
+    println("  Active NSE (.NS): $(res.nse_count) | BSE-only (.BO): $(res.bse_only_count) | Retired: $(res.retired_count)")
+    println("  Added: $(length(d.added)) | Delisted: $(length(d.delisted)) | Recent IPOs (<=180d): $(length(d.ipos_180d))")
+    save_india_universe(ipo_out, d.ipos_180d)
+    println("  Saved master: $(out_path)")
+    println("  Saved IPO Stalk: $(ipo_out)")
+end
+
 function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     out_dir = _parse_flag(args, "--out-dir", joinpath(REPO_ROOT, "julia", "out"))
-    limit = parse(Int, _parse_flag(args, "--limit", "500"))
-    conc = parse(Int, _parse_flag(args, "--concurrency", "8"))
+    all_india = "--all-india" in args
+    limit_raw = _parse_flag(args, "--limit", all_india ? "0" : "500")
+    limit = parse(Int, limit_raw)
+    conc = parse(Int, _parse_flag(args, "--concurrency", "10"))
     excl = _parse_csv_list(_parse_flag(args, "--exclude", ""))
     excl_final = isempty(excl) ? cfg.evening.exclude_industries : excl
     max_ext_raw = _parse_flag(args, "--max-ext", "")
@@ -239,9 +255,26 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     sync_sheets = "--sync-sheets" in args
     dry_run_sheets = "--dry-run-sheets" in args
 
-    uni = load_universe()
-    subset = uni[1:min(limit, length(uni))]
-    println("Fetching $(length(subset)) NSE daily histories concurrently (max_concurrency=$(conc))...")
+    total_master = 0
+    subset = if all_india && isfile(DEFAULT_INDIA_UNIVERSE_PATH)
+        india_rows = load_india_universe(DEFAULT_INDIA_UNIVERSE_PATH)
+        total_master = count(r -> r.active_flag, india_rows)
+        eq_rule = dispatch_rule(cfg, "Equity")
+        # Stage 1: fast Bhavcopy turnover & price pre-filter (generous floor keeps borderline 20D-avg survivors + ETFs + recent IPOs)
+        always_keep = Set{String}(union(cfg.scanner_symbols, cfg.sector_etfs))
+        s1_floor = max(2.0, eq_rule.min_liq_cr * 0.4)
+        survivors = stage1_bhavcopy_filter(india_rows; min_liq_cr = s1_floor, min_price = 10.0, always_keep = always_keep)
+        println("Stage 1 Bhavcopy funnel: $(total_master) active NSE+BSE -> $(length(survivors)) liquid survivors (floor >= ₹$(s1_floor) Cr, close >= ₹10)")
+        to_universe_entries(survivors)
+    else
+        uni = load_universe()
+        total_master = length(uni)
+        uni
+    end
+    if limit > 0 && limit < length(subset)
+        subset = subset[1:limit]
+    end
+    println("Fetching $(length(subset)) daily histories concurrently (max_concurrency=$(conc), master=$(total_master))...")
     benches = Dict{String, OHLCVSeries}()
     for key in (cfg.benchmarks.nifty, cfg.benchmarks.equal_weight, cfg.benchmarks.niftybees)
         try
@@ -603,6 +636,8 @@ function main(args::Vector{String})
         _cmd_confluence(cfg, rest)
     elseif cmd == "sheets-dry-run"
         _cmd_sheets_dry_run(cfg)
+    elseif cmd == "universe-sync"
+        _cmd_universe_sync(cfg, rest)
     elseif cmd == "lod"
         _cmd_lod(cfg, rest)
     elseif cmd == "reentry"
@@ -627,7 +662,7 @@ function main(args::Vector{String})
         _cmd_backtest(cfg, rest)
     else
         println(stderr, "Unknown command: $(cmd)")
-        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | confluence | sheets-dry-run | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | confluence | sheets-dry-run | universe-sync | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
         println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end
