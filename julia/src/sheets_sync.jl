@@ -137,9 +137,13 @@ function sheets_batch_update_values(
         payload;
         request_timeout = timeout,
         connect_timeout = timeout,
-        status_exception = true,
+        status_exception = false,
     )
-    return JSON.parse(String(resp.body))
+    body_str = String(resp.body)
+    if resp.status >= 300
+        error("Google Sheets batchUpdate HTTP $(resp.status): $(first(body_str, 500))")
+    end
+    return JSON.parse(body_str)
 end
 
 _cell(x) = x === nothing ? "" : (x isa Float64 && !isfinite(x) ? "" : x)
@@ -283,20 +287,21 @@ function build_evening_sheet_updates(
         Any["Status", "Evening EOD written $(run_ist)", "Last update (IST)", run_ist],
     ])
     bucket_rows = Vector{Any}[Any["Bucket", "Symbol", "Theme", "Hits", "ThemeRank", "Score", "Anti-Chase"]]
-    for (lbl, lst) in (("FOCUS (<=5)", conf.focus), ("EPISODIC PIVOT", conf.episodic_pivots[1:min(5, end)]), ("STALKING", conf.stalking[1:min(6, end)]))
+    for (lbl, lst) in (("FOCUS (<=5)", conf.focus), ("EPISODIC PIVOT", conf.episodic_pivots[1:min(5, end)]), ("STALKING", conf.stalking[1:min(5, end)]))
         for c in lst
+            length(bucket_rows) >= 21 && break
             push!(bucket_rows, Any[lbl, c.symbol, c.industry, c.screen_hit_count, c.theme_rs_rank, c.confluence_score, c.anti_chase.label])
         end
     end
     for t in conf.top_themes
+        length(bucket_rows) >= 21 && break
         push!(bucket_rows, Any["TOP 5 THEME", "#$(t.rank) $(t.industry)", "$(t.stocks) stk", "", t.rank, _cell(t.rs_sts_pct), @sprintf("%.0f%% >50D", t.pct_gt_50dma)])
     end
     push!(updates, "'TODAY'!A32:G$(31 + length(bucket_rows))" => bucket_rows)
 
-    # 8. Jeff Sun Guide rule-coverage status column ONLY (Col H — never touches Cols A:G!)
-    push!(updates, "'Jeff Sun Guide'!H1:H2" => Vector{Any}[
-        Any["Automated Rule Coverage ($(cfg.version))"],
-        Any["$(rule_coverage_label) | Synced $(run_ist)"],
+    # 8. Jeff Sun Guide rule-coverage status inside existing A:G grid (Col E1 header — never touches A:D or F:G!)
+    push!(updates, "'Jeff Sun Guide'!E1:E1" => Vector{Any}[
+        Any["Covered in tracker? (Auto: $(rule_coverage_label) | Synced $(run_ist))"],
     ])
 
     return updates
