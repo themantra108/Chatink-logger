@@ -466,3 +466,48 @@ function ma_contraction_spread(raw_series::OHLCVSeries)::Union{Float64, Nothing}
     lo <= 0.0 && return nothing
     return (maximum(vals) - lo) / lo * 100.0
 end
+
+"""
+    price_linearity_score(raw_series; window = 20) -> NamedTuple
+
+Quantify Jeff Sun Rule 16 ("Recent Price Linearity is Important") over the trailing
+`window` sessions using:
+- `r2`: coefficient of determination (`R²`) of log(close) vs session index (`0.0`–`1.0`)
+- `efficiency`: Kaufman Efficiency Ratio `|close[end] - close[start]| / sum(|Δclose|)` (`0.0`–`1.0`)
+- `score`: weighted composite `0.6 * r2 + 0.4 * efficiency` (`>= 0.65` indicates smooth trend)
+"""
+function price_linearity_score(raw_series::OHLCVSeries; window::Int = 20)
+    s = filter_valid(raw_series)
+    n = length(s)
+    if n < window + 1 || window < 5
+        return (r2 = nothing, efficiency = nothing, score = nothing, is_linear = false)
+    end
+    closes = @view s.close[(n - window + 1):n]
+    all(>(0.0), closes) || return (r2 = nothing, efficiency = nothing, score = nothing, is_linear = false)
+
+    ys = log.(closes)
+    xs = collect(1.0:Float64(window))
+    mx = mean(xs)
+    my = mean(ys)
+    sxx = sum((x - mx)^2 for x in xs)
+    syy = sum((y - my)^2 for y in ys)
+    sxy = sum((xs[i] - mx) * (ys[i] - my) for i in eachindex(xs))
+    r2 = (sxx > 0.0 && syy > 0.0) ? clamp((sxy^2) / (sxx * syy), 0.0, 1.0) : 0.0
+    # Only reward positive slope trends for long-only setups
+    slope_pos = sxy > 0.0
+
+    # Efficiency ratio over window
+    prev_slice = @view s.close[(n - window):n]
+    net = abs(prev_slice[end] - prev_slice[1])
+    path = sum(abs(prev_slice[i] - prev_slice[i - 1]) for i in 2:length(prev_slice))
+    eff = path > 0.0 ? clamp(net / path, 0.0, 1.0) : 0.0
+
+    score = slope_pos ? (0.6 * r2 + 0.4 * eff) : 0.0
+    return (
+        r2 = round(r2; digits = 4),
+        efficiency = round(eff; digits = 4),
+        score = round(score; digits = 4),
+        is_linear = slope_pos && score >= 0.65,
+    )
+end
+

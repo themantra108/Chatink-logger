@@ -330,7 +330,7 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
         limit = parse(Int, _parse_flag(args, "--limit", "100"))
         uni = load_universe()
         subset = uni[1:min(limit, length(uni))]
-        println("Scanning $(length(subset)) NSE stocks + benchmarks across 11 Jeff Sun screeners...")
+        println("Scanning $(length(subset)) NSE stocks + benchmarks across 13 Jeff Sun screeners...")
         nifty = try
             fetch_daily(cfg.benchmarks.nifty, cfg.evening.yahoo_range)
         catch
@@ -346,7 +346,7 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
     end
 
     rep = screen_all(metrics, nifty, cfg; exclude_industries = excl_final)
-    println("=== Jeff Sun 11-Screener Suite ($(rep.scanned_n) symbols | excl: $(isempty(rep.excluded_industries) ? "none" : join(rep.excluded_industries, ", "))) ===")
+    println("=== Jeff Sun 13-Screener Suite ($(rep.scanned_n) symbols | excl: $(isempty(rep.excluded_industries) ? "none" : join(rep.excluded_industries, ", "))) ===")
     _print_hits("1. Stage 2 Trend", rep.stage2_trend)
     _print_hits("2. MA Contraction (6-MA)", rep.ma_contraction)
     _print_hits("3. VCP / Daily Tightness", rep.vcp_tightness)
@@ -358,6 +358,8 @@ function _cmd_screens(cfg::TrackerConfig, args::Vector{String})
     _print_hits("9. Gap-Up Continuation (5%+)", rep.gap_up_continuation)
     _print_hits("10. Reversal / Shakeout", rep.reversal_setups)
     _print_hits("11. Resilience & VARS", rep.resilience_rs)
+    _print_hits("12. Mean-Reversion Pullback", rep.mean_reversion_pullback)
+    _print_hits("13. Focus Intraday Reversal", rep.focus_intraday_reversal)
 
     if !offline
         csv_p = write_screener_suite_csv(joinpath(out_dir, "screener_suite.csv"), rep)
@@ -382,6 +384,38 @@ function _cmd_lod(cfg::TrackerConfig, args::Vector{String})
     @printf("  3-Stop Ladder: S1=₹%.2f | S2=₹%.2f | S3(LoD)=₹%.2f\n", p.s1, p.s2, p.s3_lod)
     @printf("  Targets:       T1(+2R)=₹%.2f | EarlyBE(+4R)=₹%.2f | GTT Cap=₹%.2f\n", p.t1_2r, p.t_4r, p.gtt_cap)
     println("  Kite Order:    $(p.kite_order)")
+end
+
+function _cmd_reentry(cfg::TrackerConfig, args::Vector{String})
+    if length(args) < 2
+        println(stderr, "Usage: julia --project=julia julia/bin/nse_tracker.jl reentry <ENTRY> <STOP> [--prior-loss-r 0.67] [--max-loss-r 1.0]")
+        exit(2)
+    end
+    entry = parse(Float64, args[1])
+    stop = parse(Float64, args[2])
+    prior_loss = parse(Float64, _parse_flag(args, "--prior-loss-r", "0.67"))
+    max_loss = parse(Float64, _parse_flag(args, "--max-loss-r", "1.0"))
+    p = reentry_sizing_plan(entry, stop, cfg; prior_loss_r = prior_loss, max_total_loss_r = max_loss)
+    println("=== Jeff Sun Re-Entry Sizing Plan (Ch. 6 / R186) ===")
+    @printf("  Status:          %s\n", p.status)
+    @printf("  Prior loss:      -%.2fR | Remaining budget: %.2fR (₹%.2f)\n", p.prior_loss_r, p.remaining_risk_r, p.remaining_risk_inr)
+    @printf("  Entry / Stop:    ₹%.2f / ₹%.2f (risk/sh ₹%.2f)\n", p.entry_price, p.stop_price, p.risk_per_share)
+    @printf("  Max CNC Size:    %d sh (₹%.2f notional)\n", p.qty, p.notional_inr)
+    println("  Note:            $(p.note)")
+end
+
+function _cmd_events(cfg::TrackerConfig, args::Vector{String})
+    days = parse(Int, _parse_flag(args, "--days", "45"))
+    today_dt = Date(now_ist())
+    evs = upcoming_market_events(today_dt; within_days = days, holidays = cfg.holidays)
+    println("=== Upcoming NSE & Global Market Structure Dates ($(today_dt) + $(days)d) ===")
+    if isempty(evs)
+        println("  (no recurring events in window)")
+    else
+        for e in evs
+            @printf("  %s  [%-6s]  %-36s  %s\n", e.date, e.scope, e.name, e.note)
+        end
+    end
 end
 
 function _cmd_scale_out(args::Vector{String})
@@ -427,7 +461,7 @@ function _cmd_watch_guide(args::Vector{String})
     s = res.snapshot
     println("=== Weekly Jeff Sun Guide & X-Post Watch ===")
     println("  Modified:    $(s.modified_time)")
-    println("  X links:     $(length(s.x_status_ids)) | RSS posts: $(length(s.rss_links))")
+    println("  @jfsrev X:   $(length(s.x_status_ids)) | Curated X: $(length(s.curated_x_links)) | Images: $(length(s.guide_images)) | RSS: $(length(s.rss_links))")
     println("  Has changes: $(d.has_changes) ($(d.note))")
     println("  Report:      $(report_path)")
     gh_out = get(ENV, "GITHUB_OUTPUT", "")
@@ -435,6 +469,8 @@ function _cmd_watch_guide(args::Vector{String})
         open(gh_out, "a") do io
             println(io, "has_changes=$(d.has_changes ? "true" : "false")")
             println(io, "new_x_count=$(length(d.new_x_ids))")
+            println(io, "new_curated_x_count=$(length(d.new_curated_x_links))")
+            println(io, "new_image_count=$(length(d.new_guide_images))")
             println(io, "new_rss_count=$(length(d.new_rss_links))")
         end
     end
@@ -466,6 +502,10 @@ function main(args::Vector{String})
         _cmd_screens(cfg, rest)
     elseif cmd == "lod"
         _cmd_lod(cfg, rest)
+    elseif cmd == "reentry"
+        _cmd_reentry(cfg, rest)
+    elseif cmd == "events"
+        _cmd_events(cfg, rest)
     elseif cmd == "scale-out"
         _cmd_scale_out(rest)
     elseif cmd == "risk-math"
@@ -484,7 +524,7 @@ function main(args::Vector{String})
         _cmd_backtest(cfg, rest)
     else
         println(stderr, "Unknown command: $(cmd)")
-        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | lod | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Commands: info | demo | check-rules | watch-guide | screens | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
         println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end

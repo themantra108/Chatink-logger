@@ -419,7 +419,7 @@ end
         @test check_two_week_drawdown_guard(-500.0, 500.0).status == "STOP_TRADING_TODAY"
         @test check_two_week_drawdown_guard(-450.0, 0.0; one_r = 192.5).status == "STOP_TRADING_TODAY"
 
-        # Index extension read (Jeff's 6x original caution vs legacy 4x pause, plus downside extremes)
+        # JS-EXTDN-01 (test_index_extension_classification): Index extension read (Jeff's 6x original caution vs legacy 4x pause, plus downside extremes)
         legacy_cfg = load_config(LEGACY_CONFIG_PATH)
         @test classify_index_extension(1.5, CFG).zone == "NORMAL"
         @test classify_index_extension(4.5, CFG).zone == "NORMAL"
@@ -567,12 +567,18 @@ end
         <meta property="article:modified_time" content="2026-09-24T14:45:30.328Z" />
         <a href="https://x.com/jfsrev/status/100001">post1</a>
         <a href="https://twitter.com/jfsrev/status/100002">post2</a>
+        <a href="https://x.com/denis__hamel/status/300001">study1</a>
+        <img src="https://substackcdn.com/image/fetch/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11111111-1111-1111-1111-111111111111_800x600.png" />
         """
         html_v2 = """
         <meta property="article:modified_time" content="2027-01-05T10:00:00.000Z" />
         <a href="https://x.com/jfsrev/status/100001">post1</a>
         <a href="https://x.com/jfsrev/status/100002">post2</a>
         <a href="https://x.com/jfsrev/status/200003">post3</a>
+        <a href="https://x.com/denis__hamel/status/300001">study1</a>
+        <a href="https://x.com/pedma7/status/300002">study2</a>
+        <img src="https://substackcdn.com/image/fetch/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F11111111-1111-1111-1111-111111111111_800x600.png" />
+        <img src="https://substackcdn.com/image/fetch/https%3A%2F%2Fsubstack-post-media.s3.amazonaws.com%2Fpublic%2Fimages%2F22222222-2222-2222-2222-222222222222_1200x900.jpeg" />
         """
         rss_v1 = "<rss><channel><item><link>https://jfsrev.substack.com/p/a</link></item></channel></rss>"
         rss_v2 = "<rss><channel><item><link>https://jfsrev.substack.com/p/a</link></item><item><link><![CDATA[https://jfsrev.substack.com/p/b]]></link></item></channel></rss>"
@@ -580,6 +586,8 @@ end
         p1 = parse_guide_html(html_v1)
         @test p1.modified_time == "2026-09-24T14:45:30.328Z"
         @test p1.x_status_ids == ["100001", "100002"]
+        @test p1.curated_x_links == ["https://x.com/denis__hamel/status/300001"]
+        @test p1.guide_images == ["11111111-1111-1111-1111-111111111111_800x600.png"]
         @test parse_rss_feed(rss_v2) == ["https://jfsrev.substack.com/p/a", "https://jfsrev.substack.com/p/b"]
 
         mktempdir() do dir
@@ -593,8 +601,60 @@ end
             @test r2.diff.has_changes == true
             @test r2.diff.modified_changed == true
             @test r2.diff.new_x_ids == ["200003"]
+            @test r2.diff.new_curated_x_links == ["https://x.com/pedma7/status/300002"]
+            @test r2.diff.new_guide_images == ["22222222-2222-2222-2222-222222222222_1200x900.jpeg"]
             @test r2.diff.new_rss_links == ["https://jfsrev.substack.com/p/b"]
             @test occursin("CHANGES DETECTED", read(rp, String))
         end
+    end
+
+    @testset "Substack Detailed Audit Additions" begin
+        # JS-LIN-01: Rule 16 objective price linearity score
+        s_lin = make_stage2_series(40; start_px = 100.0, step_pct = 0.004, spread_pct = 0.015, vol = 1_000_000.0)
+        lin = price_linearity_score(s_lin; window = 20)
+        @test lin.r2 !== nothing && lin.r2 > 0.9
+        @test lin.is_linear == true
+
+        chop_vals = [100.0 + (iseven(i) ? 6.0 : -6.0) for i in 1:40]
+        s_chop = make_series(chop_vals; spread_pct = 0.04, vol = 1_000_000.0)
+        @test price_linearity_score(s_chop; window = 20).is_linear == false
+
+        # JS-REENTRY-01: Re-entry sizing caps combined loss within -1.0R
+        rp_ok = reentry_sizing_plan(102.0, 100.0, CFG; prior_loss_r = 0.67, max_total_loss_r = 1.0)
+        @test rp_ok.status == "ALLOW"
+        @test rp_ok.remaining_risk_r ≈ 0.33 atol = 1e-3
+        @test rp_ok.qty * rp_ok.risk_per_share <= rp_ok.remaining_risk_inr + 1e-6
+
+        rp_no = reentry_sizing_plan(102.0, 100.0, CFG; prior_loss_r = 1.0, max_total_loss_r = 1.0)
+        @test rp_no.status == "NO_BUDGET"
+        @test rp_no.qty == 0
+
+        # JS-DAY0-01: Optional Day-0 50% EOD cut when no overnight cushion
+        e_d0 = JournalEntry(entry_date = BASE_DAY, symbol = "DAY0", entry_price = 100.0, stop_price = 96.0, qty = 30)
+        q_flat = base_quote(symbol = "DAY0", ltp = 100.5, sma10 = 98.0, prev_close = 99.0, sma50 = 95.0, atr14 = 5.0)
+        @test occursin("NO CUSHION", position_management_cue(e_d0, q_flat, BASE_DAY, CFG.holidays, CFG).action)
+        q_cush = base_quote(symbol = "DAY0", ltp = 104.0, sma10 = 98.0, prev_close = 99.0, sma50 = 95.0, atr14 = 5.0)
+        @test startswith(position_management_cue(e_d0, q_cush, BASE_DAY, CFG.holidays, CFG).action, "DAY-0: HOLD")
+
+        # JS-MR-01 & JS-IREV-01: Mean-reversion pullback & Focus Intraday Reversal screens
+        mr_s = make_stage2_series(260; start_px = 100.0, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0)
+        mr_cl = copy(mr_s.close); mr_op = copy(mr_s.open); mr_hi = copy(mr_s.high); mr_lo = copy(mr_s.low)
+        # Pull last bar slightly back toward 10/20-DMA while staying above 50-DMA
+        mr_cl[end] = (sum(mr_cl[(end - 19):end]) / 20.0) * 1.005
+        mr_op[end] = mr_cl[end] * 0.99
+        mr_lo[end] = mr_lo[end - 1] * 0.985
+        mr_hi[end] = mr_cl[end] * 1.005
+        m_mr = compute_metrics("MR1", "Capital Goods", OHLCVSeries(mr_s.dates, mr_op, mr_hi, mr_lo, mr_cl, mr_s.volume))
+        @test any(h -> h.symbol == "MR1", screen_mean_reversion_pullback([m_mr], CFG))
+        @test any(h -> h.symbol == "MR1", screen_focus_intraday_reversal([m_mr], CFG))
+
+        # JS-DATES-01: Annual NSE & global market structure dates (last-Tuesday NSE expiry)
+        evs_2026 = annual_market_events(2026; holidays = CFG.holidays)
+        @test !isempty(evs_2026)
+        @test any(e -> e.date == Date(2026, 12, 29) && e.name == "NSE Monthly F&O Expiry", evs_2026)
+        @test any(e -> e.scope == "GLOBAL" && occursin("MSCI", e.name), evs_2026)
+        @test any(e -> e.scope == "NSE" && occursin("Nifty Semi-Annual", e.name), evs_2026)
+        up = upcoming_market_events(Date(2026, 12, 20); within_days = 15, holidays = CFG.holidays)
+        @test any(e -> e.date == Date(2026, 12, 29), up)
     end
 end

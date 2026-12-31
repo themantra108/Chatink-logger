@@ -78,3 +78,12 @@
 - **08:45–09:15** — Pre-market check: macro events, earnings, Kite alerts, index gap caution.
 - **09:45** — M30 ORH ready; run `lod <SYM> <ENTRY> <LOD> <ATR>` or `live`, confirm live price on Kite before placing CNC order (max 3/day).
 - **16:45** — Evening scan (`evening` / `screens`), breadth & `EQUAL50ADD/NIFTYBEES` ratio, update `10-DMA` stops and `T+3` cues.
+
+---
+
+## 5. Full Reference Catalogs & Tools
+
+- [GUIDE_TOOLS_AND_COMMENTARY.md](GUIDE_TOOLS_AND_COMMENTARY.md) — TradingView scripts, 14+2 screeners mapped to `JeffSunNSE.jl` (13 automated), execution/risk-math tools, Google Docs & Sheets audit indication, books, curated accounts, and annual market dates (`events` CLI).
+- [GUIDE_IMAGES_AND_COMMENTARY.md](GUIDE_IMAGES_AND_COMMENTARY.md) — 36 embedded Substack images, 30 Drive reference chart files (`28` guide rows), 22 curated third-party X studies, 3 newly synced `@jfsrev` X links, and 48 `[Primary X Post]` commentary entries.
+- [AUDIT_jeff_sun_post.md](AUDIT_jeff_sun_post.md) — Full audit table and 2026-12-30 live Google Sheet/Drive/Substack addendum.
+

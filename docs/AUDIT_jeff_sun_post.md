@@ -80,3 +80,27 @@ The owner asked to drop extra screen CSVs and keep candidates on the Yahoo / yfi
 - Yahoo live delay was not remeasured in this run.
 - The service-account share for the tracker sheet, Gmail app password, and first GitHub Actions run still have to be done by the owner.
 - GitHub Pages is unused after this change; turning it off is an owner settings step.
+
+## 2026-12-30 Live Audit Addendum (Julia-only `v4.1.0` + Live Drive/Substack Check)
+
+- **Live Google Sheet verified (read-only export, 16 tabs):** **0 `GOOGLEFINANCE` calls and 0 `IMPORT*` calls** across the entire workbook (superseding audit row #37 above). Visible tabs (7): `TODAY`, `Focus & Watchlist`, `Scan Candidates`, `Market Diary`, `Trade Journal`, `Rules & Screens` (151 rows), `Jeff Sun Guide` (468 rows). Hidden backend tabs (9): `Dashboard & Sizing`, `945 AM Execution`, `Live Auto-Scanner`, `System CI & Releases`, `AI Messages`, `Config_Export`, `Compute_Status`, `EOD_Cache`, `CSV Data`.
+- **Google Drive hub check (`Jeff Sun Archive/`):**
+  - `00_README_Jeff_Sun_NSE_System` is stale (`v4.0.0`, still mentions Python fallback, `38/38` rules, and `python` ruleset) — flagged for owner-approved update.
+  - `Weekend_Review_Checklist_JeffSun` is aligned with Ch. 8/9 (6-question Sunday review, Index Mapping, 250-trade sample target, 20% STCG reserve).
+  - `02_Guide_Reference_Charts/` contains **30 files covering 28 guide rows** (`R6` and `R125` store 2 charts each).
+  - `99_Archive/` retains an excess `writer` permission on `ARCHIVED_jeff_sun_nse_system_Dashboard_test` — flagged for owner review.
+- **Live Substack guide diff (`article:modified_time: 2026-09-24T14:45:30.328Z`):**
+  - Synced **3 missing `@jfsrev` X status URLs** into `docs/jeff_sun_guide.csv` (`R466–R468`).
+  - Cataloged **36 embedded Substack images**, **28 Drive chart rows / 30 files**, **22 curated third-party X study links**, and **48 `[Primary X Post]` commentary rows** in [GUIDE_IMAGES_AND_COMMENTARY.md](GUIDE_IMAGES_AND_COMMENTARY.md).
+  - Documented all TradingView scripts, 14 post-market + 2 live screeners, Ch. 11 books, Ch. 12 free tools, Ch. 13 curated accounts, and Ch. 16 annual market dates in [GUIDE_TOOLS_AND_COMMENTARY.md](GUIDE_TOOLS_AND_COMMENTARY.md).
+- **7 newly implemented rules/methods in `JeffSunNSE.jl` (bringing coverage to 50/50):**
+  - `JS-LIN-01` — `price_linearity_score` (Rule 16 `log R²` + Kaufman Efficiency Ratio)
+  - `JS-REENTRY-01` — `reentry_sizing_plan` + `reentry` CLI (caps combined loss `<= -1.0R`)
+  - `JS-MR-01` — `screen_mean_reversion_pullback` (Ch. 3 watchlist screen)
+  - `JS-IREV-01` — `screen_focus_intraday_reversal` (Ch. 16 Sep 2026 screen)
+  - `JS-DAY0-01` — `position_management_cue(...; has_overnight_cushion = ...)` (optional Day-0 50% cut)
+  - `JS-DATES-01` — `annual_market_events` / `upcoming_market_events` + `events` CLI (last-Tuesday NSE F&O expiry per SEBI Sep 2025 circular, Nifty Mar/Sep recon, MSCI May/Nov, FTSE/quarter-end, Russell June)
+  - `JS-EXTDN-01` — `classify_index_extension` downside extreme bands (`-4x / -6x ATR`)
+- **Weekly watcher upgraded:** `guide_watch.jl` now monitors `377` `@jfsrev` X links + `22` curated third-party X study links + `46` raw Substack media filenames across the full HTML (`36` body `<img>` figures cataloged above) + `20` RSS posts (Sunday `19:00 IST`).
+- **Remaining non-implemented items:** Subscriber-only Rule #15 & Chapter 17 (paywalled, never bypassed), manual `Never chase` discipline (`JS-CHASE-01`), `Control & Restraint` (`JS-RULE17-01`), and India-N/A US-only items (`JS-SHORT-01`, `JS-LEV-01`, `JS-FO-01`).
+

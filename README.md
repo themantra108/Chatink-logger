@@ -1,7 +1,7 @@
 # Jeff Sun NSE System
 
 ![CI](https://github.com/themantra108/jeff-sun-nse-system/actions/workflows/ci.yml/badge.svg)
-![Guide coverage](https://img.shields.io/badge/guide%20coverage-43%2F43-brightgreen)
+![Guide coverage](https://img.shields.io/badge/guide%20coverage-50%2F50-brightgreen)
 ![Stack](https://img.shields.io/badge/stack-Julia%201.13-purple)
 
 Repository: https://github.com/themantra108/jeff-sun-nse-system
@@ -9,17 +9,19 @@ Repository: https://github.com/themantra108/jeff-sun-nse-system
 **100% Julia 1.13+** (`JeffSunNSE.jl v4.1.0`) long-only NSE cash (CNC) swing trading system following [Jeff Sun's original guide](https://jfsrev.substack.com/p/my-trading-tools-process-routine), adapted for Indian markets (`09:15–15:30 IST`, Nifty 500, Zerodha Kite CNC).
 
 - **Canonical Guide & Beliefs:** [docs/JEFF_SUN_GUIDE.md](docs/JEFF_SUN_GUIDE.md)
+- **Tools, Screeners, Books & Google Docs/Sheets Audit:** [docs/GUIDE_TOOLS_AND_COMMENTARY.md](docs/GUIDE_TOOLS_AND_COMMENTARY.md)
+- **Images, Reference Charts & X-Post Commentary Catalog:** [docs/GUIDE_IMAGES_AND_COMMENTARY.md](docs/GUIDE_IMAGES_AND_COMMENTARY.md)
 - **Simplified Architecture:** [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md)
 - **Setup:** [docs/SETUP.md](docs/SETUP.md)
-- **Rule Catalogue (`43/43` implemented):** [docs/jeff_guide_rules.yaml](docs/jeff_guide_rules.yaml)
+- **Rule Catalogue (`50/50` implemented):** [docs/jeff_guide_rules.yaml](docs/jeff_guide_rules.yaml)
 
 ## Simplified Architecture
 
 | Layer | Role |
 |---|---|
-| **Julia 1.13 (`julia/`)** | Evening scan, 11-screener suite, live M30 ORH math, LoD/3-stop/scale-out/risk-math tools, multi-threaded backtests, weekly guide watcher |
+| **Julia 1.13 (`julia/`)** | Evening scan, 13-screener suite, live M30 ORH math, LoD/3-stop/re-entry/scale-out/events/risk-math tools, Rule 16 linearity, multi-threaded backtests, weekly guide/X/image watcher |
 | **GitHub Actions + Issues + PRs** | Scheduled compute, CSV/report artifacts, nightly CI + hygiene check, **weekly Sunday 19:00 IST guide & X-post watcher**, SHA-pinned Actions, Dependabot, `Auto rule` ruleset |
-| **Private Google Sheet (Thin View)** | Manual `Focus & Watchlist` (VCP chart gate, earnings, gap flag) & private `Trade Journal` — zero external fetch formulas |
+| **Private Google Sheet (Thin View)** | Manual `Focus & Watchlist` (VCP chart gate, earnings, gap flag) & private `Trade Journal` — verified **0 `GOOGLEFINANCE` / 0 `IMPORT*`** across all 16 tabs |
 | **Zerodha Kite** | Live price confirmation & manual CNC order execution (Yahoo quotes are delayed) |
 
 ## Public-Repo Privacy Note
@@ -33,13 +35,13 @@ Use `--legacy` to compare against [`config/tracker.json`](config/tracker.json).
 | Parameter | Jeff Original Default | Notes |
 |---|---|---|
 | Stock 50-DMA extension cap (`Selective`) | **4.0× ATR** | Original guide hard rule |
-| Nifty 50 extension pause | **>6.0× ATR** | Original guide 6–7× caution zone |
+| Nifty 50 extension pause | **>6.0× ATR** | Original guide 6–7× caution zone (`-4x/-6x` downside read) |
 | RVOL lookback | **50 sessions** | `1.5×` cutoff, `50%` PVol haircut; ETFs/MegaCaps exempt |
 | LoD hard cap / strict target | **60% / 50% ATR** | 3-stop ladder (`S1`, `S2`, `S3 = LoD`) |
 | Excluded scan industries | **Healthcare, Pharma, Biotech** | Eliminates binary-gap drug/biotech risk |
 | Max new entries / session | **3** | Cash CNC long-only, wait until `09:45 IST` M30 ORH |
 | Risk / trade (`Selective`) | **0.35%** | `25%` single-position cap, ₹55K starting reference |
-| Exits & scale-out | **`4× / 6× / 8× / 10×+` ATR, `>4R` BE, `T+3`, `10-DMA → ORL`** | Day 4+ `<4× ATR` consolidation add cue |
+| Exits & scale-out | **`4× / 6× / 8× / 10×+` ATR, `>4R` BE, Day-0 no-cushion, `T+3`, `10-DMA → ORL`** | Day 4+ `<4× ATR` consolidation add cue |
 
 ## Quickstart
 
@@ -51,12 +53,14 @@ julia --project=julia julia/tools/guide_coverage.jl
 # Screeners & tools
 julia --project=julia julia/bin/nse_tracker.jl screens --demo
 julia --project=julia julia/bin/nse_tracker.jl lod ENGINERSIN 201.0 198.5 7.5
+julia --project=julia julia/bin/nse_tracker.jl reentry 201.0 198.5 --prior-loss-r 0.67
+julia --project=julia julia/bin/nse_tracker.jl events --days 45
 julia --project=julia julia/bin/nse_tracker.jl scale-out 192.0 7.5
 julia --project=julia julia/bin/nse_tracker.jl risk-math
 julia --project=julia julia/bin/nse_tracker.jl sizing-table
 julia --project=julia julia/bin/nse_tracker.jl routine
 
-# Weekly guide & X-post watch check (runs every Sunday 19:00 IST on GitHub Actions)
+# Weekly guide, X-post & image watch check (runs every Sunday 19:00 IST on GitHub Actions)
 julia --project=julia julia/bin/nse_tracker.jl watch-guide
 ```
 
