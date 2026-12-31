@@ -14,8 +14,7 @@ GitHub Actions (SHA-pinned, Julia depot cached, near-zero token usage)
   ├── live.yml        → Every 5m (09:15–15:30 IST): dual windows — 09:45 entry (M30 ORH / LoD% / RVOL)
   │                     & 15:05 exit (Day-0 50% cut, Day-3 trim + BE, 10/20-DMA close breach)
   │                     → Google Sheets API sync (`Live Auto-Scanner`, `Compute_Status`, `TODAY`)
-  ├── backtest.yml    → On-demand multi-threaded Nifty 500 sweep → CSV/MD artifacts
-  └── release.yml     → Tag-triggered git-cliff release
+  └── backtest.yml    → On-demand multi-threaded Nifty 500 sweep → CSV/MD artifacts
 
 Private Google Sheet (thin viewing cockpit — 0 GOOGLEFINANCE / 0 IMPORT*)
   ├── Auto-synced tabs  (updated by pure-Julia RS256 JWT client; requires GCP_SERVICE_ACCOUNT + TRACKER_SHEET_ID)

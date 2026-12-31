@@ -33,16 +33,17 @@ julia --project=julia julia/tools/guide_coverage.jl
 | `julia --project=julia julia/bin/nse_tracker.jl watch-guide` | Check Jeff's public Substack guide, RSS & referenced X links |
 | `julia --project=julia -t auto julia/bin/nse_tracker.jl backtest --limit 500` | Multi-threaded Nifty 500 backtest sweep |
 
-## 3. GitHub Actions (No Secrets Required)
+## 3. GitHub Actions
+
+Set repo secret **`TRACKER_SHEET_ID`** alongside **`GCP_SERVICE_ACCOUNT`** to enable automated Google Sheets sync (when unset, workflows skip Sheet writes cleanly while still publishing artifacts and the `data` branch).
 
 | Workflow | Schedule (IST) | Output |
 |---|---|---|
-| `ci.yml` | push, PR, daily `00:00` | Tests, `43/43` rule coverage, CLI smoke checks, `hygiene`, `archive-reference` |
-| `guide-watch.yml` | **Sunday `19:00`** + manual | Report artifact + opens `guide-watch` Issue if new additions appear |
-| `evening.yml` | Mon–Fri `16:45` + manual | CSV artifacts (`scan_candidates`, `market_diary`, `screener_suite`, `compute_status`) |
-| `live.yml` | Mon–Fri every 5m (`09:15–15:30`) + manual | Live M30 ORH scanner log |
+| `ci.yml` | push, PR, daily `00:00` | Tests (`237/237`), `50/50` rule coverage, CLI + Sheet dry-run checks, `hygiene`, `archive-reference` |
+| `guide-watch.yml` | **Sunday `19:00`** + manual | Substack/RSS/X/media diff → regression-gated **draft PR** labeled `guide-watch` |
+| `evening.yml` | Mon–Fri `16:45` + manual | Concurrent Nifty 500 scan, 13 screeners, confluence & 4-bucket watchlists, Sheet sync + `data`-branch CSVs |
+| `live.yml` | Mon–Fri every 5m (`09:15–15:30`) + manual | Dual live windows (`09:45` ORH entry & `15:05` exit cues) + Sheet sync |
 | `backtest.yml` | manual | Multi-threaded sweep CSV/MD report artifact |
-| `release.yml` | tag push | `git-cliff` GitHub Release |
 
 ## 4. Private Google Sheet (Thin Cockpit)
 
