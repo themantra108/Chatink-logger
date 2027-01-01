@@ -2,17 +2,17 @@
 
 > Generated deterministically by `julia --project=julia julia/tools/generate_audit.jl`
 > Canonical guide: <https://jfsrev.substack.com/p/my-trading-tools-process-routine> (public Ch. 1–16; paid Ch. 17 excluded).
-> Config source of truth: `config/jeff_original_guide.json` (`v4.1.0-jeff-original`).
+> Config source of truth: `config/jeff_original_guide.json` (`v5.0.1-jeff-original`).
 
 ## Executive Summary
 
 | Metric | Value |
 |---|---|
 | Total Catalogued Rules | **59** |
-| Implemented & Test-Verified | **54 / 54 (100.0%)** |
-| Implemented & Verified (Core) | 37 |
+| Implemented & Test-Verified | **55 / 55 (100.0%)** |
+| Implemented & Verified (Core) | 38 |
 | Adapted for NSE Cash CNC | 20 |
-| Partially Implemented / Proposed | 2 |
+| Partially Implemented / Proposed | 1 |
 | Missing | 0 |
 | Declarative `@screener` Specs | 4 |
 | Declarative `@guide_rule` Entries | 9 |
@@ -56,7 +56,7 @@
 | `SCR-08` | `SCR_MEGACAP_CORE` | Mega-Cap Liquid (AvgTO >= Rs 500 Cr, RVOL-exempt) |
 | `SCR-06` | `SCR_IPO_CORE` | Recent IPO Base (<252 bars, liquid) |
 
-## Implemented & Verified (37)
+## Implemented & Verified (38)
 
 | ID | Rule | Status | Test Ref | Code |
 |---|---|---|---|---|
@@ -89,6 +89,7 @@
 | `JS-RVOL-PROP` | Post RVOL lookback is typically 50 sessions. Active in config/jeff_original_guide.json at 50 (legacy tracker.json keeps 20). | `implemented` | YES | `julia/src/indicators.jl` |
 | `JS-BIO-PROP` | Post excludes biotechs from the post-market scan. Active in config/jeff_original_guide.json (Healthcare, Pharma, Biotech). | `implemented` | YES | `julia/src/evening.jl` |
 | `JS-CHASE-01` | Never chase a missed pivot, even if only a day late. | `implemented` | YES | `julia/src/confluence.jl` |
+| `JS-RULE17-01` | Control and restraint. Seek reasons to avoid a trade. | `implemented` | YES | `julia/src/guide_v5.jl` |
 | `JS-BINARY-01` | Exclude binary-event biotech and pharma gap risk from scans. Active in config/jeff_original_guide.json. | `implemented` | YES | `julia/src/evening.jl` |
 | `JS-LIN-01` | Quantify recent price linearity (log-price R^2 and Kaufman efficiency ratio) to enforce Rule 16 before Focus promotion. | `implemented` | YES | `julia/src/indicators.jl` |
 | `JS-REENTRY-01` | Size re-entries after a stop-out while capping combined attempt loss within -1.0R. | `implemented` | YES | `julia/src/tools.jl` |
@@ -123,12 +124,11 @@
 | `JS-DATES-01` | Track recurring NSE & global market structure dates (last-Tuesday monthly F&O expiry, Mar/Sep Nifty recon, MSCI May/Nov, FTSE/quarter-end, Russell June). | `implemented` | YES | `julia/src/calendar.jl` |
 | `JS-EXTDN-01` | Classify extreme downside index extension (-4x/-6x ATR below 50-DMA) as oversold/capitulation watch without blocking RS watchlist building. | `implemented` | YES | `julia/src/guide_extras.jl` |
 
-## Partially Implemented (2)
+## Partially Implemented (1)
 
 | ID | Rule | Status | Test Ref | Code |
 |---|---|---|---|---|
 | `JS-RULE15-01` | Rule 15 is subscriber-only and is not stated on the public page. | `proposed` | — | `none` |
-| `JS-RULE17-01` | Control and restraint. Seek reasons to avoid a trade. | `proposed` | — | `none` |
 
 ## Missing (0)
 

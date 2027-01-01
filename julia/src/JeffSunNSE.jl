@@ -38,8 +38,10 @@ include("exports.jl")
 include("universe_sync.jl")
 include("providers.jl")
 include("tools.jl")
+include("sheets_api.jl")
 include("sheets_sync.jl")
 include("guide_watch.jl")
+include("guide_v5.jl")
 
 # Julia 1.11+ `public` marks non-exported module API helpers cleanly without polluting namespaces
 public FetchOk, FetchErr, FetchResult, FetchStats,
@@ -49,7 +51,13 @@ public FetchOk, FetchErr, FetchResult, FetchStats,
        FORBIDDEN_HEADER_TOKENS, SCAN_CANDIDATE_HEADERS, MARKET_DIARY_HEADERS,
        COMPUTE_STATUS_HEADERS, CONFLUENCE_HEADERS, WATCHLIST_BUCKET_HEADERS,
        THEME_HEADERS, LIVE_QUOTE_HEADERS, EOD_CACHE_HEADERS,
-       FORBIDDEN_WRITE_TABS, GUIDE_URL, FEED_URL, format_live_alerts_tsv
+       FORBIDDEN_WRITE_TABS, GUIDE_URL, FEED_URL, format_live_alerts_tsv,
+       parse_open_journal_entries, read_open_journal_entries,
+       HighVelocityCandidate, screen_high_velocity_quality,
+       WatchlistRotation, assign_rotating_watchlists,
+       FocusGapAssessment, evaluate_focus_gap_up, detect_failed_breakout_reclaim,
+       RestraintChecklistResult, check_control_and_restraint,
+       DPExitModeCue, dp_exit_mode_cue
 
 export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNotFoundError,
        SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
@@ -145,7 +153,7 @@ export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNot
 # Self-contained inline synthetic PrecompileTools workload (always runs even without config files on disk)
 @setup_workload begin
     _cfg = TrackerConfig(
-        "v4.1.2-precompile",
+        "v5.0.1-precompile",
         "Asia/Kolkata",
         SessionConfig("09:15", "15:30", "09:45"),
         RulesConfig(

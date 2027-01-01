@@ -20,10 +20,9 @@ julia --project=research -e 'using Pkg; Pkg.instantiate()'
    julia --project=research -e 'using Pluto; Pluto.run(notebook="research/weekend_review.jl")'
    ```
 
-3. **`dashboard_app.jl`** *(optional local-only UI prototype, ₹0/month)* — **`GenieFramework.jl` + `StipplePlotly.jl`** dashboard mirroring Ch. 2 ATR% launchpad zones, LoD% spring-coil filter, and Ch. 6/8–9 3-stop equity curves:
+3. **`build_cockpit.jl`** — Pure-Julia standalone dark-mode TradingView-style HTML cockpit mirroring Jeff Sun's Ch. 2 (**log-scale** candlestick + 6-MA stack, Pocket Pivots, 50D RVOL, VARS, 50-MA ATR% `4×/6×/8×/10×`), Ch. 5 Breadth & Themes RS, and Ch. 8–9 6 Graphics (DP-aware `1-exit` thresholds). Zero server, zero copyrighted third-party images:
    ```bash
-   julia --project=research/dashboard -e 'using Pkg; Pkg.add(["GenieFramework", "StipplePlotly", "Distributions"])'
-   julia --project=research/dashboard research/dashboard_app.jl
+   julia --project=research research/build_cockpit.jl --bars path/to/eod_bars.csv.gz --themes path/to/themes_rs.csv --diary path/to/market_diary.csv --scans path/to/scan_candidates.csv --out research/out/jeff_sun_cockpit.html
    ```
 
 4. **`ai_triage_prototype.jl`** *(optional local Ollama prototype, ₹0 API cost)* — **`PromptingTools.jl`** NSE earnings/binary-event headline triage (Rule #3/#6) and Sunday `guide-watch.yml` diff against `docs/guide/jeff_guide_rules.yaml`. Never pass private `Trade Journal`, P&L, or secrets:

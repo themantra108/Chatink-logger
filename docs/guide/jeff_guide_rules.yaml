@@ -276,9 +276,9 @@ rules:
   - id: JS-RULE17-01
     rule: Control and restraint. Seek reasons to avoid a trade.
     source: Rules & Screens Table 3 rule 17
-    status: proposed
-    code: none
-    tests: []
+    status: implemented
+    code: julia/src/guide_v5.jl
+    tests: [JS-RULE17-01]
   - id: JS-BINARY-01
     rule: Exclude binary-event biotech and pharma gap risk from scans. Active in config/jeff_original_guide.json.
     source: Rules & Screens Table 3 rule 3; docs/PROPOSED_RULE_CHANGES.md

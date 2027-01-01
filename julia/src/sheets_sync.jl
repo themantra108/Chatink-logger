@@ -1,176 +1,8 @@
 """
-Pure-Julia Google Sheets API v4 client (RS256 JWT via OpenSSL CLI + Base64 + HTTP.jl + JSON.jl).
-- Zero Python dependencies, zero `gspread`, zero deprecated JSON packages.
-- Hard runtime privacy guard refuses ANY write to `Trade Journal` or `AI Messages`.
-- Gracefully skips when `GCP_SERVICE_ACCOUNT` or `TRACKER_SHEET_ID` is unset.
+v5 10-tab Google Sheet layout builders, schema loader, Market Diary & Focus backfill helpers,
+and `format_live_alerts_tsv` for delta-only `ntfy.sh` push alerts.
+HTTP transport, RS256 JWT auth, retry, and privacy guards live in `sheets_api.jl`.
 """
-
-const SHEETS_TOKEN_URL = "https://oauth2.googleapis.com/token"
-const SHEETS_API_BASE = "https://sheets.googleapis.com/v4/spreadsheets"
-const SHEETS_SCOPE = "https://www.googleapis.com/auth/spreadsheets"
-const FORBIDDEN_WRITE_TABS = ("trade journal", "ai messages")
-
-function _b64url(bytes::AbstractVector{UInt8})::String
-    s = base64encode(bytes)
-    s = replace(s, '+' => '-', '/' => '_')
-    return rstrip(s, '=')
-end
-
-_b64url(str::AbstractString)::String = _b64url(Vector{UInt8}(codeunits(str)))
-
-"""Refuse any Sheets API write targeting private user-owned tabs."""
-function _assert_sheet_write_safe(range_str::AbstractString)
-    low = lowercase(strip(range_str))
-    for tab in FORBIDDEN_WRITE_TABS
-        if startswith(low, tab) || startswith(low, "'" * tab)
-            throw(ArgumentError("Refusing to write to protected tab in range '$(range_str)'"))
-        end
-    end
-end
-
-"""
-    sign_rs256_jwt(service_account_json; now_epoch = floor(Int, time())) -> String
-
-Build and RS256-sign a Google OAuth2 service-account JWT using `openssl dgst -sha256 -sign`.
-Private key material is written only to a `0600` temp file and unconditionally deleted.
-"""
-function sign_rs256_jwt(
-    sa_dict::AbstractDict;
-    scope::AbstractString = SHEETS_SCOPE,
-    aud::AbstractString = SHEETS_TOKEN_URL,
-    now_epoch::Int = floor(Int, time()),
-)::String
-    client_email = String(sa_dict["client_email"])
-    private_key = String(sa_dict["private_key"])
-
-    header_json = JSON.json(Dict("alg" => "RS256", "typ" => "JWT"))
-    claims_json = JSON.json(Dict(
-        "iss" => client_email,
-        "scope" => scope,
-        "aud" => aud,
-        "iat" => now_epoch,
-        "exp" => now_epoch + 3600,
-    ))
-    signing_input = _b64url(header_json) * "." * _b64url(claims_json)
-
-    return mktempdir() do dir
-        chmod(dir, 0o700)
-        key_path = joinpath(dir, "sa_key.pem")
-        open(key_path, "w") do io
-            write(io, private_key)
-        end
-        chmod(key_path, 0o600)
-        sig_buf = IOBuffer()
-        cmd = pipeline(`openssl dgst -sha256 -sign $(key_path) -binary`; stdin = IOBuffer(signing_input), stdout = sig_buf)
-        run(cmd)
-        return signing_input * "." * _b64url(take!(sig_buf))
-    end
-end
-
-_is_retryable_status(status::Int)::Bool = status == 429 || (500 <= status <= 599)
-
-function _http_with_retry(fn::F; max_retries::Int = 2, base_delay_s::Float64 = 1.0) where {F}
-    attempt = 0
-    while true
-        attempt += 1
-        try
-            resp = fn()
-            if _is_retryable_status(resp.status) && attempt <= max_retries
-                sleep(base_delay_s * (2.0^(attempt - 1)))
-                continue
-            end
-            return resp
-        catch err
-            if attempt <= max_retries && !(err isa SheetsAPIError)
-                sleep(base_delay_s * (2.0^(attempt - 1)))
-                continue
-            end
-            rethrow(err)
-        end
-    end
-end
-
-"""Exchange a signed service-account JWT for a short-lived Google OAuth2 access token."""
-function fetch_sheets_access_token(sa_json::AbstractString; timeout::Int = 20)::String
-    sa = JSON.parse(sa_json)
-    jwt = sign_rs256_jwt(sa)
-    body = "grant_type=" * HTTP.escapeuri("urn:ietf:params:oauth:grant-type:jwt-bearer") *
-           "&assertion=" * HTTP.escapeuri(jwt)
-    resp = _http_with_retry(() -> HTTP.post(
-        SHEETS_TOKEN_URL,
-        ["Content-Type" => "application/x-www-form-urlencoded"],
-        body;
-        request_timeout = timeout,
-        connect_timeout = timeout,
-        status_exception = false,
-    ))
-    body_str = String(resp.body)
-    resp.status >= 300 && throw(SheetsAPIError("oauth:token", resp.status, body_str))
-    tok = JSON.parse(body_str)
-    return String(tok["access_token"])
-end
-
-"""Read cell values from Google Sheets API v4 (read-only helper)."""
-function sheets_read_values(
-    token::AbstractString,
-    sheet_id::AbstractString,
-    range_str::AbstractString;
-    timeout::Int = 25,
-)::Vector{Vector{Any}}
-    enc_range = HTTP.escapeuri(range_str)
-    url = "$(SHEETS_API_BASE)/$(sheet_id)/values/$(enc_range)"
-    resp = _http_with_retry(() -> HTTP.get(
-        url,
-        ["Authorization" => "Bearer $(token)"];
-        request_timeout = timeout,
-        connect_timeout = timeout,
-        status_exception = false,
-    ))
-    body_str = String(resp.body)
-    resp.status >= 300 && throw(SheetsAPIError("values:get", resp.status, body_str))
-    data = JSON.parse(body_str)
-    raw = get(data, "values", Any[])
-    return [Vector{Any}(r) for r in raw]
-end
-
-"""
-    sheets_batch_update_values(token, sheet_id, updates; value_input_option = "RAW")
-
-Atomically update multiple tab ranges in one Sheets API v4 `values:batchUpdate` call.
-Refuses any write targeting `Trade Journal` or `AI Messages`.
-"""
-function sheets_batch_update_values(
-    token::AbstractString,
-    sheet_id::AbstractString,
-    updates::AbstractVector{<:Pair{String, <:AbstractVector}};
-    value_input_option::AbstractString = "RAW",
-    timeout::Int = 30,
-)
-    isempty(updates) && return Dict("totalUpdatedCells" => 0)
-    data = Vector{Dict{String, Any}}()
-    for (rng, rows) in updates
-        _assert_sheet_write_safe(rng)
-        push!(data, Dict("range" => rng, "values" => rows))
-    end
-    payload = JSON.json(Dict("valueInputOption" => value_input_option, "data" => data))
-    url = "$(SHEETS_API_BASE)/$(sheet_id)/values:batchUpdate"
-    resp = _http_with_retry(() -> HTTP.post(
-        url,
-        [
-            "Authorization" => "Bearer $(token)",
-            "Content-Type" => "application/json",
-        ],
-        payload;
-        request_timeout = timeout,
-        connect_timeout = timeout,
-        status_exception = false,
-    ))
-    body_str = String(resp.body)
-    if resp.status >= 300
-        throw(SheetsAPIError("values:batchUpdate", resp.status, body_str))
-    end
-    return JSON.parse(body_str)
-end
 
 _cell(x) = x === nothing ? "" : (x isa Float64 && !isfinite(x) ? "" : x)
 
@@ -217,65 +49,6 @@ function build_config_export_rows(cfg::TrackerConfig; as_of_ist::AbstractString 
     return rows
 end
 
-"""
-    ensure_sheet_tab!(token, sheet_id, tab_name; rows = 120, cols = 10) -> Bool
-
-Ensure a non-protected tab exists via Google Sheets API v4 `spreadsheets:batchUpdate` (`addSheet`).
-Returns `true` if newly created, `false` if it already existed.
-"""
-function ensure_sheet_tab!(
-    token::AbstractString,
-    sheet_id::AbstractString,
-    tab_name::AbstractString;
-    rows::Int = 120,
-    cols::Int = 10,
-    timeout::Int = 25,
-)::Bool
-    _assert_sheet_write_safe(tab_name)
-    meta_url = "$(SHEETS_API_BASE)/$(sheet_id)?fields=sheets.properties.title"
-    resp = HTTP.get(
-        meta_url,
-        ["Authorization" => "Bearer $(token)"];
-        request_timeout = timeout,
-        connect_timeout = timeout,
-        status_exception = true,
-    )
-    meta = JSON.parse(String(resp.body))
-    existing = Set{String}()
-    for sh in get(meta, "sheets", Any[])
-        props = get(sh, "properties", Dict())
-        haskey(props, "title") && push!(existing, String(props["title"]))
-    end
-    tab_name in existing && return false
-
-    payload = JSON.json(Dict(
-        "requests" => [Dict(
-            "addSheet" => Dict(
-                "properties" => Dict(
-                    "title" => tab_name,
-                    "gridProperties" => Dict("rowCount" => rows, "columnCount" => cols),
-                ),
-            ),
-        )],
-    ))
-    add_url = "$(SHEETS_API_BASE)/$(sheet_id):batchUpdate"
-    r2 = HTTP.post(
-        add_url,
-        [
-            "Authorization" => "Bearer $(token)",
-            "Content-Type" => "application/json",
-        ],
-        payload;
-        request_timeout = timeout,
-        connect_timeout = timeout,
-        status_exception = false,
-    )
-    if r2.status >= 300
-        throw(SheetsAPIError("addSheet:$(tab_name)", r2.status, String(r2.body)))
-    end
-    return true
-end
-
 const DEFAULT_SHEET_SCHEMA_PATH = joinpath(REPO_ROOT, "config", "sheet_schema.json")
 
 struct SheetSchema
@@ -283,8 +56,8 @@ struct SheetSchema
     ranges::Dict{String, Any}
 end
 
-"""Load a named Google Sheet layout schema (`"v4"` or `"v5"`) from `config/sheet_schema.json`."""
-function load_sheet_schema(version::AbstractString = "v4"; path::AbstractString = DEFAULT_SHEET_SCHEMA_PATH)::SheetSchema
+"""Load a named Google Sheet layout schema (`"v5"` default; `"v4"` legacy) from `config/sheet_schema.json`."""
+function load_sheet_schema(version::AbstractString = "v5"; path::AbstractString = DEFAULT_SHEET_SCHEMA_PATH)::SheetSchema
     raw = JSON.parsefile(path)
     ver = isempty(strip(version)) ? String(raw["active_schema"]) : String(version)
     s = raw["schemas"][ver]
@@ -455,7 +228,7 @@ function build_evening_sheet_updates(
     provider_statuses::Vector{ProviderStatus} = ProviderStatus[],
     include_bucket_tab::Bool = false,
     industry_map::AbstractDict{String, String} = Dict{String, String}(),
-    schema::SheetSchema = load_sheet_schema("v4"),
+    schema::SheetSchema = load_sheet_schema("v5"),
 )::Vector{Pair{String, Vector{Vector{Any}}}}
     rg = schema.ranges
     updates = Pair{String, Vector{Vector{Any}}}[]
@@ -631,7 +404,7 @@ function build_live_sheet_updates(
     queue_rows::Vector{QueueRow} = QueueRow[],
     symbol_order::AbstractVector{<:AbstractString} = cfg.scanner_symbols,
     industry_map::AbstractDict{String, String} = Dict{String, String}(),
-    schema::SheetSchema = load_sheet_schema("v4"),
+    schema::SheetSchema = load_sheet_schema("v5"),
 )::Vector{Pair{String, Vector{Vector{Any}}}}
     rg = schema.ranges
     updates = Pair{String, Vector{Vector{Any}}}[]
@@ -788,7 +561,7 @@ function append_market_diary_if_new(
     sheet_id::AbstractString,
     res::EveningResult;
     breadth_source::AbstractString = "All-India NSE+BSE Bhavcopy + Yahoo (n=$(res.valid_n)/$(res.universe_n))",
-    schema::SheetSchema = load_sheet_schema("v4"),
+    schema::SheetSchema = load_sheet_schema("v5"),
 )::Bool
     existing = sheets_read_values(token, sheet_id, String(schema.ranges["market_diary_read"]))
     plan = build_market_diary_row_update(existing, res; breadth_source = breadth_source)
@@ -840,66 +613,6 @@ function backfill_focus_industries!(
     isempty(updates) && return 0
     sheets_batch_update_values(token, sheet_id, updates; value_input_option = "USER_ENTERED")
     return length(updates)
-end
-
-"""Execute structural Google Sheets API v4 `spreadsheets:batchUpdate` requests (tabs, ordering, formatting)."""
-function sheets_apply_batch_requests(
-    token::AbstractString,
-    sheet_id::AbstractString,
-    requests::AbstractVector;
-    timeout::Int = 45,
-)
-    isempty(requests) && return Dict("replies" => Any[])
-    url = "$(SHEETS_API_BASE)/$(sheet_id):batchUpdate"
-    payload = JSON.json(Dict("requests" => requests))
-    resp = HTTP.post(
-        url,
-        [
-            "Authorization" => "Bearer $(token)",
-            "Content-Type" => "application/json",
-        ],
-        payload;
-        request_timeout = timeout,
-        connect_timeout = timeout,
-        status_exception = false,
-    )
-    body_str = String(resp.body)
-    if resp.status >= 300
-        throw(SheetsAPIError("spreadsheets:batchUpdate", resp.status, body_str))
-    end
-    return JSON.parse(body_str)
-end
-
-"""
-    sync_to_google_sheets(updates; sa_json, sheet_id, dry_run = false, value_input_option = "RAW") -> NamedTuple
-
-Safely execute a `values:batchUpdate` call using `GCP_SERVICE_ACCOUNT` + `TRACKER_SHEET_ID`.
-Returns `(ok, status, updated_cells, message)` and never crashes CI when credentials are absent.
-"""
-function sync_to_google_sheets(
-    updates::AbstractVector{<:Pair{String, <:AbstractVector}};
-    sa_json::AbstractString = get(ENV, "GCP_SERVICE_ACCOUNT", ""),
-    sheet_id::AbstractString = get(ENV, "TRACKER_SHEET_ID", ""),
-    dry_run::Bool = false,
-    value_input_option::AbstractString = "RAW",
-)
-    # Always enforce privacy guard even in dry-run!
-    for (rng, _) in updates
-        _assert_sheet_write_safe(rng)
-    end
-    if dry_run
-        return (ok = true, status = "DRY_RUN", updated_cells = 0, message = "Validated $(length(updates)) safe tab range(s); no API write performed.")
-    end
-    if isempty(strip(sa_json)) || isempty(strip(sheet_id))
-        missing = String[]
-        isempty(strip(sa_json)) && push!(missing, "GCP_SERVICE_ACCOUNT")
-        isempty(strip(sheet_id)) && push!(missing, "TRACKER_SHEET_ID")
-        return (ok = true, status = "SKIPPED", updated_cells = 0, message = "Missing env: $(join(missing, ", "))")
-    end
-    token = fetch_sheets_access_token(sa_json)
-    resp = sheets_batch_update_values(token, strip(sheet_id), updates; value_input_option = value_input_option)
-    n_cells = Int(get(resp, "totalUpdatedCells", 0))
-    return (ok = true, status = "SYNCED", updated_cells = n_cells, message = "Updated $(n_cells) cell(s) across $(length(updates)) range(s).")
 end
 
 """
