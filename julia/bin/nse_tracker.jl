@@ -405,7 +405,7 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     println(res.notes)
 
     if sync_sheets || dry_run_sheets
-        schema_ver = _parse_flag(args, "--schema", "v4")
+        schema_ver = _parse_flag(args, "--schema", "v5")
         schema = load_sheet_schema(schema_ver)
         ind_map = load_industry_map(; fundamentals_cache_path = fund_cache_path)
 
@@ -448,7 +448,7 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
     out_dir = _parse_flag(args, "--out-dir", joinpath(REPO_ROOT, "julia", "out"))
     sync_sheets = "--sync-sheets" in args
     dry_run_sheets = "--dry-run-sheets" in args
-    schema_ver = _parse_flag(args, "--schema", "v4")
+    schema_ver = _parse_flag(args, "--schema", "v5")
     schema = load_sheet_schema(schema_ver)
     now_dt = now_ist()
     window = classify_live_window(now_dt)
@@ -504,8 +504,24 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
         println("Saved CSV: $(csv_p) (Queue rows=$(length(queue_rows)))")
     end
     # Emit compact TSV for lightweight ntfy.sh delta-only push alerts (zero new Julia deps).
-    # Note: closing_cues is empty until read-only open positions are wired from private Journal.
+    # Read-only in-memory open positions fetch from Trade Journal ONLY during 15:05_EXIT (never logged/written/uploaded).
     closing_cues = ClosingWindowCue[]
+    sa_env = get(ENV, "GCP_SERVICE_ACCOUNT", "")
+    sid_env = strip(get(ENV, "TRACKER_SHEET_ID", ""))
+    tok_cached = nothing
+    if window == "15:05_EXIT" && sync_sheets && !isempty(strip(sa_env)) && !isempty(sid_env) && payload.status != "SKIPPED"
+        try
+            tok_cached = fetch_sheets_access_token(sa_env)
+            open_pos = JeffSunNSE.read_open_journal_entries(tok_cached, sid_env)
+            quote_map = Dict{String, LiveQuote}(uppercase(replace(strip(q.symbol), r"\.(NS|BO)$" => "")) => q for q in payload.scanner)
+            for ep in open_pos
+                lq = get(quote_map, ep.symbol, nothing)
+                push!(closing_cues, evaluate_1505_exit_window(ep, lq, today_d, cfg.holidays, cfg))
+            end
+        catch err
+            @warn "15:05_EXIT read-only position fetch skipped" err
+        end
+    end
     mkpath(out_dir)
     alerts_p = joinpath(out_dir, "live_alerts.tsv")
     write(alerts_p, JeffSunNSE.format_live_alerts_tsv(window, today_d, queue_rows, closing_cues))
@@ -521,8 +537,8 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
         sr = sync_to_google_sheets(updates; dry_run = dry_run_sheets)
         println("Google Sheets sync ($(schema.version)): $(sr.status) — $(sr.message)")
         if sr.status == "SYNCED"
-            tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
-            filled = backfill_focus_industries!(tok, strip(ENV["TRACKER_SHEET_ID"]), ind_map)
+            tok = tok_cached === nothing ? fetch_sheets_access_token(sa_env) : tok_cached
+            filled = backfill_focus_industries!(tok, sid_env, ind_map)
             filled > 0 && println("Backfilled $(filled) blank Industry cell(s) on Focus & Watchlist")
         end
     end

@@ -743,7 +743,7 @@ end
 
         # Live sheet payload builder (CI T24: K=sma50, L=atr14, M=vars, N=vars)
         lp = LivePayload("live", CFG.version, "OK", "ok", "2026-12-30 15:05 IST", "DELAYED", 1.2, 0.002, false, 1, [q_d0], Tuple{String, String}[])
-        live_updates = build_live_sheet_updates(lp, CFG; window = "15:05_EXIT", closing_cues = [evaluate_1505_exit_window(e_d0, q_d0, BASE_DAY, CFG.holidays, CFG; sma20 = 94.0)])
+        live_updates = build_live_sheet_updates(lp, CFG; window = "15:05_EXIT", closing_cues = [evaluate_1505_exit_window(e_d0, q_d0, BASE_DAY, CFG.holidays, CFG; sma20 = 94.0)], schema = load_sheet_schema("v4"))
         @test sync_to_google_sheets(live_updates; dry_run = true).status == "DRY_RUN"
         live_data = only([u.second for u in live_updates if startswith(u.first, "'Live Auto-Scanner'!A3:")])
         @test live_data[1][11] == 95.0 # Col K: 50-DMA
@@ -830,7 +830,7 @@ end
         ev = analyse_evening(ms, Dict(CFG.benchmarks.nifty => nifty), CFG)
         suite = screen_all(ms, nifty, CFG)
         conf = build_confluence_report(ms, nifty, suite, CFG)
-        ev_u = build_evening_sheet_updates(ev, conf, ms, CFG; include_bucket_tab = true, provider_statuses = [ProviderStatus("Bhavcopy_vs_Yahoo", "OK", 5, 4, "avg_diff=0.05%")])
+        ev_u = build_evening_sheet_updates(ev, conf, ms, CFG; include_bucket_tab = true, provider_statuses = [ProviderStatus("Bhavcopy_vs_Yahoo", "OK", 5, 4, "avg_diff=0.05%")], schema = load_sheet_schema("v4"))
         @test !any(u -> startswith(u.first, "'TODAY'!A32:"), ev_u)
         @test any(u -> u.first == "'TODAY'!A48:G52", ev_u)
         @test any(u -> startswith(u.first, "'Watchlist_Buckets'!A1:H"), ev_u)
@@ -1031,7 +1031,7 @@ end
 
         # 3. Live payload writes Section C A71:N96 + mirrors Nifty Gap on TODAY!D25 & Dashboard!B66
         lp_gap = LivePayload("live", CFG.version, "OK", "ok", "2026-12-31 09:45 IST", "DELAYED", 1.1, 0.021, true, 2, [q2, q1], Tuple{String, String}[])
-        live_u = build_live_sheet_updates(lp_gap, CFG; window = "09:45_ENTRY", symbol_order = ["ENGINERSIN", "CYIENT"], industry_map = imap)
+        live_u = build_live_sheet_updates(lp_gap, CFG; window = "09:45_ENTRY", symbol_order = ["ENGINERSIN", "CYIENT"], industry_map = imap, schema = s_v4)
         sec_c_live = only([u.second for u in live_u if u.first == "'Scan Candidates'!A71:N96"])
         @test sec_c_live[1][2] == "Construction" && sec_c_live[2][2] == "Information Technology"
         t_gap = only([u.second[1][1] for u in live_u if u.first == "'TODAY'!D25:D25"])
@@ -1256,5 +1256,72 @@ end
         tsv_ex = JeffSunNSE.format_live_alerts_tsv("15:05_EXIT", Date(2027, 1, 1), QueueRow[], [c_exit, c_hold])
         @test occursin("EXIT\t2027-01-01\tTRENT\t15:05 CUT 50%", tsv_ex)
         @test !occursin("HAL", tsv_ex)
+    end
+
+    @testset "v5.1 Guide Modules (JS-RULE17-01), v5 Default & Read-Only Journal Parser" begin
+        # 1. Default schema is now v5
+        @test load_sheet_schema().version == load_sheet_schema("v5").version
+
+        # 2. High Velocity Quality weekly fundamental screener (excludes Pharma)
+        s_hv = make_stage2_series(260; start_px = 100.0, step_pct = 0.0020, spread_pct = 0.04, vol = 2_000_000.0)
+        m_ok = compute_metrics("HVOK", "Capital Goods", s_hv)
+        m_ph = compute_metrics("HVPH", "Pharmaceuticals", s_hv)
+        fmap = Dict(
+            "HVOK" => FundamentalsRecord("HVOK", "Industrials", "Capital Goods", 5000.0, 35.0, 22.0, 20.0, 28.0, 42.0, 62.0, 38.0, "screener.in", Date(2027, 1, 1)),
+            "HVPH" => FundamentalsRecord("HVPH", "Healthcare", "Pharmaceuticals", 5000.0, 25.0, 24.0, 22.0, 30.0, 45.0, 60.0, 40.0, "screener.in", Date(2027, 1, 1)),
+        )
+        hv = JeffSunNSE.screen_high_velocity_quality([m_ok, m_ph], fmap, CFG)
+        @test length(hv) == 1 && hv[1].symbol == "HVOK"
+
+        # 3. Rotating 3-set watchlist + Back Watchlist + stale pruning (24 Sep 2026 FAQ)
+        syms_rot = ["S$(i)" for i in 1:34]
+        last_seen = Dict("OLD1" => Date(2026, 12, 10), "FRESH1" => Date(2026, 12, 28))
+        rot = JeffSunNSE.assign_rotating_watchlists(syms_rot, last_seen, Date(2027, 1, 1); max_per_set = 10, max_stale_days = 10)
+        @test length(rot.set_a) == 10 && length(rot.set_b) == 10 && length(rot.set_c) == 10
+        @test length(rot.back_watchlist) == 4
+        @test rot.pruned_stale == ["OLD1"]
+
+        # 4. Focus gap-up & failed conventional breakout reclaim (16-17 Sep 2026 FAQ)
+        g_ext = JeffSunNSE.evaluate_focus_gap_up("BEL.NS", 107.0, 100.0, 4.0)
+        @test g_ext.verdict == "AVOID GAP CHASE"
+        g_lod = JeffSunNSE.evaluate_focus_gap_up("BEL.NS", 104.0, 100.0, 4.0; lod_px = 101.0)
+        @test g_lod.verdict == "PASS — WIDE LOD"
+        g_nrm = JeffSunNSE.evaluate_focus_gap_up("BEL.NS", 101.5, 100.0, 4.0; lod_px = 100.5)
+        @test g_nrm.verdict == "NORMAL"
+
+        cl_fb = vcat(fill(100.0, 25), [102.0, 99.0, 99.5, 103.0])
+        hi_fb = vcat(fill(101.0, 25), [103.0, 100.5, 100.5, 103.5])
+        lo_fb = vcat(fill(99.0, 25), [99.5, 98.5, 98.5, 99.8])
+        op_fb = vcat(fill(100.0, 25), [100.5, 100.0, 99.0, 100.2])
+        s_fb = OHLCVSeries([Date(2026, 1, 1) + Day(i) for i in 1:length(cl_fb)], op_fb, hi_fb, lo_fb, cl_fb, fill(1_000_000.0, length(cl_fb)))
+        @test JeffSunNSE.detect_failed_breakout_reclaim(s_fb; lookback = 20, max_days_since_fail = 3) == true
+
+        # 5. JS-RULE17-01 Control & Restraint checklist gate
+        rc_ok = JeffSunNSE.check_control_and_restraint(; nifty_ext_atr = 2.0, lod_pct_atr = 0.42, linearity_r2 = 0.78)
+        @test rc_ok.allow_entry == true && rc_ok.caution_count == 0
+        rc_veto = JeffSunNSE.check_control_and_restraint(; nifty_ext_atr = 6.5)
+        @test rc_veto.allow_entry == false && any(r -> occursin("HARD", r), rc_veto.reasons_to_avoid)
+        rc_caut = JeffSunNSE.check_control_and_restraint(; days_since_pivot = 2, nifty_up_streak = 5)
+        @test rc_caut.allow_entry == false && rc_caut.caution_count == 2
+
+        # 6. DP-Aware 1-Exit cue (ADR-0005)
+        dp_small = JeffSunNSE.dp_exit_mode_cue(55_000.0, 0.0035)
+        @test occursin("1-EXIT", dp_small.recommended_mode)
+        @test dp_small.min_capital_for_3exit ≈ 131_486.0 atol = 5.0
+        dp_big = JeffSunNSE.dp_exit_mode_cue(150_000.0, 0.0035)
+        @test occursin("3-EXIT", dp_big.recommended_mode)
+
+        # 7. Header-matched read-only Trade Journal open-position parser
+        j_rows = Vector{Any}[
+            Any["Meta banner"],
+            Any["Entry Date", "Symbol", "Entry Price", "Current Stop", "Qty", "Status", "Exit Date", "Industry"],
+            Any["2026-12-30", "ENGINERSIN.NS", "200.50", "195.0", "10", "OPEN", "", "Construction"],
+            Any["2026-12-20", "BEL.NS", "300.00", "290.0", "5", "CLOSED", "2026-12-28", "Defence"],
+            Any["2026-12-31", "TRENT", "6500", "6400", "2", "", "", "Retail"],
+        ]
+        parsed_open = JeffSunNSE.parse_open_journal_entries(j_rows)
+        @test length(parsed_open) == 2
+        @test parsed_open[1].symbol == "ENGINERSIN" && parsed_open[1].qty == 10
+        @test parsed_open[2].symbol == "TRENT" && parsed_open[2].status == "OPEN"
     end
 end
