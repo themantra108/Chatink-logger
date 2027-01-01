@@ -67,7 +67,7 @@ Status key: **matches**, **differs**, **missing**.
 
 ## v5.0.1 Live Audit Addendum (Post-PR #104 — 54/54 Rules, 10-Tab Lean Sheet)
 
-- **100% pure Julia 1.13+ (`JeffSunNSE.jl v5.0.1`):** Zero Python files, zero `JSON3`, zero `GOOGLEFINANCE`/`IMPORT*` calls, single-process CI smoke + coverage + audit, shared `julia-1.13-shared` depot cache.
+- **100% pure Julia 1.13+ (`JeffSunNSE.jl v5.0.1`):** Zero Python files, zero `JSON3`, zero `GOOGLEFINANCE`/`IMPORT*` calls, single-process CI smoke + coverage + audit, portable `JULIA_CPU_TARGET` with split `julia-1.13-ci` / `julia-1.13-runtime` depot caches.
 - **10-tab consolidated live Sheet (`57/57 System_CI PASSING`, zero `#REF!`):** Visible (6): `TODAY`, `Focus & Watchlist`, `Scan Candidates`, `Market Diary`, `Trade Journal` (protected), `Rules & Guide`. Hidden (4): `Settings`, `Watchlist_Feed`, `Compute_Status`, `System_CI`.
 - **54/54 implemented public-guide rules verified** (see auto-generated [JEFF_GUIDE_AUDIT.md](JEFF_GUIDE_AUDIT.md)), including:
   - `JS-CHASE-01` — `days_since_pivot()` automated anti-chase flag & penalty
