@@ -1,233 +1,231 @@
 Bucket,BucketRank,Symbol,Theme,Close,ScreenHitCount,ThemeRSRank,ConfluenceScore,AntiChase,Detail
-FOCUS,1,QUADFUTURE.NS,Cables - Electricals,449.4,3,8,124.07,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#8
-FOCUS,2,RKFORGE.NS,Automobile and Auto Components,882.15,2,19,94.5,OK,Hits=Stage2+MeanRevPB | Theme=#19
-FOCUS,3,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,313.65,2,25,92.15,OK,Hits=Stage2+MeanRevPB | Theme=#25
-STALKING,1,AMAGI.NS,IT Enabled Services,588.5,5,7,165.07,OK,Hits=Stage2+MACoil+VCP+IPO+ResilienceRS | Theme=#7
-STALKING,2,MEESHO.NS,Consumer Services,274.35,5,24,161.22,OK,Hits=Stage2+VCP+PocketPivot+ResilienceRS+MeanRevPB | Theme=#24
-STALKING,3,RPEL.NS,Electrodes & Refractories,1977.0,4,22,129.92,OK,Hits=Stage2+HighADR+ResilienceRS+MeanRevPB | Theme=#22
-STALKING,4,MTARTECH.NS,Capital Goods,7188.0,4,44,129.21,OK,Hits=Stage2+MACoil+Reversal+MeanRevPB | Theme=#44
-STALKING,5,LODHA.NS,Realty,1280.0,4,34,128.97,OK,Hits=Stage2+VCP+PocketPivot+ResilienceRS | Theme=#34
-STALKING,6,HONASA.NS,Fast Moving Consumer Goods,572.95,5,39,128.76,CHASE(P+7d),Hits=Stage2+VCP+Reversal+ResilienceRS+MeanRevPB | Theme=#39 | WARN:CHASE(P+7d)
-STALKING,7,LT.NS,Construction,4200.0,4,46,128.75,OK,Hits=MACoil+MegaCap+Reversal+MeanRevPB | Theme=#46
-STALKING,8,FRACTAL.NS,Information Technology,861.4,4,42,128.1,OK,Hits=MACoil+PocketPivot+IPO+ResilienceRS | Theme=#42
-STALKING,9,SYRMA.NS,Capital Goods,1651.5,4,44,128.06,OK,Hits=Stage2+Reversal+MeanRevPB+HighADR_InsideDay | Theme=#44
-STALKING,10,EMUDHRA.NS,IT Enabled Services,619.45,3,7,125.78,OK,Hits=VCP+Reversal+ResilienceRS | Theme=#7
-STALKING,11,BALRAMCHIN.NS,Fast Moving Consumer Goods,688.4,4,39,123.15,OK,Hits=Stage2+MACoil+PocketPivot+ResilienceRS | Theme=#39
-STALKING,12,SJS.NS,Auto Components & Equipments,2231.1,4,4,122.72,CHASE(P+4d),Hits=MACoil+PocketPivot+Reversal+ResilienceRS | Theme=#4 | WARN:CHASE(P+4d)
-STALKING,13,SEDEMAC.NS,Auto Components & Equipments,3831.2,4,4,122.23,CHASE(P+8d),Hits=VCP+PocketPivot+IPO+ResilienceRS | Theme=#4 | WARN:CHASE(P+8d)
-STALKING,14,CHEMPLASTS.NS,Specialty Chemicals,328.75,3,13,120.96,OK,Hits=Stage2+HighADR+MeanRevPB | Theme=#13
-STALKING,15,ARMEE.NS,IT Enabled Services,338.7,4,7,120.0,CHASE(P+9d),Hits=VCP+PocketPivot+IPO+Reversal | Theme=#7 | WARN:CHASE(P+9d)
-STALKING,16,GABRIEL.NS,Automobile and Auto Components,1545.4,4,19,119.19,4+UP(4d),Hits=Stage2+PocketPivot+Reversal+ResilienceRS | Theme=#19 | WARN:4+UP(4d)
-STALKING,17,ASTRAMICRO.NS,Aerospace & Defense,1870.7,4,11,117.91,CHASE(P+4d),Hits=Stage2+VCP+ResilienceRS+HighADR_InsideDay | Theme=#11 | WARN:CHASE(P+4d)
-STALKING,18,360ONE.NS,Financial Services,1285.0,3,28,111.93,OK,Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#28
-STALKING,19,HLEGLAS.NS,Industrial Products,486.6,4,27,111.68,CHASE(P+9d),Hits=Stage2+HighADR+MeanRevPB+PEG_Delayed | Theme=#27 | WARN:CHASE(P+9d)
-STALKING,20,GALAPREC.NS,Industrial Products,1344.9,4,27,111.45,CHASE(P+3d),Hits=Stage2+HighADR+Reversal+MeanRevPB | Theme=#27 | WARN:CHASE(P+3d)
-STALKING,21,JYOTICNC.NS,Capital Goods,1229.8,4,44,110.31,4+UP(4d),Hits=Stage2+VCP+PocketPivot+ResilienceRS | Theme=#44 | WARN:4+UP(4d)
-STALKING,22,BOSCHLTD.NS,Automobile and Auto Components,2855.0,4,19,108.48,CHASE(P+8d),Hits=Stage2+VCP+MegaCap+MeanRevPB | Theme=#19 | WARN:CHASE(P+8d)
-STALKING,23,GREAVESCOT.NS,"Compressors, Pumps & Diesel Engines",361.95,4,21,108.16,CHASE(P+9d),Hits=Stage2+VCP+HighADR+MeanRevPB | Theme=#21 | WARN:CHASE(P+9d)
-STALKING,24,TEXRAIL.NS,Railway Wagons,112.63,4,37,107.41,OK,Hits=Stage2+MACoil+ResilienceRS+MeanRevPB | Theme=#37
-STALKING,25,KOTAKBANK.NS,Financial Services,521.7,3,28,105.66,OK,Hits=MegaCap+ResilienceRS+MeanRevPB | Theme=#28
-STALKING,26,BSE.NS,Financial Services,4149.9,4,28,105.24,CHASE(P+8d),Hits=Stage2+MegaCap+Reversal+MeanRevPB | Theme=#28 | WARN:CHASE(P+8d)
-STALKING,27,DATAPATTNS.NS,Capital Goods,5075.0,4,44,105.17,CHASE(P+7d),Hits=Stage2+MegaCap+MeanRevPB+HighADR_InsideDay | Theme=#44 | WARN:CHASE(P+7d)
-STALKING,28,BLACKBUCK.NS,Transport Related Services,545.45,2,1,102.08,OK,Hits=MACoil+ResilienceRS | Theme=#1
-STALKING,29,SHRIPISTON.NS,Automobile and Auto Components,4750.5,3,19,100.54,4+UP(6d),Hits=Stage2+Reversal+ResilienceRS | Theme=#19 | WARN:4+UP(6d)
-STALKING,30,AJAXENGG.NS,Construction Vehicles,735.85,3,2,100.06,CHASE(P+9d),Hits=Stage2+VCP+ResilienceRS | Theme=#2 | WARN:CHASE(P+9d)
-STALKING,31,MCX.NS,Financial Services,3908.5,3,28,99.03,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#28
-STALKING,32,CPPLUS.NS,Capital Goods,4579.5,4,44,98.71,CHASE(P+1d),Hits=Stage2+VCP+MeanRevPB+HighADR_InsideDay | Theme=#44 | WARN:CHASE(P+1d)
-STALKING,33,BEML.NS,Capital Goods,2382.0,3,44,96.65,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#44
-STALKING,34,SAMBHV.NS,Iron & Steel Products,182.26,2,5,96.43,OK,Hits=Stage2+MeanRevPB | Theme=#5
-STALKING,35,IGIL.NS,Services,457.85,3,33,96.26,OK,Hits=Stage2+MeanRevPB+HighADR_InsideDay | Theme=#33
-STALKING,36,WELCORP.NS,Capital Goods,2345.0,3,44,95.63,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#44
-STALKING,37,SUDARSCHEM.NS,Dyes And Pigments,1126.5,2,10,94.33,OK,Hits=Stage2+MeanRevPB | Theme=#10
-STALKING,38,TVSMOTOR.NS,Automobile and Auto Components,4349.0,3,19,90.75,OK,Hits=MACoil+ResilienceRS+MeanRevPB | Theme=#19
-STALKING,39,ATHERENERG.NS,Automobile and Auto Components,2097.7,3,19,89.41,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB | Theme=#19 | WARN:CHASE(P+9d)
-STALKING,40,ICICIAMC.NS,Financial Services,2967.5,2,28,87.74,OK,Hits=MACoil+Reversal | Theme=#28
-STALKING,41,IOC.NS,Oil Gas & Consumable Fuels,147.3,2,25,86.75,OK,Hits=MACoil+ResilienceRS | Theme=#25
-STALKING,42,PWL.NS,Consumer Services,141.86,2,24,86.12,OK,Hits=Stage2+MeanRevPB | Theme=#24
-STALKING,43,ITCHOTELS.NS,Consumer Services,201.05,3,24,86.01,4+UP(4d),Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#24 | WARN:4+UP(4d)
-STALKING,44,TCS.NS,Information Technology,2518.9,3,42,85.12,OK,Hits=MACoil+MegaCap+ResilienceRS | Theme=#42
-STALKING,45,BHARATFORG.NS,Automobile and Auto Components,1829.4,2,19,84.83,OK,Hits=MACoil+Reversal | Theme=#19
-STALKING,46,GROWW.NS,Financial Services,249.0,3,28,84.42,CHASE(P+8d),Hits=Stage2+MegaCap+Reversal | Theme=#28 | WARN:CHASE(P+8d)
-STALKING,47,APLLTD.NS,Unclassified,1142.5,3,35,83.23,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB | Theme=#35 | WARN:CHASE(P+9d)
-STALKING,48,TATACAP.NS,Financial Services,342.0,2,28,83.11,OK,Hits=MACoil+Reversal | Theme=#28
-STALKING,49,SOLARINDS.NS,Chemicals,20400.0,2,30,82.28,OK,Hits=MACoil+ResilienceRS | Theme=#30
-STALKING,50,RELIGARE.NS,Unclassified,231.63,3,35,82.04,CHASE(P+3d),Hits=MACoil+Reversal+ResilienceRS | Theme=#35 | WARN:CHASE(P+3d)
-STALKING,51,GMMPFAUDLR.NS,Industrial Products,1441.2,2,27,81.94,OK,Hits=Stage2+HighADR | Theme=#27
-STALKING,52,DYNAMATECH.NS,Industrial Products,14716.0,2,27,81.36,OK,Hits=Stage2+MeanRevPB | Theme=#27
-STALKING,53,INOXINDIA.NS,Capital Goods,2658.8,3,44,81.22,CHASE(P+9d),Hits=Stage2+VCP+Reversal | Theme=#44 | WARN:CHASE(P+9d)
-STALKING,54,ECLERX.NS,Services,1652.4,3,33,80.1,CHASE(P+5d),Hits=MACoil+VCP+ResilienceRS | Theme=#33 | WARN:CHASE(P+5d)
-STALKING,55,KRISHNADEF.NS,Unclassified,1402.9,2,35,80.09,OK,Hits=Stage2+HighADR | Theme=#35
-STALKING,56,STLNETWORK.NS,Unclassified,42.62,3,35,80.09,20DMA-REJ,Hits=Stage2+HighADR+MeanRevPB | Theme=#35 | WARN:20DMA-REJ
-STALKING,57,JUBLINGREA.NS,Chemicals,625.05,3,30,78.99,CHASE(P+4d),Hits=MACoil+Reversal+ResilienceRS | Theme=#30 | WARN:CHASE(P+4d)
-STALKING,58,QUICKHEAL.NS,Software Products,217.46,3,36,78.64,CHASE(P+9d),Hits=Stage2+VCP+HighADR | Theme=#36 | WARN:CHASE(P+9d)
-STALKING,59,SHADOWFAX.NS,Unclassified,333.95,3,35,78.25,CHASE(P+9d),Hits=Stage2+VCP+IPO | Theme=#35 | WARN:CHASE(P+9d)
-STALKING,60,ENGINERSIN.NS,Construction,338.8,3,46,77.61,CHASE(P+7d),Hits=Stage2+VCP+ResilienceRS | Theme=#46 | WARN:CHASE(P+7d)
-STALKING,61,BBOX.NS,Information Technology,961.25,2,42,77.52,OK,Hits=Stage2+HighADR | Theme=#42
-STALKING,62,TALBROAUTO.NS,Unclassified,440.1,3,35,77.24,CHASE(P+5d),Hits=Stage2+VCP+MeanRevPB | Theme=#35 | WARN:CHASE(P+5d)
-STALKING,63,UNIMECH.NS,Unclassified,1935.9,3,35,76.41,CHASE(P+8d),Hits=Stage2+Reversal+MeanRevPB | Theme=#35 | WARN:CHASE(P+8d)
-STALKING,64,TITAN.NS,Consumer Durables,4721.0,2,48,73.6,OK,Hits=MACoil+MeanRevPB | Theme=#48
-STALKING,65,ICICIBANK.NS,Financial Services,1623.8,3,28,73.03,20DMA-REJ,Hits=MegaCap+Reversal+MeanRevPB | Theme=#28 | WARN:20DMA-REJ
-STALKING,66,TIMETECHNO.NS,Plastic Products - Industrial,199.5,3,23,72.5,20DMA-REJ,Hits=Stage2+MACoil+MeanRevPB | Theme=#23 | WARN:20DMA-REJ
-STALKING,67,BLSE.NS,IT Enabled Services,182.98,2,7,72.07,CHASE(P+9d),Hits=Stage2+VCP | Theme=#7 | WARN:CHASE(P+9d)
-STALKING,68,HINDPETRO.NS,Oil Gas & Consumable Fuels,394.95,2,25,71.38,4+UP(4d),Hits=MACoil+ResilienceRS | Theme=#25 | WARN:4+UP(4d)
-STALKING,69,ABDL.NS,Fast Moving Consumer Goods,852.4,2,39,71.3,OK,Hits=Stage2+MeanRevPB | Theme=#39
-STALKING,70,PVRINOX.NS,Media Entertainment & Publication,1616.3,2,43,68.62,OK,Hits=Stage2+Reversal | Theme=#43
-STALKING,71,NRBBEARING.NS,Auto Components & Equipments,508.85,2,4,67.58,CHASE(P+9d),Hits=Stage2+MeanRevPB | Theme=#4 | WARN:CHASE(P+9d)
-STALKING,72,KALYANKJIL.NS,Consumer Durables,694.75,3,48,65.67,CHASE(P+8d),Hits=Stage2+MegaCap+MeanRevPB | Theme=#48 | WARN:CHASE(P+8d)
-STALKING,73,THELEELA.NS,Hotels & Resorts,761.0,2,16,65.53,CHASE(P+9d),Hits=Stage2+MeanRevPB | Theme=#16 | WARN:CHASE(P+9d)
-STALKING,74,NHPC.NS,Power,77.5,2,31,65.18,OK,Hits=MACoil+Reversal | Theme=#31
-STALKING,75,HINDUNILVR.NS,Fast Moving Consumer Goods,2122.0,2,39,64.55,OK,Hits=MACoil+Reversal | Theme=#39
-STALKING,76,ROTO.NS,"Compressors, Pumps & Diesel Engines",71.75,2,21,64.54,20DMA-REJ,Hits=Stage2+HighADR | Theme=#21 | WARN:20DMA-REJ
-STALKING,77,ACMESOLAR.NS,Power,409.35,2,31,64.53,OK,Hits=Stage2+MeanRevPB | Theme=#31
-STALKING,78,INDIGO.NS,Services,5385.0,2,33,62.78,OK,Hits=Reversal+MeanRevPB | Theme=#33
-STALKING,79,SIGNATURE.NS,Realty,803.65,2,34,62.69,OK,Hits=MACoil+Reversal | Theme=#34
-STALKING,80,SANSERA.NS,Automobile and Auto Components,5486.9,2,19,62.61,CHASE(P+1d),Hits=Stage2+Reversal | Theme=#19 | WARN:CHASE(P+1d)
-STALKING,81,ARVIND.NS,Garments & Apparels,529.35,3,20,61.87,20DMA-REJ | CHASE(P+7d),Hits=Stage2+MACoil+MeanRevPB | Theme=#20 | WARN:20DMA-REJ | CHASE(P+7d)
-STALKING,82,INDUSINDBK.NS,Financial Services,1008.3,2,28,61.56,CHASE(P+8d),Hits=MACoil+MeanRevPB | Theme=#28 | WARN:CHASE(P+8d)
-STALKING,83,SETL.NS,Unclassified,529.4,2,35,61.03,CHASE(P+8d),Hits=Stage2+HighADR | Theme=#35 | WARN:CHASE(P+8d)
-STALKING,84,URBANCO.NS,Consumer Services,199.7,2,24,60.87,CHASE(P+7d),Hits=Stage2+MeanRevPB | Theme=#24 | WARN:CHASE(P+7d)
-STALKING,85,POWERGRID.NS,Power,272.9,1,31,60.8,OK,Hits=MACoil | Theme=#31
-STALKING,86,STARHEALTH.NS,Financial Services,619.8,2,28,60.78,CHASE(P+2d),Hits=Stage2+MeanRevPB | Theme=#28 | WARN:CHASE(P+2d)
-STALKING,87,PDSL.NS,Unclassified,432.85,2,35,60.34,OK,Hits=Stage2+VCP | Theme=#35
-STALKING,88,BAJAJHLDNG.NS,Financial Services,11548.0,3,28,59.96,20DMA-REJ,Hits=Stage2+MACoil+MeanRevPB | Theme=#28 | WARN:20DMA-REJ
-STALKING,89,ITC.NS,Fast Moving Consumer Goods,296.3,2,39,59.55,OK,Hits=MACoil+Reversal | Theme=#39
-STALKING,90,POONAWALLA.NS,Financial Services,525.55,2,28,58.67,CHASE(P+8d),Hits=Reversal+MeanRevPB | Theme=#28 | WARN:CHASE(P+8d)
-STALKING,91,SOLARA.NS,Unclassified,716.1,2,35,58.06,CHASE(P+9d),Hits=Stage2+MeanRevPB | Theme=#35 | WARN:CHASE(P+9d)
-STALKING,92,IDFCFIRSTB.NS,Financial Services,80.8,2,28,53.93,OK,Hits=MACoil+MeanRevPB | Theme=#28
-STALKING,93,LENSKART.NS,Consumer Services,721.0,1,24,53.16,OK,Hits=MeanRevPB | Theme=#24
-STALKING,94,KPRMILL.NS,Textiles,1225.8,2,41,52.87,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#41 | WARN:20DMA-REJ
-STALKING,95,VENUSPIPES.NS,Unclassified,1798.8,2,35,52.8,CHASE(P+6d),Hits=Stage2+MeanRevPB | Theme=#35 | WARN:CHASE(P+6d)
-STALKING,96,HMAAGRO.NS,Unclassified,34.22,2,35,52.75,OK,Hits=Stage2+HighADR | Theme=#35
-STALKING,97,POWERINDIA.NS,Capital Goods,30400.0,2,44,52.67,OK,Hits=MACoil+Reversal | Theme=#44
-STALKING,98,CYIENT.NS,Information Technology,1420.2,2,42,51.59,CHASE(P+5d),Hits=Stage2+MeanRevPB | Theme=#42 | WARN:CHASE(P+5d)
-STALKING,99,KMEW.NS,Unclassified,704.95,2,35,51.53,20DMA-REJ,Hits=Stage2+MeanRevPB | Theme=#35 | WARN:20DMA-REJ
-STALKING,100,SIEMENS.NS,Capital Goods,3745.4,1,44,51.01,OK,Hits=MACoil | Theme=#44
-STALKING,101,COFORGE.NS,Information Technology,2290.0,2,42,50.82,CHASE(P+8d),Hits=Reversal+MeanRevPB | Theme=#42 | WARN:CHASE(P+8d)
-STALKING,102,M&M.NS,Automobile and Auto Components,3402.9,2,19,49.91,20DMA-REJ,Hits=MACoil+MegaCap | Theme=#19 | WARN:20DMA-REJ
-STALKING,103,HARSHA.NS,Other Industrial Products,510.65,1,3,48.2,CHASE(P+5d),Hits=Stage2 | Theme=#3 | WARN:CHASE(P+5d)
-STALKING,104,CLEANMAX.NS,Power,1290.4,2,31,45.75,CHASE(P+6d),Hits=MACoil+IPO | Theme=#31 | WARN:CHASE(P+6d)
-STALKING,105,BANCOINDIA.NS,Unclassified,670.05,1,35,45.45,OK,Hits=Stage2 | Theme=#35
-STALKING,106,MARICO.NS,Fast Moving Consumer Goods,937.05,2,39,43.04,CHASE(P+8d),Hits=Reversal+MeanRevPB | Theme=#39 | WARN:CHASE(P+8d)
-STALKING,107,BHEL.NS,Capital Goods,443.25,2,44,42.25,CHASE(P+9d),Hits=Reversal+MeanRevPB | Theme=#44 | WARN:CHASE(P+9d)
-STALKING,108,BAJAJFINSV.NS,Financial Services,1819.7,1,28,42.02,OK,Hits=MACoil | Theme=#28
-STALKING,109,PERSISTENT.NS,Information Technology,6136.0,1,42,41.03,OK,Hits=MeanRevPB | Theme=#42
-STALKING,110,PGIL.NS,Garments & Apparels,1698.3,1,20,40.47,CHASE(P+7d),Hits=Stage2 | Theme=#20 | WARN:CHASE(P+7d)
-STALKING,111,BLS.NS,Consumer Services,278.2,1,24,38.86,CHASE(P+9d),Hits=VCP | Theme=#24 | WARN:CHASE(P+9d)
-STALKING,112,STYLEBAAZA.NS,Speciality Retail,510.95,2,50,38.71,CHASE(P+9d),Hits=Stage2+HighADR | Theme=#50 | WARN:CHASE(P+9d)
-STALKING,113,BBL.NS,Heavy Electrical Equipment,2771.8,1,12,38.36,CHASE(P+3d),Hits=MACoil | Theme=#12 | WARN:CHASE(P+3d)
-STALKING,114,ABREL.NS,Realty,1214.0,1,34,35.58,OK,Hits=MACoil | Theme=#34
-STALKING,115,BLUESTONE.NS,Unclassified,772.65,1,35,35.37,CHASE(P+3d),Hits=Stage2 | Theme=#35 | WARN:CHASE(P+3d)
-STALKING,116,CENTUM.NS,Unclassified,5112.2,1,35,34.42,CHASE(P+7d),Hits=Stage2 | Theme=#35 | WARN:CHASE(P+7d)
-STALKING,117,SHAILY.NS,Unclassified,3803.9,1,35,34.11,CHASE(P+7d),Hits=Stage2 | Theme=#35 | WARN:CHASE(P+7d)
-STALKING,118,HDFCAMC.NS,Financial Services,2639.0,1,28,34.03,20DMA-REJ,Hits=MACoil | Theme=#28 | WARN:20DMA-REJ
-STALKING,119,ALIVUS.NS,Unclassified,1530.6,1,35,33.4,CHASE(P+6d),Hits=Stage2 | Theme=#35 | WARN:CHASE(P+6d)
-STALKING,120,AARTIDRUGS.NS,Unclassified,514.7,1,35,32.54,20DMA-REJ,Hits=Stage2 | Theme=#35 | WARN:20DMA-REJ
-STALKING,121,ANANDRATHI.NS,Financial Services,2465.0,1,28,32.15,CHASE(P+8d),Hits=MeanRevPB | Theme=#28 | WARN:CHASE(P+8d)
-STALKING,122,COROMANDEL.NS,Chemicals,1986.8,1,30,32.03,20DMA-REJ,Hits=MACoil | Theme=#30 | WARN:20DMA-REJ
-STALKING,123,SHILPAMED.NS,Unclassified,933.6,2,35,30.13,20DMA-REJ | CHASE(P+8d),Hits=Stage2+MeanRevPB | Theme=#35 | WARN:20DMA-REJ | CHASE(P+8d)
-STALKING,124,JSWHL.NS,Unclassified,12285.0,1,35,29.69,CHASE(P+6d),Hits=MACoil | Theme=#35 | WARN:CHASE(P+6d)
-STALKING,125,ICIL.NS,Other Textile Products,666.45,1,38,28.81,20DMA-REJ,Hits=Stage2 | Theme=#38 | WARN:20DMA-REJ
-STALKING,126,AVALON.NS,Unclassified,2098.0,2,35,28.28,20DMA-REJ | CHASE(P+7d),Hits=Stage2+HighADR | Theme=#35 | WARN:20DMA-REJ | CHASE(P+7d)
-STALKING,127,TIMKEN.NS,Capital Goods,3170.0,1,44,27.21,CHASE(P+1d),Hits=MACoil | Theme=#44 | WARN:CHASE(P+1d)
-STALKING,128,MSUMI.NS,Automobile and Auto Components,40.87,1,19,26.84,20DMA-REJ,Hits=MACoil | Theme=#19 | WARN:20DMA-REJ
-STALKING,129,WAKEFIT.NS,Unclassified,139.4,1,35,26.43,CHASE(P+9d),Hits=MACoil | Theme=#35 | WARN:CHASE(P+9d)
-STALKING,130,SHARDAMOTR.NS,Unclassified,1107.5,1,35,20.81,20DMA-REJ,Hits=Stage2 | Theme=#35 | WARN:20DMA-REJ
-STALKING,131,MOTHERSON.NS,Automobile and Auto Components,165.24,1,19,20.72,20DMA-REJ,Hits=MeanRevPB | Theme=#19 | WARN:20DMA-REJ
-STALKING,132,SHUKRAMED.NS,Unclassified,100.98,1,35,19.09,CHASE(P+9d),Hits=VCP | Theme=#35 | WARN:CHASE(P+9d)
-STALKING,133,HDFCLIFE.NS,Financial Services,578.05,1,28,17.89,20DMA-REJ,Hits=MACoil | Theme=#28 | WARN:20DMA-REJ
-STALKING,134,NESTLEIND.NS,Fast Moving Consumer Goods,1290.1,1,39,13.63,20DMA-REJ,Hits=MACoil | Theme=#39 | WARN:20DMA-REJ
-STALKING,135,ARFIN.NS,Unclassified,113.87,1,35,3.93,20DMA-REJ | CHASE(P+7d),Hits=Stage2 | Theme=#35 | WARN:20DMA-REJ | CHASE(P+7d)
-STALKING,136,KDDL.NS,Unclassified,4301.0,1,35,2.26,20DMA-REJ,Hits=Stage2 | Theme=#35 | WARN:20DMA-REJ
-STALKING,137,LTTS.NS,Information Technology,4450.1,1,42,-2.99,20DMA-REJ | CHASE(P+5d),Hits=MeanRevPB | Theme=#42 | WARN:20DMA-REJ | CHASE(P+5d)
-EPISODIC_PIVOT,1,VSSL.NS,Iron & Steel Products,418.25,7,5,226.13,OK,Hits=Stage2+VCP+PocketPivot+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#5
-EPISODIC_PIVOT,2,KSHINTL.NS,Cables - Electricals,1130.3,7,8,220.2,OK,Hits=Stage2+VCP+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#8
-EPISODIC_PIVOT,3,AEQUS.NS,Aerospace & Defense,239.94,6,11,190.61,OK,Hits=Stage2+MACoil+VCP+PocketPivot+ResilienceRS+MeanRevPB | Theme=#11
-EPISODIC_PIVOT,4,PARAGMILK.NS,Dairy Products,362.85,6,18,187.54,OK,Hits=Stage2+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#18
-EPISODIC_PIVOT,5,FLUOROCHEM.NS,Chemicals,5605.5,6,30,187.19,OK,Hits=Stage2+VCP+PocketPivot+Reversal+ResilienceRS+MeanRevPB | Theme=#30
-EPISODIC_PIVOT,6,EICHERMOT.NS,Automobile and Auto Components,8485.5,5,19,170.0,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#19
-EPISODIC_PIVOT,7,GRASIM.NS,Construction Materials,3176.0,6,40,168.05,OK,Hits=MACoil+PocketPivot+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#40
-EPISODIC_PIVOT,8,QPOWER.NS,Heavy Electrical Equipment,1692.1,5,12,165.18,OK,Hits=Stage2+VCP+Reversal+MeanRevPB+IntradayRev | Theme=#12
-EPISODIC_PIVOT,9,SPAL.NS,Garments & Apparels,225.45,6,20,162.29,CHASE(P+9d),Hits=Stage2+VCP+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#20 | WARN:CHASE(P+9d)
-EPISODIC_PIVOT,10,BECTORFOOD.NS,Packaged Foods,221.79,5,26,159.04,OK,Hits=Stage2+MACoil+Reversal+MeanRevPB+IntradayRev | Theme=#26
-EPISODIC_PIVOT,11,RBLBANK.NS,Financial Services,408.4,5,28,159.0,OK,Hits=Stage2+MACoil+Reversal+MeanRevPB+IntradayRev | Theme=#28
-EPISODIC_PIVOT,12,AXISBANK.NS,Financial Services,1401.7,6,28,156.43,4+UP(4d),Hits=MACoil+MegaCap+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#28 | WARN:4+UP(4d)
-EPISODIC_PIVOT,13,ANGELONE.NS,Financial Services,388.8,5,28,156.33,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#28
-EPISODIC_PIVOT,14,ABB.NS,Capital Goods,7599.0,5,44,155.61,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#44
-EPISODIC_PIVOT,15,ICICIGI.NS,Financial Services,1733.3,5,28,154.87,OK,Hits=MACoil+PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#28
-EPISODIC_PIVOT,16,MRF.NS,Automobile and Auto Components,135025.0,5,19,149.64,4+UP(6d),Hits=MACoil+PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#19 | WARN:4+UP(6d)
-EPISODIC_PIVOT,17,PTCIL.NS,Capital Goods,25705.0,5,44,149.44,OK,Hits=Stage2+VCP+PocketPivot+Reversal+MeanRevPB | Theme=#44
-EPISODIC_PIVOT,18,GOKEX.NS,Garments & Apparels,940.1,4,20,145.32,OK,Hits=VCP+Reversal+ResilienceRS+IntradayRev | Theme=#20
-EPISODIC_PIVOT,19,ABCAPITAL.NS,Financial Services,408.2,5,28,143.69,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#28
-EPISODIC_PIVOT,20,MOTILALOFS.NS,Financial Services,1352.0,4,28,141.3,OK,Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#28
-EPISODIC_PIVOT,21,BAJAJ-AUTO.NS,Automobile and Auto Components,10840.0,4,19,141.09,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#19
-EPISODIC_PIVOT,22,BELRISE.NS,Automobile and Auto Components,280.18,5,19,140.64,CHASE(P+7d),Hits=Stage2+Reversal+ResilienceRS+IntradayRev+PEG_Delayed | Theme=#19 | WARN:CHASE(P+7d)
-EPISODIC_PIVOT,23,EXIDEIND.NS,Automobile and Auto Components,408.55,5,19,140.22,CHASE(P+4d),Hits=MACoil+PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#19 | WARN:CHASE(P+4d)
-EPISODIC_PIVOT,24,ARROWGREEN.NS,Packaging,694.0,5,15,138.72,CHASE(P+9d),Hits=Stage2+PocketPivot+HighADR+Reversal+MeanRevPB | Theme=#15 | WARN:CHASE(P+9d)
-EPISODIC_PIVOT,25,UNOMINDA.NS,Automobile and Auto Components,1420.0,4,19,137.11,OK,Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#19
-EPISODIC_PIVOT,26,NELCAST.NS,Unclassified,214.36,4,35,136.08,OK,Hits=Stage2+PocketPivot+HighADR+ResilienceRS | Theme=#35
-EPISODIC_PIVOT,27,KWIL.NS,Unclassified,43.51,4,35,135.52,OK,Hits=IPO+Reversal+ResilienceRS+IntradayRev | Theme=#35
-EPISODIC_PIVOT,28,KFINTECH.NS,Financial Services,1000.2,4,28,135.43,OK,Hits=MACoil+PocketPivot+ResilienceRS+MeanRevPB | Theme=#28
-EPISODIC_PIVOT,29,PRESTIGE.NS,Realty,1670.0,5,34,131.29,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#34
-EPISODIC_PIVOT,30,AEROFLEX.NS,Unclassified,499.4,4,35,129.83,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35
-EPISODIC_PIVOT,31,DELHIVERY.NS,Services,464.0,4,33,129.74,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#33
-EPISODIC_PIVOT,32,ABSLAMC.NS,Financial Services,918.45,4,28,128.61,OK,Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#28
-EPISODIC_PIVOT,33,PARAS.NS,Unclassified,1481.7,5,35,126.33,CHASE(P+6d),Hits=Stage2+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#35 | WARN:CHASE(P+6d)
-EPISODIC_PIVOT,34,PIDILITIND.NS,Chemicals,1589.1,4,30,125.74,OK,Hits=MACoil+Reversal+MeanRevPB+IntradayRev | Theme=#30
-EPISODIC_PIVOT,35,PROTEAN.NS,Unclassified,690.7,4,35,125.68,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35
-EPISODIC_PIVOT,36,IDEAFORGE.NS,Unclassified,820.5,4,35,123.29,OK,Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#35
-EPISODIC_PIVOT,37,ETERNAL.NS,Consumer Services,417.0,4,24,123.05,4+UP(4d),Hits=MegaCap+Reversal+ResilienceRS+IntradayRev | Theme=#24 | WARN:4+UP(4d)
-EPISODIC_PIVOT,38,DMART.NS,Consumer Services,3520.0,4,24,121.2,OK,Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#24
-EPISODIC_PIVOT,39,ARIS.NS,Other Construction Materials,187.16,4,47,119.72,OK,Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#47
-EPISODIC_PIVOT,40,FORCEMOT.NS,Automobile and Auto Components,27200.0,4,19,118.77,CHASE(P+6d),Hits=VCP+Reversal+ResilienceRS+IntradayRev | Theme=#19 | WARN:CHASE(P+6d)
-EPISODIC_PIVOT,41,DLF.NS,Realty,788.15,4,34,118.65,OK,Hits=Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#34
-EPISODIC_PIVOT,42,ACE.NS,Capital Goods,1359.0,5,44,118.11,CHASE(P+8d),Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#44 | WARN:CHASE(P+8d)
-EPISODIC_PIVOT,43,MINDACORP.NS,Automobile and Auto Components,816.2,4,19,116.66,CHASE(P+8d),Hits=Stage2+VCP+Reversal+IntradayRev | Theme=#19 | WARN:CHASE(P+8d)
-EPISODIC_PIVOT,44,FINEORG.NS,Specialty Chemicals,6966.0,4,13,116.62,CHASE(P+4d),Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#13 | WARN:CHASE(P+4d)
-EPISODIC_PIVOT,45,WELSPUNLIV.NS,Textiles,271.65,4,41,116.03,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#41
-EPISODIC_PIVOT,46,SBIN.NS,Financial Services,1083.0,4,28,112.05,OK,Hits=MACoil+MegaCap+Reversal+IntradayRev | Theme=#28
-EPISODIC_PIVOT,47,APOLLOTYRE.NS,Automobile and Auto Components,429.85,3,19,110.59,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#19
-EPISODIC_PIVOT,48,PHOENIXLTD.NS,Realty,2402.3,3,34,110.15,OK,Hits=Stage2+PocketPivot+ResilienceRS | Theme=#34
-EPISODIC_PIVOT,49,TRENT.NS,Consumer Services,3378.0,3,24,109.91,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#24
-EPISODIC_PIVOT,50,PETRONET.NS,Oil Gas & Consumable Fuels,336.95,3,25,109.47,OK,Hits=Reversal+MeanRevPB+IntradayRev | Theme=#25
-EPISODIC_PIVOT,51,SYMBIOTEC.NS,Unclassified,1746.4,4,35,108.79,CHASE(P+4d),Hits=IPO+Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:CHASE(P+4d)
-EPISODIC_PIVOT,52,INDHOTEL.NS,Consumer Services,925.3,3,24,108.23,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#24
-EPISODIC_PIVOT,53,HSCL.NS,Chemicals,566.95,3,30,107.28,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#30
-EPISODIC_PIVOT,54,DIACABS.NS,Unclassified,386.2,3,35,107.25,OK,Hits=Stage2+Reversal+IntradayRev | Theme=#35
-EPISODIC_PIVOT,55,AKUMS.NS,Unclassified,906.9,4,35,106.36,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35 | WARN:CHASE(P+9d)
-EPISODIC_PIVOT,56,KITEX.NS,Unclassified,175.16,3,35,105.09,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#35
-EPISODIC_PIVOT,57,BAJFINANCE.NS,Financial Services,1104.1,4,28,104.53,CHASE(P+1d),Hits=MACoil+MegaCap+MeanRevPB+IntradayRev | Theme=#28 | WARN:CHASE(P+1d)
-EPISODIC_PIVOT,58,MFSL.NS,Financial Services,1417.2,3,28,104.42,OK,Hits=MACoil+PocketPivot+ResilienceRS | Theme=#28
-EPISODIC_PIVOT,59,LUMAXTECH.NS,Auto Components & Equipments,2879.9,4,4,104.23,4+UP(6d) | CHASE(P+5d),Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#4 | WARN:4+UP(6d) | CHASE(P+5d)
-EPISODIC_PIVOT,60,DEEPAKFERT.NS,Chemicals,1368.8,4,30,103.26,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#30
-EPISODIC_PIVOT,61,ZENSARTECH.NS,Information Technology,557.45,3,42,102.02,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#42
-EPISODIC_PIVOT,62,TECHM.NS,Information Technology,918.0,4,42,101.02,4+UP(4d),Hits=MegaCap+Reversal+MeanRevPB+IntradayRev | Theme=#42 | WARN:4+UP(4d)
-EPISODIC_PIVOT,63,ENRIN.NS,Capital Goods,3318.0,3,44,99.59,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#44
-EPISODIC_PIVOT,64,EMAMILTD.NS,Fast Moving Consumer Goods,436.8,4,39,99.39,CHASE(P+2d),Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#39 | WARN:CHASE(P+2d)
-EPISODIC_PIVOT,65,BANKINDIA.NS,Financial Services,160.2,3,28,97.5,OK,Hits=VCP+Reversal+IntradayRev | Theme=#28
-EPISODIC_PIVOT,66,SHALPAINTS.NS,Unclassified,115.27,4,35,96.61,CHASE(P+7d),Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#35 | WARN:CHASE(P+7d)
-EPISODIC_PIVOT,67,CRAFTSMAN.NS,Automobile and Auto Components,14193.0,2,19,96.29,OK,Hits=PocketPivot+ResilienceRS | Theme=#19
-EPISODIC_PIVOT,68,SONACOMS.NS,Automobile and Auto Components,1034.0,2,19,93.36,OK,Hits=PocketPivot+ResilienceRS | Theme=#19
-EPISODIC_PIVOT,69,PNB.NS,Financial Services,143.55,3,28,92.33,OK,Hits=Reversal+MeanRevPB+IntradayRev | Theme=#28
-EPISODIC_PIVOT,70,SCPL.NS,Unclassified,1029.9,4,35,91.1,4+UP(6d) | CHASE(P+8d),Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:4+UP(6d) | CHASE(P+8d)
-EPISODIC_PIVOT,71,BEL.NS,Capital Goods,406.3,3,44,86.07,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#44
-EPISODIC_PIVOT,72,CHALET.NS,Unclassified,954.35,3,35,84.88,CHASE(P+8d),Hits=Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:CHASE(P+8d)
-EPISODIC_PIVOT,73,POLICYBZR.NS,Financial Services,1266.5,3,28,84.05,CHASE(P+1d),Hits=VCP+Reversal+IntradayRev | Theme=#28 | WARN:CHASE(P+1d)
-EPISODIC_PIVOT,74,MPIMANIPAL.NS,Financial Technology (Fintech),321.25,2,29,82.72,OK,Hits=PocketPivot+ResilienceRS | Theme=#29
-EPISODIC_PIVOT,75,EXICOM.NS,Unclassified,134.63,2,35,80.09,OK,Hits=Reversal+IntradayRev | Theme=#35
-EPISODIC_PIVOT,76,JAINREC.NS,Metals & Mining,300.55,3,45,75.85,CHASE(P+2d),Hits=Reversal+ResilienceRS+IntradayRev | Theme=#45 | WARN:CHASE(P+2d)
-EPISODIC_PIVOT,77,AUBANK.NS,Financial Services,965.5,2,28,73.62,OK,Hits=MACoil+IntradayRev | Theme=#28
-EPISODIC_PIVOT,78,ENDURANCE.NS,Automobile and Auto Components,3148.6,3,19,71.92,4+UP(4d) | CHASE(P+2d),Hits=Reversal+ResilienceRS+IntradayRev | Theme=#19 | WARN:4+UP(4d) | CHASE(P+2d)
-EPISODIC_PIVOT,79,MAZDOCK.NS,Capital Goods,1876.5,2,44,64.36,OK,Hits=Reversal+IntradayRev | Theme=#44
-EPISODIC_PIVOT,80,TORNTPOWER.NS,Power,1212.0,2,31,61.84,4+UP(4d),Hits=PocketPivot+ResilienceRS | Theme=#31 | WARN:4+UP(4d)
-EPISODIC_PIVOT,81,AETHER.NS,Chemicals,2150.0,2,30,61.01,CHASE(P+7d),Hits=PocketPivot+ResilienceRS | Theme=#30 | WARN:CHASE(P+7d)
-EPISODIC_PIVOT,82,DOMS.NS,Fast Moving Consumer Goods,2152.2,3,39,59.66,CHASE(P+8d),Hits=MACoil+Reversal+IntradayRev | Theme=#39 | WARN:CHASE(P+8d)
-EPISODIC_PIVOT,83,SJVN.NS,Power,57.52,2,31,55.81,CHASE(P+6d),Hits=Reversal+IntradayRev | Theme=#31 | WARN:CHASE(P+6d)
-EPISODIC_PIVOT,84,HTEL.NS,Unclassified,76.82,2,35,55.69,CHASE(P+8d),Hits=Reversal+IntradayRev | Theme=#35 | WARN:CHASE(P+8d)
-EPISODIC_PIVOT,85,BANKBARODA.NS,Financial Services,289.55,2,28,54.34,CHASE(P+8d),Hits=Reversal+IntradayRev | Theme=#28 | WARN:CHASE(P+8d)
-EPISODIC_PIVOT,86,CROMPTON.NS,Consumer Durables,213.17,2,48,45.67,CHASE(P+7d),Hits=Reversal+IntradayRev | Theme=#48 | WARN:CHASE(P+7d)
-EPISODIC_PIVOT,87,POLYCAB.NS,Capital Goods,7300.0,1,44,11.15,20DMA-REJ,Hits=GapUpEP | Theme=#44 | WARN:20DMA-REJ
-TOP_5_THEME,4,Auto Components & Equipments,Auto Components & Equipments,,5,4,0.904,OK,100.0% >50D | 100.0% >20D
-TOP_5_THEME,7,IT Enabled Services,IT Enabled Services,,6,7,0.8467,OK,83.3% >50D | 100.0% >20D
-TOP_5_THEME,11,Aerospace & Defense,Aerospace & Defense,,5,11,0.79,OK,40.0% >50D | 60.0% >20D
-TOP_5_THEME,19,Automobile and Auto Components,Automobile and Auto Components,,37,19,0.66,OK,64.9% >50D | 48.6% >20D
-TOP_5_THEME,20,Garments & Apparels,Garments & Apparels,,5,20,0.648,OK,80.0% >50D | 60.0% >20D
+FOCUS,1,RKFORGE.NS,Automobile and Auto Components,915.15,3,21,118.47,OK,Hits=Stage2+VCP+ResilienceRS | Theme=#21
+STALKING,1,CHEMPLASTS.NS,Specialty Chemicals,343.7,6,8,197.56,OK,Hits=Stage2+VCP+PocketPivot+HighADR+ResilienceRS+MeanRevPB | Theme=#8
+STALKING,2,MEESHO.NS,Consumer Services,277.95,5,19,163.83,OK,Hits=Stage2+VCP+PocketPivot+ResilienceRS+MeanRevPB | Theme=#19
+STALKING,3,RPEL.NS,Electrodes & Refractories,2024.1,5,18,159.75,OK,Hits=Stage2+HighADR+ResilienceRS+MeanRevPB+HighADR_InsideDay | Theme=#18
+STALKING,4,BBOX.NS,Information Technology,1023.4,5,38,152.87,OK,Hits=Stage2+VCP+HighADR+Reversal+MeanRevPB | Theme=#38
+STALKING,5,TIMETECHNO.NS,Plastic Products - Industrial,202.47,5,16,151.0,OK,Hits=Stage2+MACoil+Reversal+ResilienceRS+MeanRevPB | Theme=#16
+STALKING,6,AMAGI.NS,IT Enabled Services,599.3,5,6,150.97,4+UP(4d),Hits=Stage2+MACoil+VCP+IPO+ResilienceRS | Theme=#6 | WARN:4+UP(4d)
+STALKING,7,PTCIL.NS,Capital Goods,25670.0,5,36,145.54,OK,Hits=Stage2+VCP+Reversal+MeanRevPB+HighADR_InsideDay | Theme=#36
+STALKING,8,BBL.NS,Heavy Electrical Equipment,2839.6,5,10,140.76,CHASE(P+4d),Hits=Stage2+MACoil+Reversal+ResilienceRS+HighADR_InsideDay | Theme=#10 | WARN:CHASE(P+4d)
+STALKING,9,AEQUS.NS,Aerospace & Defense,237.04,4,12,139.94,OK,Hits=Stage2+MACoil+VCP+MeanRevPB | Theme=#12
+STALKING,10,MTARTECH.NS,Capital Goods,7188.0,4,36,131.87,OK,Hits=Stage2+MACoil+Reversal+MeanRevPB | Theme=#36
+STALKING,11,SYRMA.NS,Capital Goods,1651.5,4,36,130.72,OK,Hits=Stage2+Reversal+MeanRevPB+HighADR_InsideDay | Theme=#36
+STALKING,12,LT.NS,Construction,4200.0,4,40,130.43,OK,Hits=MACoil+MegaCap+Reversal+MeanRevPB | Theme=#40
+STALKING,13,LODHA.NS,Realty,1280.0,4,33,128.63,OK,Hits=Stage2+VCP+PocketPivot+ResilienceRS | Theme=#33
+STALKING,14,EMUDHRA.NS,IT Enabled Services,619.45,3,6,126.1,OK,Hits=VCP+Reversal+ResilienceRS | Theme=#6
+STALKING,15,BALRAMCHIN.NS,Fast Moving Consumer Goods,688.4,4,34,124.54,OK,Hits=Stage2+MACoil+PocketPivot+ResilienceRS | Theme=#34
+STALKING,16,THELEELA.NS,Hotels & Resorts,779.5,4,3,121.47,CHASE(P+9d),Hits=Stage2+VCP+ResilienceRS+MeanRevPB | Theme=#3 | WARN:CHASE(P+9d)
+STALKING,17,ARMEE.NS,IT Enabled Services,338.7,4,6,120.32,CHASE(P+9d),Hits=VCP+PocketPivot+IPO+Reversal | Theme=#6 | WARN:CHASE(P+9d)
+STALKING,18,GABRIEL.NS,Automobile and Auto Components,1545.4,4,21,117.83,4+UP(4d),Hits=Stage2+PocketPivot+Reversal+ResilienceRS | Theme=#21 | WARN:4+UP(4d)
+STALKING,19,ASTRAMICRO.NS,Aerospace & Defense,1870.7,4,12,117.2,CHASE(P+4d),Hits=Stage2+VCP+ResilienceRS+HighADR_InsideDay | Theme=#12 | WARN:CHASE(P+4d)
+STALKING,20,SAMBHV.NS,Iron & Steel Products,183.0,3,13,116.79,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#13
+STALKING,21,360ONE.NS,Financial Services,1285.0,3,24,113.12,OK,Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#24
+STALKING,22,JYOTICNC.NS,Capital Goods,1229.8,4,36,112.97,4+UP(4d),Hits=Stage2+VCP+PocketPivot+ResilienceRS | Theme=#36 | WARN:4+UP(4d)
+STALKING,23,FLUOROCHEM.NS,Chemicals,5527.1,3,29,110.41,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#29
+STALKING,24,TEXRAIL.NS,Railway Wagons,115.45,4,25,109.07,OK,Hits=Stage2+MACoil+ResilienceRS+MeanRevPB | Theme=#25
+STALKING,25,GALAPREC.NS,Industrial Products,1344.9,4,31,108.96,CHASE(P+3d),Hits=Stage2+HighADR+Reversal+MeanRevPB | Theme=#31 | WARN:CHASE(P+3d)
+STALKING,26,GREAVESCOT.NS,"Compressors, Pumps & Diesel Engines",361.95,4,20,108.14,CHASE(P+9d),Hits=Stage2+VCP+HighADR+MeanRevPB | Theme=#20 | WARN:CHASE(P+9d)
+STALKING,27,DATAPATTNS.NS,Capital Goods,5075.0,4,36,107.83,CHASE(P+7d),Hits=Stage2+MegaCap+MeanRevPB+HighADR_InsideDay | Theme=#36 | WARN:CHASE(P+7d)
+STALKING,28,BOSCHLTD.NS,Automobile and Auto Components,2855.0,4,21,107.11,CHASE(P+8d),Hits=Stage2+VCP+MegaCap+MeanRevPB | Theme=#21 | WARN:CHASE(P+8d)
+STALKING,29,CEMPRO.NS,Construction,1355.6,3,40,107.06,OK,Hits=Stage2+VCP+MeanRevPB | Theme=#40
+STALKING,30,KOTAKBANK.NS,Financial Services,521.7,3,24,106.85,OK,Hits=MegaCap+ResilienceRS+MeanRevPB | Theme=#24
+STALKING,31,BSE.NS,Financial Services,4149.9,4,24,106.44,CHASE(P+8d),Hits=Stage2+MegaCap+Reversal+MeanRevPB | Theme=#24 | WARN:CHASE(P+8d)
+STALKING,32,HONASA.NS,Fast Moving Consumer Goods,582.0,4,34,105.41,CHASE(P+8d),Hits=Stage2+VCP+Reversal+ResilienceRS | Theme=#34 | WARN:CHASE(P+8d)
+STALKING,33,CPPLUS.NS,Capital Goods,4579.5,4,36,101.37,CHASE(P+1d),Hits=Stage2+VCP+MeanRevPB+HighADR_InsideDay | Theme=#36 | WARN:CHASE(P+1d)
+STALKING,34,MCX.NS,Financial Services,3908.5,3,24,100.22,OK,Hits=Stage2+MegaCap+MeanRevPB | Theme=#24
+STALKING,35,BEML.NS,Capital Goods,2382.0,3,36,99.3,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#36
+STALKING,36,SHRIPISTON.NS,Automobile and Auto Components,4750.5,3,21,99.17,4+UP(6d),Hits=Stage2+Reversal+ResilienceRS | Theme=#21 | WARN:4+UP(6d)
+STALKING,37,HCLTECH.NS,Information Technology,1434.5,3,38,99.12,OK,Hits=Stage2+ResilienceRS+MeanRevPB | Theme=#38
+STALKING,38,WELCORP.NS,Capital Goods,2345.0,3,36,98.28,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#36
+STALKING,39,IGIL.NS,Services,457.85,3,30,96.87,OK,Hits=Stage2+MeanRevPB+HighADR_InsideDay | Theme=#30
+STALKING,40,ABDL.NS,Fast Moving Consumer Goods,850.25,3,34,95.26,OK,Hits=Stage2+Reversal+MeanRevPB | Theme=#34
+STALKING,41,AEGISVOPAK.NS,Oil Gas & Consumable Fuels,311.75,2,23,90.89,OK,Hits=Stage2+MeanRevPB | Theme=#23
+STALKING,42,ICICIAMC.NS,Financial Services,2967.5,2,24,88.94,OK,Hits=MACoil+Reversal | Theme=#24
+STALKING,43,ATHERENERG.NS,Automobile and Auto Components,2097.7,3,21,88.04,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB | Theme=#21 | WARN:CHASE(P+9d)
+STALKING,44,PWL.NS,Consumer Services,141.86,2,19,87.87,OK,Hits=Stage2+MeanRevPB | Theme=#19
+STALKING,45,ITCHOTELS.NS,Consumer Services,201.05,3,19,87.76,4+UP(4d),Hits=Reversal+ResilienceRS+MeanRevPB | Theme=#19 | WARN:4+UP(4d)
+STALKING,46,IOC.NS,Oil Gas & Consumable Fuels,147.3,2,23,87.09,OK,Hits=MACoil+ResilienceRS | Theme=#23
+STALKING,47,KFINTECH.NS,Financial Services,995.0,2,24,86.35,OK,Hits=MACoil+MeanRevPB | Theme=#24
+STALKING,48,TCS.NS,Information Technology,2518.9,3,38,85.97,OK,Hits=MACoil+MegaCap+ResilienceRS | Theme=#38
+STALKING,49,PHOENIXLTD.NS,Realty,2414.5,2,33,85.64,OK,Hits=Stage2+ResilienceRS | Theme=#33
+STALKING,50,GROWW.NS,Financial Services,249.0,3,24,85.62,CHASE(P+8d),Hits=Stage2+MegaCap+Reversal | Theme=#24 | WARN:CHASE(P+8d)
+STALKING,51,ARIS.NS,Other Construction Materials,180.79,3,48,84.12,OK,Hits=Stage2+HighADR+HighADR_InsideDay | Theme=#48
+STALKING,52,INOXINDIA.NS,Capital Goods,2658.8,3,36,83.88,CHASE(P+9d),Hits=Stage2+VCP+Reversal | Theme=#36 | WARN:CHASE(P+9d)
+STALKING,53,SETL.NS,Unclassified,502.95,3,35,83.6,CHASE(P+9d),Hits=Stage2+HighADR+MeanRevPB | Theme=#35 | WARN:CHASE(P+9d)
+STALKING,54,BHARATFORG.NS,Automobile and Auto Components,1829.4,2,21,83.47,OK,Hits=MACoil+Reversal | Theme=#21
+STALKING,55,SHAILY.NS,Unclassified,3785.7,3,35,83.29,CHASE(P+8d),Hits=Stage2+Reversal+MeanRevPB | Theme=#35 | WARN:CHASE(P+8d)
+STALKING,56,APLLTD.NS,Unclassified,1142.5,3,35,82.4,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB | Theme=#35 | WARN:CHASE(P+9d)
+STALKING,57,ECLERX.NS,Services,1652.4,3,30,80.71,CHASE(P+5d),Hits=MACoil+VCP+ResilienceRS | Theme=#30 | WARN:CHASE(P+5d)
+STALKING,58,QUICKHEAL.NS,Software Products,217.46,3,32,79.64,CHASE(P+9d),Hits=Stage2+VCP+HighADR | Theme=#32 | WARN:CHASE(P+9d)
+STALKING,59,GMMPFAUDLR.NS,Industrial Products,1441.2,2,31,79.45,OK,Hits=Stage2+HighADR | Theme=#31
+STALKING,60,ENGINERSIN.NS,Construction,338.8,3,40,79.29,CHASE(P+7d),Hits=Stage2+VCP+ResilienceRS | Theme=#40 | WARN:CHASE(P+7d)
+STALKING,61,STAR.NS,Unclassified,992.15,2,35,79.26,OK,Hits=MACoil+ResilienceRS | Theme=#35
+STALKING,62,JUBLINGREA.NS,Chemicals,625.05,3,29,78.75,CHASE(P+4d),Hits=MACoil+Reversal+ResilienceRS | Theme=#29 | WARN:CHASE(P+4d)
+STALKING,63,MOTHERSON.NS,Automobile and Auto Components,164.46,2,21,78.61,OK,Hits=Reversal+MeanRevPB | Theme=#21
+STALKING,64,FRACTAL.NS,Information Technology,849.9,2,38,78.45,OK,Hits=MACoil+IPO | Theme=#38
+STALKING,65,SOLARINDS.NS,Chemicals,20250.0,2,29,77.87,OK,Hits=MACoil+MeanRevPB | Theme=#29
+STALKING,66,SHADOWFAX.NS,Unclassified,333.95,3,35,77.42,CHASE(P+9d),Hits=Stage2+VCP+IPO | Theme=#35 | WARN:CHASE(P+9d)
+STALKING,67,BAJAJFINSV.NS,Financial Services,1822.7,2,24,77.28,OK,Hits=MACoil+Reversal | Theme=#24
+STALKING,68,ARFIN.NS,Unclassified,117.85,3,35,76.94,CHASE(P+8d),Hits=Stage2+VCP+MeanRevPB | Theme=#35 | WARN:CHASE(P+8d)
+STALKING,69,TALBROAUTO.NS,Unclassified,439.55,3,35,76.92,CHASE(P+6d),Hits=Stage2+VCP+MeanRevPB | Theme=#35 | WARN:CHASE(P+6d)
+STALKING,70,CYIENT.NS,Information Technology,1433.9,3,38,76.44,CHASE(P+6d),Hits=Stage2+VCP+MeanRevPB | Theme=#38 | WARN:CHASE(P+6d)
+STALKING,71,UNIMECH.NS,Unclassified,1935.9,3,35,75.58,CHASE(P+8d),Hits=Stage2+Reversal+MeanRevPB | Theme=#35 | WARN:CHASE(P+8d)
+STALKING,72,TITAN.NS,Consumer Durables,4721.0,2,43,74.77,OK,Hits=MACoil+MeanRevPB | Theme=#43
+STALKING,73,ICICIBANK.NS,Financial Services,1623.8,3,24,74.22,20DMA-REJ,Hits=MegaCap+Reversal+MeanRevPB | Theme=#24 | WARN:20DMA-REJ
+STALKING,74,SJS.NS,Auto Components & Equipments,2229.3,2,5,72.45,CHASE(P+5d),Hits=MACoil+Reversal | Theme=#5 | WARN:CHASE(P+5d)
+STALKING,75,BLSE.NS,IT Enabled Services,182.98,2,6,72.39,CHASE(P+9d),Hits=Stage2+VCP | Theme=#6 | WARN:CHASE(P+9d)
+STALKING,76,SEDEMAC.NS,Auto Components & Equipments,3754.7,2,5,72.03,CHASE(P+9d),Hits=VCP+IPO | Theme=#5 | WARN:CHASE(P+9d)
+STALKING,77,GRASIM.NS,Construction Materials,3120.2,2,42,69.31,OK,Hits=MACoil+MeanRevPB | Theme=#42
+STALKING,78,KALYANKJIL.NS,Consumer Durables,694.75,3,43,66.84,CHASE(P+8d),Hits=Stage2+MegaCap+MeanRevPB | Theme=#43 | WARN:CHASE(P+8d)
+STALKING,79,HINDUNILVR.NS,Fast Moving Consumer Goods,2122.0,2,34,65.94,OK,Hits=MACoil+Reversal | Theme=#34
+STALKING,80,NHPC.NS,Power,77.5,2,28,65.83,OK,Hits=MACoil+Reversal | Theme=#28
+STALKING,81,ACMESOLAR.NS,Power,409.35,2,28,65.19,OK,Hits=Stage2+MeanRevPB | Theme=#28
+STALKING,82,INDIGO.NS,Services,5385.0,2,30,63.39,OK,Hits=Reversal+MeanRevPB | Theme=#30
+STALKING,83,PGIL.NS,Garments & Apparels,1666.1,2,22,63.21,CHASE(P+8d),Hits=Stage2+MeanRevPB | Theme=#22 | WARN:CHASE(P+8d)
+STALKING,84,INDUSINDBK.NS,Financial Services,1008.3,2,24,62.76,CHASE(P+8d),Hits=MACoil+MeanRevPB | Theme=#24 | WARN:CHASE(P+8d)
+STALKING,85,POWERGRID.NS,Power,272.9,1,28,61.46,OK,Hits=MACoil | Theme=#28
+STALKING,86,SANSERA.NS,Automobile and Auto Components,5486.9,2,21,61.24,CHASE(P+1d),Hits=Stage2+Reversal | Theme=#21 | WARN:CHASE(P+1d)
+STALKING,87,ITC.NS,Fast Moving Consumer Goods,296.3,2,34,60.94,OK,Hits=MACoil+Reversal | Theme=#34
+STALKING,88,AETHER.NS,Chemicals,2109.7,2,29,60.34,CHASE(P+8d),Hits=VCP+Reversal | Theme=#29 | WARN:CHASE(P+8d)
+STALKING,89,CENTUM.NS,Unclassified,5095.5,2,35,58.06,CHASE(P+8d),Hits=Stage2+Reversal | Theme=#35 | WARN:CHASE(P+8d)
+STALKING,90,COROMANDEL.NS,Chemicals,1984.0,1,29,57.93,OK,Hits=MACoil | Theme=#29
+STALKING,91,MFSL.NS,Financial Services,1407.4,1,24,56.8,OK,Hits=MACoil | Theme=#24
+STALKING,92,GODREJIND.NS,Diversified,1031.6,2,44,56.04,OK,Hits=MACoil+Reversal | Theme=#44
+STALKING,93,POWERINDIA.NS,Capital Goods,30400.0,2,36,55.33,OK,Hits=MACoil+Reversal | Theme=#36
+STALKING,94,IDFCFIRSTB.NS,Financial Services,80.8,2,24,55.12,OK,Hits=MACoil+MeanRevPB | Theme=#24
+STALKING,95,LENSKART.NS,Consumer Services,721.0,1,19,54.92,OK,Hits=MeanRevPB | Theme=#19
+STALKING,96,AARTIDRUGS.NS,Unclassified,507.35,1,35,54.8,OK,Hits=Stage2 | Theme=#35
+STALKING,97,INDIGOPNTS.NS,Unclassified,1070.15,1,35,54.26,OK,Hits=MACoil | Theme=#35
+STALKING,98,COFORGE.NS,Information Technology,2290.0,2,38,51.67,CHASE(P+8d),Hits=Reversal+MeanRevPB | Theme=#38 | WARN:CHASE(P+8d)
+STALKING,99,BHEL.NS,Capital Goods,443.25,2,36,44.91,CHASE(P+9d),Hits=Reversal+MeanRevPB | Theme=#36 | WARN:CHASE(P+9d)
+STALKING,100,MARICO.NS,Fast Moving Consumer Goods,937.05,2,34,44.43,CHASE(P+8d),Hits=Reversal+MeanRevPB | Theme=#34 | WARN:CHASE(P+8d)
+STALKING,101,PERSISTENT.NS,Information Technology,6136.0,1,38,41.88,OK,Hits=MeanRevPB | Theme=#38
+STALKING,102,BLS.NS,Consumer Services,278.2,1,19,40.61,CHASE(P+9d),Hits=VCP | Theme=#19 | WARN:CHASE(P+9d)
+STALKING,103,CRAFTSMAN.NS,Automobile and Auto Components,14001.0,1,21,39.81,CHASE(P+1d),Hits=Stage2 | Theme=#21 | WARN:CHASE(P+1d)
+STALKING,104,SIGNATURE.NS,Realty,813.5,1,33,38.6,OK,Hits=MACoil | Theme=#33
+STALKING,105,POONAWALLA.NS,Financial Services,523.0,1,24,32.16,CHASE(P+9d),Hits=MeanRevPB | Theme=#24 | WARN:CHASE(P+9d)
+STALKING,106,AVALON.NS,Unclassified,2098.0,2,35,27.46,20DMA-REJ | CHASE(P+7d),Hits=Stage2+HighADR | Theme=#35 | WARN:20DMA-REJ | CHASE(P+7d)
+STALKING,107,SHARDAMOTR.NS,Unclassified,1107.5,1,35,19.99,20DMA-REJ,Hits=Stage2 | Theme=#35 | WARN:20DMA-REJ
+STALKING,108,NESTLEIND.NS,Fast Moving Consumer Goods,1283.8,1,34,19.47,20DMA-REJ,Hits=MACoil | Theme=#34 | WARN:20DMA-REJ
+STALKING,109,SHUKRAMED.NS,Unclassified,100.98,1,35,18.27,CHASE(P+9d),Hits=VCP | Theme=#35 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,1,QUADFUTURE.NS,Cables - Electricals,462.55,7,7,224.33,OK,Hits=Stage2+VCP+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#7
+EPISODIC_PIVOT,2,KSHINTL.NS,Cables - Electricals,1130.3,7,7,220.5,OK,Hits=Stage2+VCP+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#7
+EPISODIC_PIVOT,3,NRBBEARING.NS,Auto Components & Equipments,525.65,6,5,197.34,OK,Hits=Stage2+VCP+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#5
+EPISODIC_PIVOT,4,BAJAJHLDNG.NS,Financial Services,11823.0,7,24,189.94,OK,Hits=Stage2+MACoil+PocketPivot+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#24
+EPISODIC_PIVOT,5,PARAGMILK.NS,Dairy Products,362.85,6,15,188.52,OK,Hits=Stage2+HighADR+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#15
+EPISODIC_PIVOT,6,ICIL.NS,Other Textile Products,685.95,6,26,183.43,OK,Hits=Stage2+VCP+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#26
+EPISODIC_PIVOT,7,EICHERMOT.NS,Automobile and Auto Components,8485.5,5,21,168.63,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#21
+EPISODIC_PIVOT,8,ARROWGREEN.NS,Packaging,694.85,5,17,166.41,OK,Hits=Stage2+PocketPivot+HighADR+MeanRevPB+HighADR_InsideDay | Theme=#17
+EPISODIC_PIVOT,9,QPOWER.NS,Heavy Electrical Equipment,1692.1,5,10,165.83,OK,Hits=Stage2+VCP+Reversal+MeanRevPB+IntradayRev | Theme=#10
+EPISODIC_PIVOT,10,ROTO.NS,"Compressors, Pumps & Diesel Engines",74.44,5,20,163.48,OK,Hits=Stage2+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#20
+EPISODIC_PIVOT,11,M&M.NS,Automobile and Auto Components,3480.3,5,21,163.19,OK,Hits=MACoil+MegaCap+Reversal+ResilienceRS+IntradayRev | Theme=#21
+EPISODIC_PIVOT,12,URBANCO.NS,Consumer Services,204.36,6,19,162.57,CHASE(P+8d),Hits=Stage2+VCP+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#19 | WARN:CHASE(P+8d)
+EPISODIC_PIVOT,13,STARHEALTH.NS,Financial Services,639.85,6,24,161.95,CHASE(P+3d),Hits=Stage2+VCP+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#24 | WARN:CHASE(P+3d)
+EPISODIC_PIVOT,14,SPAL.NS,Garments & Apparels,225.45,6,22,160.91,CHASE(P+9d),Hits=Stage2+VCP+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#22 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,15,RBLBANK.NS,Financial Services,408.4,5,24,160.19,OK,Hits=Stage2+MACoil+Reversal+MeanRevPB+IntradayRev | Theme=#24
+EPISODIC_PIVOT,16,ABB.NS,Capital Goods,7599.0,5,36,158.26,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#36
+EPISODIC_PIVOT,17,AXISBANK.NS,Financial Services,1401.7,6,24,157.62,4+UP(4d),Hits=MACoil+MegaCap+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#24 | WARN:4+UP(4d)
+EPISODIC_PIVOT,18,ANGELONE.NS,Financial Services,388.8,5,24,157.53,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#24
+EPISODIC_PIVOT,19,ICICIGI.NS,Financial Services,1733.3,5,24,156.07,OK,Hits=MACoil+PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#24
+EPISODIC_PIVOT,20,KPRMILL.NS,Textiles,1243.4,5,39,154.25,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#39
+EPISODIC_PIVOT,21,KRISHNADEF.NS,Unclassified,1445.0,5,35,152.41,OK,Hits=Stage2+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#35
+EPISODIC_PIVOT,22,MRF.NS,Automobile and Auto Components,135025.0,5,21,148.27,4+UP(6d),Hits=MACoil+PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#21 | WARN:4+UP(6d)
+EPISODIC_PIVOT,23,ABCAPITAL.NS,Financial Services,408.2,5,24,144.88,OK,Hits=MACoil+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#24
+EPISODIC_PIVOT,24,GOKEX.NS,Garments & Apparels,940.1,4,22,143.93,OK,Hits=VCP+Reversal+ResilienceRS+IntradayRev | Theme=#22
+EPISODIC_PIVOT,25,MOTILALOFS.NS,Financial Services,1352.0,4,24,142.49,OK,Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#24
+EPISODIC_PIVOT,26,KDDL.NS,Unclassified,4544.2,5,35,139.92,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#35
+EPISODIC_PIVOT,27,BAJAJ-AUTO.NS,Automobile and Auto Components,10840.0,4,21,139.72,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#21
+EPISODIC_PIVOT,28,BELRISE.NS,Automobile and Auto Components,280.18,5,21,139.28,CHASE(P+7d),Hits=Stage2+Reversal+ResilienceRS+IntradayRev+PEG_Delayed | Theme=#21 | WARN:CHASE(P+7d)
+EPISODIC_PIVOT,29,EXIDEIND.NS,Automobile and Auto Components,408.55,5,21,138.85,CHASE(P+4d),Hits=MACoil+PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#21 | WARN:CHASE(P+4d)
+EPISODIC_PIVOT,30,UNOMINDA.NS,Automobile and Auto Components,1420.0,4,21,135.74,OK,Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#21
+EPISODIC_PIVOT,31,HDFCAMC.NS,Financial Services,2686.3,4,24,135.7,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#24
+EPISODIC_PIVOT,32,NELCAST.NS,Unclassified,214.36,4,35,135.25,OK,Hits=Stage2+PocketPivot+HighADR+ResilienceRS | Theme=#35
+EPISODIC_PIVOT,33,BLUESTONE.NS,Unclassified,779.25,5,35,135.17,CHASE(P+4d),Hits=Stage2+VCP+Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:CHASE(P+4d)
+EPISODIC_PIVOT,34,KWIL.NS,Unclassified,43.51,4,35,134.69,OK,Hits=IPO+Reversal+ResilienceRS+IntradayRev | Theme=#35
+EPISODIC_PIVOT,35,TATACAP.NS,Financial Services,343.85,4,24,133.95,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#24
+EPISODIC_PIVOT,36,SIEMENS.NS,Capital Goods,3781.3,4,36,132.46,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#36
+EPISODIC_PIVOT,37,DEEPAKNTR.NS,Chemicals,1597.5,4,29,132.04,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#29
+EPISODIC_PIVOT,38,PRESTIGE.NS,Realty,1670.0,5,33,130.95,OK,Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#33
+EPISODIC_PIVOT,39,DELHIVERY.NS,Services,464.0,4,30,130.35,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#30
+EPISODIC_PIVOT,40,ABSLAMC.NS,Financial Services,918.45,4,24,129.81,OK,Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#24
+EPISODIC_PIVOT,41,AEROFLEX.NS,Unclassified,499.4,4,35,129.0,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35
+EPISODIC_PIVOT,42,KMEW.NS,Unclassified,720.35,4,35,128.39,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35
+EPISODIC_PIVOT,43,AJAXENGG.NS,Construction Vehicles,756.2,4,1,126.07,CHASE(P+5d),Hits=Stage2+VCP+PocketPivot+ResilienceRS | Theme=#1 | WARN:CHASE(P+5d)
+EPISODIC_PIVOT,44,PARAS.NS,Unclassified,1481.7,5,35,125.5,CHASE(P+6d),Hits=Stage2+HighADR+Reversal+MeanRevPB+IntradayRev | Theme=#35 | WARN:CHASE(P+6d)
+EPISODIC_PIVOT,45,PIDILITIND.NS,Chemicals,1589.1,4,29,125.5,OK,Hits=MACoil+Reversal+MeanRevPB+IntradayRev | Theme=#29
+EPISODIC_PIVOT,46,PROTEAN.NS,Unclassified,690.7,4,35,124.85,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35
+EPISODIC_PIVOT,47,ETERNAL.NS,Consumer Services,417.0,4,19,124.8,4+UP(4d),Hits=MegaCap+Reversal+ResilienceRS+IntradayRev | Theme=#19 | WARN:4+UP(4d)
+EPISODIC_PIVOT,48,HARSHA.NS,Other Industrial Products,528.65,4,4,123.68,CHASE(P+6d),Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#4 | WARN:CHASE(P+6d)
+EPISODIC_PIVOT,49,ROLEXRINGS.NS,Unclassified,189.97,4,35,123.18,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35
+EPISODIC_PIVOT,50,HINDPETRO.NS,Oil Gas & Consumable Fuels,396.0,4,23,123.13,4+UP(5d),Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#23 | WARN:4+UP(5d)
+EPISODIC_PIVOT,51,IDEAFORGE.NS,Unclassified,820.5,4,35,122.46,OK,Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#35
+EPISODIC_PIVOT,52,ACE.NS,Capital Goods,1359.0,5,36,120.77,CHASE(P+8d),Hits=Stage2+Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#36 | WARN:CHASE(P+8d)
+EPISODIC_PIVOT,53,FINEORG.NS,Specialty Chemicals,6966.0,4,8,118.64,CHASE(P+4d),Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#8 | WARN:CHASE(P+4d)
+EPISODIC_PIVOT,54,DLF.NS,Realty,788.15,4,33,118.31,OK,Hits=Reversal+ResilienceRS+MeanRevPB+IntradayRev | Theme=#33
+EPISODIC_PIVOT,55,CHOLAFIN.NS,Financial Services,1732.0,4,24,117.88,OK,Hits=MACoil+Reversal+MeanRevPB+IntradayRev | Theme=#24
+EPISODIC_PIVOT,56,FORCEMOT.NS,Automobile and Auto Components,27200.0,4,21,117.41,CHASE(P+6d),Hits=VCP+Reversal+ResilienceRS+IntradayRev | Theme=#21 | WARN:CHASE(P+6d)
+EPISODIC_PIVOT,57,ZENTEC.NS,Capital Goods,1827.8,4,36,116.26,OK,Hits=Stage2+MACoil+Reversal+IntradayRev | Theme=#36
+EPISODIC_PIVOT,58,WELSPUNLIV.NS,Textiles,271.65,4,39,115.98,OK,Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#39
+EPISODIC_PIVOT,59,MINDACORP.NS,Automobile and Auto Components,816.2,4,21,115.3,CHASE(P+8d),Hits=Stage2+VCP+Reversal+IntradayRev | Theme=#21 | WARN:CHASE(P+8d)
+EPISODIC_PIVOT,60,SBIN.NS,Financial Services,1083.0,4,24,113.24,OK,Hits=MACoil+MegaCap+Reversal+IntradayRev | Theme=#24
+EPISODIC_PIVOT,61,TRENT.NS,Consumer Services,3378.0,3,19,111.67,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#19
+EPISODIC_PIVOT,62,INDHOTEL.NS,Consumer Services,925.3,3,19,109.99,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#19
+EPISODIC_PIVOT,63,PETRONET.NS,Oil Gas & Consumable Fuels,336.95,3,23,109.81,OK,Hits=Reversal+MeanRevPB+IntradayRev | Theme=#23
+EPISODIC_PIVOT,64,APOLLOTYRE.NS,Automobile and Auto Components,429.85,3,21,109.22,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#21
+EPISODIC_PIVOT,65,ALIVUS.NS,Unclassified,1565.0,4,35,108.91,CHASE(P+7d),Hits=Stage2+Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:CHASE(P+7d)
+EPISODIC_PIVOT,66,SYMBIOTEC.NS,Unclassified,1746.4,4,35,107.96,CHASE(P+4d),Hits=IPO+Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:CHASE(P+4d)
+EPISODIC_PIVOT,67,NSE.BO,Unclassified,2547.55,4,35,107.33,CHASE(P+9d),Hits=IPO+MegaCap+Reversal+IntradayRev | Theme=#35 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,68,SOLARA.NS,Unclassified,737.2,4,35,107.07,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,69,HSCL.NS,Chemicals,566.95,3,29,107.04,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#29
+EPISODIC_PIVOT,70,DIACABS.NS,Unclassified,386.2,3,35,106.43,OK,Hits=Stage2+Reversal+IntradayRev | Theme=#35
+EPISODIC_PIVOT,71,HPL.NS,Unclassified,266.97,3,35,106.34,OK,Hits=VCP+Reversal+IntradayRev | Theme=#35
+EPISODIC_PIVOT,72,BAJFINANCE.NS,Financial Services,1104.1,4,24,105.72,CHASE(P+1d),Hits=MACoil+MegaCap+MeanRevPB+IntradayRev | Theme=#24 | WARN:CHASE(P+1d)
+EPISODIC_PIVOT,73,AKUMS.NS,Unclassified,906.9,4,35,105.53,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,74,JSWHL.NS,Unclassified,12662.0,4,35,104.54,CHASE(P+7d),Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:CHASE(P+7d)
+EPISODIC_PIVOT,75,KITEX.NS,Unclassified,175.16,3,35,104.26,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#35
+EPISODIC_PIVOT,76,LUMAXTECH.NS,Auto Components & Equipments,2879.9,4,5,103.7,4+UP(6d) | CHASE(P+5d),Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#5 | WARN:4+UP(6d) | CHASE(P+5d)
+EPISODIC_PIVOT,77,SHILPAMED.NS,Unclassified,940.2,4,35,103.46,CHASE(P+9d),Hits=Stage2+Reversal+MeanRevPB+IntradayRev | Theme=#35 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,78,DEEPAKFERT.NS,Chemicals,1368.8,4,29,103.01,OK,Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#29
+EPISODIC_PIVOT,79,ZENSARTECH.NS,Information Technology,557.45,3,38,102.87,OK,Hits=Reversal+ResilienceRS+IntradayRev | Theme=#38
+EPISODIC_PIVOT,80,WAKEFIT.NS,Unclassified,145.06,4,35,102.31,CHASE(P+9d),Hits=MACoil+VCP+PocketPivot+Reversal | Theme=#35 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,81,ENRIN.NS,Capital Goods,3318.0,3,36,102.25,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#36
+EPISODIC_PIVOT,82,TECHM.NS,Information Technology,918.0,4,38,101.88,4+UP(4d),Hits=MegaCap+Reversal+MeanRevPB+IntradayRev | Theme=#38 | WARN:4+UP(4d)
+EPISODIC_PIVOT,83,EMAMILTD.NS,Fast Moving Consumer Goods,436.8,4,34,100.78,CHASE(P+2d),Hits=MACoil+Reversal+ResilienceRS+IntradayRev | Theme=#34 | WARN:CHASE(P+2d)
+EPISODIC_PIVOT,84,HDFCLIFE.NS,Financial Services,581.85,3,24,99.61,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#24
+EPISODIC_PIVOT,85,DBL.NS,Unclassified,392.5,3,35,99.58,OK,Hits=PocketPivot+Reversal+ResilienceRS | Theme=#35
+EPISODIC_PIVOT,86,BANKINDIA.NS,Financial Services,160.2,3,24,98.69,OK,Hits=VCP+Reversal+IntradayRev | Theme=#24
+EPISODIC_PIVOT,87,SHALPAINTS.NS,Unclassified,115.27,4,35,95.78,CHASE(P+7d),Hits=Stage2+HighADR+Reversal+IntradayRev | Theme=#35 | WARN:CHASE(P+7d)
+EPISODIC_PIVOT,88,PNB.NS,Financial Services,143.55,3,24,93.52,OK,Hits=Reversal+MeanRevPB+IntradayRev | Theme=#24
+EPISODIC_PIVOT,89,KALAMANDIR.NS,Unclassified,86.78,3,35,91.18,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#35
+EPISODIC_PIVOT,90,SCPL.NS,Unclassified,1029.9,4,35,90.27,4+UP(6d) | CHASE(P+8d),Hits=PocketPivot+Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:4+UP(6d) | CHASE(P+8d)
+EPISODIC_PIVOT,91,BEL.NS,Capital Goods,406.3,3,36,88.72,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#36
+EPISODIC_PIVOT,92,PRIVISCL.NS,Chemicals,4109.7,3,29,86.93,CHASE(P+7d),Hits=Reversal+ResilienceRS+IntradayRev | Theme=#29 | WARN:CHASE(P+7d)
+EPISODIC_PIVOT,93,SCHAEFFLER.NS,Automobile and Auto Components,3656.8,3,21,86.31,OK,Hits=MACoil+Reversal+IntradayRev | Theme=#21
+EPISODIC_PIVOT,94,POLICYBZR.NS,Financial Services,1266.5,3,24,85.24,CHASE(P+1d),Hits=VCP+Reversal+IntradayRev | Theme=#24 | WARN:CHASE(P+1d)
+EPISODIC_PIVOT,95,INOXGREEN.NS,Unclassified,117.48,2,35,84.38,OK,Hits=Reversal+IntradayRev | Theme=#35
+EPISODIC_PIVOT,96,CHALET.NS,Unclassified,954.35,3,35,84.05,CHASE(P+8d),Hits=Reversal+ResilienceRS+IntradayRev | Theme=#35 | WARN:CHASE(P+8d)
+EPISODIC_PIVOT,97,ANANDRATHI.NS,Financial Services,2490.0,3,24,84.05,CHASE(P+9d),Hits=Reversal+MeanRevPB+IntradayRev | Theme=#24 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,98,MPIMANIPAL.NS,Financial Technology (Fintech),321.25,2,27,82.96,OK,Hits=PocketPivot+ResilienceRS | Theme=#27
+EPISODIC_PIVOT,99,VEEGALAND.NS,Unclassified,143.49,3,35,81.32,OK,Hits=VCP+Reversal+IntradayRev | Theme=#35
+EPISODIC_PIVOT,100,BLACKBUCK.NS,Transport Related Services,563.3,3,2,77.84,4+UP(4d) | CHASE(P+1d),Hits=MACoil+PocketPivot+ResilienceRS | Theme=#2 | WARN:4+UP(4d) | CHASE(P+1d)
+EPISODIC_PIVOT,101,AUBANK.NS,Financial Services,965.5,2,24,74.82,OK,Hits=MACoil+IntradayRev | Theme=#24
+EPISODIC_PIVOT,102,NITCO.NS,Unclassified,77.13,2,35,72.13,OK,Hits=PocketPivot+ResilienceRS | Theme=#35
+EPISODIC_PIVOT,103,ENDURANCE.NS,Automobile and Auto Components,3148.6,3,21,70.56,4+UP(4d) | CHASE(P+2d),Hits=Reversal+ResilienceRS+IntradayRev | Theme=#21 | WARN:4+UP(4d) | CHASE(P+2d)
+EPISODIC_PIVOT,104,TORNTPOWER.NS,Power,1254.5,2,28,64.57,4+UP(5d),Hits=PocketPivot+ResilienceRS | Theme=#28 | WARN:4+UP(5d)
+EPISODIC_PIVOT,105,TIMEX.NS,Unclassified,719.65,2,35,62.3,OK,Hits=Reversal+IntradayRev | Theme=#35
+EPISODIC_PIVOT,106,SONACOMS.NS,Automobile and Auto Components,1034.0,2,21,62.09,CHASE(P+1d),Hits=ResilienceRS+IntradayRev | Theme=#21 | WARN:CHASE(P+1d)
+EPISODIC_PIVOT,107,DOMS.NS,Fast Moving Consumer Goods,2152.2,3,34,61.05,CHASE(P+8d),Hits=MACoil+Reversal+IntradayRev | Theme=#34 | WARN:CHASE(P+8d)
+EPISODIC_PIVOT,108,ABREL.NS,Realty,1211.6,2,33,60.18,OK,Hits=MACoil+IntradayRev | Theme=#33
+EPISODIC_PIVOT,109,SJVN.NS,Power,57.52,2,28,56.47,CHASE(P+6d),Hits=Reversal+IntradayRev | Theme=#28 | WARN:CHASE(P+6d)
+EPISODIC_PIVOT,110,BANKBARODA.NS,Financial Services,289.55,2,24,55.53,CHASE(P+8d),Hits=Reversal+IntradayRev | Theme=#24 | WARN:CHASE(P+8d)
+EPISODIC_PIVOT,111,HTEL.NS,Unclassified,76.82,2,35,54.86,CHASE(P+8d),Hits=Reversal+IntradayRev | Theme=#35 | WARN:CHASE(P+8d)
+EPISODIC_PIVOT,112,JAINREC.NS,Metals & Mining,307.2,2,37,54.76,CHASE(P+3d),Hits=PocketPivot+ResilienceRS | Theme=#37 | WARN:CHASE(P+3d)
+EPISODIC_PIVOT,113,MIIL.NS,Unclassified,736.45,2,35,52.67,CHASE(P+9d),Hits=Reversal+IntradayRev | Theme=#35 | WARN:CHASE(P+9d)
+EPISODIC_PIVOT,114,CROMPTON.NS,Consumer Durables,213.17,2,43,46.84,CHASE(P+7d),Hits=Reversal+IntradayRev | Theme=#43 | WARN:CHASE(P+7d)
+EPISODIC_PIVOT,115,POLYCAB.NS,Capital Goods,7300.0,1,36,13.81,20DMA-REJ,Hits=GapUpEP | Theme=#36 | WARN:20DMA-REJ
+TOP_5_THEME,5,Auto Components & Equipments,Auto Components & Equipments,,5,5,0.912,OK,100.0% >50D | 100.0% >20D
+TOP_5_THEME,6,IT Enabled Services,IT Enabled Services,,5,6,0.904,OK,100.0% >50D | 100.0% >20D
+TOP_5_THEME,19,Consumer Services,Consumer Services,,20,19,0.672,OK,65.0% >50D | 60.0% >20D
+TOP_5_THEME,21,Automobile and Auto Components,Automobile and Auto Components,,37,21,0.65,OK,64.9% >50D | 51.4% >20D
+TOP_5_THEME,23,Oil Gas & Consumable Fuels,Oil Gas & Consumable Fuels,,18,23,0.5489,OK,27.8% >50D | 33.3% >20D

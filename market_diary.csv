@@ -1,2 +1,2 @@
 AsOf,Regime,ValidN,UniverseN,NiftyClose,EW_Ratio,PctGt20DMA,PctGt50DMA,PctGt200DMA,NH_52W,NL_52W,NiftyUpStreak,Stage2Candidates,Notes
-2026-12-31,Selective,963,963,25309.9,1.2151,26.0,36.1,38.9,18,72,1,60,">50D: 36.1% | >200D: 38.9% | Stage2 Cand: 60 | Top Ind: Auto Components & Equipments (100% >50D), IT Enabled Services (83% >50D) [auto, as-of 2026-12-31]"
+2026-12-31,Selective,864,864,25309.9,1.2172,29.2,38.9,39.7,12,50,1,60,">50D: 38.9% | >200D: 39.7% | Stage2 Cand: 60 | Top Ind: IT Enabled Services (100% >50D), Pharmaceuticals (100% >50D) [auto, as-of 2026-12-31]"

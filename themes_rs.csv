@@ -1,58 +1,55 @@
 Rank,Industry,Stocks,PctGt50DMA,PctGt20DMA,Med_1M_Ret_pct,Med_3M_Ret_pct,RS_STS_pct,RS_Thrust
-1,Transport Related Services,1,100.0,100.0,6.33,-8.93,1.0,0.992
-2,Construction Vehicles,1,100.0,100.0,24.95,21.08,0.96,0.72
-3,Other Industrial Products,1,100.0,100.0,18.41,10.52,0.92,0.788
-4,Auto Components & Equipments,5,100.0,100.0,10.21,11.21,0.904,0.6632
-5,Iron & Steel Products,2,100.0,50.0,7.74,8.56,0.9,0.432
-6,"Healthcare Research, Analytics & Technology",1,100.0,100.0,7.08,16.77,0.88,0.276
-7,IT Enabled Services,6,83.3,100.0,19.4,2.23,0.8467,0.67
-8,Cables - Electricals,2,100.0,100.0,10.97,-1.56,0.84,0.5
-9,Medical Equipment & Supplies,1,100.0,0.0,-0.39,16.23,0.84,0.668
-10,Dyes And Pigments,1,100.0,100.0,3.42,-7.58,0.8,0.608
-11,Aerospace & Defense,5,40.0,60.0,3.29,3.56,0.79,0.619
-12,Heavy Electrical Equipment,2,100.0,50.0,7.51,17.2,0.78,0.588
-13,Specialty Chemicals,3,66.7,66.7,24.12,51.21,0.78,0.49
-14,Healthcare,44,81.8,63.6,3.48,8.5,0.772,0.4418
-15,Packaging,1,100.0,100.0,8.62,-23.38,0.76,0.588
-16,Hotels & Resorts,1,100.0,100.0,7.21,39.34,0.76,0.476
-17,Pharmaceuticals,5,80.0,60.0,13.87,24.4,0.744,0.4888
-18,Dairy Products,1,100.0,0.0,6.93,31.97,0.72,0.516
-19,Automobile and Auto Components,37,64.9,48.6,0.53,4.61,0.66,0.6094
-20,Garments & Apparels,5,80.0,60.0,11.31,18.85,0.648,0.3648
-21,"Compressors, Pumps & Diesel Engines",2,100.0,50.0,3.63,35.67,0.64,0.194
-22,Electrodes & Refractories,1,100.0,0.0,-1.43,16.33,0.64,0.792
-23,Plastic Products - Industrial,1,100.0,0.0,-4.51,10.09,0.64,0.332
-24,Consumer Services,22,59.1,59.1,-0.51,4.63,0.64,0.6044
-25,Oil Gas & Consumable Fuels,18,33.3,50.0,-2.86,-4.48,0.6044,0.6407
-26,Packaged Foods,1,100.0,0.0,1.79,4.86,0.6,0.288
-27,Industrial Products,4,100.0,75.0,10.76,11.16,0.58,0.323
-28,Financial Services,90,38.9,25.6,-4.94,-1.28,0.546,0.5758
-29,Financial Technology (Fintech),2,50.0,50.0,-11.13,-17.01,0.52,0.594
-30,Chemicals,24,45.8,20.8,-0.42,-3.94,0.494,0.5196
-31,Power,19,36.8,31.6,-4.13,-6.02,0.4842,0.6503
-32,Civil Construction,1,0.0,0.0,-9.39,-5.46,0.48,0.752
-33,Services,13,38.5,23.1,-2.76,-3.13,0.4738,0.5422
-34,Realty,10,60.0,20.0,-7.08,2.75,0.416,0.4876
-35,Unclassified,419,24.1,18.6,-7.09,-10.32,0.4094,0.3318
-36,Software Products,1,100.0,0.0,53.29,51.65,0.4,0.288
-37,Railway Wagons,1,100.0,0.0,-7.56,-10.38,0.4,0.548
-38,Other Textile Products,2,50.0,0.0,-4.5,21.58,0.4,0.386
-39,Fast Moving Consumer Goods,27,37.0,14.8,-3.96,-2.86,0.396,0.4142
-40,Construction Materials,11,18.2,18.2,-9.9,-2.31,0.3527,0.644
-41,Textiles,5,40.0,0.0,-4.0,2.83,0.352,0.5592
-42,Information Technology,25,36.0,8.0,-5.33,8.29,0.346,0.4438
-43,Media Entertainment & Publication,4,25.0,0.0,-7.59,-8.05,0.34,0.532
-44,Capital Goods,67,32.8,22.4,-4.91,-12.03,0.318,0.3512
-45,Metals & Mining,20,5.0,5.0,-6.39,-16.7,0.316,0.6406
-46,Construction,12,16.7,8.3,-6.39,-11.74,0.31,0.3747
-47,Other Construction Materials,1,100.0,0.0,-1.13,33.41,0.28,0.1
-48,Consumer Durables,16,18.8,6.2,-8.62,-4.87,0.2375,0.4798
-49,Telecommunication,10,0.0,10.0,-8.61,-18.97,0.212,0.4628
-50,Speciality Retail,1,100.0,0.0,-2.06,35.96,0.2,0.028
-51,Non Banking Financial Company (NBFC),1,0.0,0.0,-3.44,-11.49,0.16,0.756
-52,"Gems, Jewellery And Watches",2,0.0,0.0,-12.22,-8.06,0.08,0.404
-53,Financial Institution,1,0.0,0.0,-42.87,-28.48,0.04,0.016
-54,Telecom - Cellular & Fixed line services,1,0.0,0.0,-3.11,,,
-55,Breweries & Distilleries,1,0.0,0.0,,,,
-56,"Tour, Travel Related Services",1,0.0,0.0,,,,
-57,Trading - Chemicals,1,0.0,0.0,,,,
+1,Construction Vehicles,1,100.0,100.0,25.52,28.19,1.0,0.628
+2,Transport Related Services,1,100.0,100.0,9.06,-6.3,1.0,1.036
+3,Hotels & Resorts,1,100.0,100.0,9.34,42.27,0.96,0.656
+4,Other Industrial Products,1,100.0,100.0,21.12,13.55,0.92,0.8
+5,Auto Components & Equipments,5,100.0,100.0,9.04,5.83,0.912,0.5728
+6,IT Enabled Services,5,100.0,100.0,21.15,10.57,0.904,0.596
+7,Cables - Electricals,2,100.0,100.0,13.25,0.92,0.9,0.5
+8,Specialty Chemicals,3,66.7,66.7,26.05,55.71,0.88,0.55
+9,Medical Equipment & Supplies,1,100.0,100.0,-0.61,18.27,0.84,0.424
+10,Heavy Electrical Equipment,2,100.0,50.0,7.1,20.34,0.8,0.56
+11,Pharmaceuticals,6,100.0,83.3,13.18,28.16,0.7867,0.5733
+12,Aerospace & Defense,4,50.0,75.0,5.34,-2.28,0.7867,0.7227
+13,Iron & Steel Products,1,100.0,0.0,3.88,18.83,0.76,0.276
+14,Healthcare,42,85.7,66.7,3.59,9.83,0.754,0.4
+15,Dairy Products,1,100.0,0.0,6.93,31.97,0.72,0.516
+16,Plastic Products - Industrial,1,100.0,100.0,-4.12,10.37,0.72,0.412
+17,Packaging,1,100.0,100.0,11.42,-22.09,0.68,0.492
+18,Electrodes & Refractories,1,100.0,100.0,1.15,18.79,0.68,0.388
+19,Consumer Services,20,65.0,60.0,0.4,9.47,0.672,0.6308
+20,"Compressors, Pumps & Diesel Engines",2,100.0,50.0,4.9,38.05,0.66,0.24
+21,Automobile and Auto Components,37,64.9,51.4,1.56,7.25,0.65,0.5866
+22,Garments & Apparels,4,75.0,75.0,13.44,23.7,0.61,0.289
+23,Oil Gas & Consumable Fuels,18,27.8,33.3,-2.86,-3.65,0.5489,0.5827
+24,Financial Services,89,42.7,30.3,-4.55,-0.76,0.544,0.564
+25,Railway Wagons,1,100.0,0.0,-8.53,-6.24,0.52,0.564
+26,Other Textile Products,2,50.0,50.0,-4.88,24.74,0.52,0.456
+27,Financial Technology (Fintech),2,50.0,50.0,-11.13,-17.01,0.52,0.594
+28,Power,15,40.0,33.3,-4.13,-4.84,0.52,0.6784
+29,Chemicals,22,50.0,22.7,-0.77,-0.48,0.47,0.4864
+30,Services,13,38.5,23.1,-2.78,-1.49,0.4554,0.5354
+31,Industrial Products,2,100.0,50.0,10.76,7.66,0.42,0.302
+32,Software Products,1,100.0,0.0,53.29,51.65,0.4,0.288
+33,Realty,10,60.0,20.0,-7.07,5.06,0.4,0.444
+34,Fast Moving Consumer Goods,24,41.7,16.7,-4.92,-3.18,0.384,0.4054
+35,Unclassified,355,26.5,21.7,-7.42,-10.35,0.3822,0.3149
+36,Capital Goods,61,32.8,23.0,-4.94,-11.81,0.376,0.4104
+37,Metals & Mining,18,5.6,5.6,-6.07,-17.58,0.36,0.648
+38,Information Technology,25,40.0,12.0,-5.29,8.29,0.352,0.4564
+39,Textiles,5,40.0,20.0,-4.01,2.83,0.336,0.5024
+40,Construction,12,25.0,25.0,-6.39,-10.43,0.3067,0.3273
+41,Media Entertainment & Publication,4,0.0,0.0,-8.63,-8.28,0.3,0.458
+42,Construction Materials,10,20.0,20.0,-12.05,-7.73,0.296,0.5784
+43,Consumer Durables,13,23.1,7.7,-8.82,-3.6,0.2431,0.3415
+44,Diversified,1,100.0,0.0,-5.13,-4.14,0.24,0.264
+45,Telecommunication,9,0.0,11.1,-8.41,-18.08,0.2178,0.4413
+46,Non Banking Financial Company (NBFC),1,0.0,0.0,-3.44,-11.49,0.16,0.756
+47,"Gems, Jewellery And Watches",2,0.0,0.0,-12.22,-8.06,0.08,0.404
+48,Other Construction Materials,1,100.0,0.0,-9.83,36.33,0.04,0.068
+49,Speciality Retail,1,0.0,0.0,-13.93,16.58,0.04,0.036
+50,Financial Institution,1,0.0,0.0,-42.87,-28.48,0.04,0.016
+51,Telecom - Cellular & Fixed line services,1,0.0,0.0,-3.11,,,
+52,Breweries & Distilleries,1,0.0,0.0,,,,
+53,"Tour, Travel Related Services",1,0.0,0.0,,,,
+54,Trading - Chemicals,1,0.0,0.0,,,,
