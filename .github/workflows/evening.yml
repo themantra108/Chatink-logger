@@ -54,6 +54,13 @@ jobs:
             git show origin/data:india_universe.csv > config/india_universe.csv 2>/dev/null || rm -f config/india_universe.csv
             git show origin/data:fundamentals_cache.csv > config/fundamentals_cache.csv 2>/dev/null || rm -f config/fundamentals_cache.csv
           fi
+      - name: Restore rolling OHLCV cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: julia/out/ohlcv_cache.csv
+          key: ohlcv-cache-${{ github.run_id }}
+          restore-keys: |
+            ohlcv-cache-
       - name: Instantiate dependencies
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
       - name: Sync All-India (NSE+BSE) universe & run 2-stage evening scan + Sheet sync
@@ -66,8 +73,7 @@ jobs:
           SCHEMA="${{ github.event.inputs.schema || 'v5' }}"
           FLAGS="--out-dir julia/out --concurrency 12 --sync-sheets --schema $SCHEMA"
           if [ "$MODE" = "all-india" ]; then
-            julia --project=julia julia/bin/nse_tracker.jl universe-sync --out config/india_universe.csv --ipo-out julia/out/ipo_stalk.csv || echo "WARN: universe-sync failed; falling back to existing master"
-            FLAGS="$FLAGS --all-india"
+            FLAGS="$FLAGS --all-india --sync-universe --ipo-out julia/out/ipo_stalk.csv"
           fi
           if [ "$LIMIT" != "0" ] && [ -n "$LIMIT" ]; then
             FLAGS="$FLAGS --limit $LIMIT"
@@ -82,7 +88,7 @@ jobs:
             config/india_universe.csv
             config/fundamentals_cache.csv
       - name: Publish sanitized public CSVs to data branch
-        if: ${{ github.event_name == 'schedule' || github.event_inputs.publish_data_branch != 'false' }}
+        if: ${{ github.event_name == 'schedule' || github.event.inputs.publish_data_branch != 'false' }}
         run: |
           set -euo pipefail
           git config user.name "github-actions[bot]"

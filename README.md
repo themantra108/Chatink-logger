@@ -29,7 +29,7 @@ Repository: https://github.com/themantra108/jeff-sun-nse-system
 | **10-Tab Lean Sheet (`config/sheet_schema.json`)** | **6 visible:** `TODAY`, `Focus & Watchlist`, `Scan Candidates`, `Market Diary`, `Trade Journal`, `Rules & Guide` · **4 hidden:** `Settings`, `Watchlist_Feed`, `Compute_Status`, `System_CI` (`Trade Journal` and manual `Focus & Watchlist` rows preserved) |
 | **Isolated Research (`research/`)** | Separate `research/Project.toml` (`DuckDB.jl`, `Arrow.jl`, `DataFrames.jl`, `JSON.jl`, **Pluto.jl**, **SciML**) for 5y All-India walk-forward backtests (`backtest_duckdb.jl`), weekend review (`weekend_review.jl`), and Stage-3 local-only prototypes (`dashboard_app.jl`, `ai_triage_prototype.jl`) — zero overhead on daily Actions |
 
-> **30-Day Execution Freeze (January 2027):** Core automation (`v5.0.1`, `54/54` rules, `57/57` Sheet CI) is frozen for live trade logging. See [docs/ROADMAP.md](docs/ROADMAP.md) for the 4-stage trade-gated plan (`0→50`, `50→100`, `100→250`, `250+` trades).
+> **Active Roadmap:** See [docs/ROADMAP.md](docs/ROADMAP.md) for the 4-stage trade-gated plan (`0→50`, `50→100`, `100→250`, `250+` trades).
 
 ## Public-Repo Privacy Note
 
@@ -86,7 +86,7 @@ config/
   nifty500.csv               Legacy Nifty 500 fallback list
 docs/
   ARCHITECTURE.md            v5.0.1 system & 10-tab Sheet architecture
-  ROADMAP.md                 4-stage trade-gated plan & Jan 2027 execution freeze
+  ROADMAP.md                 4-stage trade-gated plan (active)
   RULES.md                   Pointer to canonical YAML rule catalogue
   SETUP.md                   Secrets, ntfy.sh alerts, GitHub Actions & local setup
   CALENDAR.md                NSE trading hours, holidays & macro event schedule

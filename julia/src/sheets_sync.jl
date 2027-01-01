@@ -901,3 +901,39 @@ function sync_to_google_sheets(
     n_cells = Int(get(resp, "totalUpdatedCells", 0))
     return (ok = true, status = "SYNCED", updated_cells = n_cells, message = "Updated $(n_cells) cell(s) across $(length(updates)) range(s).")
 end
+
+"""
+    format_live_alerts_tsv(window, today_d, queue_rows, closing_cues) -> String
+
+Format compact TSV rows (`kind\\tday\\tsymbol\\tverdict\\tmessage`) for the
+lightweight `ntfy.sh` delta-only push step in `live.yml`:
+- `09:45_ENTRY`: emits `GO` rows from `queue_rows`.
+- `15:05_EXIT`: emits actionable `ClosingWindowCue` rows (skips `HOLD` cues).
+"""
+function format_live_alerts_tsv(
+    window::AbstractString,
+    today_d::Date,
+    queue_rows::AbstractVector{QueueRow},
+    closing_cues::AbstractVector{ClosingWindowCue} = ClosingWindowCue[],
+)::String
+    io = IOBuffer()
+    day_str = Dates.format(today_d, dateformat"yyyy-mm-dd")
+    fmt_px(x) = isnothing(x) ? "—" : @sprintf("₹%.2f", x)
+    fmt_x(x) = isnothing(x) ? "—" : @sprintf("%.2fx", x)
+    fmt_p(x) = isnothing(x) ? "—" : @sprintf("%.0f%%", x * 100.0)
+    if window == "09:45_ENTRY"
+        for r in queue_rows
+            startswith(r.verdict, "GO") || continue
+            msg = "$(r.symbol) $(r.verdict) | Qty $(something(r.qty, 0)) | ORH $(fmt_px(r.trigger)) | Max $(fmt_px(r.max_entry)) | S1/S2/S3 $(fmt_px(r.s1))/$(fmt_px(r.s2))/$(fmt_px(r.lod)) | T1+2R $(fmt_px(r.t1)) | PVol $(fmt_x(r.pvol)) | LoD $(fmt_p(r.lod_pct_atr)) — Confirm live on Zerodha Kite (delayed Yahoo)"
+            println(io, "GO\t$(day_str)\t$(r.symbol)\t$(r.verdict)\t$(msg)")
+        end
+    elseif window == "15:05_EXIT"
+        for c in closing_cues
+            startswith(c.action, "15:05 HOLD") && continue
+            sym = _strip_exchange_suffix(c.symbol)
+            msg = "$(sym) (D$(c.days_held)) $(c.action) | LTP $(fmt_px(c.ltp)) | 10-DMA $(fmt_px(c.sma10)) | 20-DMA $(fmt_px(c.sma20)) | $(c.reason)"
+            println(io, "EXIT\t$(day_str)\t$(sym)\t$(c.action)\t$(msg)")
+        end
+    end
+    return String(take!(io))
+end
