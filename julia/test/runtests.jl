@@ -1243,5 +1243,18 @@ end
             HTTP.Response(400, "bad")
         end; max_retries = 2, base_delay_s = 0.001)
         @test r_400.status == 400 && calls_400[] == 1
+
+        # Delta-only live_alerts.tsv formatter (09:45_ENTRY GO + 15:05_EXIT actionable cues, skips HOLD)
+        q_go = QueueRow("ENGINERSIN", "GO (M30 ORH)", 10, 199.0, 198.0, 197.0, 205.0, "BUY 10", 1.8, 0.45, 201.0, 202.0, 200.5, 202.0, "09:45 IST")
+        q_wait = QueueRow("BEL", "WAIT — RVOL", nothing, nothing, nothing, nothing, nothing, "", 0.9, 0.40, 300.0, 302.0, 301.0, 302.0, "09:45 IST")
+        tsv_go = JeffSunNSE.format_live_alerts_tsv("09:45_ENTRY", Date(2027, 1, 1), [q_go, q_wait])
+        @test occursin("GO\t2027-01-01\tENGINERSIN\tGO (M30 ORH)", tsv_go)
+        @test !occursin("BEL", tsv_go)
+
+        c_exit = ClosingWindowCue("TRENT.NS", 0, "15:05 CUT 50% — DAY-0 BELOW ENTRY", "below entry", 98.0, 99.0, 95.0, true, false)
+        c_hold = ClosingWindowCue("HAL.NS", 1, "15:05 HOLD / TRAIL 10-DMA", "ok", 105.0, 100.0, 96.0, false, false)
+        tsv_ex = JeffSunNSE.format_live_alerts_tsv("15:05_EXIT", Date(2027, 1, 1), QueueRow[], [c_exit, c_hold])
+        @test occursin("EXIT\t2027-01-01\tTRENT\t15:05 CUT 50%", tsv_ex)
+        @test !occursin("HAL", tsv_ex)
     end
 end

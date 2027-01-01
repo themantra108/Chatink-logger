@@ -270,6 +270,17 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
 
     total_master = 0
     india_rows = IndiaUniverseRow[]
+    if all_india && ("--sync-universe" in args)
+        ipo_out = _parse_flag(args, "--ipo-out", joinpath(out_dir, "ipo_stalk.csv"))
+        try
+            mkpath(out_dir)
+            ures = sync_india_universe(; out_path = DEFAULT_INDIA_UNIVERSE_PATH)
+            save_india_universe(ipo_out, ures.diff.ipos_180d)
+            println("Universe sync: NSE=$(ures.nse_count) BSE-only=$(ures.bse_only_count) retired=$(ures.retired_count) IPO<=180d=$(length(ures.diff.ipos_180d))")
+        catch err
+            @warn "universe-sync failed; falling back to existing master" err
+        end
+    end
     subset = if all_india && isfile(DEFAULT_INDIA_UNIVERSE_PATH)
         india_rows = load_india_universe(DEFAULT_INDIA_UNIVERSE_PATH)
         total_master = count(r -> r.active_flag, india_rows)
@@ -492,25 +503,17 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
         write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "live", payload.status, "$(window) | $(length(payload.scanner)) syms | q=$(length(queue_rows))")
         println("Saved CSV: $(csv_p) (Queue rows=$(length(queue_rows)))")
     end
-    # Emit compact TSV for lightweight ntfy.sh delta-only push alerts (zero new Julia deps)
+    # Emit compact TSV for lightweight ntfy.sh delta-only push alerts (zero new Julia deps).
+    # Note: closing_cues is empty until read-only open positions are wired from private Journal.
+    closing_cues = ClosingWindowCue[]
     mkpath(out_dir)
     alerts_p = joinpath(out_dir, "live_alerts.tsv")
-    open(alerts_p, "w") do io
-        if window == "09:45_ENTRY"
-            for r in queue_rows
-                startswith(r.verdict, "GO") || continue
-                fmt_px(x) = x === nothing ? "—" : @sprintf("₹%.2f", x)
-                fmt_x(x) = x === nothing ? "—" : @sprintf("%.2fx", x)
-                fmt_p(x) = x === nothing ? "—" : @sprintf("%.0f%%", x * 100.0)
-                msg = "$(r.symbol) $(r.verdict) | Qty $(something(r.qty, 0)) | ORH $(fmt_px(r.trigger)) | Max $(fmt_px(r.max_entry)) | S1/S2/S3 $(fmt_px(r.s1))/$(fmt_px(r.s2))/$(fmt_px(r.lod)) | T1+2R $(fmt_px(r.t1)) | PVol $(fmt_x(r.pvol)) | LoD $(fmt_p(r.lod_pct_atr)) — Confirm live on Zerodha Kite (delayed Yahoo)"
-                println(io, "GO\t$(Dates.format(today_d, dateformat"yyyy-mm-dd"))\t$(r.symbol)\t$(r.verdict)\t$(msg)")
-            end
-        end
-    end
+    write(alerts_p, JeffSunNSE.format_live_alerts_tsv(window, today_d, queue_rows, closing_cues))
     if (sync_sheets || dry_run_sheets) && payload.status != "SKIPPED"
         updates = build_live_sheet_updates(
             payload, cfg;
             window = window,
+            closing_cues = closing_cues,
             queue_rows = queue_rows,
             industry_map = ind_map,
             schema = schema,
