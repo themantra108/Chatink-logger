@@ -1225,5 +1225,23 @@ end
             sector_alerts = Dict(alerts[1].industry => alerts[1]),
         )
         @test occursin("ID,PEG,SECT>", String(b_id_rows[2][7]))
+
+        # Self-healing Sheets HTTP retry helper (retries 429/5xx, never retries 400/403)
+        @test JeffSunNSE._is_retryable_status(429) == true
+        @test JeffSunNSE._is_retryable_status(503) == true
+        @test JeffSunNSE._is_retryable_status(400) == false
+        @test JeffSunNSE._is_retryable_status(403) == false
+        calls = Ref(0)
+        r_ok = JeffSunNSE._http_with_retry(() -> begin
+            calls[] += 1
+            calls[] == 1 ? HTTP.Response(503, "busy") : HTTP.Response(200, "ok")
+        end; max_retries = 2, base_delay_s = 0.001)
+        @test r_ok.status == 200 && calls[] == 2
+        calls_400 = Ref(0)
+        r_400 = JeffSunNSE._http_with_retry(() -> begin
+            calls_400[] += 1
+            HTTP.Response(400, "bad")
+        end; max_retries = 2, base_delay_s = 0.001)
+        @test r_400.status == 400 && calls_400[] == 1
     end
 end
