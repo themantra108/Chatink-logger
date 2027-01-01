@@ -67,21 +67,46 @@ function sign_rs256_jwt(
     end
 end
 
+_is_retryable_status(status::Int)::Bool = status == 429 || (500 <= status <= 599)
+
+function _http_with_retry(fn::F; max_retries::Int = 2, base_delay_s::Float64 = 1.0) where {F}
+    attempt = 0
+    while true
+        attempt += 1
+        try
+            resp = fn()
+            if _is_retryable_status(resp.status) && attempt <= max_retries
+                sleep(base_delay_s * (2.0^(attempt - 1)))
+                continue
+            end
+            return resp
+        catch err
+            if attempt <= max_retries && !(err isa SheetsAPIError)
+                sleep(base_delay_s * (2.0^(attempt - 1)))
+                continue
+            end
+            rethrow(err)
+        end
+    end
+end
+
 """Exchange a signed service-account JWT for a short-lived Google OAuth2 access token."""
 function fetch_sheets_access_token(sa_json::AbstractString; timeout::Int = 20)::String
     sa = JSON.parse(sa_json)
     jwt = sign_rs256_jwt(sa)
     body = "grant_type=" * HTTP.escapeuri("urn:ietf:params:oauth:grant-type:jwt-bearer") *
            "&assertion=" * HTTP.escapeuri(jwt)
-    resp = HTTP.post(
+    resp = _http_with_retry(() -> HTTP.post(
         SHEETS_TOKEN_URL,
         ["Content-Type" => "application/x-www-form-urlencoded"],
         body;
         request_timeout = timeout,
         connect_timeout = timeout,
-        status_exception = true,
-    )
-    tok = JSON.parse(String(resp.body))
+        status_exception = false,
+    ))
+    body_str = String(resp.body)
+    resp.status >= 300 && throw(SheetsAPIError("oauth:token", resp.status, body_str))
+    tok = JSON.parse(body_str)
     return String(tok["access_token"])
 end
 
@@ -94,14 +119,16 @@ function sheets_read_values(
 )::Vector{Vector{Any}}
     enc_range = HTTP.escapeuri(range_str)
     url = "$(SHEETS_API_BASE)/$(sheet_id)/values/$(enc_range)"
-    resp = HTTP.get(
+    resp = _http_with_retry(() -> HTTP.get(
         url,
         ["Authorization" => "Bearer $(token)"];
         request_timeout = timeout,
         connect_timeout = timeout,
-        status_exception = true,
-    )
-    data = JSON.parse(String(resp.body))
+        status_exception = false,
+    ))
+    body_str = String(resp.body)
+    resp.status >= 300 && throw(SheetsAPIError("values:get", resp.status, body_str))
+    data = JSON.parse(body_str)
     raw = get(data, "values", Any[])
     return [Vector{Any}(r) for r in raw]
 end
@@ -127,7 +154,7 @@ function sheets_batch_update_values(
     end
     payload = JSON.json(Dict("valueInputOption" => value_input_option, "data" => data))
     url = "$(SHEETS_API_BASE)/$(sheet_id)/values:batchUpdate"
-    resp = HTTP.post(
+    resp = _http_with_retry(() -> HTTP.post(
         url,
         [
             "Authorization" => "Bearer $(token)",
@@ -137,7 +164,7 @@ function sheets_batch_update_values(
         request_timeout = timeout,
         connect_timeout = timeout,
         status_exception = false,
-    )
+    ))
     body_str = String(resp.body)
     if resp.status >= 300
         throw(SheetsAPIError("values:batchUpdate", resp.status, body_str))

@@ -20,12 +20,14 @@ julia --project=julia julia/tools/guide_coverage.jl
 
 | Command | Purpose |
 |---|---|
-| `julia --project=julia julia/bin/nse_tracker.jl info` | Show active `v4.1.0-jeff-original` thresholds (`--legacy` for `tracker.json`) |
-| `julia --project=julia julia/bin/nse_tracker.jl screens --limit 500 --out-dir julia/out` | Run 11-screener suite & export CSV |
-| `julia --project=julia julia/bin/nse_tracker.jl evening --limit 500 --out-dir julia/out` | Run evening breadth, industry RS, Stage 2 scan |
+| `julia --project=julia julia/bin/nse_tracker.jl info` | Show active `v5.0.1-jeff-original` thresholds (`--legacy` for `tracker.json`) |
+| `julia --project=julia julia/bin/nse_tracker.jl screens --limit 500 --out-dir julia/out` | Run **15-screener suite** & export CSV |
+| `julia --project=julia julia/bin/nse_tracker.jl evening --all-india --out-dir julia/out` | Run All-India NSE+BSE breadth, industry RS, Stage 2 & confluence scan |
 | `julia --project=julia julia/bin/nse_tracker.jl movers --limit 500` | Weekly Strongest Movers (`1W/1M/3M/6M`) |
 | `julia --project=julia julia/bin/nse_tracker.jl live --force` | Delayed Yahoo live scanner (confirm on Kite before orders) |
 | `julia --project=julia julia/bin/nse_tracker.jl lod <SYM> <ENTRY> <LOD> <ATR>` | LoD %, 3-stop ladder, sizing, Kite CNC order string |
+| `julia --project=julia julia/bin/nse_tracker.jl reentry <ENTRY> <LOD> --prior-loss-r 0.67` | Re-entry sizing capped within `-1.0R` combined loss |
+| `julia --project=julia julia/bin/nse_tracker.jl events --days 45` | Upcoming NSE & global market structure dates |
 | `julia --project=julia julia/bin/nse_tracker.jl scale-out <SMA50> <ATR>` | `4× / 6× / 8× / 10×` ATR profit-scaling ladder |
 | `julia --project=julia julia/bin/nse_tracker.jl risk-math` | Expectancy, losing-streak table, 1,000-sim Monte Carlo |
 | `julia --project=julia julia/bin/nse_tracker.jl sizing-table` | ₹55K capital-by-ADR% reference table |
@@ -35,20 +37,25 @@ julia --project=julia julia/tools/guide_coverage.jl
 
 ## 3. GitHub Actions
 
-Set repo secret **`TRACKER_SHEET_ID`** alongside **`GCP_SERVICE_ACCOUNT`** to enable automated Google Sheets sync (when unset, workflows skip Sheet writes cleanly while still publishing artifacts and the `data` branch).
+Set repo secrets **`TRACKER_SHEET_ID`** and **`GCP_SERVICE_ACCOUNT`** to enable automated Google Sheets sync (when unset, workflows skip Sheet writes cleanly while still publishing artifacts and the `data` branch).
 
 | Workflow | Schedule (IST) | Output |
 |---|---|---|
-| `ci.yml` | push, PR, daily `00:00` | Tests (`237/237`), `50/50` rule coverage, CLI + Sheet dry-run checks, `hygiene`, `archive-reference` |
+| `ci.yml` | push, PR, daily `00:00` | Tests (`395+/395+` incl. `Aqua.jl` + `JET.jl`), `54/54` rules, single-process CLI smoke, `hygiene`, `archive-reference` |
 | `guide-watch.yml` | **Sunday `19:00`** + manual | Substack/RSS/X/media diff → regression-gated **draft PR** labeled `guide-watch` |
-| `evening.yml` | Mon–Fri `16:45` + manual | Concurrent Nifty 500 scan, 13 screeners, confluence & 4-bucket watchlists, Sheet sync + `data`-branch CSVs |
-| `live.yml` | Mon–Fri every 5m (`09:15–15:30`) + manual | Dual live windows (`09:45` ORH entry & `15:05` exit cues) + Sheet sync |
+| `evening.yml` | Mon–Fri **`18:15`** + manual | Post-Bhavcopy All-India NSE+BSE scan, 15 screeners, Screener.in backfill, v5 Sheet sync + `data`-branch CSVs |
+| `live.yml` | Mon–Fri **`09:20–10:15` & `15:00–15:25`** + manual | Dual live windows (`09:45` ORH entry & `15:05` exit cues), v5 Sheet sync & delta-only `ntfy.sh` push alerts |
 | `backtest.yml` | manual | Multi-threaded sweep CSV/MD report artifact |
 
-## 4. Private Google Sheet (Thin Cockpit)
+### Optional Mobile Push Alerts (`ntfy.sh` — ₹0/month)
+1. Install the free **ntfy** Android app (Play Store / F-Droid).
+2. Subscribe to a private, random topic name (keep it secret).
+3. Add **`NTFY_TOPIC`** as a GitHub Actions secret — `live.yml` sends delta-only `GO` / exit alerts once per IST day (skips silently when unset).
 
-Keep the Google Sheet strictly private for:
+## 4. Private Google Sheet (10-Tab Lean Cockpit)
+
+See [docs/ROADMAP.md](ROADMAP.md) for the 4-stage trade-gated plan. Keep the Google Sheet strictly private for:
 - Manual `Focus & Watchlist` fields (VCP/linear chart gate, earnings verification date, gap resistance `Y/N`)
-- Private `Trade Journal` (never exported to git)
+- Protected `Trade Journal` (never written by automation, never exported to git)
 
 Always confirm live prices on **Zerodha Kite** before placing any CNC order.

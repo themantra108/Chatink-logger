@@ -11,7 +11,7 @@ open an issue labeled `guide-watch` for human review (never alters live trading 
 
 const GUIDE_URL = "https://jfsrev.substack.com/p/my-trading-tools-process-routine"
 const FEED_URL = "https://jfsrev.substack.com/feed"
-const WATCH_HEADERS = ["User-Agent" => "Mozilla/5.0 (compatible; JeffSunNSE-GuideWatch/4.1)"]
+const WATCH_HEADERS = ["User-Agent" => "Mozilla/5.0 (compatible; JeffSunNSE-GuideWatch/5.0.1)"]
 
 struct GuideSnapshot
     guide_url::String

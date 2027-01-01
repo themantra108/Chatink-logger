@@ -28,6 +28,8 @@ jobs:
   live:
     runs-on: ubuntu-latest
     timeout-minutes: 10
+    env:
+      JULIA_CPU_TARGET: "generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -37,7 +39,17 @@ jobs:
           version: "1.13"
       - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
         with:
-          cache-name: julia-1.13-shared
+          cache-name: julia-1.13-runtime
+      - name: Compute IST day key for delta-only push alerts
+        id: ist
+        run: echo "day=$(TZ=Asia/Kolkata date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
+      - name: Restore daily ntfy dedup cache
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: .ntfy_sent
+          key: ntfy-sent-${{ steps.ist.outputs.day }}-${{ github.run_id }}
+          restore-keys: |
+            ntfy-sent-${{ steps.ist.outputs.day }}-
       - name: Restore canonical universe & fundamentals cache from data branch
         run: |
           set -euo pipefail
@@ -59,6 +71,43 @@ jobs:
             FLAGS="$FLAGS --force"
           fi
           julia --project=julia -t auto julia/bin/nse_tracker.jl live $FLAGS
+      - name: Send delta-only ntfy.sh push alerts (skips silently if NTFY_TOPIC unset)
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NTFY_TOPIC:-}" ]; then
+            exit 0
+          fi
+          ALERTS_FILE="julia/out/live_alerts.tsv"
+          mkdir -p .ntfy_sent
+          STATE_FILE=".ntfy_sent/sent_${{ steps.ist.outputs.day }}.txt"
+          touch "$STATE_FILE"
+          if [ ! -s "$ALERTS_FILE" ]; then
+            exit 0
+          fi
+          while IFS=$'\t' read -r kind day sym verdict msg; do
+            [ -n "$sym" ] || continue
+            dedup_key="${day}|${sym}|${verdict}"
+            if grep -qxF "$dedup_key" "$STATE_FILE"; then
+              continue
+            fi
+            if [ "$kind" = "GO" ]; then
+              tag="chart_with_upwards_trend"
+              title="NSE GO: ${sym}"
+            else
+              tag="warning"
+              title="NSE EXIT: ${sym}"
+            fi
+            if curl -fsS -m 10 \
+              -H "Title: ${title}" \
+              -H "Priority: high" \
+              -H "Tags: ${tag}" \
+              -d "${msg}" \
+              "https://ntfy.sh/${NTFY_TOPIC}" > /dev/null; then
+              echo "$dedup_key" >> "$STATE_FILE"
+            fi
+          done < "$ALERTS_FILE"
       - name: Upload live quote artifact
         if: always()
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2

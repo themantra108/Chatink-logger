@@ -492,6 +492,21 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
         write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "live", payload.status, "$(window) | $(length(payload.scanner)) syms | q=$(length(queue_rows))")
         println("Saved CSV: $(csv_p) (Queue rows=$(length(queue_rows)))")
     end
+    # Emit compact TSV for lightweight ntfy.sh delta-only push alerts (zero new Julia deps)
+    mkpath(out_dir)
+    alerts_p = joinpath(out_dir, "live_alerts.tsv")
+    open(alerts_p, "w") do io
+        if window == "09:45_ENTRY"
+            for r in queue_rows
+                startswith(r.verdict, "GO") || continue
+                fmt_px(x) = x === nothing ? "—" : @sprintf("₹%.2f", x)
+                fmt_x(x) = x === nothing ? "—" : @sprintf("%.2fx", x)
+                fmt_p(x) = x === nothing ? "—" : @sprintf("%.0f%%", x * 100.0)
+                msg = "$(r.symbol) $(r.verdict) | Qty $(something(r.qty, 0)) | ORH $(fmt_px(r.trigger)) | Max $(fmt_px(r.max_entry)) | S1/S2/S3 $(fmt_px(r.s1))/$(fmt_px(r.s2))/$(fmt_px(r.lod)) | T1+2R $(fmt_px(r.t1)) | PVol $(fmt_x(r.pvol)) | LoD $(fmt_p(r.lod_pct_atr)) — Confirm live on Zerodha Kite (delayed Yahoo)"
+                println(io, "GO\t$(Dates.format(today_d, dateformat"yyyy-mm-dd"))\t$(r.symbol)\t$(r.verdict)\t$(msg)")
+            end
+        end
+    end
     if (sync_sheets || dry_run_sheets) && payload.status != "SKIPPED"
         updates = build_live_sheet_updates(
             payload, cfg;
