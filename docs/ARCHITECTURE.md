@@ -3,7 +3,7 @@
 **Core principle:** *Zero-token deterministic compute in pure Julia 1.13 + GitHub Actions (₹0/month). Single source of truth in `config/jeff_original_guide.json` and `config/sheet_schema.json`. Private 10-tab Google Sheet synced automatically via RS256 JWT + HTTP.jl + JSON.jl (never overwrites `Trade Journal` or manual `Focus & Watchlist` entries). Manual CNC execution on Zerodha Kite.*
 
 ```text
-GitHub Actions (SHA-pinned, shared `julia-1.13-shared` depot cache, near-zero token usage)
+GitHub Actions (SHA-pinned, portable JULIA_CPU_TARGET, split `julia-1.13-ci` / `julia-1.13-runtime` caches)
   ├── ci.yml                → Unit + Aqua.jl + JET.jl tests, single-process 54/54 rule coverage +
   │                           audit + 10 CLI smoke checks, hygiene & archive-reference gates
   ├── evening.yml           → 18:15 IST Mon–Fri (post-NSE UDiFF Bhavcopy publication):
@@ -19,6 +19,7 @@ GitHub Actions (SHA-pinned, shared `julia-1.13-shared` depot cache, near-zero to
   │                           & 15:00–15:25 IST (`15:05` closing-window exit check)
   │                           → Google Sheets v5 sync (`Watchlist_Feed`, atomic `Scan Candidates!A71:N96`
   │                             with Col B Cat/Industry, `TODAY!A32:O46` 15-col Queue, `TODAY!D25`/`Settings!B66` Nifty Gap)
+  │                           + optional delta-only `ntfy.sh` push alerts (silent when `NTFY_TOPIC` unset)
   ├── guide-watch.yml       → Sunday 19:00 IST: public Substack/RSS/X/media diff → Pkg.test() + demo → draft PR
   └── backtest.yml          → On-demand multi-threaded sweep → CSV/MD artifacts
 
@@ -37,7 +38,7 @@ Private Master Google Sheet (v5.0.1 — 10-tab lean layout, zero #REF!)
     9. Compute_Status      — Evening/live health, provider telemetry & Bhavcopy cross-check logs
    10. System_CI           — Live automated Sheet contract checks (57/57 passing, zero #REF!)
 
-Public `data` branch (web cockpit feed — strictly header-checked safe artifacts, ~3.6 MB)
+Public `data` branch (web cockpit feed — strictly header-checked safe artifacts, ~3.5 MB)
   └── scan_candidates, market_diary, compute_status, screener_suite, confluence_candidates,
       watchlist_buckets, themes_rs, eod_cache, india_universe (canonical), ipo_stalk,
       fundamentals_cache, eod_bars.csv.gz (gzip -9 compressed)
@@ -46,14 +47,14 @@ Zerodha Kite (manual execution, Cash CNC Long-Only)
 ```
 
 ## Design Choices
-1. **100% Julia 1.13 ecosystem:** One fast, strongly typed, concurrent codebase (`HTTP`, `JSON`, `PrecompileTools`, `YAML` + stdlibs `Base64`, `Dates`, `Printf`, `Random`, `SHA`, `Statistics`, `Test`) — zero Python, zero `gspread`, zero deprecated packages.
+1. **100% Julia 1.13 ecosystem:** One fast, strongly typed, concurrent codebase (`HTTP`, `JSON`, `PrecompileTools`, `YAML` + stdlibs `Base64`, `Dates`, `Printf`, `Random`, `SHA`, `Statistics`, `Test`) — zero Python, zero `gspread`, zero deprecated packages. Bounded retry (`_http_with_retry`, max 2 retries on `429`/`5xx`/network) hardens Sheets API writes.
 2. **All-India NSE + BSE funnel:** `universe_sync.jl` deduplicates official NSE `EQUITY_L.csv` (`.NS`) and BSE active equities (`.BO`) by ISIN, tags IPOs `<= 180d`, retires delistings, and uses single-file UDiFF Bhavcopy turnover/price to drop illiquid micro-caps before incremental Yahoo fetching. Canonical `india_universe.csv` lives solely on the `data` branch.
 3. **Fail-soft enrichment & exclusion:** `providers.jl` queries Screener.in public company pages (prioritizing Focus/EP/Stalk/scanner symbols) to populate missing sector/industry, Market Cap, P/E, ROCE/ROE, Sales/EPS YoY%, and Promoter%/free float, enforcing strict Healthcare/Pharma/Biotech exclusion on both Watchlist buckets and Top 5 Themes (`>= 5` stocks).
 4. **Zero-`#REF!` v5 consolidation:** Completed on-live Sheet via the now-archived [docs/archive/migrate_sheet_v5.jl](archive/migrate_sheet_v5.jl) (`Dashboard & Sizing` → `Settings`, `System CI & Releases` → `System_CI`, `Rules & Screens` → `Rules & Guide`, `Watchlist_Buckets` → `Watchlist_Feed`; retired legacy tabs removed).
 5. **Hard write-protection & privacy:** `_assert_sheet_write_safe` refuses any API write to `Trade Journal` or `AI Messages`; `exports.jl` rejects forbidden header tokens; `Focus & Watchlist` backfill strictly touches only blank `Industry (NSE)` cells in Column M.
-6. **Required GitHub Secrets:** `GCP_SERVICE_ACCOUNT` and `TRACKER_SHEET_ID` (never committed to git).
+6. **GitHub Secrets:** Required `GCP_SERVICE_ACCOUNT` and `TRACKER_SHEET_ID`; optional `NTFY_TOPIC` for delta-only `ntfy.sh` push alerts (never committed to git).
 
 ## Repository Docs Layout
-- Core docs in `docs/`: `ARCHITECTURE.md`, `RULES.md`, `SETUP.md`, `CALENDAR.md`, `CHANGELOG.md`
+- Core docs in `docs/`: `ARCHITECTURE.md`, `ROADMAP.md`, `RULES.md`, `SETUP.md`, `CALENDAR.md`, `CHANGELOG.md`
 - Guide & audit docs in `docs/guide/`: `JEFF_GUIDE_AUDIT.md`, `JEFF_SUN_GUIDE.md`, `AUDIT_jeff_sun_post.md`, `GUIDE_IMAGES_AND_COMMENTARY.md`, `GUIDE_TOOLS_AND_COMMENTARY.md`, `PROPOSED_RULE_CHANGES.md`, `jeff_guide_rules.yaml`, `jeff_sun_guide.csv`, `guide_watch_state.json`
-- Backtests in `docs/backtests/`; retired migration script & pre-Julia Drive pointer in `docs/archive/`.
+- Backtests in `docs/backtests/` (`duckdb_walkforward_latest.{md,csv}`); retired migration script & pre-Julia Drive pointer in `docs/archive/`.
