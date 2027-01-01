@@ -52,6 +52,25 @@ Set repo secrets **`TRACKER_SHEET_ID`** and **`GCP_SERVICE_ACCOUNT`** to enable 
 2. Subscribe to a private, random topic name (keep it secret).
 3. Add **`NTFY_TOPIC`** as a GitHub Actions secret — `live.yml` sends delta-only `GO` / exit alerts once per IST day (skips silently when unset).
 
+### Exact-Time Triggers (Bypassing GitHub Cron Delay — ₹0/month)
+GitHub's free `schedule:` cron can lag several hours on shared runners (observed ~7.5h on `2026-12-31`), whereas API `workflow_dispatch` starts immediately (~1 min Live, ~3 min Evening). Keep GitHub crons as fallback and fire these Mon–Fri from free **cron-job.org** (no code) or a **Cloudflare Worker Cron Trigger**:
+
+1. Create a **fine-grained GitHub PAT** scoped strictly to `themantra108/jeff-sun-nse-system` with **`Actions: Read and write`** only. Store it only in your external cron service — never commit it.
+2. Send `POST` requests with headers:
+   - `Authorization: Bearer <YOUR_PAT>`
+   - `Accept: application/vnd.github+json`
+   - `X-GitHub-Api-Version: 2022-11-28`
+   - `User-Agent: jeff-sun-cron` *(required by GitHub API)*
+   - `Content-Type: application/json`
+
+| Schedule (IST / UTC, Mon–Fri) | Endpoint | JSON Body |
+|---|---|---|
+| **`09:44 IST`** / `14 4 * * 1-5` | `https://api.github.com/repos/themantra108/jeff-sun-nse-system/actions/workflows/live.yml/dispatches` | `{"ref":"main","inputs":{"force":false,"schema":"v5"}}` |
+| **`15:04 IST`** / `34 9 * * 1-5` | `https://api.github.com/repos/themantra108/jeff-sun-nse-system/actions/workflows/live.yml/dispatches` | `{"ref":"main","inputs":{"force":false,"schema":"v5"}}` |
+| **`18:15 IST`** / `45 12 * * 1-5` | `https://api.github.com/repos/themantra108/jeff-sun-nse-system/actions/workflows/evening.yml/dispatches` | `{"ref":"main","inputs":{"mode":"all-india","publish_data_branch":true,"schema":"v5"}}` |
+
+*(Optional Cloudflare Worker: bind `env.GH_PAT` as a Worker Secret, add those 3 UTC crons in `wrangler.toml`, and `fetch()` the matching endpoint inside `async scheduled(event, env)` — expected HTTP status is `204 No Content`.)*
+
 ## 4. Private Google Sheet (10-Tab Lean Cockpit)
 
 See [docs/ROADMAP.md](ROADMAP.md) for the 4-stage trade-gated plan. Keep the Google Sheet strictly private for:
