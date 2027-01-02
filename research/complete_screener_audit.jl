@@ -28,11 +28,12 @@ using Printf
 using Random
 using Statistics
 
-const REPO_ROOT = normpath(joinpath(@__DIR__, ".."))
-const HEALTH_EXCL_TOKENS = ("health", "pharma", "biotech", "bio-tech", "hospital", "diagnostic", "life science", "lifescience", "medical", "drug", "vaccine")
-const HEALTH_SYM_TOKENS = ("PHARMA", "PHRM", "BIOCON", "CIPLA", "LUPIN", "AUROPHARMA", "DRREDDY", "SUNPHARMA", "DIVISLAB", "TORNTPHARM", "ALKEM", "GLENMARK", "APOLLOHOSP", "MAXHEALTH", "FORTIS", "LALPATHLAB", "METROPOLIS", "SYNGENE", "LAURUSLABS", "IPCALAB", "ZYDUSLIFE", "NATCOPHARM", "GRANULES", "AJANTPHARM", "GLAND", "JUBLPHARMA", "ERIS", "MANKIND", "ABBOTINDIA")
-const T2T_SERIES = Set(["BE", "BZ", "Z", "T", "XT", "MT", "TS", "ST", "SM"])
-const STCG_TAX_RATE = 0.208
+include(joinpath(@__DIR__, "ResearchCore.jl"))
+using .ResearchCore: REPO_ROOT, T2T_SERIES, STCG_TAX_RATE,
+                     is_health_excluded, load_meta_maps,
+                     rolling_sma, rolling_sum, ema_vec, prev_max,
+                     rolling_max, rolling_min, cnc_stat_charges, universe_ibd_rs_map
+
 const IS_END = Date(2021, 12, 31)
 const OOS_START = Date(2022, 1, 1)
 
@@ -108,154 +109,6 @@ struct AuditResult
     closed_dates::Vector{Date}
 end
 
-function is_health_excluded(sym::AbstractString, ind::AbstractString)::Bool
-    s = uppercase(replace(strip(sym), r"\.(NS|BO)$" => ""))
-    il = lowercase(strip(ind))
-    return any(t -> occursin(t, il), HEALTH_EXCL_TOKENS) || any(t -> occursin(t, s), HEALTH_SYM_TOKENS)
-end
-
-function _split_csv(line::AbstractString)::Vector{String}
-    out = String[]
-    buf = IOBuffer()
-    inq = false
-    for ch in line
-        if ch == '"'
-            inq = !inq
-        elseif ch == ',' && !inq
-            push!(out, strip(String(take!(buf))))
-        else
-            write(buf, ch)
-        end
-    end
-    push!(out, strip(String(take!(buf))))
-    return out
-end
-
-function load_meta_maps(uni_path::String)
-    ind_map = Dict{String, String}()
-    series_map = Dict{String, String}()
-    if isfile(uni_path)
-        lines = readlines(uni_path)
-        if length(lines) > 1
-            hdr = uppercase.(_split_csv(lines[1]))
-            si = something(findfirst(==("SYMBOL"), hdr), 1)
-            sri = findfirst(==("SERIES"), hdr)
-            ii = findfirst(x -> x in ("INDUSTRY", "SECTOR"), hdr)
-            for l in @view lines[2:end]
-                isempty(strip(l)) && continue
-                p = _split_csv(l)
-                length(p) >= si || continue
-                sym = uppercase(replace(p[si], r"\.(NS|BO)$" => ""))
-                isempty(sym) && continue
-                sri !== nothing && length(p) >= sri && (series_map[sym] = uppercase(p[sri]))
-                if ii !== nothing && length(p) >= ii
-                    ind = p[ii]
-                    !isempty(ind) && lowercase(ind) != "unclassified" && (ind_map[sym] = ind)
-                end
-            end
-        end
-    end
-    return ind_map, series_map
-end
-
-function _rolling_sma(v::Vector{Float64}, w::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    s = 0.0
-    bad = 0
-    @inbounds for i in 1:n
-        x = v[i]
-        isfinite(x) ? (s += x) : (bad += 1)
-        if i > w
-            y = v[i - w]
-            isfinite(y) ? (s -= y) : (bad -= 1)
-        end
-        if i >= w && bad == 0
-            out[i] = s / w
-        end
-    end
-    return out
-end
-
-function _rolling_sum(v::Vector{Float64}, w::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    s = 0.0
-    bad = 0
-    @inbounds for i in 1:n
-        x = v[i]
-        isfinite(x) ? (s += x) : (bad += 1)
-        if i > w
-            y = v[i - w]
-            isfinite(y) ? (s -= y) : (bad -= 1)
-        end
-        if i >= w && bad == 0
-            out[i] = s
-        end
-    end
-    return out
-end
-
-function _ema_vec(v::Vector{Float64}, p::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    n < p && return out
-    k = 2.0 / (p + 1.0)
-    omk = 1.0 - k
-    acc = 0.0
-    @inbounds for i in 1:p
-        acc += v[i]
-    end
-    e = acc / p
-    out[p] = e
-    @inbounds for i in (p + 1):n
-        e = v[i] * k + e * omk
-        out[i] = e
-    end
-    return out
-end
-
-function _prev_max(v::Vector{Float64}, w::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    @inbounds for i in (w + 1):n
-        mx = -Inf
-        for j in (i - w):(i - 1)
-            mx = max(mx, v[j])
-        end
-        out[i] = mx
-    end
-    return out
-end
-
-function _rolling_max(v::Vector{Float64}, w::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    @inbounds for i in 1:n
-        st = max(1, i - w + 1)
-        mx = -Inf
-        for j in st:i
-            mx = max(mx, v[j])
-        end
-        out[i] = mx
-    end
-    return out
-end
-
-function _rolling_min(v::Vector{Float64}, w::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    @inbounds for i in 1:n
-        st = max(1, i - w + 1)
-        mn = Inf
-        for j in st:i
-            mn = min(mn, v[j])
-        end
-        out[i] = mn
-    end
-    return out
-end
-
 function build_series_dict(df::DataFrame, ind_map::Dict{String, String})::Dict{String, SeriesData}
     out = Dict{String, SeriesData}()
     for g in groupby(df, :Symbol)
@@ -275,7 +128,7 @@ function build_series_dict(df::DataFrame, ind_map::Dict{String, String})::Dict{S
             pc = c[i - 1]
             tr[i] = max(h[i] - l[i], abs(h[i] - pc), abs(l[i] - pc))
         end
-        atr14 = _rolling_sma(tr, 14)
+        atr14 = rolling_sma(tr, 14)
         norm_chg = fill(NaN, n)
         @inbounds for i in 2:n
             a = atr14[i]
@@ -283,11 +136,11 @@ function build_series_dict(df::DataFrame, ind_map::Dict{String, String})::Dict{S
                 norm_chg[i] = (c[i] - c[i - 1]) / a
             end
         end
-        vars_sum50 = _rolling_sum(norm_chg, 50)
+        vars_sum50 = rolling_sum(norm_chg, 50)
         hl_pct = [(h[i] / l[i] - 1.0) * 100.0 for i in 1:n]
         hl_frac = [(h[i] / l[i] - 1.0) for i in 1:n]
-        hl5 = _rolling_sma(hl_frac, 5)
-        hl20 = _rolling_sma(hl_frac, 20)
+        hl5 = rolling_sma(hl_frac, 5)
+        hl20 = rolling_sma(hl_frac, 20)
         rr = fill(NaN, n)
         @inbounds for i in 20:n
             if isfinite(hl5[i]) && isfinite(hl20[i]) && hl20[i] > 0.0
@@ -315,45 +168,19 @@ function build_series_dict(df::DataFrame, ind_map::Dict{String, String})::Dict{S
         dmap = Dict{Date, Int}(d[i] => i for i in 1:n)
         out[sym] = SeriesData(
             sym, ind, ish, d, o, h, l, c, v,
-            _ema_vec(c, 5),
-            _rolling_sma(c, 10), _rolling_sma(c, 20), _rolling_sma(c, 50),
-            _rolling_sma(c, 100), _rolling_sma(c, 150), _rolling_sma(c, 200),
-            atr14, _rolling_sma(hl_pct, 20), _rolling_sma(tov, 20),
-            _rolling_sma(v, 20), _rolling_sma(v, 50), _rolling_sma(v, 60),
-            _prev_max(h, 20), _rolling_max(h, 252), _rolling_min(l, 252),
+            ema_vec(c, 5),
+            rolling_sma(c, 10), rolling_sma(c, 20), rolling_sma(c, 50),
+            rolling_sma(c, 100), rolling_sma(c, 150), rolling_sma(c, 200),
+            atr14, rolling_sma(hl_pct, 20), rolling_sma(tov, 20),
+            rolling_sma(v, 20), rolling_sma(v, 50), rolling_sma(v, 60),
+            prev_max(h, 20), rolling_max(h, 252), rolling_min(l, 252),
             rr, mdv10, ibd, vars_sum50, dmap,
         )
     end
     return out
 end
 
-"""Compute true universe-wide cross-sectional IBD RS (1..99) on every date (point-in-time)."""
-function build_universe_ibd_rs(syms::Vector{String}, series_map::Dict{String, SeriesData})::Dict{Date, Dict{String, Int}}
-    raw_by_date = Dict{Date, Vector{Tuple{String, Float64}}}()
-    for sym in syms
-        sd = series_map[sym]
-        @inbounds for i in 253:length(sd.dates)
-            v = sd.ibd_raw[i]
-            isfinite(v) || continue
-            push!(get!(raw_by_date, sd.dates[i], Tuple{String, Float64}[]), (sym, v))
-        end
-    end
-    out = Dict{Date, Dict{String, Int}}()
-    for (d, vec) in raw_by_date
-        sort!(vec; by = x -> x[2])
-        n = length(vec)
-        dm = Dict{String, Int}()
-        if n == 1
-            dm[vec[1][1]] = 50
-        else
-            for (k, (sym, _)) in enumerate(vec)
-                dm[sym] = clamp(round(Int, 1 + 98 * (k - 1) / (n - 1)), 1, 99)
-            end
-        end
-        out[d] = dm
-    end
-    return out
-end
+const build_universe_ibd_rs = universe_ibd_rs_map
 
 function build_breadth_ew(syms::Vector{String}, series_map::Dict{String, SeriesData})::Dict{Date, Float64}
     tot = Dict{Date, Int}()
@@ -369,15 +196,6 @@ function build_breadth_ew(syms::Vector{String}, series_map::Dict{String, SeriesD
         end
     end
     return Dict{Date, Float64}(d => get(up, d, 0) / t * 100.0 for (d, t) in tot if t >= 50)
-end
-
-@inline function cnc_stat_charges(buy_val::Float64, sell_val::Float64, ch)::Float64
-    stt = buy_val * Float64(ch["stt_buy_pct"]) + sell_val * Float64(ch["stt_sell_pct"])
-    exch = (buy_val + sell_val) * Float64(ch["exchange_txn_pct"])
-    sebi = (buy_val + sell_val) * Float64(ch["sebi_pct"])
-    stamp = buy_val * Float64(ch["stamp_buy_pct"])
-    gst = (exch + sebi) * Float64(ch["gst_pct"])
-    return stt + exch + sebi + stamp + gst
 end
 
 @inline function _bullish_candle(sd::SeriesData, i::Int)::Tuple{Bool, Bool}

@@ -20,8 +20,9 @@ using Downloads
 using JSON
 using Printf
 
-const REPO_ROOT = normpath(joinpath(@__DIR__, ".."))
-const T2T_SURV_SERIES = Set(["BE", "BZ", "Z", "T", "XT", "MT", "TS", "ST", "SM"])
+include(joinpath(@__DIR__, "ResearchCore.jl"))
+using .ResearchCore: REPO_ROOT, T2T_SERIES, split_csv
+
 const BENCHMARKS = ["^NSEI", "MONIFTY500.NS", "^INDIAVIX"]
 const START_UNIX = Int64(floor(Dates.datetime2unix(DateTime(2016, 1, 1, 0, 0, 0))))
 const IST_OFFSET = Second(19_800)
@@ -31,28 +32,11 @@ function _parse_flag(args::Vector{String}, flag::String, default::Float64)::Floa
     (i !== nothing && i < length(args)) ? something(tryparse(Float64, args[i + 1]), default) : default
 end
 
-function _split_csv(line::AbstractString)::Vector{String}
-    out = String[]
-    buf = IOBuffer()
-    inq = false
-    for ch in line
-        if ch == '"'
-            inq = !inq
-        elseif ch == ',' && !inq
-            push!(out, strip(String(take!(buf))))
-        else
-            write(buf, ch)
-        end
-    end
-    push!(out, strip(String(take!(buf))))
-    return out
-end
-
 function load_eligible_tickers(uni_path::String; min_turnover_cr::Float64 = 0.5)::Vector{String}
     isfile(uni_path) || error("Universe file not found: $(uni_path)")
     lines = readlines(uni_path)
     length(lines) > 1 || return copy(BENCHMARKS)
-    hdr = uppercase.(_split_csv(lines[1]))
+    hdr = uppercase.(split_csv(lines[1]))
     ti = something(findfirst(==("YAHOO_TICKER"), hdr), 2)
     sri = findfirst(==("SERIES"), hdr)
     ai = findfirst(==("ACTIVE_FLAG"), hdr)
@@ -63,13 +47,13 @@ function load_eligible_tickers(uni_path::String; min_turnover_cr::Float64 = 0.5)
     seen = Set{String}()
     for l in @view lines[2:end]
         isempty(strip(l)) && continue
-        p = _split_csv(l)
+        p = split_csv(l)
         length(p) >= ti || continue
         if ai !== nothing && length(p) >= ai
             lowercase(p[ai]) in ("true", "1", "yes") || continue
         end
         if sri !== nothing && length(p) >= sri
-            uppercase(p[sri]) in T2T_SURV_SERIES && continue
+            uppercase(p[sri]) in T2T_SERIES && continue
         end
         if survi !== nothing && length(p) >= survi
             sv = lowercase(p[survi])
