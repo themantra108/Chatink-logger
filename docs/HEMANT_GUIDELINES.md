@@ -42,7 +42,7 @@ _Leave-one-out check on `Hemant v6.0 Core`: dropping `IBD RS>=80` (`+0.332R → 
 | **Tier 1 (Alpha)** | **`10 Reversal`** (Shakeout/Bullish) · **`13 Focus_IntradayRev`** | **[A+B]** | 2547 / 2436 | 1.19 / 1.14 | `+0.130R` / `+0.105R` | `+0.044R` / `+0.104R` | `+0.220R` / `+0.106R` | `-34.9%` / `-26.5%` | **Focus-only (tight stop req.)** |
 | **Tier 2 (Watch)** | `02 MA_Contraction` · `11 Resilience_VARS` · `05 HighADR_5+` · `03b VCP+BO` | **[A+B]** | 194–2552 | 1.09–1.26 | `+0.037R..+0.194R` | mixed | `-0.072R..+0.686R` | `-11.7%..-29.7%` | **Watchlist context only** |
 | **Tier 3 (Drop)** | `Flag R84` (`-0.140R`) · `15 PEG_Delayed` (`-0.091R`) · `Flag R90` (`-0.064R`) · `03 VCP_raw` (`-0.046R`) · `14 HighADR_ID` (`-0.043R`) · `12 MeanRev / JS-MR-01` (`-0.017R`) | **[B]** | 2202–3313 | `0.76–0.92` | **`-0.140R..-0.017R`** | negative | negative *(exc. MR `+0.036R`)* | `-29.1%..-51.5%` | **DO NOT trade standalone** |
-| **Untested** | `07 LiquidETF` (`0` ETFs in equity-only 10Y cache) | **[C]** | — | — | — | — | — | — | Test separately before change |
+| **Tier 1 (Sleeve)** | **`07 LiquidETF`** (`10/11` NSE ETFs, `20D BO`, `ETF` fee `0.0235%`) | **[A+B+C]** | 134 | **1.85** | **`+0.529R`** | `-0.163R` | **`+0.687R`** | **`-4.0%`** | **Low-DD diversification sleeve (`+1.7%` CAGR)** |
 
 ### 1C. Avg ₹ Daily Turnover (Point-in-Time Market-Cap Proxy) & Parameter Adjustments
 
