@@ -8,8 +8,11 @@ ADANIPOWER,Power,Integrated Power Utilities,354838.00,19.40,17.20,21.10,44.50,13
 AEGISLOG,Gas,Trading - Gas,63090.00,47.40,13.30,16.50,-3.50,44.90,53.67,46.33,screener.in,2026-12-31
 AEGISVOPAK,Oil,Oil Storage & Transportation,34542.00,114.00,7.56,11.00,16.80,-2.50,86.94,13.06,screener.in,2027-01-01
 AEQUS,Aerospace & Defense,Aerospace & Defense,15828.00,20.80,1.69,-9.96,45.00,-136.40,59.09,40.91,screener.in,2026-12-31
+AEROFLEX,Industrial Products,Iron & Steel Products,6724.00,75.20,18.90,14.10,86.50,150.90,65.47,34.53,screener.in,2027-01-02
+AFFLE,IT - Services,IT Enabled Services,24198.00,48.70,16.80,13.80,21.20,17.20,55.82,44.18,screener.in,2027-01-02
 AJAXENGG,"Agricultural, Commercial & Construction Vehicles",Construction Vehicles,8652.00,35.80,23.90,17.80,9.40,30.10,80.00,20.00,screener.in,2027-01-01
 AMAGI,IT - Services,IT Enabled Services,13352.00,76.80,8.02,10.30,26.90,2515.40,14.66,85.34,screener.in,2026-12-31
+ANANDRATHI,Capital Markets,Financial Products Distributor,41095.00,90.40,59.20,47.30,15.80,-10.40,40.95,59.05,screener.in,2027-01-02
 ANGELONE,Capital Markets,Stockbroking & Allied,35589.00,30.80,14.80,15.60,18.70,57.10,28.55,71.45,screener.in,2026-12-31
 ANJALILAB,Consumer Durables,"Gems, Jewellery And Watches",13892.00,69.10,44.80,48.00,,,84.89,15.11,screener.in,2026-12-31
 APLAPOLLO,Industrial Products,Iron & Steel Products,43592.00,33.30,31.80,25.40,26.60,26.80,28.18,71.82,screener.in,2027-01-01
@@ -27,6 +30,7 @@ BAJAJHCARE,Pharmaceuticals & Biotechnology,Pharmaceuticals,1639.00,28.20,11.50,8
 BAJAJHLDNG,Finance,Holding Company,131578.00,14.20,11.00,11.90,-54.20,27.90,51.46,48.54,screener.in,2026-12-31
 BAJFINANCE,Finance,Non Banking Financial Company (NBFC),688591.00,31.50,10.90,18.20,,28.30,54.67,45.33,screener.in,2026-12-31
 BALRAMCHIN,Agricultural Food & other Products,Sugar,14569.00,34.70,9.27,9.52,12.30,80.90,42.79,57.21,screener.in,2026-12-31
+BANKINDIA,Banks,Public Sector Bank,73093.00,5.84,5.93,12.40,,28.40,73.38,26.62,screener.in,2027-01-02
 BBL,Electrical Equipment,Heavy Electrical Equipment,3210.00,24.80,8.37,6.05,55.60,63.10,33.65,66.35,screener.in,2026-12-31
 BBOX,IT - Services,IT Enabled Services,18176.00,60.30,21.60,25.70,22.10,25.10,69.95,30.05,screener.in,2026-12-31
 BECTORFOOD,Food Products,Packaged Foods,6809.00,43.10,14.10,11.50,14.50,25.20,49.04,50.96,screener.in,2027-01-01
@@ -39,6 +43,8 @@ BOSCHLTD,Auto Components,Auto Components & Equipments,168423.00,63.30,21.50,16.4
 BSE,Capital Markets,Exchange and Data Platform,167640.00,54.40,60.00,46.00,34.20,44.30,,,screener.in,2026-12-31
 CARLINDIA,Beverages,Breweries & Distilleries,28602.00,51.40,32.30,24.00,,,85.00,15.00,screener.in,2026-12-31
 CEMPRO,Construction,Civil Construction,25000.00,40.00,32.80,27.80,25.20,21.20,62.84,37.16,screener.in,2026-12-31
+CENTUM,Aerospace & Defense,Aerospace & Defense,7613.00,74.60,25.50,-12.50,12.60,439.20,46.81,53.19,screener.in,2027-01-02
+CGCL,Finance,Non Banking Financial Company (NBFC),26306.00,20.10,11.70,16.50,,77.60,51.42,48.58,screener.in,2027-01-02
 CHEMPLASTS,Chemicals & Petrochemicals,Specialty Chemicals,5434.00,99.50,0.34,-6.80,28.10,89.50,54.99,45.01,screener.in,2026-12-31
 CORONA,Pharmaceuticals & Biotechnology,Pharmaceuticals,16130.00,73.20,33.30,29.50,22.20,15.30,69.00,31.00,screener.in,2026-12-31
 CPPLUS,Industrial Manufacturing,Industrial Products,56179.00,90.90,28.60,25.40,89.80,153.40,71.80,28.20,screener.in,2026-12-31
@@ -70,12 +76,14 @@ GREAVESCOT,Industrial Products,"Compressors, Pumps & Diesel Engines",8432.00,93.
 GROWW,Capital Markets,Stockbroking & Allied,156213.00,58.00,37.30,28.80,47.40,48.70,27.14,72.86,screener.in,2027-01-01
 HARSHA,Industrial Products,Other Industrial Products,4813.00,29.50,13.00,10.50,16.40,23.80,75.00,25.00,screener.in,2026-12-31
 HDFCBANK,Banks,Private Sector Bank,1294587.00,16.20,7.02,13.60,,5.30,0.00,100.00,screener.in,2026-12-31
+HINDUNILVR,Diversified FMCG,Diversified FMCG,501591.00,44.80,28.40,31.00,14.50,3.80,61.90,38.10,screener.in,2027-01-02
 HLEGLAS,Industrial Manufacturing,Industrial Products,3526.00,88.00,12.10,10.60,-1.10,19.10,65.64,34.36,screener.in,2026-12-31
 HONASA,Personal Products,Personal Care,18990.00,66.30,19.20,15.70,35.90,85.10,35.47,64.53,screener.in,2026-12-31
 ICICIAMC,Capital Markets,Asset Management Company,146671.00,49.90,1.00,1.00,16.30,-62.10,85.60,14.40,screener.in,2027-01-01
 ICICIBANK,Banks,Private Sector Bank,1169041.00,19.80,7.18,15.90,,21.70,,,screener.in,2026-12-31
 ICICIGI,Insurance,General Insurance,86640.00,33.90,21.90,16.60,19.70,15.00,51.28,48.72,screener.in,2026-12-31
 ICIL,Textiles & Apparels,Other Textile Products,13586.00,55.70,8.19,5.52,57.50,238.10,58.74,41.26,screener.in,2026-12-31
+IDFCFIRSTB,Banks,Private Sector Bank,70926.00,23.60,5.98,3.76,,159.60,0.00,100.00,screener.in,2027-01-02
 IGIL,Commercial Services & Supplies,Diversified Commercial Services,19786.00,29.70,69.20,55.80,30.90,43.30,76.55,23.45,screener.in,2027-01-01
 INDGN,Healthcare Services,"Healthcare Research, Analytics & Technology",17263.00,40.50,18.80,14.40,39.60,9.60,,,screener.in,2026-12-31
 INDOCO,Pharmaceuticals & Biotechnology,Pharmaceuticals,2456.00,111.00,0.96,-9.36,7.20,331.40,58.92,41.08,screener.in,2027-01-02
@@ -86,11 +94,13 @@ ITCHOTELS,Leisure Services,Hotels & Resorts,41885.00,42.30,11.20,7.89,25.60,51.6
 IVALUE,IT - Services,IT Enabled Services,1845.00,18.20,25.40,19.80,-41.60,-22.10,32.09,67.91,screener.in,2027-01-01
 JPL,Telecom - Services,Telecom - Cellular & Fixed line services,1252014.00,40.10,12.10,9.41,,,64.48,35.52,screener.in,2026-12-31
 JYOTICNC,Industrial Manufacturing,Industrial Products,27968.00,90.60,21.30,18.20,18.50,-15.20,62.55,37.45,screener.in,2026-12-31
+KALAMANDIR,Retailing,Speciality Retail,1534.00,28.20,2.00,2.00,-2.30,-22.20,60.97,39.03,screener.in,2027-01-02
 KALYANKJIL,Consumer Durables,"Gems, Jewellery And Watches",71661.00,45.60,21.20,24.80,31.40,64.30,62.85,37.15,screener.in,2026-12-31
 KFINTECH,Capital Markets,"Depositories, Clearing Houses and Other Intermediaries",17207.00,48.10,29.20,21.60,30.10,7.00,14.06,85.94,screener.in,2027-01-01
 KOTAKBANK,Banks,Private Sector Bank,509997.00,24.10,6.98,11.40,,26.30,25.86,74.14,screener.in,2026-12-31
 KSHINTL,Industrial Products,Cables - Electricals,7662.00,51.30,21.50,20.10,85.40,35.90,74.58,25.42,screener.in,2026-12-31
 LAURUSLABS,Pharmaceuticals & Biotechnology,Pharmaceuticals,141508.00,106.00,17.80,18.30,33.50,126.30,27.47,72.53,screener.in,2026-12-31
+LENSKART,Retailing,Speciality Retail,127009.00,162.00,8.08,6.55,35.70,114.80,17.52,82.48,screener.in,2027-01-02
 LODHA,Realty,"Residential, Commercial Projects",127950.00,29.40,16.40,15.60,17.60,28.40,70.29,29.71,screener.in,2026-12-31
 LT,Construction,Civil Construction,569478.00,30.10,14.60,15.90,15.80,32.50,,,screener.in,2026-12-31
 LUMAXTECH,Auto Components,Auto Components & Equipments,19629.00,53.00,21.20,26.40,34.60,57.80,55.98,44.02,screener.in,2026-12-31
@@ -104,10 +114,15 @@ MPIMANIPAL,Financial Technology (Fintech),Financial Technology (Fintech),7122.00
 MRF,Auto Components,Tyres & Rubber Products,57266.00,24.60,15.70,12.50,17.40,-26.60,27.61,72.39,screener.in,2027-01-01
 MTARTECH,Electrical Equipment,Other Electrical Equipment,22110.00,162.00,15.10,12.40,129.90,365.20,29.23,70.77,screener.in,2026-12-31
 NAVINFLUOR,Chemicals & Petrochemicals,Specialty Chemicals,57463.00,62.70,21.00,19.80,57.10,81.20,27.07,72.93,screener.in,2026-12-31
+NELCAST,Industrial Products,Castings & Forgings,1897.00,36.10,11.40,8.43,35.80,238.20,74.87,25.13,screener.in,2027-01-02
+NESTLEIND,Food Products,Packaged Foods,252609.00,63.60,85.30,74.20,20.30,36.10,62.76,37.24,screener.in,2027-01-02
 NHPC,Power,Power Generation,77849.00,18.00,5.75,9.32,33.20,51.00,61.39,38.61,screener.in,2027-01-01
 NRBBEARING,Auto Components,Auto Components & Equipments,5095.00,35.30,18.40,15.60,18.80,-12.60,43.88,56.12,screener.in,2026-12-31
+NUVAMA,Capital Markets,Stockbroking & Allied,33128.00,29.30,17.50,27.40,20.40,16.70,53.40,46.60,screener.in,2027-01-02
 PAISALO,Finance,Non Banking Financial Company (NBFC),6862.00,25.80,12.40,14.40,,26.30,44.35,55.65,screener.in,2026-12-31
+PARADEEP,Fertilizers & Agrochemicals,Fertilizers,14745.00,17.00,15.40,16.20,7.20,-72.10,57.85,42.15,screener.in,2027-01-02
 PARAGMILK,Food Products,Dairy Products,4884.00,37.30,13.40,12.10,23.10,-8.50,42.24,57.76,screener.in,2026-12-31
+PATANJALI,Agricultural Food & other Products,Edible Oil,29488.00,14.20,12.10,16.00,15.80,-18.70,68.25,31.75,screener.in,2027-01-02
 PCJEWELLER,Consumer Durables,"Gems, Jewellery And Watches",12471.00,13.90,9.60,9.96,27.80,17.20,37.64,62.36,screener.in,2026-12-31
 PGIL,Textiles & Apparels,Garments & Apparels,15414.00,41.90,19.90,21.00,37.20,70.90,59.91,40.09,screener.in,2026-12-31
 PNB,Banks,Public Sector Bank,164981.00,7.22,6.13,13.00,,15.00,70.08,29.92,screener.in,2027-01-01
@@ -121,6 +136,7 @@ QUADFUTURE,Industrial Products,Cables - Electricals,1850.00,60.30,-15.50,-15.40,
 QUICKHEAL,IT - Software,Software Products,1180.00,80.40,-5.97,-3.82,-22.30,-26.70,71.46,28.54,screener.in,2027-01-01
 RBLBANK,Banks,Private Sector Bank,63446.00,52.60,5.81,5.43,,2.20,59.88,40.12,screener.in,2026-12-31
 RELIANCE,Petroleum Products,Refineries & Marketing,1653743.00,20.20,10.30,8.91,29.80,40.70,50.44,49.56,screener.in,2026-12-31
+RENTOMOJO,Retailing,E-Retail/ E-Commerce,6888.00,88.40,21.50,45.40,69.00,37.80,19.75,80.25,screener.in,2027-01-02
 RKFORGE,Auto Components,Auto Components & Equipments,16982.00,87.10,5.60,2.51,54.70,830.80,40.92,59.08,screener.in,2026-12-31
 ROSSTECH,Aerospace & Defense,Aerospace & Defense,6185.00,203.00,11.50,15.70,47.50,70.70,65.44,34.56,screener.in,2026-12-31
 ROTO,Industrial Products,"Compressors, Pumps & Diesel Engines",1403.00,33.10,15.20,10.70,53.80,240.60,66.79,33.21,screener.in,2026-12-31
@@ -132,17 +148,22 @@ SBIN,Banks,Public Sector Bank,989354.00,11.60,6.13,15.40,,20.00,55.45,44.55,scre
 SDE,Aerospace & Defense,Aerospace & Defense,21081.00,0.00,2.00,2.00,,,52.11,47.89,screener.in,2026-12-31
 SEDEMAC,Auto Components,Auto Components & Equipments,16606.00,129.00,35.30,27.20,40.20,30.10,26.23,73.77,screener.in,2027-01-01
 SENORES,Pharmaceuticals & Biotechnology,Pharmaceuticals,5391.00,40.40,15.10,13.40,18.50,21.90,45.81,54.19,screener.in,2026-12-31
+SETL,Industrial Manufacturing,Industrial Products,10518.00,115.00,14.70,10.70,62.30,30.70,60.47,39.53,screener.in,2027-01-02
 SHRIPISTON,Auto Components,Auto Components & Equipments,22036.00,36.60,20.80,21.40,62.20,7.60,41.55,58.45,screener.in,2026-12-31
 SHRIRAMFIN,Finance,Non Banking Financial Company (NBFC),197419.00,15.50,11.50,16.40,,27.30,20.30,79.70,screener.in,2026-12-31
 SJS,Auto Components,Auto Components & Equipments,7191.00,35.00,28.60,22.00,16.90,31.20,19.99,80.01,screener.in,2027-01-01
+SOLARA,Pharmaceuticals & Biotechnology,Pharmaceuticals,3861.00,81.60,4.86,-0.13,32.80,310.00,41.93,58.07,screener.in,2027-01-02
 SOLARINDS,Chemicals & Petrochemicals,Explosives,183242.00,81.00,38.10,32.60,69.00,78.90,73.15,26.85,screener.in,2027-01-01
 SPAL,Textiles & Apparels,Garments & Apparels,2834.00,26.40,14.00,11.20,5.90,6.50,59.82,40.18,screener.in,2027-01-01
+SPORTKING,Textiles & Apparels,Other Textile Products,3066.00,13.40,13.20,12.20,24.60,241.40,74.36,25.64,screener.in,2027-01-02
+SSWL,Auto Components,Auto Components & Equipments,8086.00,27.50,14.80,11.00,60.70,229.20,61.21,38.79,screener.in,2027-01-02
 STARHEALTH,Insurance,General Insurance,37664.00,35.70,9.69,7.61,17.10,233.30,58.01,41.99,screener.in,2026-12-31
 STYLEBAAZA,Retailing,Speciality Retail,3818.00,72.90,7.57,5.53,-10.20,-160.40,31.57,68.43,screener.in,2026-12-31
 SUDARSCHEM,Chemicals & Petrochemicals,Dyes And Pigments,9034.00,59.90,5.46,0.54,14.90,132.90,9.32,90.68,screener.in,2026-12-31
 SUMICHEM,Fertilizers & Agrochemicals,Pesticides & Agrochemicals,16916.00,30.70,22.10,16.20,-2.50,-11.50,75.00,25.00,screener.in,2027-01-01
 SUPREET,Chemicals & Petrochemicals,Specialty Chemicals,1386.00,23.50,19.40,22.20,,,52.32,47.68,screener.in,2026-12-31
 SWIGGY,Retailing,E-Retail/ E-Commerce,54199.00,61.50,-24.10,-29.10,36.10,23.70,,,screener.in,2026-12-31
+SYMBIOTEC,Pharmaceuticals & Biotechnology,Pharmaceuticals,11734.00,79.40,13.00,11.70,37.90,68.80,33.28,66.72,screener.in,2027-01-02
 SYNCOMF,Pharmaceuticals & Biotechnology,Pharmaceuticals,2716.00,28.40,24.70,18.60,16.40,55.60,50.57,49.43,screener.in,2027-01-01
 SYRMA,Industrial Manufacturing,Industrial Products,31846.00,75.00,16.80,14.00,73.60,82.60,41.72,58.28,screener.in,2026-12-31
 TATACAP,Finance,Non Banking Financial Company (NBFC),145960.00,24.30,8.58,12.40,,43.70,85.41,14.59,screener.in,2027-01-01
@@ -156,5 +177,6 @@ TVSMOTOR,Automobiles,2/3 Wheelers,205622.00,53.30,17.40,33.60,38.60,50.20,50.27,
 UJINPHARMA,Chemicals & Petrochemicals,Trading - Chemicals,1450.00,23.90,22.00,30.50,,,61.24,38.76,screener.in,2026-12-31
 URBANCO,Retailing,E-Retail/ E-Commerce,34791.00,12.80,-7.82,-12.00,41.30,-187.80,17.23,82.77,screener.in,2026-12-31
 VSSL,Industrial Products,Iron & Steel Products,4048.00,44.00,16.50,12.10,-2.50,-40.20,51.18,48.82,screener.in,2026-12-31
+WAKEFIT,Consumer Durables,"Furniture, Home Furnishing",4977.00,25.30,10.90,23.10,19.90,-7.70,37.07,62.93,screener.in,2027-01-02
 WELCORP,Industrial Products,Iron & Steel Products,61859.00,26.10,22.90,19.40,6.20,13.30,47.46,52.54,screener.in,2027-01-01
 WELSPUNLIV,Textiles & Apparels,Other Textile Products,25664.00,58.40,6.26,4.48,16.30,1178.60,63.77,36.23,screener.in,2026-12-31
