@@ -30,25 +30,27 @@ jobs:
           project: julia
       - name: Check public Substack guide, RSS feed, curated X studies, and media
         id: check
+        continue-on-error: true
         run: |
           julia --project=julia julia/bin/nse_tracker.jl watch-guide \
             --state docs/guide/guide_watch_state.json \
             --report julia/out/guide_watch_report.md \
             --update-state
       - name: Upload watch report artifact
+        if: ${{ steps.check.outcome == 'success' }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: guide-watch-report
           path: julia/out/guide_watch_report.md
       - name: Run full Julia regression suite and backtest sanity check
         id: regress
-        if: steps.check.outputs.has_changes == 'true'
+        if: ${{ steps.check.outcome == 'success' && steps.check.outputs.has_changes == 'true' }}
         run: |
           julia --project=julia -t auto -e 'using Pkg; Pkg.test()'
           julia --project=julia julia/tools/guide_coverage.jl
           julia --project=julia -t auto julia/bin/nse_tracker.jl demo
       - name: Open draft PR with updated guide baseline (regression-gated)
-        if: steps.check.outputs.has_changes == 'true' && steps.regress.outcome == 'success'
+        if: ${{ steps.check.outcome == 'success' && steps.check.outputs.has_changes == 'true' && steps.regress.outcome == 'success' }}
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
@@ -75,6 +77,7 @@ jobs:
               --body-file julia/out/guide_watch_report.md
           fi
       - name: Weekly read-only Trade Journal feedback loop (optional)
+        if: ${{ !cancelled() }}
         env:
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           TRACKER_SHEET_ID: ${{ secrets.TRACKER_SHEET_ID }}
