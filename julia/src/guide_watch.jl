@@ -237,3 +237,230 @@ function check_guide_updates(;
     (update_state || !isfile(state_path)) && save_watch_state(state_path, snap)
     return (diff = diff, snapshot = snap)
 end
+
+struct ExtractedRuleSignal
+    key::String
+    chapter::String
+    spec_summary::String
+    mapped_rule_ids::Vector{String}
+    discovery_status::String # "MAPPED_IMPLEMENTED" | "UNTESTED_NUANCE"
+    source_url::String
+end
+
+function _strip_html_plain(s::AbstractString)::String
+    t = replace(s, r"<[^>]+>" => " ")
+    t = replace(t, "&amp;" => "&", "&#x27;" => "'", "&#39;" => "'", "&quot;" => "\"", "&nbsp;" => " ", "&lt;" => "<", "&gt;" => ">")
+    return strip(replace(t, r"\s+" => " "))
+end
+
+function _clean_url_token(u::AbstractString)::String
+    c = replace(u, "&amp;" => "&")
+    c = split(c, "&quot;")[1]
+    c = split(c, "\"")[1]
+    return String(strip(rstrip(c, [',', '.', ';', ')'])))
+end
+
+"""
+    extract_public_guide_structure(html, rss = "") -> NamedTuple
+
+Parse ONLY the public Ch. 1–16 section (strictly stopping before any `paywall` marker)
+to extract normalized chapter headings, linked public TradingView / X URL metadata, and
+paraphrased numeric rule/formula signals (zero verbatim prose or paywalled content).
+"""
+function extract_public_guide_structure(html::AbstractString, rss::AbstractString = "")
+    body_m = match(r"<div[^>]+class=\"[^\"]*available-content[^\"]*\"[^>]*>(.*)"s, html)
+    body = body_m === nothing ? html : String(body_m.captures[1])
+    pw = findfirst("paywall", lowercase(body))
+    pub = pw === nothing ? body : body[1:(first(pw) - 1)]
+    pub_plain = _strip_html_plain(pub)
+    pub_lower = lowercase(pub_plain)
+
+    chapters = String[]
+    for m in eachmatch(r"<h[23]\b[^>]*>(.*?)</h[23]>"s, pub)
+        h = _strip_html_plain(String(m.captures[1]))
+        if startswith(h, "Chapter ") && !startswith(h, "Chapter 17")
+            push!(chapters, h)
+        end
+    end
+    unique!(chapters)
+
+    tv_set = Set{String}()
+    for m in eachmatch(r"https?://(?:www\.)?tradingview\.com/(?:script|support/solutions|v)/[^\s\"<>\\)]+", pub)
+        u = _clean_url_token(String(m.match))
+        startswith(u, "http") && push!(tv_set, u)
+    end
+    tv_urls = sort!(collect(tv_set))
+
+    meta_m = match(r"article:modified_time\"\s+content=\"([^\"]+)\"", html)
+    mod_time = meta_m === nothing ? "" : String(meta_m.captures[1])
+    parsed = parse_guide_html(pub)
+    x_urls = ["https://x.com/jfsrev/status/$(id)" for id in parsed.x_status_ids]
+    rss_links = isempty(rss) ? String[] : parse_rss_feed(rss)
+
+    signals = ExtractedRuleSignal[]
+    add_sig!(k, ch, spec, ids, st, url) = push!(signals, ExtractedRuleSignal(k, ch, spec, ids, st, url))
+
+    if occursin(r"4\s*x\s*atr", pub_lower)
+        add_sig!("ATR_EXT_STOCK_4X", "Ch. 2 / Ch. 6", "Stock extension hard cap <= 4.0x ATR(14) from 50-DMA for Focus promotion.", ["JS-EXT-PROP"], "MAPPED_IMPLEMENTED", GUIDE_URL)
+    end
+    if occursin(r"6\s*-\s*7\s*x\s*atr", pub_lower)
+        add_sig!("ATR_EXT_INDEX_6_7X", "Ch. 2 / Ch. 5", "Index extension caution band at 6–7x ATR above 50-DMA (active config: 6.0x).", ["JS-INDEX-PROP"], "MAPPED_IMPLEMENTED", GUIDE_URL)
+    end
+    if occursin(r"10\s*x\s*atr", pub_lower)
+        add_sig!("ATR_EXT_10X_EXTREME", "Ch. 2 / Ch. 16", "Extreme 10x ATR% from 50-DMA noted for compression breaks and gap-up pullback risk.", ["JS-SECTEXT-01"], "UNTESTED_NUANCE", "https://www.tradingview.com/script/oimVgV7e-ATR-multiple-from-50-MA/")
+    end
+    if occursin(r"trim at 7\s*atr|hold for 8\s*weeks", pub_lower)
+        add_sig!("TRIM_7ATR_VS_8W", "Ch. 2 / Ch. 7", "Comparison between taking profits near 7x ATR extension vs. multi-week hold (8 weeks).", ["JS-EXIT-04"], "UNTESTED_NUANCE", GUIDE_URL)
+    end
+    if occursin("swing data", pub_lower) || occursin("adr%", pub_lower)
+        add_sig!("SWING_DATA_ADR_FLOAT", "Ch. 2", "ADR%, RVOL, PVol (50% haircut), Float%, and Avg Turnover panel parameters.", ["JS-SCREEN-01", "JS-RVOL-02", "JS-RVOL-PROP"], "MAPPED_IMPLEMENTED", "https://www.tradingview.com/script/WiaFmLGR/")
+    end
+    if occursin("vars", pub_lower) || any(u -> occursin("nbgyYwu1", u), tv_urls)
+        add_sig!("VARS_DAILY_ATR", "Ch. 2", "Volatility-Adjusted Relative Strength (daily-ATR normalized rolling sum vs benchmark).", ["JS-RS-01"], "UNTESTED_NUANCE", "https://www.tradingview.com/script/nbgyYwu1-Volatility-Adjusted-Relative-Strength-VARS-Histogram-Option/")
+    end
+    if any(u -> occursin("JkB0iCFp", u), tv_urls) || occursin("pocket pivot", pub_lower)
+        add_sig!("POCKET_PIVOT_VOL", "Ch. 2", "Simple volume with pocket-pivot detection (up-bar volume > max down-bar volume in 10d).", ["JS-SCREENFLAG-01"], "MAPPED_IMPLEMENTED", "https://www.tradingview.com/script/JkB0iCFp-Simple-Volume-with-Pocket-Pivots/")
+    end
+    if any(u -> occursin("5NsvcOVp", u), tv_urls)
+        add_sig!("INDUSTRY_GROUP_STRENGTH", "Ch. 2 / Ch. 4", "Cluster/industry group relative-strength ranking (>= 5 non-excluded stocks).", ["JS-SECTEXT-01"], "MAPPED_IMPLEMENTED", "https://www.tradingview.com/script/5NsvcOVp-Industry-Group-Strength/")
+    end
+    if occursin("contraction", pub_lower) || occursin("tighten", pub_lower) || occursin("vcp", pub_lower)
+        add_sig!("BASE_TIGHTNESS_VCP", "Ch. 1 / Ch. 4", "Require prior price contraction/tightness before Focus entry (quantified tight-base ratio untested in 10Y).", ["JS-CHART-01", "JS-LIN-01", "JS-ID-01"], "UNTESTED_NUANCE", GUIDE_URL)
+    end
+    if occursin("peg", pub_lower) || occursin("pead", pub_lower)
+        add_sig!("PEG_PEAD_DELAYED", "Ch. 1 / Ch. 3 / Ch. 16", "Post-earnings gap / delayed-reaction drift setup after heavy-volume gap-up and tight coil.", ["JS-PEG-01"], "MAPPED_IMPLEMENTED", GUIDE_URL)
+    end
+    if occursin("rvol", pub_lower) && occursin("orh", pub_lower)
+        add_sig!("RVOL_ORH_ENTRY", "Ch. 3 / Ch. 6", "Opening-range high entry gated by RVOL/PVol surge and LoD <= 60% ATR.", ["JS-ENTRY-01", "JS-LOD-02", "JS-RVOL-01"], "MAPPED_IMPLEMENTED", GUIDE_URL)
+    end
+    if occursin("day 0", pub_lower) || occursin("intraday reversal", pub_lower)
+        add_sig!("DAY0_AND_IREV", "Ch. 16", "Optional Day-0 no-cushion 50% trim and Focus intraday undercut-and-reclaim watch.", ["JS-DAY0-01", "JS-IREV-01"], "MAPPED_IMPLEMENTED", GUIDE_URL)
+    end
+
+    # Tracked turnover-surge nuance explicitly requested for discovery audit (not directly stated in public Ch. 1-16 text)
+    vol_mcap_in_pub = occursin(r"(?:10%|0\.10).{0,30}(?:market\s*cap|mcap|float)|(?:vol(?:ume)?\s*/\s*(?:mcap|market\s*cap))", pub_lower)
+    add_sig!(
+        "VOL_MCAP_10PCT_SURGE",
+        "External / Linked X (unverified in public Ch. 1–16 text)",
+        vol_mcap_in_pub ?
+            "Session volume >= 10% of market cap / float turnover-surge event flag detected in public text." :
+            "Session volume >= 10% of market cap / float turnover-surge event flag (NOT stated in public Ch. 1–16 prose; queued for 10Y empirical test).",
+        String[],
+        "UNTESTED_NUANCE",
+        GUIDE_URL,
+    )
+
+    inaccessible = [
+        "Chapter 17 (Substack paid subscriber-only section — not fetched or parsed)",
+        "JS-RULE15-01 (Hard Rule 15 — subscriber-only; not present in public Ch. 1–16 HTML)",
+        "Linked @jfsrev X threads ($(length(x_urls)) URLs) & curated X studies ($(length(parsed.curated_x_links)) URLs) — login/bot-gated; URL metadata only",
+    ]
+
+    return (
+        modified_time = isempty(parsed.modified_time) ? mod_time : parsed.modified_time,
+        content_sha256 = _sha256_hex((isempty(parsed.modified_time) ? mod_time : parsed.modified_time) * "\n" * join(parsed.x_status_ids, "\n") * "\n" * join(parsed.curated_x_links, "\n") * "\n" * join(parsed.guide_images, "\n")),
+        chapters = chapters,
+        tradingview_urls = tv_urls,
+        x_status_urls = x_urls,
+        curated_x_urls = parsed.curated_x_links,
+        guide_images_count = length(parsed.guide_images),
+        rss_links = rss_links,
+        signals = signals,
+        inaccessible_items = inaccessible,
+    )
+end
+
+"""
+    write_rule_discovery_diff_md(path, extracted, catalog_ids) -> String
+
+Write a copyright-safe Markdown diff (`docs/guide/RULE_DISCOVERY_DIFF.md`) comparing
+extracted public Ch. 1–16 rule signals against `docs/guide/jeff_guide_rules.yaml`.
+"""
+function write_rule_discovery_diff_md(
+    path::AbstractString,
+    extracted,
+    catalog_ids::AbstractSet{String},
+)::String
+    mkpath(dirname(abspath(path)))
+    buf = IOBuffer()
+    mapped = [s for s in extracted.signals if s.discovery_status == "MAPPED_IMPLEMENTED"]
+    nuances = [s for s in extracted.signals if s.discovery_status == "UNTESTED_NUANCE"]
+
+    println(buf, "# Public Guide Rule Discovery Diff (`Ch. 1–16` vs `jeff_guide_rules.yaml`)")
+    println(buf)
+    println(buf, "> Copyright-safe automated extract generated by `JeffSunNSE.generate_rule_discovery_diff`.")
+    println(buf, "> Stores ONLY structured, paraphrased rule metadata, numeric thresholds, and public URLs — zero verbatim Substack/X prose or third-party images.")
+    println(buf)
+    println(buf, "- **Source Guide:** $(GUIDE_URL)")
+    println(buf, "- **Public `article:modified_time`:** `$(extracted.modified_time)`")
+    println(buf, "- **Public Content Fingerprint (SHA-256):** `$(extracted.content_sha256)`")
+    println(buf, "- **Catalogued Rule IDs Checked:** `$(length(catalog_ids))`")
+    println(buf, "- **Public Chapters Parsed:** `$(length(extracted.chapters))` (Ch. 1–16 only)")
+    println(buf, "- **Public Link Metadata:** `$(length(extracted.x_status_urls))` `@jfsrev` X URLs · `$(length(extracted.curated_x_urls))` curated X URLs · `$(length(extracted.tradingview_urls))` TradingView URLs · `$(length(extracted.rss_links))` RSS posts · `$(extracted.guide_images_count)` embedded image refs (filenames not mirrored)")
+    println(buf)
+
+    println(buf, "## Newly Detected / Untested Public Rule Nuances ($(length(nuances)))")
+    println(buf)
+    println(buf, "_Live `v5.1.0` verdicts remain frozen until a nuance demonstrates strictly higher OOS Net R and Profit Factor in the 10-year NSE+BSE walk-forward (`docs/ROADMAP.md`)._")
+    println(buf)
+    println(buf, "| Signal Key | Chapter / Source | Paraphrased Spec / Threshold | Mapped IDs | Source URL |")
+    println(buf, "|---|---|---|---|---|")
+    for s in nuances
+        mids = isempty(s.mapped_rule_ids) ? "*(unmapped)*" : join(["`$(id)`" for id in s.mapped_rule_ids], ", ")
+        println(buf, "| `$(s.key)` | $(s.chapter) | $(s.spec_summary) | $(mids) | $(s.source_url) |")
+    end
+    println(buf)
+
+    println(buf, "## Already Mapped & Implemented Signals ($(length(mapped)))")
+    println(buf)
+    println(buf, "| Signal Key | Chapter | Paraphrased Spec | Catalog Match |")
+    println(buf, "|---|---|---|---|")
+    for s in mapped
+        present = all(id -> id in catalog_ids, s.mapped_rule_ids) ? "YES" : "PARTIAL"
+        mids = join(["`$(id)`" for id in s.mapped_rule_ids], ", ")
+        println(buf, "| `$(s.key)` | $(s.chapter) | $(s.spec_summary) | $(present) ($(mids)) |")
+    end
+    println(buf)
+
+    println(buf, "## Public Chapters Scanned (Ch. 1–16)")
+    println(buf)
+    for ch in extracted.chapters
+        println(buf, "- $(ch)")
+    end
+    println(buf)
+
+    println(buf, "## Public TradingView Indicator / Script References ($(length(extracted.tradingview_urls)))")
+    println(buf)
+    for u in extracted.tradingview_urls
+        println(buf, "- $(u)")
+    end
+    println(buf)
+
+    println(buf, "## Inaccessible / Paywalled Items (`INACCESSIBLE`)")
+    println(buf)
+    for item in extracted.inaccessible_items
+        println(buf, "- **`INACCESSIBLE`** — $(item)")
+    end
+
+    write(path, takestring!(buf))
+    return String(path)
+end
+
+function generate_rule_discovery_diff(;
+    html::Union{AbstractString, Nothing} = nothing,
+    rss::Union{AbstractString, Nothing} = nothing,
+    rules_path::AbstractString = joinpath(REPO_ROOT, "docs", "guide", "jeff_guide_rules.yaml"),
+    out_path::AbstractString = joinpath(REPO_ROOT, "docs", "guide", "RULE_DISCOVERY_DIFF.md"),
+)::String
+    html_text = html === nothing ? fetch_public_text(GUIDE_URL) : html
+    rss_text = rss === nothing ? fetch_public_text(FEED_URL) : rss
+    extracted = extract_public_guide_structure(html_text, rss_text)
+    ids = Set{String}()
+    if isfile(rules_path)
+        for m in eachmatch(r"^\s*-\s*id:\s*([A-Z0-9\-]+)\s*$"m, read(rules_path, String))
+            push!(ids, String(m.captures[1]))
+        end
+    end
+    return write_rule_discovery_diff_md(out_path, extracted, ids)
+end
+
