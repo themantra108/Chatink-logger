@@ -423,3 +423,17 @@ function reentry_sizing_plan(
     return ReentryPlan(abs(Float64(prior_loss_r)), round(rem_r; digits = 4), round(rem_inr; digits = 2), e, s, round(rps; digits = 2), qty, round(notional; digits = 2), status, note)
 end
 
+"""
+    normalize_ntfy_topic(raw::AbstractString) -> String
+
+Sanitize an `NTFY_TOPIC` secret: strip whitespace/newlines, optional
+`https://ntfy.sh/` or `http://ntfy.sh/` prefix, and leading/trailing slashes.
+Matches `.github/workflows/live.yml` so weekly-review and live pushes never drift.
+"""
+function normalize_ntfy_topic(raw::AbstractString)::String
+    t = filter(!isspace, String(raw))
+    t = replace(t, r"^https?://ntfy\.sh/"i => "")
+    return strip(t, '/')
+end
+
+

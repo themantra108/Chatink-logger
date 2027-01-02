@@ -30,26 +30,12 @@ using Printf
 using Random
 using Statistics
 
+include(joinpath(@__DIR__, "ResearchCore.jl"))
+using .ResearchCore: split_csv
+
 function _parse_arg(args::Vector{String}, flag::String, default::String)
     i = findfirst(==(flag), args)
     (i !== nothing && i < length(args)) ? args[i + 1] : default
-end
-
-function _split_csv_line(line::AbstractString)::Vector{String}
-    out = String[]
-    buf = IOBuffer()
-    in_q = false
-    for ch in line
-        if ch == '"'
-            in_q = !in_q
-        elseif ch == ',' && !in_q
-            push!(out, strip(String(take!(buf))))
-        else
-            write(buf, ch)
-        end
-    end
-    push!(out, strip(String(take!(buf))))
-    return out
 end
 
 function _read_csv(path::AbstractString)::Tuple{Vector{String}, Vector{Vector{String}}}
@@ -57,12 +43,12 @@ function _read_csv(path::AbstractString)::Tuple{Vector{String}, Vector{Vector{St
     raw = endswith(path, ".gz") ? read(`gzip -dc $(path)`, String) : read(path, String)
     lines = split(raw, '\n')
     isempty(lines) && return String[], Vector{String}[]
-    headers = _split_csv_line(rstrip(lines[1], '\r'))
+    headers = split_csv(rstrip(lines[1], '\r'))
     rows = Vector{String}[]
     for k in 2:length(lines)
         ln = rstrip(lines[k], '\r')
         isempty(strip(ln)) && continue
-        push!(rows, _split_csv_line(ln))
+        push!(rows, split_csv(ln))
     end
     return headers, rows
 end

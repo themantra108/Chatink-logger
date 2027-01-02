@@ -25,11 +25,10 @@ using Printf
 using Random
 using Statistics
 
-const REPO_ROOT = normpath(joinpath(@__DIR__, ".."))
-const HEALTH_EXCL_TOKENS = ("health", "pharma", "biotech", "bio-tech", "hospital", "diagnostic", "life science", "lifescience", "medical", "drug", "vaccine")
-const HEALTH_SYM_TOKENS = ("PHARMA", "PHRM", "BIOCON", "CIPLA", "LUPIN", "AUROPHARMA", "DRREDDY", "SUNPHARMA", "DIVISLAB", "TORNTPHARM", "ALKEM", "GLENMARK", "APOLLOHOSP", "MAXHEALTH", "FORTIS", "LALPATHLAB", "METROPOLIS", "SYNGENE", "LAURUSLABS", "IPCALAB", "ZYDUSLIFE", "NATCOPHARM", "GRANULES", "AJANTPHARM", "GLAND", "JUBLPHARMA", "ERIS", "MANKIND", "ABBOTINDIA")
-const T2T_SERIES = Set(["BE", "BZ", "Z", "T", "XT", "MT", "TS", "ST", "SM"])
-const STCG_TAX_RATE = 0.208 # Section 196, Income-tax Act, 2025 (excl. surcharge >₹50L)
+include(joinpath(@__DIR__, "ResearchCore.jl"))
+using .ResearchCore: REPO_ROOT, T2T_SERIES, STCG_TAX_RATE,
+                     is_health_excluded, load_meta_maps,
+                     rolling_sma, rolling_sum, cnc_stat_charges, universe_ibd_rs_map
 
 struct SeriesData
     dates::Vector{Date}
@@ -84,94 +83,6 @@ struct BTResult
     yearly::Dict{Int, NamedTuple{(:trades, :wins, :sum_r, :sum_pnl, :gw, :gl), Tuple{Int, Int, Float64, Float64, Float64, Float64}}}
 end
 
-function is_health_excluded(sym::String, ind::String)::Bool
-    s = uppercase(replace(strip(sym), r"\.(NS|BO)$" => ""))
-    il = lowercase(strip(ind))
-    return any(t -> occursin(t, il), HEALTH_EXCL_TOKENS) || any(t -> occursin(t, s), HEALTH_SYM_TOKENS)
-end
-
-function _split_csv(line::AbstractString)::Vector{String}
-    out = String[]
-    buf = IOBuffer()
-    inq = false
-    for ch in line
-        if ch == '"'
-            inq = !inq
-        elseif ch == ',' && !inq
-            push!(out, strip(String(take!(buf))))
-        else
-            write(buf, ch)
-        end
-    end
-    push!(out, strip(String(take!(buf))))
-    return out
-end
-
-function load_meta_maps(uni_path::String)
-    ind_map = Dict{String, String}()
-    series_map = Dict{String, String}()
-    if isfile(uni_path)
-        lines = readlines(uni_path)
-        if length(lines) > 1
-            hdr = uppercase.(_split_csv(lines[1]))
-            si = something(findfirst(==("SYMBOL"), hdr), 1)
-            sri = findfirst(==("SERIES"), hdr)
-            ii = findfirst(x -> x in ("INDUSTRY", "SECTOR"), hdr)
-            for l in @view lines[2:end]
-                isempty(strip(l)) && continue
-                p = _split_csv(l)
-                length(p) >= si || continue
-                sym = uppercase(replace(p[si], r"\.(NS|BO)$" => ""))
-                isempty(sym) && continue
-                sri !== nothing && length(p) >= sri && (series_map[sym] = uppercase(p[sri]))
-                if ii !== nothing && length(p) >= ii
-                    ind = p[ii]
-                    !isempty(ind) && lowercase(ind) != "unclassified" && (ind_map[sym] = ind)
-                end
-            end
-        end
-    end
-    return ind_map, series_map
-end
-
-function _rolling_sma(v::Vector{Float64}, w::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    s = 0.0
-    bad = 0
-    @inbounds for i in 1:n
-        x = v[i]
-        isfinite(x) ? (s += x) : (bad += 1)
-        if i > w
-            y = v[i - w]
-            isfinite(y) ? (s -= y) : (bad -= 1)
-        end
-        if i >= w && bad == 0
-            out[i] = s / w
-        end
-    end
-    return out
-end
-
-function _rolling_sum(v::Vector{Float64}, w::Int)::Vector{Float64}
-    n = length(v)
-    out = fill(NaN, n)
-    s = 0.0
-    bad = 0
-    @inbounds for i in 1:n
-        x = v[i]
-        isfinite(x) ? (s += x) : (bad += 1)
-        if i > w
-            y = v[i - w]
-            isfinite(y) ? (s -= y) : (bad -= 1)
-        end
-        if i >= w && bad == 0
-            out[i] = s
-        end
-    end
-    return out
-end
-
 function build_series_dict(df::DataFrame)::Dict{String, SeriesData}
     out = Dict{String, SeriesData}()
     for g in groupby(df, :Symbol)
@@ -188,7 +99,7 @@ function build_series_dict(df::DataFrame)::Dict{String, SeriesData}
             pc = c[i - 1]
             tr[i] = max(h[i] - l[i], abs(h[i] - pc), abs(l[i] - pc))
         end
-        atr14 = _rolling_sma(tr, 14)
+        atr14 = rolling_sma(tr, 14)
         norm_chg = fill(NaN, n)
         @inbounds for i in 2:n
             a = atr14[i]
@@ -196,7 +107,7 @@ function build_series_dict(df::DataFrame)::Dict{String, SeriesData}
                 norm_chg[i] = (c[i] - c[i - 1]) / a
             end
         end
-        vars_sum50 = _rolling_sum(norm_chg, 50)
+        vars_sum50 = rolling_sum(norm_chg, 50)
         hl = [(l[i] > 0.0 ? (h[i] / l[i] - 1.0) * 100.0 : NaN) for i in 1:n]
         tov = [c[i] * v[i] / 1.0e7 for i in 1:n]
         ibd = fill(NaN, n)
@@ -210,8 +121,8 @@ function build_series_dict(df::DataFrame)::Dict{String, SeriesData}
         dmap = Dict{Date, Int}(d[i] => i for i in 1:n)
         out[sym] = SeriesData(
             d, o, h, l, c, v, tr,
-            _rolling_sma(c, 10), _rolling_sma(c, 20), _rolling_sma(c, 50), _rolling_sma(c, 200),
-            atr14, _rolling_sma(hl, 20), _rolling_sma(tov, 20), _rolling_sma(v, 50),
+            rolling_sma(c, 10), rolling_sma(c, 20), rolling_sma(c, 50), rolling_sma(c, 200),
+            atr14, rolling_sma(hl, 20), rolling_sma(tov, 20), rolling_sma(v, 50),
             ibd, vars_sum50, dmap,
         )
     end
@@ -242,22 +153,13 @@ function build_breadth_maps(syms::Vector{String}, series_map::Dict{String, Serie
     return ew_pct, cw_pct
 end
 
-function cnc_stat_charges(buy_val::Float64, sell_val::Float64, ch)::Float64
-    brok = Float64(get(ch, "brokerage_cnc_inr", 0.0)) * 2.0
-    stt = buy_val * Float64(ch["stt_buy_pct"]) + sell_val * Float64(ch["stt_sell_pct"])
-    exch = (buy_val + sell_val) * Float64(ch["exchange_txn_pct"])
-    sebi = (buy_val + sell_val) * Float64(ch["sebi_pct"])
-    stamp = buy_val * Float64(ch["stamp_buy_pct"])
-    gst = (brok + exch + sebi) * Float64(ch["gst_pct"])
-    return brok + stt + exch + sebi + stamp + gst
-end
-
 function precompute_signals(
     syms::Vector{String},
     series_map::Dict{String, SeriesData},
     ind_map::Dict{String, String},
     nifty_ext::Dict{Date, Float64},
     bench_vars_sum50::Dict{Date, Float64},
+    univ_rs::Dict{Date, Dict{String, Int}},
     cfg;
     min_liq_cr::Float64 = 15.0,
     setup_mode::Symbol = :breakout,
@@ -272,7 +174,7 @@ function precompute_signals(
     min_adr = Float64(disp["min_adr20_pct"])
     min_rvol = Float64(rules["min_rvol"])
 
-    raw_by_date = Dict{Date, Vector{Tuple{String, String, Int, Float64, Float64, Float64, Float64, Float64, Float64, Bool, Bool}}}()
+    by_date = Dict{Date, Vector{SignalCand}}()
     for sym in syms
         base = uppercase(replace(sym, r"\.(NS|BO)$" => ""))
         ind = get(ind_map, base, "Unclassified")
@@ -315,32 +217,15 @@ function precompute_signals(
             stop_dist = lod_cap * atr
             (stop_dist <= 0.0 || ep_raw <= stop_dist) && continue
             lod_atr = (sd.close[i] - sd.low[i]) / atr
-            ibd_v = sd.ibd_raw[i]
+            rs99 = haskey(univ_rs, d) ? get(univ_rs[d], sym, 50) : 50
             bv = get(bench_vars_sum50, d, NaN)
             sv = sd.vars_sum50[i]
             vars50 = (isfinite(sv) && isfinite(bv)) ? (sv - bv) : NaN
             tov_today = sd.close[i] * sd.volume[i] / 1.0e7
             vol_surge = (rvol >= 5.0 && tov_today >= 5.0 * liq)
-            push!(get!(raw_by_date, sd.dates[i + 1], Tuple{String, String, Int, Float64, Float64, Float64, Float64, Float64, Float64, Bool, Bool}[]),
-                  (sym, ind, i + 1, ep_raw, stop_dist, lod_atr, ibd_v, vars50, rvol, vol_surge, is_mr))
+            push!(get!(by_date, sd.dates[i + 1], SignalCand[]),
+                  SignalCand(sd.dates[i + 1], sym, ind, i + 1, ep_raw, stop_dist, lod_atr, rs99, vars50, rvol, vol_surge, is_mr, rand(rng)))
         end
-    end
-
-    by_date = Dict{Date, Vector{SignalCand}}()
-    for (dt, vec) in raw_by_date
-        valid_ibd = sort([x[7] for x in vec if isfinite(x[7])])
-        n_ibd = length(valid_ibd)
-        cands = SignalCand[]
-        for x in vec
-            rs99 = if n_ibd >= 2 && isfinite(x[7])
-                pos = searchsortedlast(valid_ibd, x[7])
-                clamp(round(Int, 1 + 98 * (pos - 1) / (n_ibd - 1)), 1, 99)
-            else
-                50
-            end
-            push!(cands, SignalCand(dt, x[1], x[2], x[3], x[4], x[5], x[6], rs99, x[8], x[9], x[10], x[11], rand(rng)))
-        end
-        by_date[dt] = cands
     end
     return by_date
 end
@@ -682,19 +567,23 @@ function main(args::Vector{String})
     series_map = build_series_dict(df)
     nifty = get(series_map, "^NSEI", nothing)
     nifty === nothing && error("^NSEI missing")
-    bench_vars = get(series_map, "MONIFTY500.NS", nifty)
-    bench_name = haskey(series_map, "MONIFTY500.NS") ? "MONIFTY500.NS" : "^NSEI"
+    bench_vars = get(series_map, "MONIFTY500.NS", nothing)
+    bench_name = bench_vars !== nothing ? "MONIFTY500.NS/^NSEI" : "^NSEI"
     vix = get(series_map, "^INDIAVIX", nothing)
 
     nifty_ext = Dict{Date, Float64}()
-    for j in 50:length(nifty.close)
-        s50 = nifty.sma50[j]; atr = nifty.atr14[j]
-        (!isnan(s50) && !isnan(atr) && atr > 0.0) && (nifty_ext[nifty.dates[j]] = (nifty.close[j] - s50) / atr)
-    end
     bench_vars_sum50 = Dict{Date, Float64}()
-    for j in eachindex(bench_vars.dates)
-        v50 = bench_vars.vars_sum50[j]
-        isfinite(v50) && (bench_vars_sum50[bench_vars.dates[j]] = v50)
+    for j in eachindex(nifty.dates)
+        s50 = nifty.sma50[j]; atr = nifty.atr14[j]
+        (j >= 50 && !isnan(s50) && !isnan(atr) && atr > 0.0) && (nifty_ext[nifty.dates[j]] = (nifty.close[j] - s50) / atr)
+        v50 = nifty.vars_sum50[j]
+        isfinite(v50) && (bench_vars_sum50[nifty.dates[j]] = v50)
+    end
+    if bench_vars !== nothing
+        for j in eachindex(bench_vars.dates)
+            v50 = bench_vars.vars_sum50[j]
+            isfinite(v50) && (bench_vars_sum50[bench_vars.dates[j]] = v50)
+        end
     end
     vix_map = vix === nothing ? nothing : Dict{Date, Float64}(vix.dates[j] => vix.close[j] for j in eachindex(vix.dates))
 
@@ -706,11 +595,12 @@ function main(args::Vector{String})
     println("Loaded $(nrow(df)) rows ($(min_d)..$(max_d)) | non-T2T: $(length(all_eq)) | VARS bench: $(bench_name) | VIX: $(vix !== nothing) | DuckDB: $(duck_ms) ms")
 
     breadth_ew, breadth_cw = build_breadth_maps(all_eq, series_map)
+    univ_rs = universe_ibd_rs_map(all_eq, series_map)
     sig_start = mode == "10y" ? Date(2017, 1, 1) : Date(2025, 1, 1)
     run_dates = filter(>=(sig_start), all_dates)
     isempty(run_dates) && (run_dates = all_dates)
-    sig_bo_15 = precompute_signals(all_eq, series_map, ind_map, nifty_ext, bench_vars_sum50, cfg; min_liq_cr = 15.0, setup_mode = :breakout, start_date = sig_start)
-    sig_mr = precompute_signals(all_eq, series_map, ind_map, nifty_ext, bench_vars_sum50, cfg; min_liq_cr = 15.0, setup_mode = :mean_reversion, start_date = sig_start)
+    sig_bo_15 = precompute_signals(all_eq, series_map, ind_map, nifty_ext, bench_vars_sum50, univ_rs, cfg; min_liq_cr = 15.0, setup_mode = :breakout, start_date = sig_start)
+    sig_mr = precompute_signals(all_eq, series_map, ind_map, nifty_ext, bench_vars_sum50, univ_rs, cfg; min_liq_cr = 15.0, setup_mode = :mean_reversion, start_date = sig_start)
 
     out_dir = joinpath(REPO_ROOT, "docs", "backtests")
     mkpath(out_dir)

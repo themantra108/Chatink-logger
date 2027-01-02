@@ -1508,6 +1508,14 @@ end
         @test occursin("50000000", JeffSunNSE.ATLAS10X_CHARTINK_CLAUSE)
         @test occursin("sma( close , 200 )", JeffSunNSE.ATLAS10X_CHARTINK_CLAUSE)
     end
+
+    @testset "normalize_ntfy_topic sanitization" begin
+        @test JeffSunNSE.normalize_ntfy_topic("  my-topic_123\n") == "my-topic_123"
+        @test JeffSunNSE.normalize_ntfy_topic("https://ntfy.sh/my-topic/") == "my-topic"
+        @test JeffSunNSE.normalize_ntfy_topic("HTTP://NTFY.SH//my-topic/\r\n") == "my-topic"
+        @test JeffSunNSE.normalize_ntfy_topic("   \n\t ") == ""
+        @test JeffSunNSE.normalize_ntfy_topic("") == ""
+    end
 end
 
 

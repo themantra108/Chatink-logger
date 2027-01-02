@@ -911,10 +911,10 @@ function _cmd_weekly_review(cfg::TrackerConfig, args::Vector{String})
         @warn "weekly-review Signal_Log summary append skipped" err
     end
 
-    ntfy_topic = strip(get(ENV, "NTFY_TOPIC", ""))
+    ntfy_topic = JeffSunNSE.normalize_ntfy_topic(get(ENV, "NTFY_TOPIC", ""))
     if !isempty(ntfy_topic)
         try
-            JeffSunNSE.HTTP.post(
+            resp = JeffSunNSE.HTTP.post(
                 "https://ntfy.sh/$(ntfy_topic)",
                 ["Title" => "JeffSunNSE Weekly Review", "Priority" => "default", "Tags" => "bar_chart"],
                 msg;
@@ -922,7 +922,7 @@ function _cmd_weekly_review(cfg::TrackerConfig, args::Vector{String})
                 connect_timeout = 15,
                 status_exception = false,
             )
-            println("weekly-review: ntfy alert dispatched")
+            println("weekly-review: ntfy HTTP=$(resp.status)")
         catch err
             @warn "weekly-review ntfy push failed" exception = typeof(err)
         end

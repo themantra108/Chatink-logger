@@ -63,11 +63,7 @@ jobs:
         if: ${{ inputs.test_ntfy != true }}
         with:
           fetch-depth: 1
-      - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
-        if: ${{ inputs.test_ntfy != true }}
-        with:
-          version: "1.13"
-      - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
+      - uses: ./.github/actions/setup-julia-env
         if: ${{ inputs.test_ntfy != true }}
         with:
           cache-name: julia-1.13-runtime
