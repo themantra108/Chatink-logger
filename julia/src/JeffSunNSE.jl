@@ -66,7 +66,14 @@ public FetchOk, FetchErr, FetchResult, FetchStats,
        parse_closed_journal_entries, read_closed_journal_entries,
        EOD_BARS_HEADERS, write_eod_bars_csv,
        ReviewBucketStats, WeeklyReviewReport, compute_weekly_review,
-       format_weekly_review_ntfy, format_weekly_review_checklist_md
+       format_weekly_review_ntfy, format_weekly_review_checklist_md,
+       ATLAS10X_CHARTINK_CLAUSE,
+       parse_focus_watchlist_rows, read_focus_watchlist_items,
+       SIGNAL_LOG_TAB, SIGNAL_LOG_HEADERS,
+       parse_signal_log_keys, parse_signal_log_triggers,
+       read_signal_log_rows, append_signal_log_rows!,
+       SignalLogEntry, signal_dedup_key, build_signal_log_entries,
+       filter_unseen_signals, format_signal_log_row
 
 export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNotFoundError,
        SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,

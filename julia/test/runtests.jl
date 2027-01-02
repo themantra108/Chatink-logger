@@ -1466,6 +1466,49 @@ end
             @test occursin("^NSEI,", btxt) && occursin("TELX,", btxt)
         end
     end
+
+    @testset "PR #119 Focus Sheet Inputs, Signal_Log Archive, Dedup & Slippage Feedback" begin
+        # 1. Header-matched read-only Focus & Watchlist parser respects real manual gates
+        f_rows = Vector{Any}[
+            Any["Symbol", "Chart Gate", "Earnings Checked", "Gap Resistance", "Industry", "Notes"],
+            Any["ENGINERSIN.NS", "A-Rated (VCP+Linear)", "2026-12-30", "N", "Capital Goods", "Tight coil"],
+            Any["TRENT", "B-Rated (Loose)", "2026-12-20", "Y", "Retail", "Skip gap"],
+        ]
+        f_items = JeffSunNSE.parse_focus_watchlist_rows(f_rows)
+        @test length(f_items) == 2
+        @test f_items[1].symbol == "ENGINERSIN" && f_items[1].gap_resistance == "N" && f_items[1].earnings_checked == Date(2026, 12, 30)
+        @test f_items[2].symbol == "TRENT" && f_items[2].gap_resistance == "Y" && f_items[2].chart_gate == "B-Rated (Loose)"
+
+        # 2. Signal_Log entry building, dedup keys, row formatting, and trigger lookup
+        today_d = Date(2026, 12, 30)
+        q_go = QueueRow("ENGINERSIN", "GO — KITE CNC", 10, 100.33, 99.67, 99.0, 105.0, "BUY 10", 1.85, 0.45, 101.2, 102.0, 101.0, 101.51, "2026-12-30 09:46 IST")
+        q_wait = QueueRow("TRENT", "WAIT — RVOL < 1.5x", nothing, nothing, nothing, 99.0, nothing, "—", 0.9, 0.4, 100.0, 102.0, 101.0, nothing, "2026-12-30 09:46 IST")
+        sigs = JeffSunNSE.build_signal_log_entries("09:45_ENTRY", today_d, "2026-12-30 09:46 IST", [q_go, q_wait]; nifty_ext = 2.4)
+        @test length(sigs) == 1
+        @test sigs[1].symbol == "ENGINERSIN" && sigs[1].trigger_orh == 101.0 && occursin("1-Exit 10-DMA", sigs[1].shadow_v6)
+
+        row_mat = Vector{Any}[JeffSunNSE.SIGNAL_LOG_HEADERS, JeffSunNSE.format_signal_log_row(sigs[1])]
+        @test length(row_mat[2]) == length(JeffSunNSE.SIGNAL_LOG_HEADERS)
+        keys_s = JeffSunNSE.parse_signal_log_keys(row_mat)
+        @test isempty(JeffSunNSE.filter_unseen_signals(sigs, keys_s))
+        @test length(JeffSunNSE.filter_unseen_signals(sigs, Set{String}())) == 1
+
+        trig_map = JeffSunNSE.parse_signal_log_triggers(row_mat)
+        @test get(trig_map, ("ENGINERSIN", today_d), 0.0) == 101.0
+
+        # 3. weekly-review falls back to Signal_Log Trigger_ORH when Trade Journal omits Trigger Price
+        c_entry = JournalEntry(; entry_date = today_d, symbol = "ENGINERSIN", entry_price = 101.5, stop_price = 99.0, qty = 10, exit_date = Date(2027, 1, 2), exit_price = 110.0, status = "CLOSED", industry = "Capital Goods")
+        rep = JeffSunNSE.compute_weekly_review([(c_entry, nothing)], CFG; as_of = Date(2027, 1, 2), signal_triggers = trig_map, signals_fired_7d = 1, signals_fired_all = 1)
+        @test rep.rolling.avg_slippage_pct !== nothing
+        @test isapprox(rep.rolling.avg_slippage_pct, (101.5 - 101.0) / 101.0 * 100.0; atol = 1e-6)
+        @test rep.signals_fired_7d == 1 && rep.signals_fired_all == 1
+        @test occursin("1 sig", JeffSunNSE.format_weekly_review_ntfy(rep))
+
+        # 4. Canonical Atlas 10x-style Chartink clause enforces Stage-2 + ₹5 Cr turnover
+        @test occursin("50000000", JeffSunNSE.ATLAS10X_CHARTINK_CLAUSE)
+        @test occursin("sma( close , 200 )", JeffSunNSE.ATLAS10X_CHARTINK_CLAUSE)
+    end
 end
+
 
 

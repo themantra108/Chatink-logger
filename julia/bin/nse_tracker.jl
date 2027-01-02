@@ -338,8 +338,7 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
 
     # Fail-soft Chartink server-side shortlist cross-check (optional via --chartink)
     if run_chartink
-        clause = "( {cash} ( latest close > latest sma( close , 50 ) and latest sma( close , 50 ) > latest sma( close , 200 ) and latest volume > 100000 ) )"
-        ck = fetch_data(ChartinkSource(), clause)
+        ck = fetch_data(ChartinkSource(), JeffSunNSE.ATLAS10X_CHARTINK_CLAUSE)
         push!(provider_statuses, ck.status)
         println("Chartink cross-check: $(ck.status.status) — $(ck.status.note) ($(ck.status.items) hits)")
     end
@@ -367,7 +366,8 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
         enrich_targets = unique(vcat(unclass_priority, [uppercase(replace(strip(x), r"\.(NS|BO)$" => "")) for x in priority_syms]))
         enr = enrich_fundamentals_batch(enrich_targets; cache_path = fund_cache_path, max_fetch = 45, sleep_sec = 0.2)
         push!(provider_statuses, enr.status)
-        println("Screener.in enrichment: $(enr.status.status) — $(enr.status.note) (unclass_prio=$(length(unclass_priority)))")
+        canslim_hi = count(r -> r.sales_yoy_pct !== nothing && r.sales_yoy_pct >= 25.0 && r.eps_yoy_pct !== nothing && r.eps_yoy_pct >= 25.0, values(enr.records))
+        println("Screener.in enrichment: $(enr.status.status) — $(enr.status.note) (unclass_prio=$(length(unclass_priority)), Sales&EPS>=25%=$(canslim_hi))")
         # Backfill exact industries into in-memory metrics (triggers accurate Pharma/Healthcare exclusion + clean Watchlist_Feed!)
         updated_n = 0
         for i in eachindex(metrics)
@@ -455,17 +455,35 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
     now_dt = now_ist()
     window = classify_live_window(now_dt)
 
+    sa_env = get(ENV, "GCP_SERVICE_ACCOUNT", "")
+    sid_env = strip(get(ENV, "TRACKER_SHEET_ID", ""))
+    tok_cached = nothing
+    sheet_focus = FocusItem[]
+    if sync_sheets && !isempty(strip(sa_env)) && !isempty(sid_env)
+        try
+            tok_cached = fetch_sheets_access_token(sa_env)
+            sheet_focus = JeffSunNSE.read_focus_watchlist_items(tok_cached, sid_env)
+            !isempty(sheet_focus) && println("Loaded $(length(sheet_focus)) manual trade input(s) from Focus & Watchlist")
+        catch err
+            @warn "Could not read Focus & Watchlist inputs; using scanner defaults" err
+        end
+    end
+
     ind_map = load_industry_map()
     etf_set = Set([uppercase(replace(strip(s), r"\.(NS|BO)$" => "")) for s in cfg.sector_etfs])
+    scan_syms = unique(vcat(copy(cfg.scanner_symbols), [f.symbol for f in sheet_focus]))
     categories = Dict{String, String}()
-    for s in cfg.scanner_symbols
+    for s in scan_syms
         clean_s = uppercase(replace(strip(s), r"\.(NS|BO)$" => ""))
         categories[s] = clean_s in etf_set ? "ETF" : get(ind_map, clean_s, "")
+    end
+    for f in sheet_focus
+        !isempty(strip(f.industry)) && (categories[f.symbol] = f.industry)
     end
 
     payload = build_live_payload(
         cfg,
-        cfg.scanner_symbols;
+        scan_syms;
         categories = categories,
         daily_fetcher = sym -> fetch_daily(sym, "15mo"),
         intraday_fetcher = sym -> fetch_intraday(sym),
@@ -483,7 +501,7 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
             q.m30.ok ? @sprintf("₹%.2f", q.m30.orh) : "proxy")
     end
 
-    # Build clean 15-col 9:45 Queue rows (TODAY!A32:O46) from FOCUS READY / top scanner items
+    # Build clean 15-col 9:45 Queue rows (TODAY!A32:O46): prefer real Sheet Focus & Watchlist inputs!
     today_d = Date(now_dt)
     one_r = cfg.rules.capital_inr * regime_risk_pct(parse_regime(cfg.rules.active_regime), cfg)
     max_pos = cfg.rules.capital_inr * cfg.rules.max_single_pos_pct
@@ -492,28 +510,30 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
         one_r = one_r, max_pos_inr = max_pos, nifty_ext = payload.nifty_ext,
         run_ist = payload.run_ist,
     )
-    focus_items = FocusItem[]
-    for q in payload.scanner
-        if q.tier == "FOCUS READY" && length(focus_items) < 5 && !occursin("ETF", q.category)
-            push!(focus_items, FocusItem(q.symbol; earnings_checked = today_d))
+    focus_items = if !isempty(sheet_focus)
+        sheet_focus
+    else
+        tmp = FocusItem[]
+        for q in payload.scanner
+            if q.tier == "FOCUS READY" && length(tmp) < 5 && !occursin("ETF", q.category)
+                push!(tmp, FocusItem(q.symbol; earnings_checked = nothing))
+            end
         end
+        tmp
     end
     queue_rows = isempty(payload.scanner) ? QueueRow[] : build_queue(focus_items, payload.scanner, cfg, ctx)
 
     if !isempty(payload.scanner)
         csv_p = write_live_quotes_csv(joinpath(out_dir, "live_quotes.csv"), payload; window = window)
-        write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "live", payload.status, "$(window) | $(length(payload.scanner)) syms | q=$(length(queue_rows))")
-        println("Saved CSV: $(csv_p) (Queue rows=$(length(queue_rows)))")
+        write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "live", payload.status, "$(window) | $(length(payload.scanner)) syms | q=$(length(queue_rows)) | sheet_focus=$(length(sheet_focus))")
+        println("Saved CSV: $(csv_p) (Queue rows=$(length(queue_rows)), sheet_focus=$(length(sheet_focus)))")
     end
-    # Emit compact TSV for lightweight ntfy.sh delta-only push alerts (zero new Julia deps).
+
     # Read-only in-memory open positions fetch from Trade Journal ONLY during 15:05_EXIT (never logged/written/uploaded).
     closing_cues = ClosingWindowCue[]
-    sa_env = get(ENV, "GCP_SERVICE_ACCOUNT", "")
-    sid_env = strip(get(ENV, "TRACKER_SHEET_ID", ""))
-    tok_cached = nothing
     if window == "15:05_EXIT" && sync_sheets && !isempty(strip(sa_env)) && !isempty(sid_env) && payload.status != "SKIPPED"
         try
-            tok_cached = fetch_sheets_access_token(sa_env)
+            tok_cached = tok_cached === nothing ? fetch_sheets_access_token(sa_env) : tok_cached
             open_pos = JeffSunNSE.read_open_journal_entries(tok_cached, sid_env)
             quote_map = Dict{String, LiveQuote}(uppercase(replace(strip(q.symbol), r"\.(NS|BO)$" => "")) => q for q in payload.scanner)
             for ep in open_pos
@@ -524,9 +544,38 @@ function _cmd_live(cfg::TrackerConfig, args::Vector{String})
             @warn "15:05_EXIT read-only position fetch skipped" err
         end
     end
+
+    # Build structured signal records, dedup against Signal_Log tab, record newly fired signals, and emit TSV for ntfy.sh
+    all_signals = JeffSunNSE.build_signal_log_entries(window, today_d, payload.run_ist, queue_rows, closing_cues; nifty_ext = payload.nifty_ext)
+    seen_keys = Set{String}()
+    if sync_sheets && tok_cached !== nothing && !isempty(sid_env) && !isempty(all_signals) && payload.status != "SKIPPED"
+        try
+            log_rows = JeffSunNSE.read_signal_log_rows(tok_cached, sid_env)
+            seen_keys = JeffSunNSE.parse_signal_log_keys(log_rows)
+        catch err
+            @warn "Signal_Log dedup read failed; continuing fail-soft" err
+        end
+    end
+    unseen_signals = JeffSunNSE.filter_unseen_signals(all_signals, seen_keys)
+
+    if sync_sheets && tok_cached !== nothing && !isempty(sid_env) && !isempty(unseen_signals) && payload.status != "SKIPPED"
+        try
+            new_rows = [JeffSunNSE.format_signal_log_row(s) for s in unseen_signals]
+            n_app = JeffSunNSE.append_signal_log_rows!(tok_cached, sid_env, new_rows)
+            println("Signal_Log: appended $(n_app) new signal row(s)")
+        catch err
+            @warn "Signal_Log append failed (non-fatal)" err
+        end
+    end
+
     mkpath(out_dir)
     alerts_p = joinpath(out_dir, "live_alerts.tsv")
-    write(alerts_p, JeffSunNSE.format_live_alerts_tsv(window, today_d, queue_rows, closing_cues))
+    open(alerts_p, "w") do io
+        for s in unseen_signals
+            println(io, "$(s.kind)\t$(s.date_str)\t$(s.symbol)\t$(s.verdict)\t$(s.message)")
+        end
+    end
+
     if (sync_sheets || dry_run_sheets) && payload.status != "SKIPPED"
         updates = build_live_sheet_updates(
             payload, cfg;
@@ -808,6 +857,19 @@ function _cmd_weekly_review(cfg::TrackerConfig, args::Vector{String})
     as_of = isempty(as_of_raw) ? Date(now_ist()) : Date(as_of_raw)
     tok = fetch_sheets_access_token(sa_json)
     closed_recs = read_closed_journal_entries(tok, sheet_id)
+    sig_rows = JeffSunNSE.read_signal_log_rows(tok, sheet_id)
+    sig_triggers = JeffSunNSE.parse_signal_log_triggers(sig_rows)
+    cutoff = as_of - Day(7)
+    sig_all = 0
+    sig_7d = 0
+    for r in sig_rows
+        length(r) >= 4 || continue
+        kind = uppercase(strip(string(r[4])))
+        kind in ("GO", "EXIT") || continue
+        sig_all += 1
+        d = JeffSunNSE._parse_sheet_date(r[2])
+        (d !== nothing && d >= cutoff && d <= as_of) && (sig_7d += 1)
+    end
     latest_regime = cfg.rules.active_regime
     latest_br = nothing
     try
@@ -822,9 +884,32 @@ function _cmd_weekly_review(cfg::TrackerConfig, args::Vector{String})
         end
     catch
     end
-    rep = compute_weekly_review(closed_recs, cfg; as_of = as_of, latest_regime = latest_regime, latest_breadth_pct = latest_br)
+    rep = compute_weekly_review(
+        closed_recs, cfg;
+        as_of = as_of,
+        latest_regime = latest_regime,
+        latest_breadth_pct = latest_br,
+        signal_triggers = sig_triggers,
+        signals_fired_7d = sig_7d,
+        signals_fired_all = sig_all,
+    )
     msg = format_weekly_review_ntfy(rep)
     println(msg)
+
+    # Record aggregate (zero-P&L, zero-ticker) weekly summary row to Signal_Log for project trend tracking
+    try
+        wk_entry = JeffSunNSE.SignalLogEntry(
+            format_ist(now_ist()), string(as_of), "WEEKLY_REVIEW", "REVIEW", "PORTFOLIO",
+            rep.gate_label, rep.rolling.trades, nothing, nothing, nothing, nothing, nothing,
+            nothing, nothing, nothing, "1-Exit 10-DMA | -0.67R", msg,
+        )
+        seen_k = JeffSunNSE.parse_signal_log_keys(sig_rows)
+        if !(JeffSunNSE.signal_dedup_key(wk_entry) in seen_k)
+            JeffSunNSE.append_signal_log_rows!(tok, sheet_id, [JeffSunNSE.format_signal_log_row(wk_entry)])
+        end
+    catch err
+        @warn "weekly-review Signal_Log summary append skipped" err
+    end
 
     ntfy_topic = strip(get(ENV, "NTFY_TOPIC", ""))
     if !isempty(ntfy_topic)

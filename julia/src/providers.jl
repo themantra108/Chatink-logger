@@ -14,9 +14,10 @@ Free Indian Market Tool Providers & Cross-Verification Layer (Pure Julia 1.13+):
 
 const DEFAULT_FUNDAMENTALS_CACHE_PATH = joinpath(REPO_ROOT, "config", "fundamentals_cache.csv")
 const SCREENER_HEADERS = [
-    "User-Agent" => "Mozilla/5.0 (compatible; JeffSunNSE-Julia/4.2)",
+    "User-Agent" => "Mozilla/5.0 (compatible; JeffSunNSE-Julia/5.3.0)",
     "Accept" => "text/html,application/xhtml+xml",
 ]
+const ATLAS10X_CHARTINK_CLAUSE = "( {cash} ( latest close > latest sma( close , 50 ) and latest sma( close , 50 ) > latest sma( close , 200 ) and latest close * latest volume >= 50000000 ) )"
 
 const HEALTH_EXCL_TOKENS = (
     "pharma", "biotech", "health", "diagnostic", "hospital",
@@ -387,7 +388,7 @@ function fetch_data(
         end
         csrf = m_csrf.captures[1]
         hdrs = [
-            "User-Agent" => "Mozilla/5.0 (compatible; JeffSunNSE-Julia/4.2)",
+            "User-Agent" => "Mozilla/5.0 (compatible; JeffSunNSE-Julia/5.3.0)",
             "X-CSRF-TOKEN" => csrf,
             "Content-Type" => "application/x-www-form-urlencoded; charset=UTF-8",
             "X-Requested-With" => "XMLHttpRequest",
