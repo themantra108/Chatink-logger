@@ -1375,4 +1375,40 @@ end
             @test c0.vars_daily_21 !== nothing && c0.vars_daily_50 !== nothing
         end
     end
+
+    @testset "PR #115 Public Guide Discovery Diff (Copyright-Safe & Paywall-Guarded)" begin
+        sample_html = """
+        <meta property="article:modified_time" content="2026-09-24T14:45:30Z" />
+        <div class="available-content">
+          <h2>Chapter 2. Charting</h2>
+          <p>4 x ATR from 50-MA and 6-7 x ATR index caution. Also 10 x ATR compression. Trim at 7 ATR or hold for 8 weeks.</p>
+          <p>Swing Data ADR% RVol PVol VARS https://www.tradingview.com/script/nbgyYwu1-Volatility-Adjusted-Relative-Strength-VARS-Histogram-Option/</p>
+          <a href="https://x.com/jfsrev/status/1826136493452308698">X ref</a>
+          <h2>Chapter 17. Paid Only</h2>
+          <div class="paywall">
+            <p>SECRET_PAYWALLED_TEXT_MUST_NEVER_BE_PARSED https://x.com/jfsrev/status/9999999999999999999</p>
+          </div>
+        </div>
+        """
+        sample_rss = "<rss><channel><item><link>https://jfsrev.substack.com/p/sample-post</link></item></channel></rss>"
+        ext = JeffSunNSE.extract_public_guide_structure(sample_html, sample_rss)
+        @test length(ext.chapters) == 1 && ext.chapters[1] == "Chapter 2. Charting"
+        @test all(u -> !occursin("9999999999999999999", u), ext.x_status_urls)
+        @test length(ext.x_status_urls) == 1
+        @test any(u -> occursin("nbgyYwu1", u), ext.tradingview_urls)
+        keys_found = Set(s.key for s in ext.signals)
+        @test "ATR_EXT_STOCK_4X" in keys_found
+        @test "ATR_EXT_INDEX_6_7X" in keys_found
+        @test "VOL_MCAP_10PCT_SURGE" in keys_found
+        @test any(x -> occursin("Chapter 17", x), ext.inaccessible_items)
+        mktempdir() do td
+            outp = joinpath(td, "RULE_DISCOVERY_DIFF.md")
+            JeffSunNSE.write_rule_discovery_diff_md(outp, ext, Set(["JS-EXT-PROP", "JS-INDEX-PROP"]))
+            md = read(outp, String)
+            @test occursin("INACCESSIBLE", md)
+            @test occursin("VOL_MCAP_10PCT_SURGE", md)
+            @test !occursin("SECRET_PAYWALLED_TEXT", md)
+        end
+    end
 end
+

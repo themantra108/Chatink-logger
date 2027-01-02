@@ -58,7 +58,9 @@ public FetchOk, FetchErr, FetchResult, FetchStats,
        FocusGapAssessment, evaluate_focus_gap_up, detect_failed_breakout_reclaim,
        RestraintChecklistResult, check_control_and_restraint,
        DPExitModeCue, dp_exit_mode_cue,
-       round_nse_tick, vars_daily_atr, ibd_rs_raw, ibd_rs_ratings
+       round_nse_tick, vars_daily_atr, ibd_rs_raw, ibd_rs_ratings,
+       ExtractedRuleSignal, extract_public_guide_structure,
+       write_rule_discovery_diff_md, generate_rule_discovery_diff
 
 export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNotFoundError,
        SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
