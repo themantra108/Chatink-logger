@@ -1516,6 +1516,23 @@ end
         @test JeffSunNSE.normalize_ntfy_topic("   \n\t ") == ""
         @test JeffSunNSE.normalize_ntfy_topic("") == ""
     end
+
+    @testset "nse_tracker.jl qualifies all non-exported public JeffSunNSE symbols" begin
+        jtxt = read(joinpath(@__DIR__, "..", "src", "JeffSunNSE.jl"), String)
+        ntxt = read(joinpath(@__DIR__, "..", "bin", "nse_tracker.jl"), String)
+        m = match(r"(?s)public\s+(.*?)\n\n"m, jtxt)
+        @test m !== nothing
+        pub_syms = [strip(x) for x in split(replace(m.captures[1], r"#.*" => ""), r"[\s,]+") if !isempty(strip(x))]
+        bad = String[]
+        for s in pub_syms
+            re = Regex("(?<![\\w.])" * s * "\\b")
+            for (ln, line) in enumerate(split(ntxt, "\n"))
+                startswith(lstrip(line), "#") && continue
+                occursin(re, line) && push!(bad, "line $ln: $s")
+            end
+        end
+        @test isempty(bad)
+    end
 end
 
 
