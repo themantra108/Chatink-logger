@@ -2,8 +2,14 @@ name: Backtest Sweep (DuckDB Research)
 
 on:
   schedule:
-    - cron: "0 13 * * 0" # Sunday 18:30 IST
+    - cron: "0 13 * * 0" # Sunday 18:30 IST (fast 15mo weekly run)
   workflow_dispatch:
+    inputs:
+      run_10y:
+        description: "Run 10-year (2016-2026) multi-cycle All-India ablation & cockpit"
+        required: false
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -11,7 +17,7 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 25
+    timeout-minutes: 35
     env:
       JULIA_CPU_TARGET: "generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
     steps:
@@ -31,12 +37,40 @@ jobs:
           cache-name: julia-1.13-research
       - name: Instantiate research dependencies
         run: julia --project=research -e 'using Pkg; Pkg.instantiate()'
-      - name: Run DuckDB causal walk-forward & ablations
-        run: julia --project=research -t auto research/backtest_duckdb.jl _data/eod_bars.csv.gz _data/india_universe.csv
-      - name: Upload DuckDB backtest report
+      - name: Cache 10Y All-India OHLCV archive
+        if: ${{ inputs.run_10y == true }}
+        id: cache-10y
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
+        with:
+          path: research/out/eod_bars_10y.csv.gz
+          key: eod-bars-10y-v1-${{ github.run_id }}
+          restore-keys: |
+            eod-bars-10y-v1-
+      - name: Fetch 10Y All-India OHLCV bars (if cache miss)
+        if: ${{ inputs.run_10y == true && steps.cache-10y.outputs.cache-hit != 'true' }}
+        run: julia --project=research -t auto research/fetch_history_bars.jl _data/india_universe.csv research/out/eod_bars_10y.csv.gz --min-turnover-cr 0.5 --concurrency 16
+      - name: Run DuckDB weekly 15mo walk-forward
+        run: julia --project=research -t auto research/backtest_duckdb.jl _data/eod_bars.csv.gz _data/india_universe.csv --mode latest
+      - name: Run DuckDB 10Y multi-cycle walk-forward & ablations
+        if: ${{ inputs.run_10y == true }}
+        run: julia --project=research -t auto research/backtest_duckdb.jl research/out/eod_bars_10y.csv.gz _data/india_universe.csv --mode 10y
+      - name: Build visual HTML cockpit
+        run: |
+          mkdir -p research/out
+          julia --project=research research/build_cockpit.jl \
+            --bars _data/eod_bars.csv.gz \
+            --themes _data/themes_rs.csv \
+            --diary _data/market_diary.csv \
+            --out research/out/jeff_sun_cockpit.html \
+            --max-symbols 12
+      - name: Upload DuckDB backtest report & visual cockpit
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: duckdb-walkforward-report
           path: |
             docs/backtests/duckdb_walkforward_latest.md
             docs/backtests/duckdb_walkforward_latest.csv
+            docs/backtests/duckdb_walkforward_10y.md
+            docs/backtests/duckdb_walkforward_10y.csv
+            research/out/jeff_sun_cockpit.html
+          if-no-files-found: warn
