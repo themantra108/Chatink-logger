@@ -417,7 +417,7 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
                 tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
                 created = ensure_sheet_tab!(tok, strip(ENV["TRACKER_SHEET_ID"]), bucket_tab; rows = 100, cols = 24)
                 created && println("Created dedicated tab: $(bucket_tab)")
-                ensure_sheet_columns!(tok, strip(ENV["TRACKER_SHEET_ID"]), "Scan Candidates", 33)
+                JeffSunNSE.ensure_sheet_columns!(tok, strip(ENV["TRACKER_SHEET_ID"]), "Scan Candidates", 33)
                 use_bucket_tab = true
             catch err
                 @warn "Could not ensure $(bucket_tab) tab / Scan Candidates cols; syncing core tabs only" err

@@ -1525,7 +1525,7 @@ end
         pub_syms = [strip(x) for x in split(replace(m.captures[1], r"#.*" => ""), r"[\s,]+") if !isempty(strip(x))]
         bad = String[]
         for s in pub_syms
-            re = Regex("(?<![\\w.])" * s * "\\b")
+            re = Regex("(?<![\\w.])" * s * "(?![\\w!])")
             for (ln, line) in enumerate(split(ntxt, "\n"))
                 startswith(lstrip(line), "#") && continue
                 occursin(re, line) && push!(bad, "line $ln: $s")
