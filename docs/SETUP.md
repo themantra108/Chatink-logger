@@ -45,7 +45,7 @@ Set repo secrets **`TRACKER_SHEET_ID`** and **`GCP_SERVICE_ACCOUNT`** to enable 
 | `guide-watch.yml` | **Sunday `19:00`** + manual | Substack/RSS/X/media diff → regression-gated **draft PR** labeled `guide-watch` |
 | `evening.yml` | Mon–Fri **`18:15`** + manual | Post-Bhavcopy All-India NSE+BSE scan, 15 screeners, Screener.in backfill, v5 Sheet sync + `data`-branch CSVs |
 | `live.yml` | Mon–Fri **`09:20–10:15` & `15:00–15:25`** + manual | Dual live windows (`09:45` ORH entry & `15:05` exit cues), v5 Sheet sync & delta-only `ntfy.sh` push alerts |
-| `backtest.yml` | manual | Multi-threaded sweep CSV/MD report artifact |
+| `research-lab.yml` | manual | Multi-threaded sweep CSV/MD report artifact |
 
 ### Optional Mobile Push Alerts (`ntfy.sh` — ₹0/month)
 1. Install the free **ntfy** Android app (Play Store / F-Droid).

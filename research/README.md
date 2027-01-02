@@ -25,8 +25,8 @@ julia --project=research -e 'using Pkg; Pkg.instantiate()'
    julia --project=research research/build_cockpit.jl --bars path/to/eod_bars.csv.gz --themes path/to/themes_rs.csv --diary path/to/market_diary.csv --scans path/to/scan_candidates.csv --out research/out/jeff_sun_cockpit.html
    ```
 
-4. **`ai_triage_prototype.jl`** *(optional local Ollama prototype, ₹0 API cost)* — **`PromptingTools.jl`** NSE earnings/binary-event headline triage (Rule #3/#6) and Sunday `guide-watch.yml` diff against `docs/guide/jeff_guide_rules.yaml`. Never pass private `Trade Journal`, P&L, or secrets:
+4. **`earnings_headline_triage.jl`** *(optional local Ollama prototype, ₹0 API cost)* — **`PromptingTools.jl`** NSE earnings/binary-event headline triage (Rule #3/#6) and Sunday `guide-watch.yml` diff against `docs/guide/jeff_guide_rules.yaml`. Never pass private `Trade Journal`, P&L, or secrets:
    ```bash
    julia --project=research/ai -e 'using Pkg; Pkg.add(["PromptingTools", "YAML"])'
-   julia --project=research/ai research/ai_triage_prototype.jl headline "Q3 results board meeting tomorrow"
+   julia --project=research/ai research/earnings_headline_triage.jl headline "Q3 results board meeting tomorrow"
    ```

@@ -13,7 +13,7 @@ The legacy `v4.0.0` baseline remains preserved in [`config/tracker.json`](../con
 | RVOL lookback | **50 sessions** | 20 sessions |
 | Biotech / healthcare scan exclusion | **Excluded (`Healthcare`, `Pharma`, `Biotech`)** | Not excluded |
 
-Additional live-guide gaps closed in `julia/src/tools.jl` and `julia/src/screeners.jl`:
+Additional live-guide gaps closed in `julia/src/cli_helpers.jl` and `julia/src/screen_runner.jl`:
 - Multi-tier ATR% profit scaling (`4× / 6× / 8× / 10×`)
 - `>4R` early breakeven trigger, 2-step `10-DMA → ORL` exit cue, and Day 4+ `<4× ATR` add cue
 - Full 6-MA stack (`10 / 20 / 50 / 100 / 150 / 200 DMA`) and contraction screener

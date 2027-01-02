@@ -21,7 +21,7 @@ GitHub Actions (SHA-pinned, portable JULIA_CPU_TARGET, split `julia-1.13-ci` / `
   │                             with Col B Cat/Industry, `TODAY!A32:O46` 15-col Queue, `TODAY!D25`/`Settings!B66` Nifty Gap)
   │                           + optional delta-only `ntfy.sh` push alerts (silent when `NTFY_TOPIC` unset)
   ├── guide-watch.yml       → Sunday 19:00 IST: public Substack/RSS/X/media diff → Pkg.test() + demo → draft PR
-  └── backtest.yml          → On-demand multi-threaded sweep → CSV/MD artifacts
+  └── research-lab.yml          → On-demand multi-threaded sweep → CSV/MD artifacts
 
 Private Master Google Sheet (v5.0.1 — 10-tab lean layout, zero #REF!)
   Visible (6):

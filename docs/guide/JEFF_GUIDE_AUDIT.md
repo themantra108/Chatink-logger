@@ -22,7 +22,7 @@
 | Component | Status | Module / Artifact |
 |---|---|---|
 | All-India NSE+BSE ISIN-Deduplicated Universe | **Implemented & Verified** | `julia/src/universe_sync.jl` (`config/india_universe.csv`) |
-| 15-Screener Suite & Anti-Chase Flags | **Implemented & Verified** | `julia/src/screeners.jl`, `julia/src/confluence.jl` |
+| 15-Screener Suite & Anti-Chase Flags | **Implemented & Verified** | `julia/src/screen_runner.jl`, `julia/src/confluence.jl` |
 | 4-Bucket Watchlists (`Focus <=5`, `Stalking`, `EP`, `Top 5 Themes`) | **Implemented & Verified** | `Watchlist_Feed` hidden tab + `TODAY!A47:G52` (non-overlapping!) |
 | 09:45 IST M30 ORH Execution Queue (`TODAY!A32:O46`) | **Implemented & Verified** | `julia/src/queue.jl`, `julia/src/sheets_sync.jl` (15-col padded) |
 | 15:05 IST Closing-Window Exit Evaluator | **Adapted for NSE Cash CNC** | `julia/src/confluence.jl` (`evaluate_1505_exit_window`) |
@@ -83,20 +83,20 @@
 | `JS-DEATH-01` | Stand aside when the 10-DMA is below the 20-DMA and the channel flag is YES. | `implemented` | YES | `julia/src/queue.jl` |
 | `JS-BREADTH-01` | Evening diary records the share of the universe above the 20-DMA and 52-week highs and lows. | `implemented` | YES | `julia/src/evening.jl` |
 | `JS-AUTO-01` | A name more than 5.5 ATR above the 50-DMA is AUTO-PASS. | `implemented` | YES | `julia/src/live.jl` |
-| `JS-SCREENFLAG-01` | Screen flags R84, R90, R95 and R85 are computed from daily bars. | `implemented` | YES | `julia/src/screens.jl` |
+| `JS-SCREENFLAG-01` | Screen flags R84, R90, R95 and R85 are computed from daily bars. | `implemented` | YES | `julia/src/screen_definitions.jl` |
 | `JS-EXT-PROP` | Post hard rule is 4x ATR from the 50-DMA. Active in config/jeff_original_guide.json (legacy tracker.json keeps 3.5x). | `implemented` | YES | `config/jeff_original_guide.json` |
 | `JS-INDEX-PROP` | Post index caution is 6-7x ATR. Active in config/jeff_original_guide.json at 6.0x (legacy tracker.json keeps 4.0x). | `implemented` | YES | `config/jeff_original_guide.json` |
 | `JS-RVOL-PROP` | Post RVOL lookback is typically 50 sessions. Active in config/jeff_original_guide.json at 50 (legacy tracker.json keeps 20). | `implemented` | YES | `julia/src/indicators.jl` |
 | `JS-BIO-PROP` | Post excludes biotechs from the post-market scan. Active in config/jeff_original_guide.json (Healthcare, Pharma, Biotech). | `implemented` | YES | `julia/src/evening.jl` |
 | `JS-CHASE-01` | Never chase a missed pivot, even if only a day late. | `implemented` | YES | `julia/src/confluence.jl` |
-| `JS-RULE17-01` | Control and restraint. Seek reasons to avoid a trade. | `implemented` | YES | `julia/src/guide_v5.jl` |
+| `JS-RULE17-01` | Control and restraint. Seek reasons to avoid a trade. | `implemented` | YES | `julia/src/exit_and_risk_rules.jl` |
 | `JS-BINARY-01` | Exclude binary-event biotech and pharma gap risk from scans. Active in config/jeff_original_guide.json. | `implemented` | YES | `julia/src/evening.jl` |
 | `JS-LIN-01` | Quantify recent price linearity (log-price R^2 and Kaufman efficiency ratio) to enforce Rule 16 before Focus promotion. | `implemented` | YES | `julia/src/indicators.jl` |
-| `JS-REENTRY-01` | Size re-entries after a stop-out while capping combined attempt loss within -1.0R. | `implemented` | YES | `julia/src/tools.jl` |
-| `JS-IREV-01` | Focus Intraday Reversal screen for names undercutting prior low and closing in upper 30% of the daily range above 50-DMA. | `implemented` | YES | `julia/src/screeners.jl` |
-| `JS-DAY0-01` | Optional 50% Day-0 EOD cut when closing without overnight cushion. | `implemented` | YES | `julia/src/tools.jl` |
-| `JS-ID-01` | High ADR% + Inside Day Focus promotion scan (Stage 2, ADR20 >= 4%, strict inside bar within active ATR extension cap). | `implemented` | YES | `julia/src/screeners.jl` |
-| `JS-PEG-01` | PEG / PEAD Delayed Reaction scan (heavy-volume gap-up >= 5% on RVOL >= 2.0x within 2–20 sessions, holding gap low with tight 3-day coil <= 2.5x ATR). | `implemented` | YES | `julia/src/screeners.jl` |
+| `JS-REENTRY-01` | Size re-entries after a stop-out while capping combined attempt loss within -1.0R. | `implemented` | YES | `julia/src/cli_helpers.jl` |
+| `JS-IREV-01` | Focus Intraday Reversal screen for names undercutting prior low and closing in upper 30% of the daily range above 50-DMA. | `implemented` | YES | `julia/src/screen_runner.jl` |
+| `JS-DAY0-01` | Optional 50% Day-0 EOD cut when closing without overnight cushion. | `implemented` | YES | `julia/src/cli_helpers.jl` |
+| `JS-ID-01` | High ADR% + Inside Day Focus promotion scan (Stage 2, ADR20 >= 4%, strict inside bar within active ATR extension cap). | `implemented` | YES | `julia/src/screen_runner.jl` |
+| `JS-PEG-01` | PEG / PEAD Delayed Reaction scan (heavy-volume gap-up >= 5% on RVOL >= 2.0x within 2–20 sessions, holding gap low with tight 3-day coil <= 2.5x ATR). | `implemented` | YES | `julia/src/screen_runner.jl` |
 | `JS-SECTEXT-01` | Monitor sector/theme median 50-DMA ATR extension (> 5.0x ATR caution) across >= 5-stock non-excluded clusters. | `implemented` | YES | `julia/src/confluence.jl` |
 
 ## Adapted for NSE Cash CNC (20)
@@ -120,9 +120,9 @@
 | `JS-SHORT-01` | Parabolic short screen. | `not-applicable-India` | — | `none` |
 | `JS-LEV-01` | US leveraged and inverse ETF trading. | `not-applicable-India` | — | `none` |
 | `JS-FO-01` | F&O parabolic shorts and high-OI short covering. | `not-applicable-India` | — | `none` |
-| `JS-MR-01` | Mean-reversion pullback watchlist screen for Stage 2 names pulling back within 1x ATR of rising 10/20-DMA. | `implemented` | YES | `julia/src/screeners.jl` |
+| `JS-MR-01` | Mean-reversion pullback watchlist screen for Stage 2 names pulling back within 1x ATR of rising 10/20-DMA. | `implemented` | YES | `julia/src/screen_runner.jl` |
 | `JS-DATES-01` | Track recurring NSE & global market structure dates (last-Tuesday monthly F&O expiry, Mar/Sep Nifty recon, MSCI May/Nov, FTSE/quarter-end, Russell June). | `implemented` | YES | `julia/src/calendar.jl` |
-| `JS-EXTDN-01` | Classify extreme downside index extension (-4x/-6x ATR below 50-DMA) as oversold/capitulation watch without blocking RS watchlist building. | `implemented` | YES | `julia/src/guide_extras.jl` |
+| `JS-EXTDN-01` | Classify extreme downside index extension (-4x/-6x ATR below 50-DMA) as oversold/capitulation watch without blocking RS watchlist building. | `implemented` | YES | `julia/src/setup_filters.jl` |
 
 ## Partially Implemented (1)
 
