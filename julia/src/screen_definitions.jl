@@ -1,6 +1,6 @@
 """
 Jeff Sun screen flags R84 / R90 / R95 / R85 (JS-SCREENFLAG-01).
-Actively consumed by `evening.jl`, `screeners.jl` (VCP & Reversal screens), and tests.
+Actively consumed by `evening.jl`, `screen_runner.jl` (VCP & Reversal screens), and tests.
 """
 
 struct ScreenFlags

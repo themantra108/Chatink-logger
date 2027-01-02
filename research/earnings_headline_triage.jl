@@ -8,8 +8,8 @@ One-time local setup:
   # Install Ollama locally (https://ollama.com) and pull a small model: `ollama pull llama3.2:3b`
   julia --project=research/ai -e 'using Pkg; Pkg.add(["PromptingTools", "YAML"])'
 Run:
-  julia --project=research/ai research/ai_triage_prototype.jl headline "Q3 results board meeting scheduled tomorrow"
-  julia --project=research/ai research/ai_triage_prototype.jl diff-guide path/to/guide_watch_report.md
+  julia --project=research/ai research/earnings_headline_triage.jl headline "Q3 results board meeting scheduled tomorrow"
+  julia --project=research/ai research/earnings_headline_triage.jl diff-guide path/to/guide_watch_report.md
 """
 
 using PromptingTools
@@ -78,7 +78,7 @@ if abspath(PROGRAM_FILE) == @__FILE__
         println(diff_guide_watch(ARGS[2]))
     else
         println("Usage:")
-        println("  julia --project=research/ai research/ai_triage_prototype.jl headline \"<text>\"")
-        println("  julia --project=research/ai research/ai_triage_prototype.jl diff-guide <report.md>")
+        println("  julia --project=research/ai research/earnings_headline_triage.jl headline \"<text>\"")
+        println("  julia --project=research/ai research/earnings_headline_triage.jl diff-guide <report.md>")
     end
 end

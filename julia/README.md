@@ -25,12 +25,12 @@ julia/
 │   ├── calendar.jl        # IST (UTC+05:30) session, holidays & NSE/global events
 │   ├── charges.jl         # Zerodha CNC charges & net P&L
 │   ├── indicators.jl      # Parameterized OHLCVSeries, zero-alloc SMA/EMA/ATR14/ADR20, linearity
-│   ├── screens.jl         # R84, R90, R95, R85 reversal & tightness flags
+│   ├── screen_definitions.jl         # R84, R90, R95, R85 reversal & tightness flags
 │   ├── queue.jl           # 9:45 M30 ORH queue & all entry/risk gates
 │   ├── journal.jl         # Exit cues, closed-trade stats, industry guard
 │   ├── domain_types.jl    # Singleton regime/asset/provider types & hygienic macros
 │   ├── evening.jl         # Breadth, industry RS table, Stage 2 candidates
-│   ├── guide_extras.jl    # Strongest Movers, ADR sizing table, 2W drawdown guard, routine
+│   ├── setup_filters.jl    # Strongest Movers, ADR sizing table, 2W drawdown guard, routine
 │   ├── live.jl            # M30 ORH extraction, scanner tiers, gap caution, 15:05 exits
 │   ├── backtest.jl        # Multi-threaded sweep + proposal comparison helper
 │   ├── yahoo.jl           # Yahoo Finance v8 HTTP/JSON.jl chart client
@@ -40,8 +40,8 @@ julia/
 │   ├── confluence.jl      # Confluence ranking, 4-bucket watchlists, JS-CHASE-01 & JS-SECTEXT-01
 │   ├── exports.jl         # Privacy-guarded public CSV exporters
 │   ├── sheets_sync.jl     # RS256 JWT Google Sheets API sync w/ retry & hard write-protection
-│   ├── screeners.jl       # 15-screener suite
-│   ├── tools.jl           # LoD calculator, 4x/6x/8x/10x scale-out, streak/expectancy/Monte Carlo
+│   ├── screen_runner.jl       # 15-screener suite
+│   ├── cli_helpers.jl           # LoD calculator, 4x/6x/8x/10x scale-out, streak/expectancy/Monte Carlo
 │   └── guide_watch.jl     # Weekly public Substack guide, RSS, X & image watcher
 ├── bin/nse_tracker.jl     # Unified CLI runner
 ├── test/runtests.jl       # Unit + 54/54 rule + Aqua.jl + JET.jl regression suite

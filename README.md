@@ -24,11 +24,11 @@ Repository: https://github.com/themantra108/jeff-sun-nse-system
 |---|---|
 | **All-India Universe (`julia/src/universe_sync.jl`)** | Self-updating ISIN-deduplicated NSE (`EQUITY_L.csv`, `.NS`) + BSE-only (`.BO`) master (canonical `india_universe.csv` on `data` branch, ~4,000+ active equities) with automatic `<=180d` IPO tagging, delisting retirement, and 2-stage official UDiFF Bhavcopy pre-filter |
 | **Free-Tool Verification (`julia/src/providers.jl`)** | Fail-soft **Screener.in** public parser/cache (prioritizing Focus/EP/Stalk/scanner symbols for industry backfill, Market Cap, P/E, ROCE/ROE, quarterly Sales & EPS YoY%, Promoter%/free float), **Chartink** CSRF-aware cross-check, **Bhavcopy vs Yahoo** close verification logged in `Compute_Status`, and strict Healthcare/Pharma/Biotech industry + ticker-token guard |
-| **Idiomatic Julia 1.13 (`domain_types.jl`, `guide_v5.jl`)** | Singleton regime & asset types, hygienic `@screener` / `@guide_rule` macros, concrete `CORE_SCREENERS` tuple, `High Velocity Quality` weekly fundamental screen, rotating 3-set + Back Watchlist + stale pruning, Focus gap-up & failed-breakout reclaim tags, `JS-RULE17-01` Control & Restraint gate, and non-blocking `DP-Aware 1-Exit (< ₹1.31L)` cue |
+| **Idiomatic Julia 1.13 (`domain_types.jl`, `exit_and_risk_rules.jl`)** | Singleton regime & asset types, hygienic `@screener` / `@guide_rule` macros, concrete `CORE_SCREENERS` tuple, `High Velocity Quality` weekly fundamental screen, rotating 3-set + Back Watchlist + stale pruning, Focus gap-up & failed-breakout reclaim tags, `JS-RULE17-01` Control & Restraint gate, and non-blocking `DP-Aware 1-Exit (< ₹1.31L)` cue |
 | **Deep Sheets Modules (`sheets_api.jl`, `sheets_sync.jl`)** | Clean split between transport/RS256 JWT/retry/read-only `Trade Journal` open-position fetch (`sheets_api.jl`) and `v5`-default 10-tab layout builders + `format_live_alerts_tsv` (`sheets_sync.jl`) for `09:45_ENTRY` `GO` and `15:05_EXIT` `ntfy.sh` push alerts |
-| **GitHub Actions (₹0/month)** | SHA-pinned + portable `JULIA_CPU_TARGET` with split `julia-1.13-ci` (`ci.yml`, `guide-watch.yml`) & `julia-1.13-runtime` (`evening.yml`, `live.yml`, `backtest.yml`) depot caches + rolling `ohlcv_cache.csv` cache: `ci.yml`, `evening.yml` (**18:15 IST**), `live.yml` (**09:20–10:15** & **15:00–15:25 IST** + `ntfy.sh`), `guide-watch.yml` (Sunday 19:00 IST), `backtest.yml` |
+| **GitHub Actions (₹0/month)** | SHA-pinned + portable `JULIA_CPU_TARGET` with split `julia-1.13-ci` (`ci.yml`, `guide-watch.yml`) & `julia-1.13-runtime` (`evening.yml`, `live.yml`, `research-lab.yml`) depot caches + rolling `ohlcv_cache.csv` cache: `ci.yml`, `evening.yml` (**18:15 IST**), `live.yml` (**09:20–10:15** & **15:00–15:25 IST** + `ntfy.sh`), `guide-watch.yml` (Sunday 19:00 IST), `research-lab.yml` |
 | **10-Tab Lean Sheet (`config/sheet_schema.json`)** | **6 visible:** `TODAY`, `Focus & Watchlist`, `Scan Candidates`, `Market Diary`, `Trade Journal`, `Rules & Guide` · **4 hidden:** `Settings`, `Watchlist_Feed`, `Compute_Status`, `System_CI` (`Trade Journal` hard write-protected; read-only in-memory open rows only for `15:05_EXIT`) |
-| **Isolated Research & Visual Cockpit (`research/`)** | Separate `research/Project.toml` (`DuckDB.jl`, `Arrow.jl`, `DataFrames.jl`, `JSON.jl`, **Pluto.jl**, **SciML**) for 5y All-India walk-forward backtests (`backtest_duckdb.jl`), dark-mode TradingView-style HTML cockpit (`build_cockpit.jl` — Ch. 2 log 6-MA / RVOL / Pocket Pivots / VARS / ATR%, Ch. 5 Breadth & Themes, Ch. 8–9 6 Graphics), `weekend_review.jl`, and `ai_triage_prototype.jl` |
+| **Isolated Research & Visual Cockpit (`research/`)** | Separate `research/Project.toml` (`DuckDB.jl`, `Arrow.jl`, `DataFrames.jl`, `JSON.jl`, **Pluto.jl**, **SciML**) for 5y All-India walk-forward backtests (`backtest_duckdb.jl`), dark-mode TradingView-style HTML cockpit (`build_cockpit.jl` — Ch. 2 log 6-MA / RVOL / Pocket Pivots / VARS / ATR%, Ch. 5 Breadth & Themes, Ch. 8–9 6 Graphics), `weekend_review.jl`, and `earnings_headline_triage.jl` |
 
 > **Active Roadmap:** See [docs/ROADMAP.md](docs/ROADMAP.md) for the 4-stage trade-gated plan (`0→50`, `50→100`, `100→250`, `250+` trades).
 
@@ -49,7 +49,7 @@ Use `--legacy` to compare against [`config/tracker.json`](config/tracker.json).
 | RVOL lookback | **50 sessions** | `1.5×` cutoff, `50%` PVol haircut; ETFs/MegaCaps exempt (5y sweep validated) |
 | LoD hard cap / strict target | **60% / 50% ATR** | 3-stop ladder (`S1`, `S2`, `S3 = LoD`; `-0.67R` avg loss target) |
 | Excluded scan industries | **Healthcare, Pharma, Biotech** | Industry + unclassified ticker-token guard + Screener.in backfill |
-| Anti-chase & Rule #17 gates | **`4+` up-days, `20-DMA` reject, `earnings <=5d`, `P+kd`, `JS-RULE17-01`** | Automated in `confluence.jl` & `guide_v5.jl` |
+| Anti-chase & Rule #17 gates | **`4+` up-days, `20-DMA` reject, `earnings <=5d`, `P+kd`, `JS-RULE17-01`** | Automated in `confluence.jl` & `exit_and_risk_rules.jl` |
 | Max new entries / session | **3** | Cash CNC long-only, wait until `09:45 IST` M30 ORH |
 | Risk / trade (`Selective`) | **0.35%** | `25%` single-position cap; DP-Aware `1-Exit` cue when capital `< ₹1,31,486` |
 
@@ -102,7 +102,7 @@ docs/
   backtests/                 duckdb_walkforward_latest.{md,csv} & generated outputs
   archive/                   ARCHIVE.md & retired migrate_sheet_v5.jl reference
 julia/
-  src/                       JeffSunNSE.jl v5.0.1 (incl. sheets_api.jl, guide_v5.jl)
+  src/                       JeffSunNSE.jl v5.0.1 (incl. sheets_api.jl, exit_and_risk_rules.jl)
   bin/nse_tracker.jl         Unified CLI entrypoint
   tools/                     generate_audit.jl, guide_coverage.jl
   test/runtests.jl           Unit + Aqua.jl + JET.jl regression suite
@@ -111,7 +111,7 @@ research/
   build_cockpit.jl           Pure-Julia dark-mode visual cockpit HTML (Ch. 2/5/8-9)
   backtest_duckdb.jl         5y All-India DuckDB walk-forward, RVOL sweep & DP ablations
   weekend_review.jl          Reactive Pluto.jl + SciML weekend review notebook
-  ai_triage_prototype.jl     Optional Stage-3 PromptingTools + local Ollama prototype
+  earnings_headline_triage.jl     Optional Stage-3 PromptingTools + local Ollama prototype
 data/README.md               Public `data` branch guide (~3.5 MB, gzip -9 `eod_bars.csv.gz`)
 .github/workflows/           ci, evening, live, guide-watch, backtest
 ```

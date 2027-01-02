@@ -217,7 +217,7 @@ rules:
     rule: Screen flags R84, R90, R95 and R85 are computed from daily bars.
     source: docs/AUDIT_jeff_sun_post.md; Rules & Screens
     status: implemented
-    code: julia/src/screens.jl
+    code: julia/src/screen_definitions.jl
     tests: [test_screen_flags_return_four_keys]
   - id: JS-SESSION-01
     rule: NSE cash session is 09:15-15:30 IST.
@@ -277,7 +277,7 @@ rules:
     rule: Control and restraint. Seek reasons to avoid a trade.
     source: Rules & Screens Table 3 rule 17
     status: implemented
-    code: julia/src/guide_v5.jl
+    code: julia/src/exit_and_risk_rules.jl
     tests: [JS-RULE17-01]
   - id: JS-BINARY-01
     rule: Exclude binary-event biotech and pharma gap risk from scans. Active in config/jeff_original_guide.json.
@@ -307,25 +307,25 @@ rules:
     rule: Size re-entries after a stop-out while capping combined attempt loss within -1.0R.
     source: Substack Ch. 6 (@pedma7); jeff_sun_guide.csv R186
     status: implemented
-    code: julia/src/tools.jl
+    code: julia/src/cli_helpers.jl
     tests: [test_reentry_sizing_plan]
   - id: JS-MR-01
     rule: Mean-reversion pullback watchlist screen for Stage 2 names pulling back within 1x ATR of rising 10/20-DMA.
     source: Substack Ch. 3 screeners; docs/GUIDE_TOOLS_AND_COMMENTARY.md
     status: implemented
-    code: julia/src/screeners.jl
+    code: julia/src/screen_runner.jl
     tests: [test_mean_reversion_and_intraday_reversal_screens]
   - id: JS-IREV-01
     rule: Focus Intraday Reversal screen for names undercutting prior low and closing in upper 30% of the daily range above 50-DMA.
     source: Substack Ch. 16 FAQ (Sep 2026); jeff_sun_guide.csv R370/R372
     status: implemented
-    code: julia/src/screeners.jl
+    code: julia/src/screen_runner.jl
     tests: [test_mean_reversion_and_intraday_reversal_screens]
   - id: JS-DAY0-01
     rule: Optional 50% Day-0 EOD cut when closing without overnight cushion.
     source: Substack Ch. 16 FAQ (Jun 2026); jeff_sun_guide.csv R190/R367
     status: implemented
-    code: julia/src/tools.jl
+    code: julia/src/cli_helpers.jl
     tests: [test_day0_no_cushion_cue]
   - id: JS-DATES-01
     rule: Track recurring NSE & global market structure dates (last-Tuesday monthly F&O expiry, Mar/Sep Nifty recon, MSCI May/Nov, FTSE/quarter-end, Russell June).
@@ -337,19 +337,19 @@ rules:
     rule: Classify extreme downside index extension (-4x/-6x ATR below 50-DMA) as oversold/capitulation watch without blocking RS watchlist building.
     source: Substack Ch. 5; jeff_sun_guide.csv R413
     status: implemented
-    code: julia/src/guide_extras.jl
+    code: julia/src/setup_filters.jl
     tests: [test_index_extension_classification]
   - id: JS-ID-01
     rule: High ADR% + Inside Day Focus promotion scan (Stage 2, ADR20 >= 4%, strict inside bar within active ATR extension cap).
     source: Substack Ch. 3 BONUS scan (status 1826136493452308698); guide_watch_state.json
     status: implemented
-    code: julia/src/screeners.jl
+    code: julia/src/screen_runner.jl
     tests: [JS-ID-01]
   - id: JS-PEG-01
     rule: PEG / PEAD Delayed Reaction scan (heavy-volume gap-up >= 5% on RVOL >= 2.0x within 2–20 sessions, holding gap low with tight 3-day coil <= 2.5x ATR).
     source: Substack Ch. 1, Ch. 3 (Jun 2026) & Ch. 16 FAQ (Sep 2026); guide_watch_state.json
     status: implemented
-    code: julia/src/screeners.jl
+    code: julia/src/screen_runner.jl
     tests: [JS-PEG-01]
   - id: JS-SECTEXT-01
     rule: Monitor sector/theme median 50-DMA ATR extension (> 5.0x ATR caution) across >= 5-stock non-excluded clusters.
