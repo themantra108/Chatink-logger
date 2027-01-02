@@ -61,10 +61,11 @@ jobs:
           BRANCH="guide-watch/${DATE_TAG}"
           mkdir -p docs/guide
           cp julia/out/guide_watch_report.md docs/guide/guide_watch_latest.md
+          julia --project=julia -e 'using JeffSunNSE; JeffSunNSE.generate_rule_discovery_diff()'
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$BRANCH"
-          git add docs/guide/guide_watch_state.json docs/guide/guide_watch_latest.md
+          git add docs/guide/guide_watch_state.json docs/guide/guide_watch_latest.md docs/guide/RULE_DISCOVERY_DIFF.md
           git commit -m "chore(guide-watch): capture Substack/X additions (${DATE_TAG})"
           git push --force-with-lease origin "$BRANCH"
           gh label create "guide-watch" --color "5319e7" --description "Weekly Jeff Sun guide / X post additions" --force
@@ -77,6 +78,18 @@ jobs:
               --title "chore(guide-watch): Jeff Sun Substack/X additions (${DATE_TAG})" \
               --body-file julia/out/guide_watch_report.md
           fi
+      - name: Weekly read-only Trade Journal feedback loop (optional)
+        env:
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          TRACKER_SHEET_ID: ${{ secrets.TRACKER_SHEET_ID }}
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          DRIVE_REVIEWS_FOLDER_ID: ${{ secrets.DRIVE_REVIEWS_FOLDER_ID }}
+        run: |
+          if [ -z "${GCP_SERVICE_ACCOUNT:-}" ] || [ -z "${TRACKER_SHEET_ID:-}" ]; then
+            echo "Skipping weekly-review (GCP_SERVICE_ACCOUNT or TRACKER_SHEET_ID unset)."
+            exit 0
+          fi
+          julia --project=julia julia/bin/nse_tracker.jl weekly-review
       - name: Open alert issue if regression gate failed
         if: steps.check.outputs.has_changes == 'true' && steps.regress.outcome == 'failure'
         env:

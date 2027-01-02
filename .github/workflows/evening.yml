@@ -106,6 +106,9 @@ jobs:
               cp "$TMP_DIR/$f" "$TMP_DIR/wt/$f"
             fi
           done
+          if [ -f "$TMP_DIR/eod_bars.csv" ]; then
+            gzip -9 -c "$TMP_DIR/eod_bars.csv" > "$TMP_DIR/wt/eod_bars.csv.gz"
+          fi
           cd "$TMP_DIR/wt"
           if git status --porcelain | grep -q .; then
             git add -A

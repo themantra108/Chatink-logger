@@ -1,0 +1,53 @@
+name: Drive Docs Sync (Optional)
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "docs/HEMANT_GUIDELINES.md"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  sync-docs:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    env:
+      JULIA_CPU_TARGET: "generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 1
+      - name: Check optional Drive secrets
+        id: guard
+        env:
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          DRIVE_HUB_FOLDER_ID: ${{ secrets.DRIVE_HUB_FOLDER_ID }}
+        run: |
+          if [ -z "${GCP_SERVICE_ACCOUNT:-}" ] || [ -z "${DRIVE_HUB_FOLDER_ID:-}" ]; then
+            echo "enabled=false" >> "$GITHUB_OUTPUT"
+            echo "Skipping Drive docs sync (GCP_SERVICE_ACCOUNT or DRIVE_HUB_FOLDER_ID unset)."
+          else
+            echo "enabled=true" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
+        if: steps.guard.outputs.enabled == 'true'
+        with:
+          version: "1.13"
+      - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
+        if: steps.guard.outputs.enabled == 'true'
+        with:
+          cache-name: julia-1.13-runtime
+      - name: Sync HEMANT_GUIDELINES_v5.3.md to Drive Hub
+        if: steps.guard.outputs.enabled == 'true'
+        env:
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          DRIVE_HUB_FOLDER_ID: ${{ secrets.DRIVE_HUB_FOLDER_ID }}
+        run: |
+          julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+          julia --project=julia julia/bin/nse_tracker.jl drive-upload \
+            --file docs/HEMANT_GUIDELINES.md \
+            --name HEMANT_GUIDELINES_v5.3.md \
+            --folder-env DRIVE_HUB_FOLDER_ID

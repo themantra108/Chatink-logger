@@ -192,3 +192,144 @@ function industry_guard_warnings(
     end
     return Dict(ind => syms for (ind, syms) in by_industry if length(syms) >= threshold)
 end
+
+struct ReviewBucketStats
+    trades::Int
+    win_pct::Float64
+    avg_win_r::Float64
+    avg_loss_r::Float64
+    wlsr::Float64
+    profit_factor::Float64
+    net_r::Float64
+    dp_drag_r::Float64
+    avg_slippage_pct::Union{Float64, Nothing}
+end
+
+struct WeeklyReviewReport
+    as_of::Date
+    weekly::ReviewBucketStats
+    rolling::ReviewBucketStats
+    gate_label::String
+    trades_to_next_gate::Int
+    latest_regime::String
+    latest_breadth_pct::Union{Float64, Nothing}
+end
+
+function _bucket_stats(records, cfg::TrackerConfig)::ReviewBucketStats
+    n = length(records)
+    n == 0 && return ReviewBucketStats(0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, 0.0, nothing)
+    rs = Float64[]
+    dp_rs = Float64[]
+    slips = Float64[]
+    gw = 0.0
+    gl = 0.0
+    for (e, trig) in records
+        bv = e.entry_price * e.qty
+        sv = e.exit_price * e.qty
+        p = net_pnl(bv, sv, cfg)
+        one_r = (e.entry_price - e.stop_price) * e.qty
+        r = one_r > 0.0 ? p / one_r : 0.0
+        push!(rs, r)
+        push!(dp_rs, one_r > 0.0 ? cfg.charges.dp_charge_per_sell_day_inr / one_r : 0.0)
+        if p > 0.0
+            gw += p
+        else
+            gl += abs(p)
+        end
+        if trig !== nothing && trig > 0.0
+            push!(slips, (e.entry_price - trig) / trig * 100.0)
+        end
+    end
+    wins = filter(>(0.0), rs)
+    losses = filter(<=(0.0), rs)
+    aw = isempty(wins) ? 0.0 : mean(wins)
+    al = isempty(losses) ? 0.0 : mean(losses)
+    wlsr = al < 0.0 ? aw / abs(al) : (aw > 0.0 ? Inf : 0.0)
+    pf = gl == 0.0 ? (gw > 0.0 ? Inf : 0.0) : gw / gl
+    avg_slip = isempty(slips) ? nothing : mean(slips)
+    return ReviewBucketStats(n, length(wins) / n * 100.0, aw, al, wlsr, pf, mean(rs), mean(dp_rs), avg_slip)
+end
+
+"""
+    compute_weekly_review(closed_records, cfg; as_of, window_days = 7, latest_regime = "Selective", latest_breadth_pct = nothing)
+
+Compute privacy-safe aggregate weekly & rolling `Trade Journal` feedback metrics against the
+`50 / 100 / 250` live trade gates in `docs/ROADMAP.md`. Never prints individual trade rows or INR P&L.
+"""
+function compute_weekly_review(
+    closed_records,
+    cfg::TrackerConfig;
+    as_of::Date = Date(now_ist()),
+    window_days::Int = 7,
+    latest_regime::AbstractString = cfg.rules.active_regime,
+    latest_breadth_pct::Union{Float64, Nothing} = nothing,
+)::WeeklyReviewReport
+    cutoff = as_of - Day(window_days)
+    wk_recs = [(e, t) for (e, t) in closed_records if e.exit_date !== nothing && e.exit_date >= cutoff && e.exit_date <= as_of]
+    n_roll = length(closed_records)
+    gate_label, to_next = if n_roll < 50
+        ("Phase 0 (0→50)", 50 - n_roll)
+    elseif n_roll < 100
+        ("Phase 1 (50→100)", 100 - n_roll)
+    elseif n_roll < 250
+        ("Phase 2 (100→250)", 250 - n_roll)
+    else
+        ("Phase 3 (250+)", 0)
+    end
+    return WeeklyReviewReport(
+        as_of,
+        _bucket_stats(wk_recs, cfg),
+        _bucket_stats(closed_records, cfg),
+        gate_label,
+        to_next,
+        String(latest_regime),
+        latest_breadth_pct,
+    )
+end
+
+function format_weekly_review_ntfy(rep::WeeklyReviewReport)::String
+    r = rep.rolling
+    w = rep.weekly
+    slip_s = r.avg_slippage_pct === nothing ? "n/a" : @sprintf("%+.2f%%", r.avg_slippage_pct)
+    wlsr_s = isfinite(r.wlsr) ? @sprintf("%.2f", r.wlsr) : "Inf"
+    pf_s = isfinite(r.profit_factor) ? @sprintf("%.2f", r.profit_factor) : "Inf"
+    br_s = rep.latest_breadth_pct === nothing ? "n/a" : @sprintf("%.1f%%", rep.latest_breadth_pct)
+    return @sprintf(
+        "Weekly Review (%s) | 7d: %d tr, %+.2fR | Rolling %d tr (%.1f%% WR, %s WLSR, PF %s, Net %+.3fR, DP -%.3fR, Slip %s) | %s (%d left) | %s >20D=%s",
+        rep.as_of, w.trades, w.net_r, r.trades, r.win_pct, wlsr_s, pf_s, r.net_r, r.dp_drag_r, slip_s,
+        rep.gate_label, rep.trades_to_next_gate, rep.latest_regime, br_s,
+    )
+end
+
+function format_weekly_review_checklist_md(rep::WeeklyReviewReport)::String
+    io = IOBuffer()
+    fmt_r(s) = begin
+        wlsr_s = isfinite(s.wlsr) ? @sprintf("%.2f", s.wlsr) : "Inf"
+        pf_s = isfinite(s.profit_factor) ? @sprintf("%.2f", s.profit_factor) : "Inf"
+        slip_s = s.avg_slippage_pct === nothing ? "—" : @sprintf("%+.2f%%", s.avg_slippage_pct)
+        return (wlsr_s, pf_s, slip_s)
+    end
+    ww, wp, ws = fmt_r(rep.weekly)
+    rw, rp, rs = fmt_r(rep.rolling)
+    println(io, "# Weekend Review Checklist — $(rep.as_of) (`v5.3.0`)")
+    println(io)
+    println(io, "> Private Drive copy generated automatically from read-only `Trade Journal` + `Market Diary`. Never committed to public git.")
+    println(io)
+    println(io, "- **Regime / Breadth:** `$(rep.latest_regime)` · `% > 20-DMA`: `$(rep.latest_breadth_pct === nothing ? "—" : @sprintf("%.1f%%", rep.latest_breadth_pct))`")
+    println(io, "- **Roadmap Gate:** **`$(rep.gate_label)`** (`$(rep.trades_to_next_gate)` trade(s) to next gate)")
+    println(io)
+    println(io, "| Window | Trades | Win% | Avg Win R | Avg Loss R | WLSR | PF | Net R | DP Drag | Avg Slip |")
+    println(io, "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")
+    @printf(io, "| Last 7d | %d | %.1f%% | %+.2fR | %+.2fR | %s | %s | **%+.3fR** | -%.3fR | %s |\n",
+        rep.weekly.trades, rep.weekly.win_pct, rep.weekly.avg_win_r, rep.weekly.avg_loss_r, ww, wp, rep.weekly.net_r, rep.weekly.dp_drag_r, ws)
+    @printf(io, "| Rolling All | %d | %.1f%% | %+.2fR | %+.2fR | %s | %s | **%+.3fR** | -%.3fR | %s |\n",
+        rep.rolling.trades, rep.rolling.win_pct, rep.rolling.avg_win_r, rep.rolling.avg_loss_r, rw, rp, rep.rolling.net_r, rep.rolling.dp_drag_r, rs)
+    println(io)
+    println(io, "## Weekend Audit Checklist")
+    println(io, "- [ ] Confirm `100%` of entries waited until `09:45 IST` M30 ORH with `LoD/ATR <= 0.60`")
+    println(io, "- [ ] Confirm all exits respected `15:05–15:25 IST` pre-CAS 2.0 window & `-0.67R` 3-stop ladder")
+    println(io, "- [ ] Compare realized Avg Win R / Avg Loss R / WLSR against `docs/backtests/duckdb_walkforward_10y.md`")
+    println(io, "- [ ] Prune stale Watchlist names & inspect Sunday `guide-watch.yml` / `research-lab.yml` draft PRs")
+    return String(take!(io))
+end
+
