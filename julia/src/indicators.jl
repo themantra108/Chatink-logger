@@ -431,6 +431,79 @@ function vars_score(
 end
 
 """
+    vars_daily_atr(raw_stock, raw_bench; window = 50, atr_window = 14) -> Union{Float64, Nothing}
+
+Jeff Sun TradingView / Chartink `Atlas 10x` (`435107`) daily-ATR rolling-sum VARS:
+`Sum((Close - Close[1]) / ATR(14), N)` for stock minus the same rolling sum for benchmark
+(e.g. `MONIFTY500` / `^NSEI`). Positive values (`> 0`) indicate volatility-adjusted outperformance.
+"""
+function vars_daily_atr(
+    raw_stock::OHLCVSeries,
+    raw_bench::OHLCVSeries;
+    window::Int = 50,
+    atr_window::Int = 14,
+)::Union{Float64, Nothing}
+    s = filter_valid(raw_stock)
+    b = filter_valid(raw_bench)
+    need = window + atr_window
+    (length(s) < need || length(b) < need || window <= 0 || atr_window <= 0) && return nothing
+
+    function _rolling_atr_sum(ser::OHLCVSeries)
+        tr = true_range(ser)
+        n = length(ser)
+        total = 0.0
+        for i in (n - window + 1):n
+            a = sma_last(@view(tr[1:i]), atr_window)
+            (a === nothing || a <= 0.0) && return nothing
+            total += (ser.close[i] - ser.close[i - 1]) / a
+        end
+        return total
+    end
+
+    ss = _rolling_atr_sum(s)
+    bs = _rolling_atr_sum(b)
+    (ss === nothing || bs === nothing) && return nothing
+    return round(ss - bs; digits = 3)
+end
+
+"""
+    ibd_rs_raw(raw_series) -> Union{Float64, Nothing}
+
+Weighted IBD-style raw RS return: `0.40*R63 + 0.20*R126 + 0.20*R189 + 0.20*R252`
+(uses trading-day lookbacks; returns `nothing` if fewer than 253 valid bars exist).
+"""
+function ibd_rs_raw(raw_series::OHLCVSeries)::Union{Float64, Nothing}
+    s = filter_valid(raw_series)
+    length(s) <= 252 && return nothing
+    r63 = return_pct_over(s, 63)
+    r126 = return_pct_over(s, 126)
+    r189 = return_pct_over(s, 189)
+    r252 = return_pct_over(s, 252)
+    (r63 === nothing || r126 === nothing || r189 === nothing || r252 === nothing) && return nothing
+    return 0.40 * r63 + 0.20 * r126 + 0.20 * r189 + 0.20 * r252
+end
+
+"""
+    ibd_rs_ratings(raw_scores::AbstractDict{String, Float64}) -> Dict{String, Int}
+
+Cross-sectional `1–99` percentile ratings from raw weighted RS scores.
+"""
+function ibd_rs_ratings(raw_scores::AbstractDict{String, Float64})::Dict{String, Int}
+    out = Dict{String, Int}()
+    n = length(raw_scores)
+    n == 0 && return out
+    ordered = sort!(collect(raw_scores); by = p -> p.second)
+    if n == 1
+        out[ordered[1].first] = 50
+        return out
+    end
+    for (i, (sym, _)) in enumerate(ordered)
+        out[sym] = clamp(round(Int, 1 + 98 * (i - 1) / (n - 1)), 1, 99)
+    end
+    return out
+end
+
+"""
     is_pocket_pivot(series; lookback = 10) -> Bool
 
 Nitin R / Jeff Sun Guide (R51) Pocket Pivot:

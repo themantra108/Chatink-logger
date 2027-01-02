@@ -1,12 +1,9 @@
-name: Backtest Sweep (Julia)
+name: Backtest Sweep (DuckDB Research)
 
 on:
+  schedule:
+    - cron: "0 13 * * 0" # Sunday 18:30 IST
   workflow_dispatch:
-    inputs:
-      limit:
-        description: "Number of Nifty 500 symbols to include"
-        required: false
-        default: "50"
 
 permissions:
   contents: read
@@ -14,27 +11,32 @@ permissions:
 jobs:
   backtest:
     runs-on: ubuntu-latest
-    timeout-minutes: 30
+    timeout-minutes: 25
     env:
       JULIA_CPU_TARGET: "generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           fetch-depth: 1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: data
+          path: _data
+          fetch-depth: 1
       - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
         with:
           version: "1.13"
       - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
         with:
-          cache-name: julia-1.13-runtime
-      - name: Instantiate dependencies
-        run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
-      - name: Run multi-threaded Julia backtest sweep
-        run: |
-          LIMIT="${{ github.event.inputs.limit || '50' }}"
-          julia --project=julia -t auto julia/bin/nse_tracker.jl backtest --limit "$LIMIT" --out-dir julia/out/backtests
-      - name: Upload backtest report
+          cache-name: julia-1.13-research
+      - name: Instantiate research dependencies
+        run: julia --project=research -e 'using Pkg; Pkg.instantiate()'
+      - name: Run DuckDB causal walk-forward & ablations
+        run: julia --project=research -t auto research/backtest_duckdb.jl _data/eod_bars.csv.gz _data/india_universe.csv
+      - name: Upload DuckDB backtest report
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: backtest-report-julia
-          path: julia/out/backtests/*
+          name: duckdb-walkforward-report
+          path: |
+            docs/backtests/duckdb_walkforward_latest.md
+            docs/backtests/duckdb_walkforward_latest.csv

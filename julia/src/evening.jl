@@ -34,7 +34,20 @@ struct CandidateRow
     rs_sts::Union{Float64, Nothing}
     rs_thrust::Union{Float64, Nothing}
     screens::ScreenFlags
+    ibd_rs_rating::Union{Int, Nothing}
+    lod_atr_ratio::Union{Float64, Nothing}
+    vars_daily_21::Union{Float64, Nothing}
+    vars_daily_50::Union{Float64, Nothing}
 end
+
+CandidateRow(
+    rank, symbol, industry, date, close, adr20_pct, atr14, ext_50ma_atr, avg_to_cr,
+    rvol20, rs_1m_vs_nifty, ret_3m_pct, off_52w_high_pct, ticket_note, rs_sts, rs_thrust, screens,
+) = CandidateRow(
+    rank, symbol, industry, date, close, adr20_pct, atr14, ext_50ma_atr, avg_to_cr,
+    rvol20, rs_1m_vs_nifty, ret_3m_pct, off_52w_high_pct, ticket_note, rs_sts, rs_thrust, screens,
+    nothing, nothing, nothing, nothing,
+)
 
 struct EveningResult
     as_of::Date
@@ -167,10 +180,21 @@ function analyse_evening(
     )
     capped = length(filtered) > cfg.evening.max_candidates ? filtered[1:cfg.evening.max_candidates] : filtered
 
+    ibd_raw = Dict{String, Float64}()
+    for r in valid
+        raw_v = ibd_rs_raw(r.history)
+        raw_v !== nothing && (ibd_raw[r.symbol] = raw_v)
+    end
+    ibd_map = ibd_rs_ratings(ibd_raw)
+
     candidates = CandidateRow[]
     for (i, r) in enumerate(capped)
         sts, thrust = nifty !== nothing ? rs_rankings(r.history, nifty) : (nothing, nothing)
         sc = compute_screens(r.history)
+        atr_v = r.atr14 === nothing ? 0.0 : r.atr14
+        lod_atr = (atr_v > 0.0 && !isempty(r.history.low)) ? round((r.close - r.history.low[end]) / atr_v; digits = 3) : nothing
+        vd21 = nifty !== nothing ? vars_daily_atr(r.history, nifty; window = 21) : nothing
+        vd50 = nifty !== nothing ? vars_daily_atr(r.history, nifty; window = 50) : nothing
         push!(
             candidates,
             CandidateRow(
@@ -180,7 +204,7 @@ function analyse_evening(
                 r.date,
                 r.close,
                 r.adr20_pct,
-                r.atr14 === nothing ? 0.0 : r.atr14,
+                atr_v,
                 r.ext_50ma_atr,
                 r.avg_to_cr,
                 r.rvol20,
@@ -191,6 +215,10 @@ function analyse_evening(
                 sts,
                 thrust,
                 sc,
+                get(ibd_map, r.symbol, nothing),
+                lod_atr,
+                vd21,
+                vd50,
             ),
         )
     end

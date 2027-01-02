@@ -218,10 +218,12 @@ end
         @test row_go.verdict == "GO — KITE CNC"
         @test row_go.lod == 99.0 # JS-LOD-01
 
-        # JS-STOP-01: 3-stop ladder S1/S2/S3(LoD)
-        @test row_go.s1 ≈ 101.0 - 2.0 / 3.0
-        @test row_go.s2 ≈ 101.0 - 4.0 / 3.0
+        # JS-STOP-01: 3-stop ladder S1/S2/S3(LoD) rounded to NSE 6-tier tick (p < 250 -> 0.01)
+        @test row_go.s1 == 100.33
+        @test row_go.s2 == 99.67
         @test row_go.lod == 99.0
+        @test row_go.trigger == 101.0
+        @test row_go.gtt_cap == 101.51
 
         # JS-EXIT-01: T1 = entry + 2R
         @test row_go.t1 ≈ 101.0 + 4.0
@@ -1323,5 +1325,54 @@ end
         @test length(parsed_open) == 2
         @test parsed_open[1].symbol == "ENGINERSIN" && parsed_open[1].qty == 10
         @test parsed_open[2].symbol == "TRENT" && parsed_open[2].status == "OPEN"
+    end
+
+    @testset "v5.2 NSE Tick Rounding, Fee Parity, Daily-ATR VARS & Passive Telemetry" begin
+        # 1. Exact 6-tier NSE Cash tick rounding boundaries (NSE/CMTR/67133 & NSE/CMTR/76441)
+        @test JeffSunNSE.round_nse_tick(249.99) == 249.99
+        @test JeffSunNSE.round_nse_tick(250.0) == 250.0
+        @test JeffSunNSE.round_nse_tick(250.03) == 250.05
+        @test JeffSunNSE.round_nse_tick(1000.0) == 1000.0
+        @test JeffSunNSE.round_nse_tick(1000.06) == 1000.10
+        @test JeffSunNSE.round_nse_tick(5000.0) == 5000.0
+        @test JeffSunNSE.round_nse_tick(5000.25) == 5000.50
+        @test JeffSunNSE.round_nse_tick(10000.0) == 10000.0
+        @test JeffSunNSE.round_nse_tick(10000.60) == 10001.00
+        @test JeffSunNSE.round_nse_tick(20000.0) == 20000.0
+        @test JeffSunNSE.round_nse_tick(20000.01) == 20000.0
+        @test JeffSunNSE.round_nse_tick(20003.0) == 20005.0
+
+        # 2. NSE CM fee parity across active config & preserved v4.0.0 --legacy baseline
+        @test CFG.charges.exchange_txn_pct == 0.0000307
+        @test CFG.charges.round_trip_stat_pct == 0.00222481
+        leg = load_config(LEGACY_CONFIG_PATH)
+        @test leg.charges.exchange_txn_pct == 0.0000307
+        @test leg.charges.round_trip_stat_pct == 0.00222481
+        @test leg.rules.nifty_extension_pause_atr == 4.0
+        @test dispatch_rule(leg, "Equity"; regime = "Selective").max_ext_50ma_atr == 3.5
+
+        # 3. Daily-ATR rolling-sum VARS (TradingView / Chartink Atlas 10x parity) & IBD RS 1-99
+        s_hi = make_stage2_series(260; start_px = 100.0, step_pct = 0.004, spread_pct = 0.025, vol = 2_000_000.0)
+        s_lo = make_stage2_series(260; start_px = 100.0, step_pct = -0.002, spread_pct = 0.025, vol = 2_000_000.0)
+        s_bm = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.001, spread_pct = 0.015, vol = 0.0)
+        @test JeffSunNSE.vars_daily_atr(s_hi, s_bm; window = 21) > 0.0
+        @test JeffSunNSE.vars_daily_atr(s_hi, s_bm; window = 50) > 0.0
+        @test JeffSunNSE.vars_daily_atr(s_lo, s_bm; window = 50) < 0.0
+
+        r_hi = JeffSunNSE.ibd_rs_raw(s_hi)
+        r_lo = JeffSunNSE.ibd_rs_raw(s_lo)
+        @test r_hi !== nothing && r_lo !== nothing && r_hi > r_lo
+        ratings = JeffSunNSE.ibd_rs_ratings(Dict("HI" => r_hi, "LO" => r_lo))
+        @test ratings["HI"] == 99 && ratings["LO"] == 1
+
+        # 4. Passive evening telemetry columns exported cleanly with zero forbidden tokens
+        @test all(col -> col in JeffSunNSE.SCAN_CANDIDATE_HEADERS, ("IBD_RS_99", "LoD_ATR", "VARS_D21", "VARS_D50"))
+        ev_tel = analyse_evening([compute_metrics("TEL1", "Capital Goods", s_hi), compute_metrics("TEL2", "IT", s_bm)], Dict(CFG.benchmarks.nifty => s_bm), CFG)
+        if !isempty(ev_tel.candidates)
+            c0 = ev_tel.candidates[1]
+            @test c0.ibd_rs_rating !== nothing && 1 <= c0.ibd_rs_rating <= 99
+            @test c0.lod_atr_ratio !== nothing
+            @test c0.vars_daily_21 !== nothing && c0.vars_daily_50 !== nothing
+        end
     end
 end

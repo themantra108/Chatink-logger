@@ -47,12 +47,12 @@
     "brokerage_cnc_inr": 0.0,
     "stt_buy_pct": 0.001,
     "stt_sell_pct": 0.001,
-    "exchange_txn_pct": 0.0000297,
+    "exchange_txn_pct": 0.0000307,
     "sebi_pct": 0.000001,
     "stamp_buy_pct": 0.00015,
     "gst_pct": 0.18,
     "dp_charge_per_sell_day_inr": 15.34,
-    "round_trip_stat_pct": 0.0022
+    "round_trip_stat_pct": 0.00222481
   },
   "evening": {
     "min_coverage": 450,
