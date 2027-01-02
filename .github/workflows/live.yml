@@ -16,6 +16,11 @@ on:
         description: "Google Sheet schema version (v5 consolidated 10-tab or v4 legacy)"
         required: false
         default: "v5"
+      test_ntfy:
+        description: "Send a single test ping to NTFY_TOPIC (skips live scan & Sheet sync)"
+        type: boolean
+        required: false
+        default: false
 
 permissions:
   contents: read
@@ -31,19 +36,47 @@ jobs:
     env:
       JULIA_CPU_TARGET: "generic;sandybridge,-xsaveopt,clone_all;haswell,-rdrnd,base(1)"
     steps:
+      - name: Send test ntfy.sh ping (when test_ntfy=true)
+        if: ${{ inputs.test_ntfy == true }}
+        env:
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+        run: |
+          set -euo pipefail
+          if [ -z "${NTFY_TOPIC:-}" ]; then
+            echo "NTFY_TOPIC secret is empty or unset."
+            exit 1
+          fi
+          TOPIC="$(printf '%s' "$NTFY_TOPIC" | tr -d '[:space:]')"
+          TOPIC="${TOPIC#https://ntfy.sh/}"
+          TOPIC="${TOPIC#http://ntfy.sh/}"
+          TOPIC="${TOPIC#/}"
+          TOPIC="${TOPIC%/}"
+          HTTP_CODE="$(curl -sS -o /dev/null -w '%{http_code}' -m 15 \
+            -H "Title: JeffSunNSE Test Ping" \
+            -H "Priority: high" \
+            -H "Tags: white_check_mark" \
+            -d "ntfy.sh delivery verified from GitHub Actions ($(TZ=Asia/Kolkata date '+%Y-%m-%d %H:%M IST'))." \
+            "https://ntfy.sh/${TOPIC}")"
+          echo "ntfy.sh test ping HTTP=${HTTP_CODE}"
+          [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        if: ${{ inputs.test_ntfy != true }}
         with:
           fetch-depth: 1
       - uses: julia-actions/setup-julia@da908477b5db94c10ffce8cfea9f2b3b9d5db687 # v3.0.3
+        if: ${{ inputs.test_ntfy != true }}
         with:
           version: "1.13"
       - uses: julia-actions/cache@9353db09a0f2bbbdec6f41791918c75d37391b36 # v3.5.0
+        if: ${{ inputs.test_ntfy != true }}
         with:
           cache-name: julia-1.13-runtime
       - name: Compute IST day key for delta-only push alerts
+        if: ${{ inputs.test_ntfy != true }}
         id: ist
         run: echo "day=$(TZ=Asia/Kolkata date +%Y-%m-%d)" >> "$GITHUB_OUTPUT"
       - name: Restore daily ntfy dedup cache
+        if: ${{ inputs.test_ntfy != true }}
         uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: .ntfy_sent
@@ -51,6 +84,7 @@ jobs:
           restore-keys: |
             ntfy-sent-${{ steps.ist.outputs.day }}-
       - name: Restore canonical universe & fundamentals cache from data branch
+        if: ${{ inputs.test_ntfy != true }}
         run: |
           set -euo pipefail
           mkdir -p config
@@ -59,8 +93,10 @@ jobs:
             git show origin/data:fundamentals_cache.csv > config/fundamentals_cache.csv 2>/dev/null || rm -f config/fundamentals_cache.csv
           fi
       - name: Instantiate dependencies
+        if: ${{ inputs.test_ntfy != true }}
         run: julia --project=julia -e 'using Pkg; Pkg.instantiate()'
       - name: Run Julia live scanner (09:45 ORH & 15:05 Exit Windows) + Sheet sync
+        if: ${{ inputs.test_ntfy != true }}
         env:
           GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
           TRACKER_SHEET_ID: ${{ secrets.TRACKER_SHEET_ID }}
@@ -72,6 +108,7 @@ jobs:
           fi
           julia --project=julia -t auto julia/bin/nse_tracker.jl live $FLAGS
       - name: Send delta-only ntfy.sh push alerts (skips silently if NTFY_TOPIC unset)
+        if: ${{ inputs.test_ntfy != true }}
         env:
           NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
         run: |
@@ -79,6 +116,11 @@ jobs:
           if [ -z "${NTFY_TOPIC:-}" ]; then
             exit 0
           fi
+          TOPIC="$(printf '%s' "$NTFY_TOPIC" | tr -d '[:space:]')"
+          TOPIC="${TOPIC#https://ntfy.sh/}"
+          TOPIC="${TOPIC#http://ntfy.sh/}"
+          TOPIC="${TOPIC#/}"
+          TOPIC="${TOPIC%/}"
           ALERTS_FILE="julia/out/live_alerts.tsv"
           mkdir -p .ntfy_sent
           STATE_FILE=".ntfy_sent/sent_${{ steps.ist.outputs.day }}.txt"
@@ -99,17 +141,19 @@ jobs:
               tag="warning"
               title="NSE EXIT: ${sym}"
             fi
-            if curl -fsS -m 10 \
+            HTTP_CODE="$(curl -sS -o /dev/null -w '%{http_code}' -m 10 \
               -H "Title: ${title}" \
               -H "Priority: high" \
               -H "Tags: ${tag}" \
               -d "${msg}" \
-              "https://ntfy.sh/${NTFY_TOPIC}" > /dev/null; then
+              "https://ntfy.sh/${TOPIC}")"
+            echo "ntfy alert (${kind} ${sym}) HTTP=${HTTP_CODE}"
+            if [ "$HTTP_CODE" -ge 200 ] && [ "$HTTP_CODE" -lt 300 ]; then
               echo "$dedup_key" >> "$STATE_FILE"
             fi
           done < "$ALERTS_FILE"
       - name: Upload live quote artifact
-        if: always()
+        if: ${{ always() && inputs.test_ntfy != true }}
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: live-quotes-julia
