@@ -133,3 +133,10 @@ Check upcoming dates directly from Julia:
 ```bash
 julia --project=julia julia/bin/nse_tracker.jl events --days 45
 ```
+
+### Verified SEBI Cash Market Timings & Chartink Parity Notes
+- **Pre-Open Session:** **`09:00–09:15 IST`** (revised eff. `7 Sep 2026`).
+- **Continuous Cash Session:** `09:15–15:30 IST`; **exit decision window `15:05–15:25 IST`** (SL orders do not carry past `15:30 IST`).
+- **Equity Cash CAS 2.0 (Closing Auction Session):** **`15:30–15:40 IST`** (matching `15:40–15:45 IST`; F&O closes `15:45 IST`).
+- **Chartink `Atlas 10x` (`435107`) Parity:** Uses a 50-bar daily-ATR rolling-sum VARS against `MONIFTY500` (`Sum((Close - Close[1]) / ATR(14), 50)`, `VARS > 0`) with a `₹5 Cr` turnover floor. Caveat: Chartink `Atlas 10x` is **NSE-only** and has surveillance/T2T blind spots compared to our ISIN-deduplicated All-India NSE+BSE `india_universe.csv` master.
+

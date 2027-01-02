@@ -312,6 +312,23 @@ function _queue_verdict(
 end
 
 """
+    round_nse_tick(p::Real) -> Float64
+
+Round a price to the NSE Cash Market 6-tier tick size (`NSE/CMTR/67133` & `NSE/CMTR/76441`):
+`< ₹250 → ₹0.01`, `≤ ₹1,000 → ₹0.05`, `≤ ₹5,000 → ₹0.10`,
+`≤ ₹10,000 → ₹0.50`, `≤ ₹20,000 → ₹1.00`, `> ₹20,000 → ₹5.00`.
+"""
+function round_nse_tick(p::Real)::Float64
+    x = Float64(p)
+    tick = x < 250.0 ? 0.01 :
+           x <= 1000.0 ? 0.05 :
+           x <= 5000.0 ? 0.10 :
+           x <= 10000.0 ? 0.50 :
+           x <= 20000.0 ? 1.00 : 5.00
+    return round(round(x / tick, RoundNearestTiesAway) * tick; digits = 2)
+end
+
+"""
     build_queue_row(symbol, lq, focus_item, cfg, ctx) -> QueueRow
 
 Evaluate one Focus / ETF candidate across all Jeff Sun entry, stop-ladder, sizing, and gate rules.
@@ -344,17 +361,19 @@ function build_queue_row(
     s2 = nothing
     t1 = nothing
     gtt = nothing
+    trig_out = trigger === nothing ? nothing : round_nse_tick(trigger)
+    lod_out = lod === nothing ? nothing : round_nse_tick(lod)
 
     if trigger !== nothing && lod !== nothing && trigger > lod && ctx.one_r > 0 && ctx.max_pos_inr > 0
         risk = trigger - lod
         qty_risk = floor(Int, ctx.one_r / risk)
         qty_cap = floor(Int, ctx.max_pos_inr / trigger)
         qty = min(qty_risk, qty_cap)
-        s1 = trigger - risk / 3.0
-        s2 = trigger - 2.0 * risk / 3.0
+        s1 = round_nse_tick(trigger - risk / 3.0)
+        s2 = round_nse_tick(trigger - 2.0 * risk / 3.0)
         t1 = trigger + 2.0 * risk
-        raw_gtt = round(trigger * 1.005; digits = 1)
-        gtt = max_entry !== nothing ? min(raw_gtt, max_entry) : raw_gtt
+        raw_gtt = round_nse_tick(trigger * 1.005)
+        gtt = round_nse_tick(max_entry !== nothing ? min(raw_gtt, max_entry) : raw_gtt)
     end
 
     verdict = _queue_verdict(
@@ -371,19 +390,19 @@ function build_queue_row(
     )
 
     kite = "—"
-    if startswith(verdict, "GO — KITE CNC") && qty !== nothing && trigger !== nothing && lod !== nothing && t1 !== nothing && gtt !== nothing
+    if startswith(verdict, "GO — KITE CNC") && qty !== nothing && trig_out !== nothing && lod_out !== nothing && t1 !== nothing && gtt !== nothing
         if ctx.exec_mode == "3:15 PM EOD"
-            kite = @sprintf("BUY %d @ MKT/LMT <=₹%.1f | OCO SL:₹%.1f T1:₹%.1f", qty, gtt, lod, t1)
+            kite = @sprintf("BUY %d @ MKT/LMT <=₹%.1f | OCO SL:₹%.1f T1:₹%.1f", qty, gtt, lod_out, t1)
         else
             third = floor(Int, qty / 3)
             kite = @sprintf(
                 "BUY %d TRIG:₹%.1f CAP:₹%.1f | S1:₹%.1f S2:₹%.1f S3:₹%.1f | 1/3(%d) T1:₹%.1f",
-                qty, trigger, gtt, s1, s2, lod, third, t1,
+                qty, trig_out, gtt, s1, s2, lod_out, third, t1,
             )
         end
     end
 
-    return QueueRow(sym, verdict, qty, s1, s2, lod, t1, kite, lq.pvol, lod_pct, ltp, max_entry, trigger, gtt, ctx.run_ist)
+    return QueueRow(sym, verdict, qty, s1, s2, lod_out, t1, kite, lq.pvol, lod_pct, ltp, max_entry, trig_out, gtt, ctx.run_ist)
 end
 
 function build_queue(

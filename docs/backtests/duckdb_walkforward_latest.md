@@ -1,74 +1,44 @@
-# DuckDB 5-Year Walk-Forward — Nifty 500 vs Full All-India, Exit Structure & RVOL Sweep
+# DuckDB Causal Portfolio Walk-Forward (`v5.2` — NSE Cash CNC)
 
-> Research output only (isolated `research/` env; `julia/Project.toml`, live Sheet formulas, and `data` branch untouched).
+- **Dataset:** `158365` rows (`2025-09-30`..`2026-12-30`), **`518` non-T2T NSE+BSE survivors** + `^NSEI` (`DuckDB: 2469.0 ms`)
+- **Execution:** Causal next-open fills (`0.10%` / `0.25%` slip/side), `0.222481%` RT statutory, `₹15.34` DP/sell day, **`20.8%` STCG** (Sec 196, Income-tax Act, 2025)
+- **Portfolio caps:** `25%` slot (max 4), max `2`/industry, max `3` new/day, `-5%` DD risk-halve
 
-- **Dataset:** Local 5-year split/dividend-adjusted daily archive (`954881` rows, **`2021-12-31`..`2026-12-31`**): **`969` All-India non-T2T NSE+BSE survivors** (incl. **`498` Nifty 500**) + `^NSEI`
-- **Filters:** Excludes Healthcare/Pharma/Biotech (Rule #3) + T2T/surveillance series (`BE/BZ/Z/T/XT/MT/TS/ST/SM`) where `series` flags exist; dynamic `>= ₹15 Cr` 20D turnover gate at entry.
-- **Engine:** `DuckDB.jl` (`4553.6 ms` gzip-CSV SQL, `19.57 MB`) | `Arrow.jl` Zstd read: `3960.9 ms` (`20.89 MB`)
-- **Costs:** Exact Zerodha Cash CNC statutory (`0` brokerage, `0.1%` STT buy/sell, exch/SEBI/stamp/GST) + **`₹15.34` CDSL DP per distinct sell day** (`₹55K`, `0.35%` risk → `1R = ₹192.50`).
+| Group | Scenario | Trades | Win% | WLSR | PF | Net R | DP Drag | Max DD | Post-STCG CAGR |
+|---|---|---:|---:|---:|---:|---:|---:|---:|---:|
+| exits | 3-Exit (-0.67R) · 0.10% slip | 77 | 16.9% | 1.83 | 0.31 | **-0.483R** | -0.192R | -9.1% | -6.7% |
+| exits | 1-Exit 10-DMA (-0.67R) · 0.10% slip | 72 | 12.5% | 2.52 | 0.25 | **-0.540R** | -0.168R | -9.7% | -7.2% |
+| exits | 1-Exit 2.5x Chandelier (-0.67R) · 0.10% slip | 62 | 4.8% | 2.99 | 0.09 | **-0.794R** | -0.166R | -10.8% | -8.4% |
+| exits | 1-Exit 10-DMA (-1.00R ctrl) · 0.10% slip | 72 | 12.5% | 1.88 | 0.20 | **-0.830R** | -0.181R | -12.3% | -9.4% |
+| exits | 3-Exit (-0.67R) · 0.25% slip | 76 | 18.4% | 1.45 | 0.26 | **-0.562R** | -0.194R | -9.9% | -7.4% |
+| exits | 1-Exit 10-DMA (-0.67R) · 0.25% slip | 73 | 13.7% | 2.21 | 0.25 | **-0.586R** | -0.170R | -10.3% | -7.6% |
+| exits | 1-Exit 2.5x Chandelier (-0.67R) · 0.25% slip | 65 | 4.6% | 3.25 | 0.10 | **-0.855R** | -0.175R | -11.2% | -8.8% |
+| exits | 1-Exit 10-DMA (-1.00R ctrl) · 0.25% slip | 73 | 13.7% | 1.68 | 0.20 | **-0.874R** | -0.182R | -13.0% | -9.9% |
+| rankers | Rank: Tightest LoD/ATR | 72 | 12.5% | 2.52 | 0.25 | **-0.540R** | -0.168R | -9.7% | -7.2% |
+| rankers | Rank: IBD RS >= 80 | 19 | 31.6% | 3.24 | 1.51 | **+0.303R** | -0.090R | -1.3% | +1.2% |
+| rankers | Rank: Random (seed 42) | 71 | 14.1% | 2.38 | 0.29 | **-0.504R** | -0.168R | -9.1% | -6.6% |
+| liquidity | Liquidity >= ₹5 Cr (BO RVOL>=1.5x) | 72 | 12.5% | 2.51 | 0.25 | **-0.541R** | -0.168R | -9.8% | -7.2% |
+| liquidity | Liquidity >= ₹10 Cr (BO RVOL>=1.5x) | 72 | 12.5% | 2.52 | 0.25 | **-0.540R** | -0.168R | -9.7% | -7.2% |
+| liquidity | Liquidity >= ₹15 Cr (BO RVOL>=1.5x) | 72 | 12.5% | 2.52 | 0.25 | **-0.540R** | -0.168R | -9.7% | -7.2% |
+| liquidity | Liquidity >= ₹20 Cr (BO RVOL>=1.5x) | 71 | 12.7% | 2.52 | 0.26 | **-0.533R** | -0.167R | -9.6% | -7.1% |
+| setup | JS-MR-01 Pullback (RVOL < 0.8x) | 145 | 23.4% | 1.85 | 0.52 | **-0.277R** | -0.176R | -9.5% | -6.6% |
+| capital | ₹55K · 1-Exit 10-DMA (-0.67R) | 72 | 12.5% | 2.52 | 0.25 | **-0.540R** | -0.168R | -9.7% | -7.2% |
+| capital | ₹55K · 3-Exit (-0.67R) | 77 | 16.9% | 1.83 | 0.31 | **-0.483R** | -0.192R | -9.1% | -6.7% |
+| capital | ₹1.5L · 1-Exit 10-DMA (-0.67R) | 76 | 13.2% | 3.29 | 0.37 | **-0.377R** | -0.057R | -9.5% | -6.0% |
+| capital | ₹1.5L · 3-Exit (-0.67R) | 79 | 20.3% | 2.14 | 0.44 | **-0.306R** | -0.067R | -8.3% | -5.4% |
+| capital | ₹3.0L · 1-Exit 10-DMA (-0.67R) | 76 | 13.2% | 3.44 | 0.38 | **-0.347R** | -0.027R | -9.5% | -6.0% |
+| capital | ₹3.0L · 3-Exit (-0.67R) | 79 | 20.3% | 2.33 | 0.47 | **-0.264R** | -0.034R | -8.2% | -5.1% |
+| capital | ₹5.0L · 1-Exit 10-DMA (-0.67R) | 76 | 13.2% | 3.50 | 0.40 | **-0.335R** | -0.016R | -9.6% | -5.8% |
+| capital | ₹5.0L · 3-Exit (-0.67R) | 84 | 20.2% | 2.17 | 0.46 | **-0.288R** | -0.021R | -8.1% | -5.4% |
+| capital | ₹10.0L · 1-Exit 10-DMA (-0.67R) | 76 | 13.2% | 3.55 | 0.40 | **-0.327R** | -0.008R | -9.6% | -5.8% |
+| capital | ₹10.0L · 3-Exit (-0.67R) | 84 | 20.2% | 2.18 | 0.47 | **-0.283R** | -0.010R | -8.1% | -5.3% |
 
-## 1. Nifty 500 vs Full All-India — 1-Exit vs 2-Exit vs 3-Exit (`-1.0R` & `-0.67R`)
+## 10,000-Path `-3R` Circuit-Shock Monte Carlo (250 trades, `0.35%` risk, `2%` shock prob)
+- **Win% / Avg Win R (from baseline):** `15.0%` / `+1.69R` (vs `-0.67R` / `-3R` shock)
+- **Ending Equity Multiple:** P5 `0.66x` · Median **`0.72x`** · P95 `0.78x`
+- **Max Drawdown:** Median **`-28.6%`** · P95 **`-33.9%`**
 
-| Universe / Config | Exit Structure | Trades | Sell D/Tr | Win% | Gross R | Stat | DP | **Net R** | WLSR | PF | Net P&L (₹) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| Nifty 500 | Jeff (-1.0R) | 1-exit (10-DMA) | 3545 | 1.00 | 25.8% | +0.299R | -0.096R | -0.087R | **+0.116R** | 3.30 | 1.15 | ₹77120 |
-| Nifty 500 | Jeff (-1.0R) | 2-exit (50%+trail) | 3615 | 1.39 | 34.4% | +0.210R | -0.096R | -0.119R | **-0.006R** | 1.89 | 0.99 | ₹-4272 |
-| Nifty 500 | Jeff (-1.0R) | 3-exit (1/3 ladder) | 3614 | 1.47 | 33.9% | +0.202R | -0.096R | -0.126R | **-0.020R** | 1.89 | 0.97 | ₹-14436 |
-| Nifty 500 | Jeff (-0.67R) | 1-exit (10-DMA) | 3545 | 1.00 | 25.8% | +0.498R | -0.097R | -0.087R | **+0.315R** | 4.42 | 1.55 | ₹204025 |
-| Nifty 500 | Jeff (-0.67R) | 2-exit (50%+trail) | 3615 | 1.39 | 34.4% | +0.370R | -0.096R | -0.119R | **+0.154R** | 2.52 | 1.32 | ₹99148 |
-| Nifty 500 | Jeff (-0.67R) | 3-exit (1/3 ladder) | 3614 | 1.47 | 33.9% | +0.363R | -0.096R | -0.126R | **+0.141R** | 2.52 | 1.29 | ₹90085 |
-| Nifty 500 | Legacy (-1.0R) | 1-exit (10-DMA) | 4812 | 1.00 | 25.5% | +0.205R | -0.096R | -0.087R | **+0.022R** | 3.00 | 1.03 | ₹22897 |
-| Nifty 500 | Legacy (-1.0R) | 3-exit (1/3 ladder) | 4971 | 1.44 | 33.3% | +0.155R | -0.096R | -0.124R | **-0.065R** | 1.81 | 0.90 | ₹-57659 |
-| All-India | Jeff (-1.0R) | 1-exit (10-DMA) | 5577 | 1.00 | 26.1% | +0.284R | -0.092R | -0.086R | **+0.106R** | 3.21 | 1.14 | ₹110790 |
-| All-India | Jeff (-1.0R) | 2-exit (50%+trail) | 5692 | 1.39 | 35.0% | +0.212R | -0.092R | -0.119R | **+0.001R** | 1.86 | 1.00 | ₹762 |
-| All-India | Jeff (-1.0R) | 3-exit (1/3 ladder) | 5696 | 1.49 | 34.7% | +0.216R | -0.092R | -0.126R | **-0.003R** | 1.87 | 1.00 | ₹-3271 |
-| All-India | Jeff (-0.67R) | 1-exit (10-DMA) | 5577 | 1.00 | 26.1% | +0.483R | -0.093R | -0.086R | **+0.305R** | 4.31 | 1.53 | ₹312092 |
-| All-India | Jeff (-0.67R) | 2-exit (50%+trail) | 5692 | 1.39 | 35.0% | +0.370R | -0.092R | -0.119R | **+0.159R** | 2.48 | 1.33 | ₹163669 |
-| All-India | Jeff (-0.67R) | 3-exit (1/3 ladder) | 5696 | 1.49 | 34.7% | +0.375R | -0.092R | -0.126R | **+0.157R** | 2.50 | 1.33 | ₹160992 |
-| All-India | Legacy (-1.0R) | 1-exit (10-DMA) | 7266 | 1.00 | 25.8% | +0.206R | -0.092R | -0.086R | **+0.028R** | 2.97 | 1.04 | ₹41102 |
-| All-India | Legacy (-1.0R) | 3-exit (1/3 ladder) | 7545 | 1.45 | 33.8% | +0.160R | -0.092R | -0.124R | **-0.055R** | 1.79 | 0.91 | ₹-75247 |
-
-## 2. RVOL Threshold Sweep on Full All-India (50D Lookback, `-0.67R` 3-Stop)
-
-| RVOL Cutoff | Exit | Trades | Win% | Gross R | Stat | DP | **Net R** | WLSR | PF | Max Streak | Net P&L (₹) |
-|---|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All-India | RVOL=off | 1-exit (-0.67R) | 20579 | 29.1% | +0.320R | -0.090R | -0.085R | **+0.144R** | 3.18 | 1.31 | 51 | ₹551788 |
-| All-India | RVOL=1.0x | 1-exit (-0.67R) | 8678 | 26.9% | +0.468R | -0.092R | -0.086R | **+0.290R** | 4.13 | 1.53 | 80 | ₹464323 |
-| All-India | RVOL=1.25x | 1-exit (-0.67R) | 6841 | 26.3% | +0.490R | -0.093R | -0.086R | **+0.311R** | 4.33 | 1.55 | 37 | ₹391746 |
-| All-India | RVOL=1.5x (active) | 1-exit (-0.67R) | 5577 | 26.1% | +0.483R | -0.093R | -0.086R | **+0.305R** | 4.31 | 1.53 | 33 | ₹312092 |
-| All-India | RVOL=2.0x | 1-exit (-0.67R) | 3893 | 25.7% | +0.496R | -0.092R | -0.086R | **+0.318R** | 4.45 | 1.55 | 41 | ₹227711 |
-| All-India | RVOL=off | 3-exit (-0.67R) | 21253 | 33.6% | +0.260R | -0.090R | -0.113R | **+0.057R** | 2.23 | 1.13 | 25 | ₹220820 |
-| All-India | RVOL=1.0x | 3-exit (-0.67R) | 8953 | 34.1% | +0.361R | -0.092R | -0.124R | **+0.145R** | 2.53 | 1.31 | 35 | ₹234456 |
-| All-India | RVOL=1.25x | 3-exit (-0.67R) | 7025 | 34.0% | +0.369R | -0.092R | -0.125R | **+0.151R** | 2.55 | 1.31 | 28 | ₹190381 |
-| All-India | RVOL=1.5x (active) | 3-exit (-0.67R) | 5696 | 34.7% | +0.375R | -0.092R | -0.126R | **+0.157R** | 2.50 | 1.33 | 24 | ₹160992 |
-| All-India | RVOL=2.0x | 3-exit (-0.67R) | 3963 | 34.6% | +0.382R | -0.092R | -0.127R | **+0.163R** | 2.52 | 1.33 | 20 | ₹116571 |
-
-## 3. Market Regime Breakdown — Full All-India (`Aggressive` `465`d · `Selective` `208`d · `Defensive` `512`d)
-
-| Setup \| Regime | Trades | Win% | Gross R | Stat | DP | **Net R** | WLSR | PF | Max Streak | Net P&L (₹) |
-|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|---:|
-| All-India 1-exit (-1.0R) | Aggressive | 2683 | 27.5% | +0.427R | -0.094R | -0.085R | **+0.248R** | 3.49 | 1.33 | 43 | ₹124109 |
-| All-India 1-exit (-1.0R) | Selective | 945 | 24.3% | +0.102R | -0.094R | -0.086R | **-0.077R** | 2.81 | 0.89 | 36 | ₹-15297 |
-| All-India 1-exit (-1.0R) | Defensive | 1949 | 25.1% | +0.175R | -0.090R | -0.087R | **-0.002R** | 2.98 | 1.01 | 36 | ₹1977 |
-| All-India 1-exit (-0.67R) | Aggressive | 2683 | 27.5% | +0.620R | -0.094R | -0.085R | **+0.441R** | 4.67 | 1.79 | 43 | ₹218862 |
-| All-India 1-exit (-0.67R) | Selective | 945 | 24.3% | +0.312R | -0.094R | -0.086R | **+0.132R** | 3.79 | 1.20 | 36 | ₹20792 |
-| All-India 1-exit (-0.67R) | Defensive | 1949 | 25.1% | +0.376R | -0.090R | -0.087R | **+0.200R** | 4.01 | 1.36 | 36 | ₹72438 |
-| All-India 3-exit (-0.67R) | Aggressive | 2747 | 36.8% | +0.453R | -0.094R | -0.128R | **+0.231R** | 2.59 | 1.51 | 21 | ₹115913 |
-| All-India 3-exit (-0.67R) | Selective | 961 | 34.2% | +0.295R | -0.094R | -0.125R | **+0.076R** | 2.22 | 1.13 | 31 | ₹11359 |
-| All-India 3-exit (-0.67R) | Defensive | 1988 | 32.1% | +0.307R | -0.090R | -0.125R | **+0.092R** | 2.51 | 1.19 | 24 | ₹33720 |
-
-## 4. Minimum Capital Thresholds for 3-Exit Ladder (`3 × ₹15.34 = ₹46.02` DP)
-
-| Risk / Trade | DP on ₹55K (% of 1R) | DP ≤ 10% of 1R | DP ≤ 5% of 1R | DP ≤ 2% of 1R |
-|---:|---:|---:|---:|---:|
-| 0.25% | **33.5% of 1R** | ₹184080 | ₹368160 | ₹920400 |
-| 0.35% | **23.9% of 1R** | ₹131486 | ₹262971 | ₹657429 |
-| 0.50% | **16.7% of 1R** | ₹92040 | ₹184080 | ₹460200 |
-| 0.75% | **11.2% of 1R** | ₹61360 | ₹122720 | ₹306800 |
-| 1.00% | **8.4% of 1R** | ₹46020 | ₹92040 | ₹230100 |
-
-## Biases, Proxies & Limitations
-- **Survivorship bias:** Uses current `india_universe.csv` / `nifty500.csv` active listings retrospectively; delisted names are missing, biasing absolute returns slightly upward.
-- **Daily-bar vs M30 ORH proxy:** End-of-day closes approximate intraday `09:45 IST` M30 ORH entries and cannot capture real bid-ask spread, circuit locks, or A-rated Focus chart discretion.
-- **Liquidity & slippage on mid/small-caps:** Expanding beyond Nifty 500 adds higher-ADR names with wider intraday spreads; real Kite fills on `₹15–₹50 Cr` turnover stocks typically carry `0.1–0.3%` extra slippage not modeled here.
-- **Privacy:** Raw 5-year bars remain strictly local/gitignored. Zero private `Trade Journal`, live P&L, or secrets touched.
+## Biases & Limitations
+- **Survivorship bias:** Uses current active universe snapshot retrospectively; delisted stocks are absent.
+- **Open proxy:** Next-day open approximates `09:45 IST` M30 ORH fills; circuit-lock gaps are stress-tested in the `-3R` Monte Carlo.
+- **IBD RS warmup:** `IBD RS >= 80` requires `253` bars of history, so on shorter `15mo` archives it activates only during the final months (earlier bars default to neutral `50`).

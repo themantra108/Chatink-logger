@@ -56,6 +56,7 @@ const SCAN_CANDIDATE_HEADERS = [
     "Rank", "Symbol", "Industry", "Date", "Close", "ADR20%", "ATR14",
     "Ext_50MA_ATR", "Avg_TO_Cr", "RVOL20", "RS_1M_vs_Nifty", "Ret_3M_pct",
     "Off_52W_High_pct", "Ticket", "RS_STS%", "RS_Thrust", "R84", "R90", "R95", "R85",
+    "IBD_RS_99", "LoD_ATR", "VARS_D21", "VARS_D50",
 ]
 
 function write_scan_candidates_csv(path::AbstractString, result::EveningResult)::String
@@ -81,6 +82,10 @@ function write_scan_candidates_csv(path::AbstractString, result::EveningResult):
             c.screens.r90,
             c.screens.r95,
             c.screens.r85,
+            c.ibd_rs_rating === nothing ? "" : c.ibd_rs_rating,
+            c.lod_atr_ratio === nothing ? "" : round(c.lod_atr_ratio; digits = 3),
+            c.vars_daily_21 === nothing ? "" : round(c.vars_daily_21; digits = 3),
+            c.vars_daily_50 === nothing ? "" : round(c.vars_daily_50; digits = 3),
         ]
         for c in result.candidates
     ]

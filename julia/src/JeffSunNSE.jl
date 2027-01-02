@@ -57,7 +57,8 @@ public FetchOk, FetchErr, FetchResult, FetchStats,
        WatchlistRotation, assign_rotating_watchlists,
        FocusGapAssessment, evaluate_focus_gap_up, detect_failed_breakout_reclaim,
        RestraintChecklistResult, check_control_and_restraint,
-       DPExitModeCue, dp_exit_mode_cue
+       DPExitModeCue, dp_exit_mode_cue,
+       round_nse_tick, vars_daily_atr, ibd_rs_raw, ibd_rs_ratings
 
 export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNotFoundError,
        SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
@@ -165,7 +166,7 @@ export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNot
             "ETF|Selective" => DispatchRule(4.0, 1.5, 5.0, false),
             "MegaCap|Selective" => DispatchRule(4.0, 2.0, 500.0, false),
         ),
-        ChargesConfig(0.0, 0.001, 0.001, 0.0000297, 0.000001, 0.00015, 0.18, 15.34, 0.0022),
+        ChargesConfig(0.0, 0.001, 0.001, 0.0000307, 0.000001, 0.00015, 0.18, 15.34, 0.00222481),
         EveningConfig(450, 50, 60, "15mo", ["Healthcare", "Pharma", "Biotech"]),
         LiveConfig("DELAYED", 20, 4),
         Date[Date(2027, 1, 26)],
