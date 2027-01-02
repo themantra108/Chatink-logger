@@ -71,7 +71,7 @@ jobs:
           MODE="${{ github.event.inputs.mode || 'all-india' }}"
           LIMIT="${{ github.event.inputs.limit || '0' }}"
           SCHEMA="${{ github.event.inputs.schema || 'v5' }}"
-          FLAGS="--out-dir julia/out --concurrency 12 --sync-sheets --schema $SCHEMA"
+          FLAGS="--out-dir julia/out --concurrency 12 --sync-sheets --chartink --schema $SCHEMA"
           if [ "$MODE" = "all-india" ]; then
             FLAGS="$FLAGS --all-india --sync-universe --ipo-out julia/out/ipo_stalk.csv"
           fi

@@ -213,6 +213,8 @@ struct WeeklyReviewReport
     trades_to_next_gate::Int
     latest_regime::String
     latest_breadth_pct::Union{Float64, Nothing}
+    signals_fired_7d::Int
+    signals_fired_all::Int
 end
 
 function _bucket_stats(records, cfg::TrackerConfig)::ReviewBucketStats
@@ -251,10 +253,11 @@ function _bucket_stats(records, cfg::TrackerConfig)::ReviewBucketStats
 end
 
 """
-    compute_weekly_review(closed_records, cfg; as_of, window_days = 7, latest_regime = "Selective", latest_breadth_pct = nothing)
+    compute_weekly_review(closed_records, cfg; as_of, window_days = 7, latest_regime, latest_breadth_pct, signal_triggers, signals_fired_7d, signals_fired_all)
 
 Compute privacy-safe aggregate weekly & rolling `Trade Journal` feedback metrics against the
-`50 / 100 / 250` live trade gates in `docs/ROADMAP.md`. Never prints individual trade rows or INR P&L.
+`50 / 100 / 250` live trade gates in `docs/ROADMAP.md`. When a closed trade lacks a manual
+`Trigger Price`, looks up `(symbol, entry_date)` inside `signal_triggers` from `Signal_Log`.
 """
 function compute_weekly_review(
     closed_records,
@@ -263,10 +266,18 @@ function compute_weekly_review(
     window_days::Int = 7,
     latest_regime::AbstractString = cfg.rules.active_regime,
     latest_breadth_pct::Union{Float64, Nothing} = nothing,
+    signal_triggers::AbstractDict{Tuple{String, Date}, Float64} = Dict{Tuple{String, Date}, Float64}(),
+    signals_fired_7d::Int = 0,
+    signals_fired_all::Int = 0,
 )::WeeklyReviewReport
+    enriched = Tuple{JournalEntry, Union{Float64, Nothing}}[]
+    for (e, trig) in closed_records
+        eff_trig = trig !== nothing ? trig : get(signal_triggers, (uppercase(e.symbol), e.entry_date), nothing)
+        push!(enriched, (e, eff_trig))
+    end
     cutoff = as_of - Day(window_days)
-    wk_recs = [(e, t) for (e, t) in closed_records if e.exit_date !== nothing && e.exit_date >= cutoff && e.exit_date <= as_of]
-    n_roll = length(closed_records)
+    wk_recs = [(e, t) for (e, t) in enriched if e.exit_date !== nothing && e.exit_date >= cutoff && e.exit_date <= as_of]
+    n_roll = length(enriched)
     gate_label, to_next = if n_roll < 50
         ("Phase 0 (0→50)", 50 - n_roll)
     elseif n_roll < 100
@@ -279,11 +290,13 @@ function compute_weekly_review(
     return WeeklyReviewReport(
         as_of,
         _bucket_stats(wk_recs, cfg),
-        _bucket_stats(closed_records, cfg),
+        _bucket_stats(enriched, cfg),
         gate_label,
         to_next,
         String(latest_regime),
         latest_breadth_pct,
+        signals_fired_7d,
+        signals_fired_all,
     )
 end
 
@@ -295,8 +308,8 @@ function format_weekly_review_ntfy(rep::WeeklyReviewReport)::String
     pf_s = isfinite(r.profit_factor) ? @sprintf("%.2f", r.profit_factor) : "Inf"
     br_s = rep.latest_breadth_pct === nothing ? "n/a" : @sprintf("%.1f%%", rep.latest_breadth_pct)
     return @sprintf(
-        "Weekly Review (%s) | 7d: %d tr, %+.2fR | Rolling %d tr (%.1f%% WR, %s WLSR, PF %s, Net %+.3fR, DP -%.3fR, Slip %s) | %s (%d left) | %s >20D=%s",
-        rep.as_of, w.trades, w.net_r, r.trades, r.win_pct, wlsr_s, pf_s, r.net_r, r.dp_drag_r, slip_s,
+        "Weekly Review (%s) | 7d: %d tr, %+.2fR, %d sig | Rolling %d tr (%.1f%% WR, %s WLSR, PF %s, Net %+.3fR, DP -%.3fR, Slip %s) | %s (%d left) | %s >20D=%s",
+        rep.as_of, w.trades, w.net_r, rep.signals_fired_7d, r.trades, r.win_pct, wlsr_s, pf_s, r.net_r, r.dp_drag_r, slip_s,
         rep.gate_label, rep.trades_to_next_gate, rep.latest_regime, br_s,
     )
 end
@@ -313,10 +326,10 @@ function format_weekly_review_checklist_md(rep::WeeklyReviewReport)::String
     rw, rp, rs = fmt_r(rep.rolling)
     println(io, "# Weekend Review Checklist — $(rep.as_of) (`v5.3.0`)")
     println(io)
-    println(io, "> Private Drive copy generated automatically from read-only `Trade Journal` + `Market Diary`. Never committed to public git.")
+    println(io, "> Private Drive copy generated automatically from read-only `Trade Journal` + `Signal_Log` + `Market Diary`. Never committed to public git.")
     println(io)
     println(io, "- **Regime / Breadth:** `$(rep.latest_regime)` · `% > 20-DMA`: `$(rep.latest_breadth_pct === nothing ? "—" : @sprintf("%.1f%%", rep.latest_breadth_pct))`")
-    println(io, "- **Roadmap Gate:** **`$(rep.gate_label)`** (`$(rep.trades_to_next_gate)` trade(s) to next gate)")
+    println(io, "- **Roadmap Gate:** **`$(rep.gate_label)`** (`$(rep.trades_to_next_gate)` trade(s) to next gate) · **Signals Fired:** `$(rep.signals_fired_7d)` (7d) / `$(rep.signals_fired_all)` (rolling)")
     println(io)
     println(io, "| Window | Trades | Win% | Avg Win R | Avg Loss R | WLSR | PF | Net R | DP Drag | Avg Slip |")
     println(io, "|---|---:|---:|---:|---:|---:|---:|---:|---:|---:|")

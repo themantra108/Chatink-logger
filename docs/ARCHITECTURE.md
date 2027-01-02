@@ -10,6 +10,7 @@ GitHub Actions (SHA-pinned, portable JULIA_CPU_TARGET, split `julia-1.13-ci` / `
   │                           Restore canonical `india_universe.csv` & `fundamentals_cache.csv` from `data`
   │                           → All-India NSE+BSE universe sync → Stage-1 Bhavcopy funnel → incremental Yahoo fetch
   │                           → Screener.in industry/fundamentals backfill (prioritizing Focus/EP/Stalk/scanner)
+  │                           + fail-soft Chartink `Atlas 10x`-style Stage-2/₹5Cr cross-check (`--chartink`)
   │                           → 15-screener suite + confluence + >=5-stock non-Pharma Top 5 Themes (+ `>5x` ATR caution)
   │                           → Google Sheets v5 sync (`Scan Candidates` incl. passive `AD5:AG`, `Market Diary` USER_ENTERED dates,
   │                             `Settings`, `Compute_Status`, `Watchlist_Feed`, `TODAY!A47:G52`, `Rules & Guide`)
@@ -17,30 +18,33 @@ GitHub Actions (SHA-pinned, portable JULIA_CPU_TARGET, split `julia-1.13-ci` / `
   │                           + sanitized public CSVs & gzip -9 `eod_bars.csv.gz` pushed to `data` branch
   ├── live.yml              → Decision windows only: 09:20–10:15 IST (`09:45 M30 ORH` entry, NSE 6-tier ticks)
   │                           & 15:00–15:25 IST (`15:05` pre-CAS 2.0 closing-window exit check)
+  │                           → Reads REAL manual `Focus & Watchlist` trade inputs (+ `Trade Journal` OPEN rows at 15:05)
+  │                           → Dedup-checks & appends every fired signal (`GO`/`EXIT` + `Shadow_v6` tag) to `Signal_Log`
   │                           → Google Sheets v5 sync (`Watchlist_Feed`, atomic `Scan Candidates!A71:N96`
   │                             with Col B Cat/Industry, `TODAY!A32:O46` 15-col Queue, `TODAY!D25`/`Settings!B66` Nifty Gap)
-  │                           + optional delta-only `ntfy.sh` push alerts (silent when `NTFY_TOPIC` unset)
+  │                           + delta-only `ntfy.sh` push alerts (silent when `NTFY_TOPIC` unset)
   ├── guide-watch.yml       → Sunday 19:00 IST: public Substack/RSS/X/media diff + RULE_DISCOVERY_DIFF.md
-  │                           → Pkg.test() + demo → draft PR + optional read-only `weekly-review` feedback loop
+  │                           → Pkg.test() + demo → draft PR + optional `weekly-review` (`Trade Journal` + `Signal_Log` slippage)
   └── research-lab.yml      → Sunday 18:30 IST (fast 15mo) + `workflow_dispatch` `run_10y` (2016–2026)
                               → draft PR for `duckdb_walkforward_latest.{md,csv}` + optional Drive HTML cockpit sync
 
-Private Master Google Sheet (v5.3.0 — 10-tab lean layout, zero #REF!)
+Private Master Google Sheet (v5.3.0 — 10-tab lean layout + auto-created `Signal_Log`, zero #REF!)
   Visible (6):
     1. TODAY               — Single unified 15-row 9:45 Queue (A32:O46), Top 5 Themes (A47:G52, w/ >5x ATR warn),
                              Nifty Up-Day Streak (B24), Nifty Gap (D25), 15:05 exit cues
-    2. Focus & Watchlist   — Manual chart gate, earnings date, gap resistance (blank Industry Col M auto-filled)
+    2. Focus & Watchlist   — Manual trade inputs READ by `live.yml` (Chart Gate, Earnings date, Gap Y/N; blank Industry Col M auto-filled)
     3. Scan Candidates     — Confluence-ranked EOD table (w/ [ID], [PEG], [SECT>5x] tags), Top themes (P6:Y65),
                              Flags (Z6:AC), passive telemetry (AD5:AG: IBD_RS_99, LoD_ATR, VARS_D21, VARS_D50),
                              atomic Section C (A71:N96)
     4. Market Diary        — Breadth log (A:K; Col A USER_ENTERED serial, Col I n/N coverage, Col K streak)
     5. Trade Journal       — HARD-PROTECTED (never written by automation, never committed; read-only for 15:05 & weekly-review)
     6. Rules & Guide       — Consolidated trading rules, macro events & canonical guide reference (L:R)
-  Hidden (4):
+  Hidden / Archive (5):
     7. Settings            — Regime sizing, Nifty gap mirror (B66), Config_Export mirror (A76:F)
     8. Watchlist_Feed      — 4-bucket watchlists (A:H, clean tickers + [SECT>5x]) + live scanner feed (J:W)
-    9. Compute_Status      — Evening/live health, provider telemetry & Bhavcopy cross-check logs
+    9. Compute_Status      — Evening/live health, provider telemetry & Bhavcopy/Chartink/Screener cross-check logs
    10. System_CI           — Live automated Sheet contract checks (57/57 passing, zero #REF!)
+   11. Signal_Log          — Auto-created append-only fired-signal archive (`A1:Q`; dedup + `Trigger_ORH` slippage feedback + `Shadow_v6` + `WEEKLY_REVIEW`)
 
 Public `data` branch (web cockpit feed — strictly header-checked safe artifacts, ~3.5 MB)
   └── scan_candidates, market_diary, compute_status, screener_suite, confluence_candidates,

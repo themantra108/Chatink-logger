@@ -656,3 +656,176 @@ function read_closed_journal_entries(
     end
 end
 
+# ---------------------------------------------------------------------------
+# Read-Only Focus & Watchlist Manual Trade Inputs
+# ---------------------------------------------------------------------------
+
+"""
+    parse_focus_watchlist_rows(rows) -> Vector{FocusItem}
+
+Header-matched read-only parser for user-curated `Focus & Watchlist` rows.
+Preserves manual Chart Gate, Earnings Checked date, Gap Resistance (`Y/N`), Industry,
+and Notes so `live.yml` respects real Sheet trade inputs instead of hardcoded defaults.
+"""
+function parse_focus_watchlist_rows(rows::AbstractVector{<:AbstractVector})::Vector{FocusItem}
+    isempty(rows) && return FocusItem[]
+    hdr_idx = 0
+    col_map = Dict{Symbol, Int}()
+    for ridx in 1:min(5, length(rows))
+        row = rows[ridx]
+        tmp = Dict{Symbol, Int}()
+        for (cidx, cell) in enumerate(row)
+            h = lowercase(strip(string(cell)))
+            isempty(h) && continue
+            if !haskey(tmp, :symbol) && (h in ("symbol", "ticker", "stock", "nse ticker") || occursin("ticker", h) || occursin("symbol", h))
+                tmp[:symbol] = cidx
+            elseif !haskey(tmp, :earnings_checked) && occursin("earning", h)
+                tmp[:earnings_checked] = cidx
+            elseif !haskey(tmp, :gap_resistance) && occursin("gap", h)
+                tmp[:gap_resistance] = cidx
+            elseif !haskey(tmp, :chart_gate) && (occursin("chart", h) || occursin("gate", h))
+                tmp[:chart_gate] = cidx
+            elseif !haskey(tmp, :industry) && (occursin("industry", h) || occursin("sector", h))
+                tmp[:industry] = cidx
+            elseif !haskey(tmp, :notes) && occursin("note", h)
+                tmp[:notes] = cidx
+            end
+        end
+        if haskey(tmp, :symbol)
+            hdr_idx = ridx
+            col_map = tmp
+            break
+        end
+    end
+    hdr_idx == 0 && return FocusItem[]
+
+    get_cell(r, k) = (idx = get(col_map, k, 0); idx > 0 && idx <= length(r) ? r[idx] : nothing)
+    items = FocusItem[]
+    seen = Set{String}()
+    for ridx in (hdr_idx + 1):length(rows)
+        r = rows[ridx]
+        raw_sym = get_cell(r, :symbol)
+        raw_sym === nothing && continue
+        sym = uppercase(replace(strip(string(raw_sym)), r"\.(NS|BO)$" => ""))
+        (isempty(sym) || startswith(lowercase(sym), "total") || startswith(lowercase(sym), "summary") || startswith(lowercase(sym), "focus")) && continue
+        sym in seen && continue
+        push!(seen, sym)
+        ec_d = _parse_sheet_date(get_cell(r, :earnings_checked))
+        gap_raw = get_cell(r, :gap_resistance)
+        gap_s = gap_raw === nothing ? "N" : uppercase(strip(string(gap_raw)))
+        gap_res = gap_s in ("Y", "YES", "TRUE", "1") ? "Y" : "N"
+        cg_raw = get_cell(r, :chart_gate)
+        cg_s = cg_raw === nothing ? "A-Rated (VCP+Linear)" : strip(string(cg_raw))
+        chart_gate = isempty(cg_s) ? "A-Rated (VCP+Linear)" : cg_s
+        ind_raw = get_cell(r, :industry)
+        ind = ind_raw === nothing ? "" : strip(string(ind_raw))
+        push!(items, FocusItem(sym; industry = ind, earnings_checked = ec_d, gap_resistance = gap_res, chart_gate = chart_gate))
+    end
+    return items
+end
+
+"""Read manual trade inputs from `Focus & Watchlist!A1:P20` (fail-soft, read-only)."""
+function read_focus_watchlist_items(
+    token::AbstractString,
+    sheet_id::AbstractString;
+    tab::AbstractString = "Focus & Watchlist",
+    range_str::AbstractString = "A1:P20",
+)::Vector{FocusItem}
+    try
+        rows = sheets_read_values(token, strip(sheet_id), "'$(tab)'!$(range_str)")
+        return parse_focus_watchlist_rows(rows)
+    catch
+        return FocusItem[]
+    end
+end
+
+# ---------------------------------------------------------------------------
+# Dedicated Signal_Log Tab (Alert Archive, Dedup & Slippage Feedback)
+# ---------------------------------------------------------------------------
+
+const SIGNAL_LOG_TAB = "Signal_Log"
+const SIGNAL_LOG_HEADERS = Any[
+    "Timestamp_IST", "Date", "Window", "Kind", "Symbol", "Verdict",
+    "Qty", "Trigger_ORH", "Max_Entry", "S1", "S2", "S3_LoD",
+    "T1_2R", "PVol", "LoD_pct_ATR", "Shadow_v6", "Message",
+]
+
+"""Extract `Date|Symbol|Verdict` dedup keys from existing `Signal_Log` rows."""
+function parse_signal_log_keys(rows::AbstractVector{<:AbstractVector})::Set{String}
+    keys = Set{String}()
+    for r in rows
+        length(r) >= 6 || continue
+        d_s = strip(string(r[2]))
+        sym = uppercase(replace(strip(string(r[5])), r"\.(NS|BO)$" => ""))
+        verd = strip(string(r[6]))
+        (isempty(d_s) || lowercase(d_s) == "date" || isempty(sym)) && continue
+        push!(keys, "$(d_s)|$(sym)|$(verd)")
+    end
+    return keys
+end
+
+"""Extract `(Symbol, EntryDate) => Trigger_ORH` map from `Signal_Log` GO rows for slippage feedback."""
+function parse_signal_log_triggers(rows::AbstractVector{<:AbstractVector})::Dict{Tuple{String, Date}, Float64}
+    out = Dict{Tuple{String, Date}, Float64}()
+    for r in rows
+        length(r) >= 8 || continue
+        kind = uppercase(strip(string(r[4])))
+        kind == "GO" || continue
+        d = _parse_sheet_date(r[2])
+        sym = uppercase(replace(strip(string(r[5])), r"\.(NS|BO)$" => ""))
+        trig = _parse_sheet_float(r[8])
+        (d !== nothing && !isempty(sym) && trig !== nothing && trig > 0.0) && (out[(sym, d)] = trig)
+    end
+    return out
+end
+
+function read_signal_log_rows(
+    token::AbstractString,
+    sheet_id::AbstractString;
+    tab::AbstractString = SIGNAL_LOG_TAB,
+    range_str::AbstractString = "A1:Q2000",
+)::Vector{Vector{Any}}
+    try
+        return sheets_read_values(token, strip(sheet_id), "'$(tab)'!$(range_str)")
+    catch
+        return Vector{Any}[]
+    end
+end
+
+"""
+    append_signal_log_rows!(token, sheet_id, new_rows; tab = SIGNAL_LOG_TAB) -> Int
+
+Ensure the `Signal_Log` tab exists with header row `A1:Q1`, then append `new_rows` cleanly
+via Sheets API v4 `values:append`. Never touches `Trade Journal` or `Focus & Watchlist`.
+"""
+function append_signal_log_rows!(
+    token::AbstractString,
+    sheet_id::AbstractString,
+    new_rows::AbstractVector{<:AbstractVector};
+    tab::AbstractString = SIGNAL_LOG_TAB,
+    timeout::Int = 25,
+)::Int
+    _assert_sheet_write_safe(tab)
+    isempty(new_rows) && return 0
+    ensure_sheet_tab!(token, sheet_id, tab; rows = 1000, cols = length(SIGNAL_LOG_HEADERS))
+    existing = read_signal_log_rows(token, sheet_id; tab = tab, range_str = "A1:Q2")
+    if isempty(existing)
+        sheets_batch_update_values(token, sheet_id, ["'$(tab)'!A1:Q1" => Vector{Any}[SIGNAL_LOG_HEADERS]]; value_input_option = "RAW")
+    end
+    enc_range = HTTP.escapeuri("'$(tab)'!A:Q")
+    url = "$(SHEETS_API_BASE)/$(sheet_id)/values/$(enc_range):append?valueInputOption=RAW&insertDataOption=INSERT_ROWS"
+    payload = JSON.json(Dict("values" => new_rows))
+    resp = _http_with_retry(() -> HTTP.post(
+        url,
+        ["Authorization" => "Bearer $(token)", "Content-Type" => "application/json"],
+        payload;
+        request_timeout = timeout,
+        connect_timeout = timeout,
+        status_exception = false,
+    ))
+    body_str = String(resp.body)
+    resp.status >= 300 && throw(SheetsAPIError("values:append:$(tab)", resp.status, body_str))
+    return length(new_rows)
+end
+
+

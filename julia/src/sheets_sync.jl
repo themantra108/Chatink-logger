@@ -667,3 +667,90 @@ function format_live_alerts_tsv(
     end
     return String(take!(io))
 end
+
+struct SignalLogEntry
+    timestamp_ist::String
+    date_str::String
+    window::String
+    kind::String
+    symbol::String
+    verdict::String
+    qty::Union{Int, Nothing}
+    trigger_orh::Union{Float64, Nothing}
+    max_entry::Union{Float64, Nothing}
+    s1::Union{Float64, Nothing}
+    s2::Union{Float64, Nothing}
+    s3_lod::Union{Float64, Nothing}
+    t1_2r::Union{Float64, Nothing}
+    pvol::Union{Float64, Nothing}
+    lod_pct_atr::Union{Float64, Nothing}
+    shadow_v6::String
+    message::String
+end
+
+signal_dedup_key(e::SignalLogEntry)::String = "$(e.date_str)|$(e.symbol)|$(e.verdict)"
+
+"""
+    build_signal_log_entries(window, today_d, run_ist, queue_rows, closing_cues; nifty_ext = nothing)
+
+Construct structured signal records for BOTH `Signal_Log` persistence and `ntfy.sh` dispatch.
+`shadow_v6` carries non-blocking data-driven telemetry from the 10Y DuckDB audit (`1-Exit 10-DMA`,
+`Nifty ext`, etc.) without altering live `v5.1.0` verdicts.
+"""
+function build_signal_log_entries(
+    window::AbstractString,
+    today_d::Date,
+    run_ist::AbstractString,
+    queue_rows::AbstractVector{QueueRow},
+    closing_cues::AbstractVector{ClosingWindowCue} = ClosingWindowCue[];
+    nifty_ext::Union{Float64, Nothing} = nothing,
+)::Vector{SignalLogEntry}
+    day_str = Dates.format(today_d, dateformat"yyyy-mm-dd")
+    fmt_px(x) = isnothing(x) ? "—" : @sprintf("₹%.2f", x)
+    fmt_x(x) = isnothing(x) ? "—" : @sprintf("%.2fx", x)
+    fmt_p(x) = isnothing(x) ? "—" : @sprintf("%.0f%%", x * 100.0)
+    ne_tag = isnothing(nifty_ext) ? "NiftyExt=n/a" : @sprintf("NiftyExt=%.1fx", nifty_ext)
+    out = SignalLogEntry[]
+
+    if window == "09:45_ENTRY"
+        for r in queue_rows
+            startswith(r.verdict, "GO") || continue
+            sym = _strip_exchange_suffix(r.symbol)
+            msg = "$(sym) $(r.verdict) | Qty $(something(r.qty, 0)) | ORH $(fmt_px(r.trigger)) | Max $(fmt_px(r.max_entry)) | S1/S2/S3 $(fmt_px(r.s1))/$(fmt_px(r.s2))/$(fmt_px(r.lod)) | T1+2R $(fmt_px(r.t1)) | PVol $(fmt_x(r.pvol)) | LoD $(fmt_p(r.lod_pct_atr)) — Confirm live on Zerodha Kite (delayed Yahoo)"
+            shadow = "1-Exit 10-DMA | -0.67R 3-stop | $(ne_tag)"
+            push!(out, SignalLogEntry(
+                run_ist, day_str, window, "GO", sym, r.verdict,
+                r.qty, r.trigger, r.max_entry, r.s1, r.s2, r.lod,
+                r.t1, r.pvol, r.lod_pct_atr, shadow, msg,
+            ))
+        end
+    elseif window == "15:05_EXIT"
+        for c in closing_cues
+            startswith(c.action, "15:05 HOLD") && continue
+            sym = _strip_exchange_suffix(c.symbol)
+            msg = "$(sym) (D$(c.days_held)) $(c.action) | LTP $(fmt_px(c.ltp)) | 10-DMA $(fmt_px(c.sma10)) | 20-DMA $(fmt_px(c.sma20)) | $(c.reason)"
+            shadow = "pre-CAS 2.0 15:05-15:25 | $(ne_tag)"
+            push!(out, SignalLogEntry(
+                run_ist, day_str, window, "EXIT", sym, c.action,
+                nothing, nothing, nothing, c.sma10, c.sma20, nothing,
+                nothing, nothing, nothing, shadow, msg,
+            ))
+        end
+    end
+    return out
+end
+
+function filter_unseen_signals(entries::AbstractVector{SignalLogEntry}, seen_keys::AbstractSet{String})::Vector{SignalLogEntry}
+    return [e for e in entries if !(signal_dedup_key(e) in seen_keys)]
+end
+
+function format_signal_log_row(e::SignalLogEntry)::Vector{Any}
+    rd(x, d = 2) = isnothing(x) ? "" : (isfinite(x) ? round(x; digits = d) : "")
+    return Any[
+        e.timestamp_ist, e.date_str, e.window, e.kind, e.symbol, e.verdict,
+        isnothing(e.qty) ? "" : e.qty,
+        rd(e.trigger_orh), rd(e.max_entry), rd(e.s1), rd(e.s2), rd(e.s3_lod),
+        rd(e.t1_2r), rd(e.pvol, 2), rd(e.lod_pct_atr, 3), e.shadow_v6, e.message,
+    ]
+end
+
