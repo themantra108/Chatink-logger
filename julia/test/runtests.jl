@@ -1410,5 +1410,62 @@ end
             @test !occursin("SECRET_PAYWALLED_TEXT", md)
         end
     end
+
+    @testset "PR #118 Passive Sheet Telemetry, Weekly Review, eod_bars & Drive Skip Guard" begin
+        # 1. Passive telemetry surfaced at Scan Candidates!AD5:AG without shifting A:AC
+        s_hi = make_stage2_series(260; start_px = 100.0, step_pct = 0.004, spread_pct = 0.025, vol = 2_000_000.0)
+        s_bm = make_stage2_series(260; start_px = 20_000.0, step_pct = 0.001, spread_pct = 0.015, vol = 0.0)
+        ms = [compute_metrics("TELX", "Capital Goods", s_hi)]
+        ev = analyse_evening(ms, Dict(CFG.benchmarks.nifty => s_bm), CFG)
+        st = screen_all(ms, s_bm, CFG)
+        cf = build_confluence_report(ms, s_bm, st, CFG)
+        ups = build_evening_sheet_updates(ev, cf, ms, CFG; include_bucket_tab = true)
+        hdr_u = filter(u -> u.first == "'Scan Candidates'!AD5:AG5", ups)
+        @test length(hdr_u) == 1
+        @test hdr_u[1].second[1] == Any["IBD_RS_99", "LoD_ATR", "VARS_D21", "VARS_D50"]
+        if !isempty(ev.candidates)
+            tel_u = filter(u -> startswith(u.first, "'Scan Candidates'!AD6:AG"), ups)
+            @test length(tel_u) == 1
+            @test length(tel_u[1].second) == length(ev.candidates)
+            @test length(tel_u[1].second[1]) == 4
+        end
+        @test all(u -> !startswith(u.first, "'Focus & Watchlist'"), ups)
+
+        # 2. Closed journal parser & weekly-review feedback metrics + gate progress
+        rows = Vector{Any}[
+            Any["Symbol", "Entry Date", "Trigger Price", "Entry Price", "Initial Stop", "Qty", "Exit Date", "Exit Price", "Status", "Industry"],
+            Any["AAA", "2026-12-28", 100.0, 100.5, 95.0, 10, "2026-12-31", 115.0, "CLOSED", "Capital Goods"],
+            Any["BBB", "2026-12-01", 200.0, 200.0, 190.0, 10, "2026-12-05", 192.0, "CLOSED", "IT"],
+            Any["CCC", "2026-12-29", 300.0, 300.0, 285.0, 5, "", "", "OPEN", "Auto"],
+        ]
+        closed = JeffSunNSE.parse_closed_journal_entries(rows)
+        @test length(closed) == 2
+        @test closed[1][1].symbol == "AAA" && closed[1][2] == 100.0
+        rep = JeffSunNSE.compute_weekly_review(closed, CFG; as_of = Date(2027, 1, 2), latest_breadth_pct = 54.3)
+        @test rep.weekly.trades == 1 && rep.rolling.trades == 2
+        @test rep.rolling.win_pct == 50.0
+        @test rep.rolling.avg_slippage_pct !== nothing && rep.rolling.avg_slippage_pct > 0.0
+        @test rep.gate_label == "Phase 0 (0→50)" && rep.trades_to_next_gate == 48
+        ntfy = JeffSunNSE.format_weekly_review_ntfy(rep)
+        @test occursin("Phase 0", ntfy) && !occursin("AAA", ntfy)
+        md_chk = JeffSunNSE.format_weekly_review_checklist_md(rep)
+        @test occursin("Weekend Review Checklist", md_chk) && occursin("v5.3.0", md_chk)
+
+        # 3. Drive upload helper skips cleanly when unset & supports dry-run without network
+        sk = JeffSunNSE.sync_file_to_drive("/nonexistent.md", ""; sa_json = "")
+        @test sk.ok && sk.status == "SKIPPED"
+        mktempdir() do td
+            fp = joinpath(td, "sample.md")
+            write(fp, "# hello\n")
+            dr = JeffSunNSE.sync_file_to_drive(fp, "dummy_folder"; sa_json = "{\"client_email\":\"x@y\"}", dry_run = true)
+            @test dr.ok && dr.status == "DRY_RUN"
+            # 4. write_eod_bars_csv includes header + ^NSEI benchmark + survivor bars
+            bp = JeffSunNSE.write_eod_bars_csv(joinpath(td, "eod_bars.csv"), Dict(CFG.benchmarks.nifty => s_bm), ms)
+            btxt = read(bp, String)
+            @test startswith(btxt, "Symbol,Date,Open,High,Low,Close,Volume")
+            @test occursin("^NSEI,", btxt) && occursin("TELX,", btxt)
+        end
+    end
 end
+
 

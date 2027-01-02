@@ -2,8 +2,8 @@
     JeffSunNSE
 
 Modern Julia 1.13+ implementation of the Jeff Sun long-only NSE cash (CNC)
-swing trading system (`v5.0.1`), preserving all guide thresholds from
-`config/jeff_original_guide.json` and 54/54 implemented rules in `docs/guide/jeff_guide_rules.yaml`.
+swing trading system (`v5.3.0`), preserving all guide thresholds from
+`config/jeff_original_guide.json` and 55/55 implemented rules in `docs/guide/jeff_guide_rules.yaml`.
 """
 module JeffSunNSE
 
@@ -60,7 +60,13 @@ public FetchOk, FetchErr, FetchResult, FetchStats,
        DPExitModeCue, dp_exit_mode_cue,
        round_nse_tick, vars_daily_atr, ibd_rs_raw, ibd_rs_ratings,
        ExtractedRuleSignal, extract_public_guide_structure,
-       write_rule_discovery_diff_md, generate_rule_discovery_diff
+       write_rule_discovery_diff_md, generate_rule_discovery_diff,
+       DRIVE_SCOPE, ensure_sheet_columns!, fetch_drive_access_token,
+       drive_upload_or_update, sync_file_to_drive,
+       parse_closed_journal_entries, read_closed_journal_entries,
+       EOD_BARS_HEADERS, write_eod_bars_csv,
+       ReviewBucketStats, WeeklyReviewReport, compute_weekly_review,
+       format_weekly_review_ntfy, format_weekly_review_checklist_md
 
 export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNotFoundError,
        SessionConfig, RulesConfig, DispatchRule, ChargesConfig, EveningConfig,
@@ -156,7 +162,7 @@ export JeffSunError, SheetsAPIError, CoverageError, YahooFetchError, BhavcopyNot
 # Self-contained inline synthetic PrecompileTools workload (always runs even without config files on disk)
 @setup_workload begin
     _cfg = TrackerConfig(
-        "v5.0.1-precompile",
+        "v5.3.0-precompile",
         "Asia/Kolkata",
         SessionConfig("09:15", "15:30", "09:45"),
         RulesConfig(

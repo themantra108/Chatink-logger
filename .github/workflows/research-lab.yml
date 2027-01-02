@@ -12,7 +12,8 @@ on:
         default: false
 
 permissions:
-  contents: read
+  contents: write
+  pull-requests: write
 
 jobs:
   backtest:
@@ -40,7 +41,7 @@ jobs:
       - name: Cache 10Y All-India OHLCV archive
         if: ${{ inputs.run_10y == true }}
         id: cache-10y
-        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v5
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: research/out/eod_bars_10y.csv.gz
           key: eod-bars-10y-v1-${{ github.run_id }}
@@ -63,6 +64,46 @@ jobs:
             --diary _data/market_diary.csv \
             --out research/out/jeff_sun_cockpit.html \
             --max-symbols 12
+      - name: Sync visual HTML cockpit to Google Drive (optional)
+        env:
+          GCP_SERVICE_ACCOUNT: ${{ secrets.GCP_SERVICE_ACCOUNT }}
+          DRIVE_REVIEWS_FOLDER_ID: ${{ secrets.DRIVE_REVIEWS_FOLDER_ID }}
+        run: |
+          if [ -z "${GCP_SERVICE_ACCOUNT:-}" ] || [ -z "${DRIVE_REVIEWS_FOLDER_ID:-}" ]; then
+            echo "Skipping Drive cockpit sync (GCP_SERVICE_ACCOUNT or DRIVE_REVIEWS_FOLDER_ID unset)."
+            exit 0
+          fi
+          julia --project=julia -e 'using Pkg; Pkg.instantiate()'
+          julia --project=julia julia/bin/nse_tracker.jl drive-upload \
+            --file research/out/jeff_sun_cockpit.html \
+            --name jeff_sun_visual_cockpit.html \
+            --folder-env DRIVE_REVIEWS_FOLDER_ID
+      - name: Open/update draft PR with weekly DuckDB report
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          if git diff --quiet docs/backtests/duckdb_walkforward_latest.md docs/backtests/duckdb_walkforward_latest.csv docs/backtests/duckdb_walkforward_10y.md docs/backtests/duckdb_walkforward_10y.csv; then
+            echo "No DuckDB report changes to propose."
+            exit 0
+          fi
+          DATE_TAG="$(date -u +%Y-%m-%d)"
+          BRANCH="research-lab/${DATE_TAG}"
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git checkout -B "$BRANCH"
+          git add docs/backtests/duckdb_walkforward_latest.md docs/backtests/duckdb_walkforward_latest.csv
+          [ -f docs/backtests/duckdb_walkforward_10y.md ] && git add docs/backtests/duckdb_walkforward_10y.md docs/backtests/duckdb_walkforward_10y.csv
+          git commit -m "chore(research): weekly DuckDB walk-forward report (${DATE_TAG})"
+          git push --force-with-lease origin "$BRANCH"
+          if gh pr list --head "$BRANCH" --state open --json number --jq 'length' | grep -q '^0$'; then
+            gh pr create \
+              --draft \
+              --base main \
+              --head "$BRANCH" \
+              --title "chore(research): weekly DuckDB walk-forward (${DATE_TAG})" \
+              --body "Automated weekly DuckDB walk-forward report update from \`research-lab.yml\`."
+          fi
       - name: Upload DuckDB backtest report & visual cockpit
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:

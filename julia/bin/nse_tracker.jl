@@ -398,9 +398,10 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
     p_bkt = write_watchlist_buckets_csv(joinpath(out_dir, "watchlist_buckets.csv"), conf)
     p_thm = write_themes_csv(joinpath(out_dir, "themes_rs.csv"), conf)
     p_eod = write_eod_cache_csv(joinpath(out_dir, "eod_cache.csv"), metrics)
+    p_bars = write_eod_bars_csv(joinpath(out_dir, "eod_bars.csv"), benches, metrics)
     write_compute_status_csv(joinpath(out_dir, "compute_status.csv"), "evening", isempty(failed) ? "OK" : "PARTIAL", res.notes)
 
-    println("Saved CSVs: $(p_cand), $(p_diary), $(p_suite), $(p_conf), $(p_bkt), $(p_thm), $(p_eod)")
+    println("Saved CSVs: $(p_cand), $(p_diary), $(p_suite), $(p_conf), $(p_bkt), $(p_thm), $(p_eod), $(p_bars)")
     println("Buckets: Focus=$(length(conf.focus))/5 | Stalking=$(length(conf.stalking)) | EP=$(length(conf.episodic_pivots)) | TopThemes=$(length(conf.top_themes))")
     println(res.notes)
 
@@ -416,9 +417,10 @@ function _cmd_evening(cfg::TrackerConfig, args::Vector{String})
                 tok = fetch_sheets_access_token(ENV["GCP_SERVICE_ACCOUNT"])
                 created = ensure_sheet_tab!(tok, strip(ENV["TRACKER_SHEET_ID"]), bucket_tab; rows = 100, cols = 24)
                 created && println("Created dedicated tab: $(bucket_tab)")
+                ensure_sheet_columns!(tok, strip(ENV["TRACKER_SHEET_ID"]), "Scan Candidates", 33)
                 use_bucket_tab = true
             catch err
-                @warn "Could not ensure $(bucket_tab) tab; syncing core tabs only" err
+                @warn "Could not ensure $(bucket_tab) tab / Scan Candidates cols; syncing core tabs only" err
             end
         end
         updates = build_evening_sheet_updates(
@@ -795,6 +797,80 @@ function _cmd_sheets_dry_run(cfg::TrackerConfig)
     println("  Protected tabs (never written): Trade Journal, AI Messages")
 end
 
+function _cmd_weekly_review(cfg::TrackerConfig, args::Vector{String})
+    sa_json = strip(get(ENV, "GCP_SERVICE_ACCOUNT", ""))
+    sheet_id = strip(get(ENV, "TRACKER_SHEET_ID", ""))
+    if isempty(sa_json) || isempty(sheet_id)
+        println("weekly-review: SKIPPED (missing GCP_SERVICE_ACCOUNT or TRACKER_SHEET_ID)")
+        return
+    end
+    as_of_raw = _parse_flag(args, "--as-of", "")
+    as_of = isempty(as_of_raw) ? Date(now_ist()) : Date(as_of_raw)
+    tok = fetch_sheets_access_token(sa_json)
+    closed_recs = read_closed_journal_entries(tok, sheet_id)
+    latest_regime = cfg.rules.active_regime
+    latest_br = nothing
+    try
+        d_rows = sheets_read_values(tok, sheet_id, "'Market Diary'!A3:D200")
+        if !isempty(d_rows)
+            last_r = d_rows[end]
+            length(last_r) >= 3 && !isempty(strip(string(last_r[3]))) && (latest_regime = strip(string(last_r[3])))
+            if length(last_r) >= 4
+                br = tryparse(Float64, replace(strip(string(last_r[4])), "%" => ""))
+                br !== nothing && (latest_br = br <= 1.0 ? br * 100.0 : br)
+            end
+        end
+    catch
+    end
+    rep = compute_weekly_review(closed_recs, cfg; as_of = as_of, latest_regime = latest_regime, latest_breadth_pct = latest_br)
+    msg = format_weekly_review_ntfy(rep)
+    println(msg)
+
+    ntfy_topic = strip(get(ENV, "NTFY_TOPIC", ""))
+    if !isempty(ntfy_topic)
+        try
+            JeffSunNSE.HTTP.post(
+                "https://ntfy.sh/$(ntfy_topic)",
+                ["Title" => "JeffSunNSE Weekly Review", "Priority" => "default", "Tags" => "bar_chart"],
+                msg;
+                request_timeout = 15,
+                connect_timeout = 15,
+                status_exception = false,
+            )
+            println("weekly-review: ntfy alert dispatched")
+        catch err
+            @warn "weekly-review ntfy push failed" exception = typeof(err)
+        end
+    end
+
+    reviews_folder = strip(get(ENV, "DRIVE_REVIEWS_FOLDER_ID", ""))
+    if !isempty(reviews_folder)
+        md = format_weekly_review_checklist_md(rep)
+        fname = "Weekend_Review_Checklist_$(as_of).md"
+        mktempdir() do td
+            tmp_md = joinpath(td, fname)
+            write(tmp_md, md)
+            dr = sync_file_to_drive(tmp_md, reviews_folder; sa_json = sa_json, remote_name = fname, mime_type = "text/markdown")
+            println("weekly-review Drive sync: $(dr.status) — $(dr.message)")
+        end
+    end
+end
+
+function _cmd_drive_upload(args::Vector{String})
+    src = _parse_flag(args, "--file", "")
+    remote_name = _parse_flag(args, "--name", isempty(src) ? "" : basename(src))
+    folder_env = _parse_flag(args, "--folder-env", "DRIVE_REVIEWS_FOLDER_ID")
+    folder_id = strip(get(ENV, folder_env, ""))
+    dry_run = "--dry-run" in args
+    if isempty(src)
+        println(stderr, "Usage: drive-upload --file PATH [--name REMOTE_NAME] [--folder-env ENV_VAR] [--dry-run]")
+        exit(2)
+    end
+    res = sync_file_to_drive(src, folder_id; remote_name = remote_name, dry_run = dry_run)
+    println("drive-upload ($(folder_env)): $(res.status) — $(res.message)")
+    !res.ok && exit(1)
+end
+
 function main(args::Vector{String})
     clean = copy(args)
     cfg_path = DEFAULT_CONFIG_PATH
@@ -827,6 +903,10 @@ function main(args::Vector{String})
         _cmd_sheets_dry_run(cfg)
     elseif cmd == "universe-sync"
         _cmd_universe_sync(cfg, rest)
+    elseif cmd == "weekly-review"
+        _cmd_weekly_review(cfg, rest)
+    elseif cmd == "drive-upload"
+        _cmd_drive_upload(rest)
     elseif cmd == "lod"
         _cmd_lod(cfg, rest)
     elseif cmd == "reentry"
@@ -851,7 +931,7 @@ function main(args::Vector{String})
         _cmd_backtest(cfg, rest)
     else
         println(stderr, "Unknown command: $(cmd)")
-        println(stderr, "Commands: info | demo | check-rules | audit | watch-guide | screens | confluence | sheets-dry-run | universe-sync | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
+        println(stderr, "Commands: info | demo | check-rules | audit | watch-guide | screens | confluence | sheets-dry-run | universe-sync | weekly-review | drive-upload | lod | reentry | events | scale-out | risk-math | sizing-table | movers | routine | evening | live | backtest")
         println(stderr, "Flags:    --legacy (use config/tracker.json) | --config PATH")
         exit(2)
     end

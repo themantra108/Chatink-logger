@@ -306,7 +306,7 @@ function build_cockpit_html(;
 <head>
 <meta charset="utf-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1" />
-<title>Jeff Sun NSE Visual Cockpit (v5.0.1)</title>
+<title>Jeff Sun NSE Visual Cockpit (v5.3.0)</title>
 <script src="https://cdn.plot.ly/plotly-2.35.2.min.js"></script>
 <style>
   :root { --bg:#0d1117; --card:#161b22; --border:#30363d; --fg:#e6edf3; --muted:#8b949e; --accent:#58a6ff; --good:#3fb950; --warn:#d29922; --bad:#f85149; }
@@ -332,7 +332,7 @@ function build_cockpit_html(;
 <body>
 <header>
   <div>
-    <h1>Jeff Sun NSE Visual Cockpit <span class="pill">v5.0.1</span><span class="pill">Log Scale · 6-MA · 50D RVOL · VARS · ATR%</span></h1>
+    <h1>Jeff Sun NSE Visual Cockpit <span class="pill">v5.3.0</span><span class="pill">Log Scale · 6-MA · 50D RVOL · VARS · ATR%</span></h1>
     <div class="sub">Generated deterministically by pure Julia from sanitized public CSVs — private Trade Journal &amp; P&amp;L never loaded.</div>
   </div>
   <div>

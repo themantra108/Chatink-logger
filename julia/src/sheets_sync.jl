@@ -287,6 +287,23 @@ function build_evening_sheet_updates(
     flag_rows = [Any[c.screens.r84, c.screens.r90, c.screens.r95, c.screens.r85] for c in res.candidates]
     !isempty(flag_rows) && push!(updates, _prefix_range(String(rg["scan_flags_prefix"]), length(flag_rows)) => flag_rows)
 
+    # Passive v5.2+ telemetry appended strictly to the right (AD5:AG) — zero formula shifts
+    tel_hdr_rng = String(get(rg, "scan_telemetry_header", ""))
+    tel_pfx = String(get(rg, "scan_telemetry_prefix", ""))
+    if !isempty(tel_hdr_rng) && !isempty(tel_pfx)
+        push!(updates, tel_hdr_rng => Vector{Any}[Any["IBD_RS_99", "LoD_ATR", "VARS_D21", "VARS_D50"]])
+        tel_rows = [
+            Any[
+                _cell(c.ibd_rs_rating),
+                _cell(isnothing(c.lod_atr_ratio) ? nothing : round(c.lod_atr_ratio; digits = 3)),
+                _cell(isnothing(c.vars_daily_21) ? nothing : round(c.vars_daily_21; digits = 3)),
+                _cell(isnothing(c.vars_daily_50) ? nothing : round(c.vars_daily_50; digits = 3)),
+            ]
+            for c in res.candidates
+        ]
+        !isempty(tel_rows) && push!(updates, _prefix_range(tel_pfx, length(tel_rows)) => tel_rows)
+    end
+
     # 2. Config_Export / Settings
     cfg_rows = build_config_export_rows(cfg; as_of_ist = run_ist)
     push!(updates, _prefix_range(String(rg["config_export_prefix"]), length(cfg_rows)) => cfg_rows)

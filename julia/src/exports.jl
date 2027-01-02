@@ -241,3 +241,37 @@ function write_eod_cache_csv(path::AbstractString, metrics::AbstractVector{Stock
     return write_safe_csv(path, EOD_CACHE_HEADERS, rows)
 end
 
+const EOD_BARS_HEADERS = ["Symbol", "Date", "Open", "High", "Low", "Close", "Volume"]
+
+"""Write full trailing OHLCV bars (`Symbol,Date,Open,High,Low,Close,Volume`) for benchmarks + liquid survivors."""
+function write_eod_bars_csv(
+    path::AbstractString,
+    benches::AbstractDict{String, <:OHLCVSeries},
+    metrics::AbstractVector{StockMetrics},
+)::String
+    mkpath(dirname(abspath(path)))
+    open(path, "w") do io
+        println(io, join(EOD_BARS_HEADERS, ','))
+        seen = Set{String}()
+        for bm in sort!(collect(keys(benches)))
+            s = benches[bm]
+            push!(seen, bm)
+            for i in eachindex(s.dates)
+                @printf(io, "%s,%s,%.4f,%.4f,%.4f,%.4f,%.1f\n",
+                    bm, s.dates[i], s.open[i], s.high[i], s.low[i], s.close[i], s.volume[i])
+            end
+        end
+        for m in metrics
+            m.symbol in seen && continue
+            push!(seen, m.symbol)
+            s = m.history
+            for i in eachindex(s.dates)
+                @printf(io, "%s,%s,%.4f,%.4f,%.4f,%.4f,%.1f\n",
+                    m.symbol, s.dates[i], s.open[i], s.high[i], s.low[i], s.close[i], s.volume[i])
+            end
+        end
+    end
+    return String(path)
+end
+
+
